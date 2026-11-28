@@ -1756,5 +1756,23 @@
     "zernio_id": "6b0b0f6a5d26c66fa425ca48",
     "posted_at": "2026-11-28T17:30:28+00:00",
     "slot": "waited"
+  },
+  "clip__20261128__CulturedRichPlumberSoBay": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=5UDDvb7tQhQ",
+      "facebook": "https://www.facebook.com/reel/1034653176356199",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7713327108822666514"
+    },
+    "title": "GTA 6: Streamer Opens A Trunk Hunting For A Cat",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b0b3e214bff18be1b212f18",
+    "posted_at": "2026-11-28T20:49:14+00:00",
+    "url": "https://www.youtube.com/watch?v=5UDDvb7tQhQ",
+    "slot": "waited"
   }
 }
