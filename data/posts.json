@@ -1774,5 +1774,23 @@
     "posted_at": "2026-11-28T20:49:14+00:00",
     "url": "https://www.youtube.com/watch?v=5UDDvb7tQhQ",
     "slot": "waited"
+  },
+  "gta_pawn__20261128__20": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=_tKw1GPD2fw",
+      "facebook": "https://www.facebook.com/reel/29127146563580846",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7713363441276292372"
+    },
+    "title": "GTA 6: Gamer bills in 2013 vs today 🧾",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b0b5f2ea7e839903fb0cd5d",
+    "posted_at": "2026-11-28T23:09:46+00:00",
+    "url": "https://www.youtube.com/watch?v=_tKw1GPD2fw",
+    "slot": "waited"
   }
 }
