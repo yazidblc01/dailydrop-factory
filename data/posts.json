@@ -1830,5 +1830,23 @@
     "zernio_id": "6b0c901010dde46959a30464",
     "posted_at": "2026-11-29T20:51:13+00:00",
     "slot": "waited"
+  },
+  "chat__20261129__6": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=0WVnXJxgdvM",
+      "facebook": "https://www.facebook.com/reel/29559071067038451",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7713736285885680902"
+    },
+    "url": "https://www.youtube.com/watch?v=0WVnXJxgdvM",
+    "title": "GTA 6: Gunpoint Standoff, Gotta Grab the Kid",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b0cb24e6c42a1c812663ef5",
+    "posted_at": "2026-11-29T23:16:50+00:00",
+    "slot": "waited"
   }
 }
