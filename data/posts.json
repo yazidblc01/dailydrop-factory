@@ -1792,5 +1792,23 @@
     "posted_at": "2026-11-28T23:09:46+00:00",
     "url": "https://www.youtube.com/watch?v=_tKw1GPD2fw",
     "slot": "waited"
+  },
+  "clip__20261128__ZanySeductivePotStoneLig": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=cL7Y9L30iSg",
+      "facebook": "https://www.facebook.com/reel/1845008693506889",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7713399562630712597"
+    },
+    "url": "https://www.youtube.com/watch?v=cL7Y9L30iSg",
+    "title": "GTA 6: Skyscraper Parachute Jump Goes Wrong",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b0b7ffc8126da3c5c35657b",
+    "posted_at": "2026-11-29T01:30:05+00:00",
+    "slot": "waited"
   }
 }
