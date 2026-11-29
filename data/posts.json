@@ -1810,5 +1810,25 @@
     "zernio_id": "6b0b7ffc8126da3c5c35657b",
     "posted_at": "2026-11-29T01:30:05+00:00",
     "slot": "waited"
+  },
+  "clip__20261129__InnocentCallousPidgeonCo": {
+    "ig_zernio_id": "6b0c903fa1db23e5fbfaddb0",
+    "ig_when": "2026-11-29T17:51:11.749057",
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=ekKbBBosu2A",
+      "facebook": "https://www.facebook.com/reel/1655868442689485",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7713698727252315412"
+    },
+    "url": "https://www.youtube.com/watch?v=ekKbBBosu2A",
+    "title": "GTA 6: MontanaBlack Gets Wiped Out On His Bike",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b0c901010dde46959a30464",
+    "posted_at": "2026-11-29T20:51:13+00:00",
+    "slot": "waited"
   }
 }
