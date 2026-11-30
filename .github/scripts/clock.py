@@ -10,9 +10,10 @@ from zoneinfo import ZoneInfo
 TZ = ZoneInfo("America/Toronto")
 # (Toronto time, workflow, inputs)
 # The day (Nov 25): 3 clips, 1 original, 1 explainer. Texts from the future joined the 6:07 PM original rotation.
-SLOTS = [("12:07", "gta_waited.yml", {"format": "streamclip"}),              # stream clip
-         ("15:07", "gta_waited.yml", {"format": "streamvs"}),                # GTA 5 vs GTA 6
-         ("18:07", "gta_waited.yml", {}),                                    # original: the rotation (data race, coins, money to scale)
+# Nov 30 2026: 4 of 5 reels are our own (Instagram flagged the account as an aggregator, YouTube buried it): 1 clip a day
+SLOTS = [("12:07", "gta_waited.yml", {}),                                    # original: the rotation (chat, data race, coins, money to scale)
+         ("15:07", "gta_waited.yml", {"format": "explain"}),                 # explainer (an original until the explainers start on Dec 5)
+         ("18:07", "gta_waited.yml", {}),                                    # original: the rotation
          ("18:47", "daily.yml", {"mode": "check"}),
          ("19:13", "gta_waited.yml", {"format": "explain"}),                 # explainer (maps, history, money, casino, science...)
          ("20:07", "gta_waited.yml", {"format": "streamclip"})]              # stream clip

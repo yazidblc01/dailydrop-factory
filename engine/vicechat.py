@@ -17,7 +17,7 @@ import json
 import os
 import random
 import subprocess
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from config import CLAUDE_MODEL, DATA_DIR, MEDIA_DIR
 from engine.render import PUBLIC, VIDEO_DIR
@@ -61,7 +61,8 @@ def load_state():
 
 
 def source():
-    """The best single stream clip we posted in the last 2 days that no chat has used: (score, topic, clip id, seen entry)."""
+    """The best single stream clip we posted in the last 2 days that no chat has used: (score, topic, clip id, seen entry).
+    Since Nov 30 we post 1 clip a day, so clips the screener approved in the last 3 days but never posted count too."""
     from engine import streamclips
     st = streamclips.load_state()
     used = set(load_state()["used"])
@@ -76,6 +77,15 @@ def source():
         if not v or not v.get("url") or v.get("start") is None or v.get("nudity"):
             continue
         cand = (v.get("score") or 0, p["topic"], cid, v)
+        if not best or cand[0] > best[0]:
+            best = cand
+    cut3 = (datetime.now(timezone.utc) - timedelta(days=3)).isoformat()
+    for cid, v in st["seen"].items():                      # approved, never posted (the bank)
+        key = f"seen__{cid}"
+        if (key in used or not v.get("use") or v.get("posted") or v.get("failed") or v.get("final_no") or v.get("nudity") is not False
+                or v.get("mined") or not v.get("url") or v.get("start") is None or v.get("at", "") < cut3):
+            continue
+        cand = (v.get("score") or 0, key, cid, v)
         if not best or cand[0] > best[0]:
             best = cand
     return best

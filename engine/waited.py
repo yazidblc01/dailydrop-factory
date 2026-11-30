@@ -604,7 +604,10 @@ def make_next(dry=False, flat_only=False, today=None, kind=None, clip=None):
             return None, None
     if kind == "explain":                      # the 7:13 PM explainer: the next one in the queue (engine/explain.py), or nothing
         from engine import explain
-        return explain.next_queued(dry, today)
+        got = explain.next_queued(dry, today)
+        if got == (None, None):                # before the explainers start (Dec 5): the slot posts an original
+            return next_original(dry, today)
+        return got
     if kind in ("texts", "scale", "coins", "data", "chat", "hl", "pawn", "flip", "bars") or kind is None:
         if kind is None:                             # the 6:07 PM original: the next one in the rotation
             return next_original(dry, today)

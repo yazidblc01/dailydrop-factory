@@ -415,23 +415,26 @@ def zernio_body(topic, meta, media_url, when, platforms, draft, cover_url=None, 
     return body
 
 
-IG_EVERYTHING = ("explain__", "map__")   # Instagram gets at most 2 a day: the explainer and the day's first clip (Nov 25)
+IG_PER_DAY, IG_FROM = 2, 17.5   # Instagram: 2 a day, from 5:30 PM (the 6:07 PM original and the 7:13 PM explainer), never clips
 
 
-def ig_ok(topic):
-    """Instagram punishes heavy posting and reaches the least: only the explainer and the first clip of the day go there."""
-    if topic.startswith(IG_EVERYTHING):
-        return True
-    if not topic.startswith("clip__"):
+def ig_ok(topic, when=None):
+    """Instagram flagged the account as an aggregator (Nov 30 2026: "can't be recommended to non-followers"). It comes back
+    after 30 days of mostly original posts, so Instagram gets only our own reels: 2 a day, the evening ones, never a clip."""
+    if topic.startswith("clip__"):
         return False
-    today = datetime.now(ZoneInfo(TZ_NAME)).date()
-    for t, p in load_posts().items():
-        if t == topic or not t.startswith("clip__") or not p.get("posted_at"):
+    tz = ZoneInfo(TZ_NAME)
+    t = (when if when.tzinfo else when.replace(tzinfo=tz)).astimezone(tz) if when else datetime.now(tz)
+    if t.hour + t.minute / 60 < IG_FROM:
+        return False
+    n = 0
+    for k, p in load_posts().items():
+        if k == topic or not p.get("posted_at"):
             continue
-        day = datetime.fromisoformat(p["posted_at"]).astimezone(ZoneInfo(TZ_NAME)).date()
-        if day == today and ("instagram" in (p.get("platforms") or []) or p.get("ig_zernio_id")):
-            return False
-    return True
+        if datetime.fromisoformat(p["posted_at"]).astimezone(tz).date() == t.date() and (
+                "instagram" in (p.get("platforms") or []) or p.get("ig_zernio_id")):
+            n += 1
+    return n < IG_PER_DAY
 
 
 # TikTok limits gambling content: the roulette explainer got 0 views there (Nov 2026). Reels about it skip TikTok
@@ -447,9 +450,9 @@ def z_post(topic, when=None, only=None, draft=False):
     meta = seo(json.loads((out / "upload.json").read_text()))
     platforms = only or [p for p in meta.get("platforms") or PLATFORMS if p in PLATFORMS]   # a reel can name its own platforms
     record = not only and not draft
-    if record and "instagram" in platforms and len(platforms) > 1 and not ig_ok(topic):
+    if record and "instagram" in platforms and len(platforms) > 1 and not ig_ok(topic, when):
         platforms = [x for x in platforms if x != "instagram"]
-        print("      Instagram skipped (2 a day: the explainer and the first clip)")
+        print("      Instagram skipped (our own reels only, 2 a day, the evening ones)")
     if record and "tiktok" in platforms and len(platforms) > 1 and gambling(topic, meta):
         platforms = [x for x in platforms if x != "tiktok"]
         print("      TikTok skipped (gambling topic: TikTok limits its reach)")

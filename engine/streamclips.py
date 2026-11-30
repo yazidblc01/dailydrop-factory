@@ -44,8 +44,8 @@ from engine.render import VIDEO_DIR
 from engine.waited import GTA6, follow_card
 FOLLOW = 1.2                     # the logo outro at the end of every clip
 NEWS = True                      # every single-clip reel as a Leonida Live news segment (engine/news.py), Nov 24 2026
-AB_UNTIL = "2026-12-08"          # the A/B test (Dec 1 to 7): single-clip reels take turns, A = news (0.8 s open), B = plain. Spikes too.
-                                 # After this date: news only, until the Dec 7 review picks the winner
+AB_UNTIL = "2026-12-15"          # the A/B test (Dec 1 to 14; one clip a day since Nov 30, so two weeks): single-clip reels take turns, A = news (0.8 s open), B = plain. Spikes too.
+                                 # After this date: news only, until the Dec 14 review picks the winner
 
 
 def clip_format(st, today=None):
@@ -71,7 +71,7 @@ FRESH_H = 36                     # fresh clips only (day-1 missions age out); 48
 MIN_SCORE = 6 if NEWS else 7     # the final pick's bar: 6 for news reels (our headline, ticker and quiz carry them), 7 for bare clips. The pick comes before the A/B format, so both formats get the same clips
 FLOOR = 7                        # spikes (posted bare, right away) still need a 7; a slot with nothing good enough posts an original
 EXPOSED = {"FEMALE_BREAST_EXPOSED", "FEMALE_GENITALIA_EXPOSED", "MALE_GENITALIA_EXPOSED", "BUTTOCKS_EXPOSED", "ANUS_EXPOSED"}
-CLIP_PLATFORMS = ["facebook", "tiktok", "instagram"]   # no YouTube since Nov 30: its reused-content update buried the channel; YouTube gets only our own originals and explainers. Instagram goes 2 h later until IG_DELAY_UNTIL
+CLIP_PLATFORMS = ["facebook", "tiktok"]   # Nov 30: no YouTube (its reused-content update buried the channel) and no Instagram (it flagged the account as an aggregator); both get only our own originals and explainers
 PER_STREAMER_DAY = 2
 SCREENS = 14         # most fresh clips the cheap model screens per reel (about half a cent each); free filter first
 SWEARS = re.compile(r"^(f+u+c+k\w*|motherf\w*|s+h+i+t\w*|bitch\w*|asshole\w*|dick\w*|pussy\w*|bastard\w*|cunt\w*)([.,!?]*)$", re.I)
@@ -1071,7 +1071,7 @@ def bank(st, hours=72):
 # ---------- a spike: one clip blowing up right now, posted within the hour ----------
 SEEN_KEYS = ("use", "why", "score", "star", "moment", "action", "facecam", "gamebox", "start", "end", "peak", "story", "setup", "cold_open",
              "nudity", "face_visible", "captioned", "dark", "dead")
-SPIKES_PER_DAY = 2
+SPIKES_PER_DAY = 1   # 1 since Nov 30: clips stay a small share of what we post
 
 
 def make_spike(cid, dry=False, today=None):
