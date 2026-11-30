@@ -527,8 +527,9 @@ def make_other(kind, dry=False, today=None):
     return topic, final
 
 
-# the 6:07 PM original, the only original of the day: these take turns (texts from the future lost its own 10:37 AM slot on Nov 25)
-ORIGINALS = ["chat", "texts", "data", "chat", "hl", "texts", "pawn", "chat", "flip", "texts", "bars", "chat", "coins", "scale"]
+# the 6:07 PM original, the only original of the day: these take turns (texts from the future lost its own 10:37 AM slot on Nov 25,
+# and left the rotation on Nov 30: 99 to 183 views on TikTok; its turns went to the chat skit, our best original there)
+ORIGINALS = ["chat", "data", "chat", "hl", "chat", "pawn", "chat", "flip", "chat", "bars", "chat", "coins", "chat", "scale"]
 
 
 def make_original(kind, dry=False, today=None):
