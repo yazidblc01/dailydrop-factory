@@ -1848,5 +1848,23 @@
     "zernio_id": "6b0cb24e6c42a1c812663ef5",
     "posted_at": "2026-11-29T23:16:50+00:00",
     "slot": "waited"
+  },
+  "clip__20261129__ProudKnottyShallotCurseL": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=vl_BVO5Jeq8",
+      "facebook": "https://www.facebook.com/reel/1801316507794571",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7713773749811645748"
+    },
+    "url": "https://www.youtube.com/watch?v=vl_BVO5Jeq8",
+    "title": "GTA 6: ohnePixel Sends Pedestrians Flying On A Bike",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b0cd4498b8e4813967b136c",
+    "posted_at": "2026-11-30T01:42:09+00:00",
+    "slot": "waited"
   }
 }
