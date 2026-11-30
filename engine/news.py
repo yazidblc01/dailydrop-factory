@@ -1,6 +1,6 @@
 """Leonida Live: every stream clip as a breaking-news segment from inside GTA 6 (video/src/ed/News.tsx, composition EdNews).
 
-  cold open (4.6 s)   GRAND THEFT AUTO 6, BREAKING / NEWS slabs, the frozen payoff, the headline card
+  the open (0.8 s)    the clip plays from frame 1; BREAKING and the headline slam over it (the 4.6 s cold open was cut Nov 30 2026)
   the clip            footage from the scene (1.15x band or zoomed in), the streamer as the eyewitness, chyron, ticker, info strip
   the quiz            only when the clip has a real "what happens next?" moment: the footage freezes just before the payoff,
                       a game-show card with 3 answers and a 5-second timer, then the payoff plays and the right answer pops in
@@ -13,15 +13,15 @@ import json
 import random
 import subprocess
 
-OPEN, SIGNOFF, QUIZ_FOR = 4.6, 1.8, 5.5            # the quiz: 0.5 s in, then a 5-second answer timer
+OPEN, SIGNOFF, QUIZ_FOR = 0.0, 1.8, 5.5            # the quiz: 0.5 s in, then a 5-second answer timer
+FLASH = 0.8                                          # Dec 2026: no cold open (was 4.6 s, people swiped); BREAKING flashes over the clip's first 0.8 s
 
 COPY = {"name": "broadcast", "description": "The news copy for the segment.", "input_schema": {"type": "object", "properties": {
-    "headline": {"type": "array", "items": {"type": "string"}, "description": "the cold-open headline, 2 or 3 short lines (max 13 characters each), "
-                 "teasing the event without giving the ending away, e.g. ['MAN STEALS', 'GRANDMA'S', 'SCOOTER']"},
-    "kicker": {"type": "string", "description": "a short line above the headline, max 32 characters: the place and time, e.g. 'Vice Beach · 9:47 PM'"},
-    "chyron": {"type": "string", "description": "the lower-third headline, max 34 characters, never the ending"},
-    "sub": {"type": "string", "description": "the line under it, max 46 characters, a simple joke or detail about this exact moment"},
-    "ticker": {"type": "array", "items": {"type": "string"}, "description": "4 scrolling ticker items, max 44 characters each, deadpan fake news about THIS moment "
+    "headline": {"type": "string", "description": "THE headline, one line, 2 to 4 words, max 24 characters. It flashes with BREAKING in the first second, "
+                 "then stays as the title under the footage, so it must be read in under a second. Says what is happening, never the ending. "
+                 "e.g. 'GHOST JUMPS ON CAR', 'MAN STEALS GRANDMA'S BIKE', 'COPS CHASE GOLF CART'"},
+    "sub": {"type": "string", "description": "the line under the title, max 40 characters, a simple joke or detail about this exact moment"},
+    "ticker": {"type": "array", "items": {"type": "string"}, "description": "3 scrolling ticker items, max 30 characters each, deadpan fake news about THIS moment "
                "and its aftermath (witnesses, police statements, silly follow-ups); funny, specific, never mean about real people"},
     "quiz": {"type": "boolean", "description": "true only if the clip has a real 'what happens next?' moment: a visible build-up a viewer could guess from, "
              "and a payoff that lands after it (a jump, a crash coming, a fight about to start). false for clips that are funny from start to end"},
@@ -33,15 +33,17 @@ COPY = {"name": "broadcast", "description": "The news copy for the segment.", "i
     "clock": {"type": "string", "description": "a believable time of day matching the light on screen, e.g. 11:42 PM"},
     "weather": {"type": "string", "description": "the weather matching the scene, max 14 characters, e.g. '84°F CLEAR' or '71°F RAIN'"},
     "wanted": {"type": "integer", "description": "1 to 5: how much trouble the person is in, as a GTA wanted level"}},
-    "required": ["headline", "kicker", "chyron", "sub", "ticker", "quiz", "options", "answer", "signoff", "place", "clock", "weather", "wanted"]}}
+    "required": ["headline", "sub", "ticker", "quiz", "options", "answer", "signoff", "place", "clock", "weather", "wanted"]}}
 SYS = """You write 'Leonida Live', a deadpan local TV news segment about something that just happened in GTA 6 (the game's state is Leonida,
 its city Vice City). The footage is a streamer's clip; the streamer is the 'eyewitness'. Voice: a straight-faced local news anchor
 reporting absurd chaos as serious news. Funny through specifics and understatement, never cringe, no emojis, no hashtags.
-Never give the payoff away before it plays (headline, chyron and sub tease it). Stay true to what happens in the clip.
+Never give the payoff away before it plays (the headline and sub tease it). Stay true to what happens in the clip.
 Write in English even if the streamer speaks another language.
 KEEP IT SIMPLE: our viewers are 13 to 25 and scroll fast. Every line must be understood in one second by a 13-year-old:
 short everyday words, no clever wordplay that needs thinking, no fancy words (not 'ethics panel', 'altercation', 'deliberates').
-Good: 'MAN CAN'T DECIDE IF HE SHOULD SHOOT', 'GUY CRASHES BIKE, BLAMES BIKE'. Funny comes from the situation, not big words."""
+Use the words a kid would say: jumps, crashes, falls, chases, steals, screams, runs. No expressions or idioms.
+Bad: 'GHOST HITCHES A RIDE' (idiom). Good: 'GHOST JUMPS ON CAR'. Bad: 'DRIVER IN ALTERCATION'. Good: 'DRIVER PUNCHES COP'.
+Funny comes from the situation, not big words."""
 
 
 def write(sc, v, seg):
@@ -62,8 +64,10 @@ def write(sc, v, seg):
     else:
         c["options"], c["answer"] = ["", "", ""], 0
     c["question"] = "What happens next?"
-    c["headline"] = [x for x in (c.get("headline") or []) if x][:3] or ["BREAKING"]
-    c["ticker"] = [x for x in (c.get("ticker") or []) if x][:4] or [c.get("sub", "")]
+    h = c.get("headline") or "BREAKING"
+    h = " ".join(h) if isinstance(h, list) else str(h)
+    c["chyron"], c["headline"], c["kicker"] = h, [h], ""     # one headline: the flash and the lower third say the same thing
+    c["ticker"] = [x for x in (c.get("ticker") or []) if x][:3] or [c.get("sub", "")]
     return c, (freeze_at if quiz else None)
 
 
@@ -72,8 +76,8 @@ def render(sc, seg, copy, freeze_at, mode, report, out):
     quiz = freeze_at is not None
     freeze_for = QUIZ_FOR if quiz else 0.0
     duration = round(OPEN + seg["dur"] + freeze_for + SIGNOFF, 2)
-    props = {"seg": seg, "copy": {**copy, "report": report}, "open": OPEN, "freezeAt": freeze_at if quiz else seg["dur"], "freezeFor": freeze_for,
-             "signoff": SIGNOFF, "duration": duration, "look": "news", "cc": True, "mode": mode, "quiz": "show" if quiz else "none",
+    props = {"seg": seg, "copy": {**copy, "report": report}, "open": OPEN, "flash": FLASH, "freezeAt": freeze_at if quiz else seg["dur"], "freezeFor": freeze_for,
+             "signoff": SIGNOFF, "duration": duration, "look": "news", "cc": False, "mode": mode, "quiz": "show" if quiz else "none",
              "headA": copy.get("chyron", "").capitalize(), "pal": "vice"}          # headA/pal: for the cover (engine/cover.py)
     (out / "props.json").write_text(json.dumps(props, indent=2, ensure_ascii=False))
     final = out / "final.mp4"

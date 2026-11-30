@@ -44,6 +44,16 @@ from engine.render import VIDEO_DIR
 from engine.waited import GTA6, follow_card
 FOLLOW = 1.2                     # the logo outro at the end of every clip
 NEWS = True                      # every single-clip reel as a Leonida Live news segment (engine/news.py), Nov 24 2026
+AB_UNTIL = "2026-12-08"          # the A/B test (Dec 1 to 7): single-clip reels take turns, A = news (0.8 s open), B = plain. Spikes too.
+                                 # After this date: news only, until the Dec 7 review picks the winner
+
+
+def clip_format(st, today=None):
+    """'news' or 'plain' for the next single-clip reel: the opposite of the last one during the A/B test, else 'news' if NEWS."""
+    if f"{today or datetime.now().date()}" < AB_UNTIL:
+        last = next((p.get("fmt") for p in reversed(st["posted"]) if p.get("fmt")), "plain")
+        return "plain" if last == "news" else "news"
+    return "news" if NEWS else "plain"
 
 STATE = DATA_DIR / "streamclips.json"
 ALLOW = DATA_DIR / "streamers.json"
@@ -58,7 +68,7 @@ MIN_S, MAX_S = 15, 60            # Twitch clips we look at
 CUT_MIN, CUT_MAX = 12, 60        # what we keep: the whole clip minus dead time at the start and end, up to 60 s (Nov 24 2026)
 MIN_VIEWS = 100                  # viewers voted: a clip needs this many Twitch views (views per hour and the outlier rank the rest)
 FRESH_H = 36                     # fresh clips only (day-1 missions age out); 48 h if 36 comes up dry
-MIN_SCORE = 6 if NEWS else 7     # the final pick's bar: 6 for news reels (our headline, ticker and quiz carry them), 7 for bare clips
+MIN_SCORE = 6 if NEWS else 7     # the final pick's bar: 6 for news reels (our headline, ticker and quiz carry them), 7 for bare clips. The pick comes before the A/B format, so both formats get the same clips
 FLOOR = 7                        # spikes (posted bare, right away) still need a 7; a slot with nothing good enough posts an original
 EXPOSED = {"FEMALE_BREAST_EXPOSED", "FEMALE_GENITALIA_EXPOSED", "MALE_GENITALIA_EXPOSED", "BUTTOCKS_EXPOSED", "ANUS_EXPOSED"}
 CLIP_PLATFORMS = ["facebook", "tiktok", "instagram"]   # no YouTube since Nov 30: its reused-content update buried the channel; YouTube gets only our own originals and explainers. Instagram goes 2 h later until IG_DELAY_UNTIL
@@ -961,19 +971,23 @@ def gauntlet(final, dur, out, news=False):
                GAUNTLET, GAUNTLET_SYS, model=CLAUDE_FAST)
 
 
-def finish(name, out, final, title, description, pinned, credits, st, logins, star, moment=None, platforms=None, layout=None, layout_by=None):
+def finish(name, out, final, title, description, pinned, credits, st, logins, star, moment=None, platforms=None, layout=None, layout_by=None, fmt=None):
     meta = {"topic": name, "title": title, "description": f"{description}\n\n{credits}", "pinned_comment": pinned, "file": str(final)}
     if platforms:
         meta["platforms"] = platforms
     (out / "upload.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False))
     st["count"] += 1
     st["posted"].append({"topic": name, "logins": logins, "star": star, "moment": moment, "date": datetime.now().strftime("%Y-%m-%d"),
-                         **({"layout": layout, "layout_by": layout_by} if layout else {})})
+                         **({"layout": layout, "layout_by": layout_by} if layout else {}), **({"fmt": fmt} if fmt else {})})
 
 
 # ---------- the two formats ----------
-def build(c, v, info, name, out, st, today, worded=False):
-    """Bleep, blur, words, render and checks for one approved clip. Returns the final file, or None if it did not hold up."""
+def build(c, v, info, name, out, st, today, worded=False, fmt=None):
+    """Bleep, blur, words, render and checks for one approved clip. Returns the final file, or None if it did not hold up.
+    fmt: 'news' or 'plain' (default: clip_format, the A/B turn)."""
+    fmt = fmt or clip_format(st, today)
+    is_news = fmt == "news"
+    print(f"        format: {'A news' if is_news else 'B plain'}")
     try:
         if not worded:
             v = copy(c, v, info["words"])
@@ -988,7 +1002,7 @@ def build(c, v, info, name, out, st, today, worded=False):
         rel = publish_src(info, name, 0)
         plat = c.get("platform", "Twitch")
         credit = f"{c['broadcaster_name']} on {plat}"
-        if NEWS:                                   # Leonida Live: zoom = the 1.15x band, crop = zoomed in
+        if is_news:                                # Leonida Live: zoom = the 1.15x band, crop = zoomed in
             from engine import news
             bg = zoom_bg(info, v, name, 0)
             main = seg(info, v, rel, credit, v["start"], v["end"], blurs=blurs, bg=bg)
@@ -1005,9 +1019,9 @@ def build(c, v, info, name, out, st, today, worded=False):
             if v.get("cold_open"):                     # the payoff flashed first, only when it makes sense on its own
                 segs = [seg(info, v, rel, credit, max(0.0, v["peak"] - 0.45), min(info["dur"], v["peak"] + 0.55), words=False, flash=True, blurs=blurs, bg=bg), main]
             final, dur = render_reel(segs, v["hook"], out, today, setup=v.get("setup"), setup_at=sum(x["dur"] for x in segs[:-1]))
-        g = gauntlet(final, dur, out, news=NEWS)
+        g = gauntlet(final, dur, out, news=is_news)
         if g["pass"]:                                          # the safety net: any nudity the screener missed fails the reel
-            left = still_exposed(final, dur + (FOLLOW if NEWS else 0), out, zoom=lay == "zoom" and not NEWS)
+            left = still_exposed(final, dur + (FOLLOW if is_news else 0), out, zoom=lay == "zoom" and not is_news)
             if left:
                 g = {"pass": False, "faults": f"nudity in {left} frame(s)"}
         print(f"        gauntlet: {'PASS' if g['pass'] else 'FAIL'} {g['faults'][:160]}")
@@ -1021,7 +1035,7 @@ def build(c, v, info, name, out, st, today, worded=False):
            (f"🎥 {c['broadcaster_name']} on Twitch: https://twitch.tv/{c['login']}" if plat == "Twitch"
             else f"🎥 {c['broadcaster_name']} on YouTube: https://www.youtube.com/{c['login']}")
            + f"\n{'Original stream' if c.get('mined') else 'Original clip'}: {c['url']}",
-           st, [c["login"]], v.get("star"), v.get("moment"), CLIP_PLATFORMS, lay, by)
+           st, [c["login"]], v.get("star"), v.get("moment"), CLIP_PLATFORMS, lay, by, fmt)
     return final
 
 
@@ -1495,7 +1509,7 @@ def make_vs(dry=False, today=None, pairs=2):
     return name, final
 
 
-def make_one(ref, layout=None, today=None):
+def make_one(ref, layout=None, fmt=None, today=None):
     """A test render of one given clip: a key of data/streamclips.json "seen" (reuses its screening) or a Twitch clip URL/ID
     (screened fresh). Rendered and checked like the real thing; never posted, and the saved state is not touched."""
     today = today or datetime.now().date()
@@ -1522,7 +1536,7 @@ def make_one(ref, layout=None, today=None):
         print(f"        screen: {v.get('score')}/10, {v.get('moment')}")
     if layout:
         v["layout"] = layout
-    final = build(c, v, info, name, out, st, today)
+    final = build(c, v, info, name, out, st, today, fmt=fmt)
     print(f"      {'rendered: ' + str(final) if final else 'no reel (see above)'}")
     return final
 
@@ -1537,9 +1551,10 @@ if __name__ == "__main__":
     ap.add_argument("--vs", action="store_true")
     ap.add_argument("--clip", help="test one clip: a seen key (or its start) or a Twitch clip URL; never posts")
     ap.add_argument("--layout", choices=["crop", "zoom"], help="with --clip: force the layout")
+    ap.add_argument("--fmt", choices=["news", "plain"], help="with --clip: force the format (A news, B plain)")
     a = ap.parse_args()
     if a.clip:
-        make_one(a.clip, a.layout)
+        make_one(a.clip, a.layout, a.fmt)
         raise SystemExit
     if a.list:
         for c in candidates(load_state())[:20]:

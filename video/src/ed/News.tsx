@@ -1,5 +1,6 @@
 // ---------- Leonida Live: a GTA 6 stream clip as a breaking-news segment from inside the game's world ----------
-// 1. cold open (3.2 s): a network BREAKING NEWS package: the slab, the frozen payoff on a studio monitor, the headline card
+// 1. the open: flash > 0 (Dec 2026): the clip plays from frame 1, BREAKING + the headline slam over it for 0.8 s;
+//    flash = 0: the old cold open (open seconds): a network BREAKING NEWS package, the frozen payoff, the headline card
 // 2. the clip plays as footage from the scene (1.15x band), the streamer is the eyewitness (small inset), chyron, ticker, info strip
 // 3. just before the payoff the footage freezes: DEVELOPING STORY with 3 unconfirmed reports, then the payoff plays and one is CONFIRMED
 // 4. the anchor's sign-off
@@ -15,7 +16,7 @@ const CREAM = '#FFF3EA', INK = '#1A0A2E', PINK = '#FF4FA0', RED = '#E8102E', SUN
 export type NewsCopy = {headline: string[]; kicker: string; chyron: string; sub: string; ticker: string[];
   question: string; options: string[]; answer: number; signoff: string; place: string; clock: string; weather: string; wanted: number; report?: number};
 export type EdNewsProps = {seg: Seg; copy: NewsCopy; open: number; freezeAt: number; freezeFor: number; signoff: number; duration: number;
-  look?: 'clean' | 'news' | 'field'; cc?: boolean; mode?: 'band' | 'crop'; quiz?: 'news' | 'show' | 'none'};
+  look?: 'clean' | 'news' | 'field'; flash?: number; cc?: boolean; mode?: 'band' | 'crop'; quiz?: 'news' | 'show' | 'none'};
 // the footage window: band = the whole game width at 1.15x; crop = zoomed in, a tall window cut from the middle of the game
 const CROP_H = 1180;
 const newsBand = (s: Seg, mode: string): {r: {x: number; y: number; w: number; h: number}; h: number} => {
@@ -452,6 +453,31 @@ const Quiz: React.FC<{copy: NewsCopy; t: number; secs: number}> = ({copy, t, sec
   );
 };
 
+
+// the 0.8 s flash: the clip is already playing underneath; BREAKING slams in over it and leaves
+const Flash: React.FC<{copy: NewsCopy; t: number; dur: number}> = ({copy, t, dur}) => {
+  const inK = outBack(clamp01(t / 0.16), 1.4), out = outCubic(clamp01((t - (dur - 0.16)) / 0.16));
+  const hl = outCubic(clamp01((t - 0.1) / 0.18));
+  const line = copy.chyron || copy.headline.join(' ');               // one line, sized to fit
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 45%, rgba(232,16,46,0.0) 30%, rgba(120,0,20,0.55) 100%)', opacity: 1 - out}} />
+      <AbsoluteFill style={{boxShadow: 'inset 0 0 0 14px #E8102E', opacity: (1 - out) * (0.6 + 0.4 * Math.abs(Math.sin(t * 20)))}} />
+      <div style={{position: 'absolute', top: 640, left: 0, width: 1080, transform: `translateX(${out * -1300}px)`}}>
+        <div style={{marginLeft: 30, display: 'inline-block', transform: `scale(${0.6 + 0.4 * inK}) skewX(-12deg)`, transformOrigin: 'left center',
+          background: 'linear-gradient(180deg, #ff2f4a, #E8102E 60%, #a8061e)', boxShadow: '0 22px 50px rgba(0,0,0,0.6), inset 0 2px 0 rgba(255,255,255,0.35)', padding: '6px 46px 2px'}}>
+          <div style={{transform: 'skewX(12deg)', fontFamily: DISPLAY, fontWeight: 800, fontStyle: 'italic', fontSize: 170, lineHeight: 1, color: '#fff', letterSpacing: '-0.02em'}}>BREAKING</div>
+        </div>
+        <div style={{marginLeft: 70, marginTop: 12, display: 'inline-block', maxWidth: 1080 - 70 - 40, background: 'rgba(12,5,22,0.9)', padding: '12px 26px', borderLeft: '12px solid #FFE45C',
+          opacity: hl, transform: `translateY(${(1 - hl) * 30}px)`, boxShadow: '0 20px 40px rgba(0,0,0,0.6)'}}>
+          <div style={{fontFamily: DISPLAY, fontWeight: 800, fontSize: Math.min(76, Math.round(880 / (0.62 * Math.max(1, line.length)))), lineHeight: 1, color: '#FFE45C',
+            textTransform: 'uppercase', letterSpacing: '-0.03em', whiteSpace: 'nowrap'}}>{line}</div>
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 const SignOff: React.FC<{copy: NewsCopy; t: number}> = ({copy, t}) => {
   const k = outCubic(t / 0.35);
   return (
@@ -468,7 +494,7 @@ const SignOff: React.FC<{copy: NewsCopy; t: number}> = ({copy, t}) => {
   );
 };
 
-export const EdNews: React.FC<EdNewsProps> = ({seg, copy, open, freezeAt, freezeFor, look = 'clean', cc = false, mode = 'band', quiz = 'news'}) => {
+export const EdNews: React.FC<EdNewsProps> = ({seg, copy, open, freezeAt, freezeFor, look = 'clean', cc = false, mode = 'band', quiz = 'news', flash = 0}) => {
   useEdFonts();
   const f = useCurrentFrame();
   const T = f / FPS;
@@ -485,9 +511,15 @@ export const EdNews: React.FC<EdNewsProps> = ({seg, copy, open, freezeAt, freeze
   return (
     <AbsoluteFill style={{background: INK}}>
       {/* sound: the news sting under the ident, a whoosh and an impact as the slabs land; in the quiz a tense bed, a tick a second, a ding on the answer */}
-      <Sequence from={0} durationInFrames={Math.round(3 * FPS)}><Audio src={staticFile('sfx/news_sting.mp3')} volume={0.6} /></Sequence>
-      <Sequence from={Math.round((IDENT_HOLD + 0.45) * FPS)} durationInFrames={Math.round(0.6 * FPS)}><Audio src={staticFile('sfx/news_whoosh.mp3')} volume={0.5} /></Sequence>
-      <Sequence from={Math.round((IDENT_HOLD + 0.55) * FPS)} durationInFrames={Math.round(0.9 * FPS)}><Audio src={staticFile('sfx/news_impact.mp3')} volume={0.55} /></Sequence>
+      {flash > 0 ? (
+        <Sequence from={0} durationInFrames={Math.round(0.9 * FPS)}><Audio src={staticFile('sfx/news_impact.mp3')} volume={0.5} /></Sequence>
+      ) : (
+        <>
+          <Sequence from={0} durationInFrames={Math.round(3 * FPS)}><Audio src={staticFile('sfx/news_sting.mp3')} volume={0.6} /></Sequence>
+          <Sequence from={Math.round((IDENT_HOLD + 0.45) * FPS)} durationInFrames={Math.round(0.6 * FPS)}><Audio src={staticFile('sfx/news_whoosh.mp3')} volume={0.5} /></Sequence>
+          <Sequence from={Math.round((IDENT_HOLD + 0.55) * FPS)} durationInFrames={Math.round(0.9 * FPS)}><Audio src={staticFile('sfx/news_impact.mp3')} volume={0.55} /></Sequence>
+        </>
+      )}
       {quiz === 'show' && freezeFor > 0 && (
         <>
           <Sequence from={Math.round(p2 * FPS)} durationInFrames={Math.round(freezeFor * FPS)}><Audio src={staticFile('sfx/news_quiz_bed.mp3')} volume={0.35} /></Sequence>
@@ -513,8 +545,8 @@ export const EdNews: React.FC<EdNewsProps> = ({seg, copy, open, freezeAt, freeze
             <Footage s={seg} t={clipT} startAt={seg.from + freezeAt} look={look} mode={mode} />
           </Sequence>}
           <LiveBug copy={copy} f={f} />
-          {(T < p2 || T >= p3) && <Captions s={seg} t={clipT} top={capTop} cc={cc} />}
-          {T < p2 && <Chyron copy={copy} top={lower} t={T - p1} />}
+          {(T < p2 || T >= p3) && T >= flash && <Captions s={seg} t={clipT} top={capTop} cc={cc} />}
+          {T < p2 && T >= flash && <Chyron copy={copy} top={lower} t={T - p1 - flash} />}
           {frozen && quiz !== 'show' && <Developing copy={copy} t={T - p2} top={under - 260} />}
           {quiz !== 'none' && T >= p3 && T < p3 + 1.9 && <Confirmed copy={copy} t={T - p3} top={lower} show={quiz === 'show'} />}
           {quiz !== 'none' && T >= p3 + 1.85 && <Chyron copy={copy} top={lower} t={T - p3 - 1.85} />}
@@ -525,6 +557,7 @@ export const EdNews: React.FC<EdNewsProps> = ({seg, copy, open, freezeAt, freeze
           {frozen && quiz === 'show' && <Quiz copy={copy} t={T - p2} secs={freezeFor - 0.5} />}
         </>
       )}
+      {flash > 0 && T < flash && <Flash copy={copy} t={T} dur={flash} />}
       {T >= end && <SignOff copy={copy} t={T - end} />}
     </AbsoluteFill>
   );
