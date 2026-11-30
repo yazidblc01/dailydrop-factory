@@ -61,7 +61,7 @@ FRESH_H = 36                     # fresh clips only (day-1 missions age out); 48
 MIN_SCORE = 6 if NEWS else 7     # the final pick's bar: 6 for news reels (our headline, ticker and quiz carry them), 7 for bare clips
 FLOOR = 7                        # spikes (posted bare, right away) still need a 7; a slot with nothing good enough posts an original
 EXPOSED = {"FEMALE_BREAST_EXPOSED", "FEMALE_GENITALIA_EXPOSED", "MALE_GENITALIA_EXPOSED", "BUTTOCKS_EXPOSED", "ANUS_EXPOSED"}
-CLIP_PLATFORMS = ["youtube", "facebook", "tiktok", "instagram"]   # all 4 again since the Leonida Live edit (Nov 25); Instagram goes 2 h later until IG_DELAY_UNTIL
+CLIP_PLATFORMS = ["facebook", "tiktok", "instagram"]   # no YouTube since Nov 30: its reused-content update buried the channel; YouTube gets only our own originals and explainers. Instagram goes 2 h later until IG_DELAY_UNTIL
 PER_STREAMER_DAY = 2
 SCREENS = 14         # most fresh clips the cheap model screens per reel (about half a cent each); free filter first
 SWEARS = re.compile(r"^(f+u+c+k\w*|motherf\w*|s+h+i+t\w*|bitch\w*|asshole\w*|dick\w*|pussy\w*|bastard\w*|cunt\w*)([.,!?]*)$", re.I)
@@ -1490,7 +1490,7 @@ def make_vs(dry=False, today=None, pairs=2):
     credits = "\n".join(f"🎥 {m['name']} on Twitch: https://twitch.tv/{m['login']} (clip: {m['url']})"
                         for _, k5, k6 in chosen for m in (p5[k5], p6[k6]))
     finish(name, out, final, title, f"Same moment, 13 years apart: {words} in GTA 5 vs GTA 6.",
-           "Which one surprised you more? 👇", credits, st, sorted({p6[k6]["login"] for _, _, k6 in chosen}), "vs")
+           "Which one surprised you more? 👇", credits, st, sorted({p6[k6]["login"] for _, _, k6 in chosen}), "vs", platforms=CLIP_PLATFORMS)
     save_state(st)
     return name, final
 
