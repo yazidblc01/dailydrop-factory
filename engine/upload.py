@@ -434,6 +434,14 @@ def ig_ok(topic):
     return True
 
 
+# TikTok limits gambling content: the roulette explainer got 0 views there (Nov 2026). Reels about it skip TikTok
+GAMBLING = re.compile(r"\b(casinos?|roulette|blackjack|poker|slot machines?|slots|lotter(y|ies)|lotto|bet(s|ting)?|gambl\w*|jackpots?|sportsbooks?|craps|baccarat|keno)\b", re.I)
+
+
+def gambling(topic, meta):
+    return bool(GAMBLING.search(f"{topic.replace('_', ' ')} {meta.get('title', '')}"))
+
+
 def z_post(topic, when=None, only=None, draft=False):
     out = MEDIA_DIR / topic
     meta = seo(json.loads((out / "upload.json").read_text()))
@@ -442,6 +450,9 @@ def z_post(topic, when=None, only=None, draft=False):
     if record and "instagram" in platforms and len(platforms) > 1 and not ig_ok(topic):
         platforms = [x for x in platforms if x != "instagram"]
         print("      Instagram skipped (2 a day: the explainer and the first clip)")
+    if record and "tiktok" in platforms and len(platforms) > 1 and gambling(topic, meta):
+        platforms = [x for x in platforms if x != "tiktok"]
+        print("      TikTok skipped (gambling topic: TikTok limits its reach)")
     delay_ig = (record and topic.startswith("clip__") and "instagram" in platforms and len(platforms) > 1
                 and datetime.now(timezone.utc).date().isoformat() < IG_DELAY_UNTIL)
     if delay_ig:
