@@ -107,7 +107,7 @@ def housekeeping(st):
     today = datetime.now().strftime("%Y-%m-%d")
     if st["house"] == today:
         return
-    for label, job in (("streamer discovery", "engine.streamers"), ("clip stats", "engine.clipstats")):
+    for label, job in (("streamer discovery", "engine.streamers"), ("clip stats", "engine.clipstats"), ("reel stats", "engine.reelstats")):
         try:
             __import__(job, fromlist=["run"]).run()
         except Exception as e:
