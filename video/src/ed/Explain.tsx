@@ -218,23 +218,25 @@ export const EdExplain: React.FC<EdExplainProps> = (p) => {
           background: `linear-gradient(transparent 12%, ${p.theme.accent} 12%, ${p.theme.accent} 88%, transparent 88%) no-repeat left / ${swipe * 100}% 100%`}}>{head[1]}</span>{head[2]}</span>
       </div>
 
-      {card && ck > 0 && (
-        <div style={{position: 'absolute', left: 70, right: 1080 - SAFE.rightLow, top: 1080, background: '#fff', borderRadius: 6, padding: '26px 34px', opacity: fade,
-          boxShadow: '0 18px 40px rgba(0,0,0,0.5)', transform: `scale(${ck})`, transformOrigin: '50% 100%'}}>
-          <div style={{display: 'flex', alignItems: 'center', gap: 28}}>
-            <div style={{fontFamily: ANTON, fontSize: counted && counted.length > 6 ? 110 : 150, lineHeight: 0.9, color: INK, whiteSpace: 'nowrap'}}>{counted}</div>
-            <div style={{fontFamily: SANS, fontWeight: 800, fontSize: 36, lineHeight: 1.25, color: '#222'}}>{card.line}</div>
+      {/* the stat card and the subtitle, stacked and anchored above the apps' caption area (SAFE.bottom): never hidden, never overlapping */}
+      <div style={{position: 'absolute', left: 70, right: 1080 - SAFE.rightLow, bottom: 1920 - SAFE.bottom, display: 'flex', flexDirection: 'column', alignItems: 'stretch', gap: 18}}>
+        {card && ck > 0 && (
+          <div style={{background: '#fff', borderRadius: 6, padding: '26px 34px', opacity: fade,
+            boxShadow: '0 18px 40px rgba(0,0,0,0.5)', transform: `scale(${ck})`, transformOrigin: '50% 100%'}}>
+            <div style={{display: 'flex', alignItems: 'center', gap: 28}}>
+              <div style={{fontFamily: ANTON, fontSize: counted && counted.length > 6 ? 110 : 150, lineHeight: 0.9, color: INK, whiteSpace: 'nowrap'}}>{counted}</div>
+              <div style={{fontFamily: SANS, fontWeight: 800, fontSize: (card.line || '').length > 34 ? 30 : 36, lineHeight: 1.25, color: '#222'}}>{card.line}</div>
+            </div>
+            {(card.myth || card.src) && <div style={{marginTop: 12, display: 'flex', alignItems: 'center', gap: 18, fontFamily: SANS, fontWeight: 800, fontSize: 24, color: '#777'}}>
+              {card.myth && <span style={{position: 'relative', fontFamily: ANTON, fontSize: 52, color: '#E0263C'}}>{card.myth}
+                <span style={{position: 'absolute', left: -6, top: '52%', height: 7, background: '#E0263C', width: `${smooth(1.2, 1.5, since) * 112}%`}} /></span>}
+              {card.src && <span>Source: {card.src}</span>}</div>}
           </div>
-          {(card.myth || card.src) && <div style={{marginTop: 12, display: 'flex', alignItems: 'center', gap: 18, fontFamily: SANS, fontWeight: 800, fontSize: 26, color: '#777'}}>
-            {card.myth && <span style={{position: 'relative', fontFamily: ANTON, fontSize: 52, color: '#E0263C'}}>{card.myth}
-              <span style={{position: 'absolute', left: -6, top: '52%', height: 7, background: '#E0263C', width: `${smooth(1.2, 1.5, since) * 112}%`}} /></span>}
-            {card.src && <span>Source: {card.src}</span>}</div>}
+        )}
+        <div style={{textAlign: 'center', opacity: smooth(0, 0.2, since) * fade}}>
+          <span style={{background: cur.ask ? p.theme.accent : '#fff', color: INK, fontFamily: SANS, fontWeight: 800, fontSize: card ? 38 : 44, lineHeight: 1.5, padding: '6px 16px',
+            boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone'}}>{cur.say}</span>
         </div>
-      )}
-
-      <div style={{position: 'absolute', left: 80, right: 1080 - SAFE.rightLow, top: card ? 1316 : 1290, textAlign: 'center', opacity: smooth(0, 0.2, since) * fade}}>
-        <span style={{background: cur.ask ? p.theme.accent : '#fff', color: INK, fontFamily: SANS, fontWeight: 800, fontSize: card ? 38 : 44, lineHeight: 1.5, padding: '6px 16px',
-          boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone'}}>{cur.say}</span>
       </div>
       <LogoOutro t={t} at={p.outroAt} />
     </AbsoluteFill>

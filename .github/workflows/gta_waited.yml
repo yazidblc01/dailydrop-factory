@@ -79,8 +79,10 @@ jobs:
       - name: Cache the map data (Natural Earth, historical borders)
         uses: actions/cache@v4
         with:
-          path: cache/ne
-          key: map-data-v1
+          path: |
+            cache/ne
+            cache/geomaps
+          key: map-data-v2
 
       - name: Make and post
         run: |

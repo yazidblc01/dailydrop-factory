@@ -43,6 +43,55 @@ def ne(name):
     return json.loads(f.read_text())["features"]
 
 
+# detailed land for zoomed-in maps (Dec 2026): OpenStreetMap land at 100 m (simonepri/geo-maps), 117 MB, cached.
+# Natural Earth is drawn at 1:10 million: fine for a state or a country, a blob at city level (no Miami Beach, no bay islands).
+GEOMAPS = "https://github.com/simonepri/geo-maps/releases/download/v0.6.0/earth-lands-100m.geo.json"
+GEOCACHE = ROOT / "cache" / "geomaps"
+DETAIL_MAX_DEG = 3.0     # maps smaller than this (about 300 km across) use the detailed land
+
+
+def detail_land(bbox):
+    """Detailed land (shapely geometry, lon/lat) for a small box, or None for big maps. Cleaned of slivers and spikes."""
+    import hashlib
+    import numpy as np
+    from shapely import clip_by_rect, make_valid, wkb
+    from shapely.geometry import Polygon
+    from shapely.ops import unary_union
+    w, s, e, n = bbox
+    if e - w > DETAIL_MAX_DEG or n - s > DETAIL_MAX_DEG:
+        return None
+    pw, ph = (e - w) * 0.5, (n - s) * 0.5                     # a margin: the camera can pan past the box
+    B = (w - pw, s - ph, e + pw, n + ph)
+    GEOCACHE.mkdir(parents=True, exist_ok=True)
+    key = GEOCACHE / f"clip_{hashlib.md5(repr([round(x, 4) for x in B]).encode()).hexdigest()[:12]}.wkb"
+    if key.exists():
+        return wkb.loads(key.read_bytes())
+    src = GEOCACHE / "earth-lands-100m.geo.json"
+    if not src.exists():
+        print("      downloading detailed land (117 MB, once)...")
+        r = requests.get(GEOMAPS, timeout=600)
+        r.raise_for_status()
+        src.write_bytes(r.content)
+    polys = []
+    for poly in json.loads(src.read_text())["geometries"][0]["coordinates"]:
+        a = np.asarray(poly[0])
+        if a[:, 0].max() < B[0] or a[:, 0].min() > B[2] or a[:, 1].max() < B[1] or a[:, 1].min() > B[3]:
+            continue
+        polys.append(make_valid(clip_by_rect(Polygon(a, poly[1:]), *B)))   # clip first: make_valid on a whole continent is far too slow
+    try:
+        g = unary_union([p for p in polys if not p.is_empty])
+    except Exception as ex:                                    # bad source geometry: fall back to Natural Earth for this map
+        print(f"      detailed land failed ({ex}): using the standard map")
+        return None
+    k = max(e - w, n - s) / 3.0                                # the clean-up scales with the map: ~130 m for a 0.35 degree city map
+    g = g.buffer(0.0012 * k, join_style=1).buffer(-0.0012 * k, join_style=1)   # close slivers
+    g = g.buffer(-0.0004 * k).buffer(0.0004 * k)                                 # drop spikes
+    g = unary_union([Polygon(p.exterior) for p in getattr(g, "geoms", [g])      # no holes: inland ponds and canals become noise
+                     if p.geom_type == "Polygon" and p.area > 2e-6 * k * k])   # (big lakes come from Natural Earth, drawn on top)
+    key.write_bytes(wkb.dumps(g))
+    return g
+
+
 class Map:
     """A projection plus a fit of a lon/lat box into a pixel box on the page."""
     def __init__(self, proj, bbox, view, zoom=1.0):

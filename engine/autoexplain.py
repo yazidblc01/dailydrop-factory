@@ -146,8 +146,14 @@ def _proj_map(bbox, zoom=0.95):
     return mapx.Map(f"+proj=lcc +lat_1={lat1} +lat_2={lat2} +lat_0={(s + n) / 2} +lon_0={(w + e) / 2}", bbox, (0, 560, 1080, 900), zoom=zoom)
 
 
-def _sea_land(c, m, simp):
+def _sea_land(c, m, simp, detail=None):
     near = m.box.buffer(25)
+    if detail is not None:                     # a zoomed-in map: one flat sea (the depth bands are too coarse here) and detailed land
+        countries = mapx.ne("ne_10m_admin_0_countries_lakes")
+        c.add("sea", {"id": "sea0", "type": "path", "d": m.d(m.box.buffer(1.0), simp), "fill": "#1E4763"})
+        c.add("land", {"id": "land", "type": "path", "d": m.d(detail, simp), "fill": "#E7DFCF", "stroke": "#5f5340", "sw": 1.2, "raised": True, "paper": True})
+        c.base += c.groups["sea"] + ["land"]
+        return countries, near
     for i, (n, col) in enumerate([("ne_10m_bathymetry_K_200", "#24526F"), ("ne_10m_bathymetry_J_1000", "#1E4763"),
                                   ("ne_10m_bathymetry_I_2000", "#193D57"), ("ne_10m_bathymetry_H_3000", "#14334B")]):
         c.add("sea", {"id": f"sea{i}", "type": "path", "d": m.d(mapx.union(mapx.ne(n), near=near), simp), "fill": col})
@@ -180,8 +186,11 @@ def canvas_map(d):
         px, py = (x1 - x0) * 0.12 + 0.5, (y1 - y0) * 0.12 + 0.5
         bbox = [x0 - px, y0 - py, x1 + px, y1 + py]
     m = _proj_map(bbox)
-    simp = max(150, 1500 * (bbox[2] - bbox[0]) / 90)
-    _sea_land(c, m, simp)
+    detail = mapx.detail_land(bbox)
+    simp = max(150, 1500 * (bbox[2] - bbox[0]) / 90) if detail is None else max(15, 1500 * (bbox[2] - bbox[0]) / 90)
+    _sea_land(c, m, simp, detail)
+    if detail is not None:                     # the focus country's land, with the detailed coast (its coarse outline, widened, picks it)
+        focus = detail.intersection(focus.buffer(0.15))
     c.add("focusland", {"id": "focusland", "type": "path", "d": m.d(focus, simp), "fill": "#FFF8EA", "stroke": "#3b3326", "sw": 2})
     c.base.append("focusland")
     lakes = mapx.union(mapx.ne("ne_10m_lakes"), lambda p: (p.get("scalerank") or 9) <= 4, near=m.box.buffer(5))

@@ -154,6 +154,27 @@ EPISODES = [
         {"say": "Only a couple hundred are left in the wild.", "head": ["ONLY ", "~200", " LEFT"], "focus": "pin:pan",
          "card": {"big": "120-230", "line": "adult Florida panthers in the wild", "src": "Florida Fish and Wildlife Conservation Commission"}},
         {"say": "Which one are you running from first?", "head": ["RUN FROM ", "WHICH", "?"], "ask": True, "focus": "pin:py"}]},
+    {"ep": 7, "topic": "leonida_vice_city",
+     "title": "GTA 6's Vice City vs Real Miami: How Close Is It? 🌴",
+     "description": "Ocean Beach is South Beach, Little Cuba is Little Havana, and Vice-Dale County is Miami-Dade. "
+                    "Leonida vs Real Life, episode 7. #gta6 #vicecity #miami #gta6map #southbeach",
+     "pinned": "Vice City or real Miami: where would you rather live? 👇",
+     "data": {"focus": "USA", "bbox": [-80.36, 25.68, -80.08, 25.90], "cities": 0, "city_labels": 0, "areas": [],
+              "pins": [{"id": "beach", "name": "Ocean Beach", "lon": -80.132, "lat": 25.782},
+                       {"id": "cuba", "name": "Little Cuba", "lon": -80.220, "lat": 25.766},
+                       {"id": "port", "name": "The port", "lon": -80.168, "lat": 25.776}]},
+     "facts": [{"claim": "In GTA 6, Vice City is in Vice-Dale County, a nod to Miami-Dade County", "source": "Rockstar Games"},
+               {"claim": "Miami-Dade County had about 2.7 million people in the 2020 census", "source": "US Census 2020"},
+               {"claim": "Miami Beach's Art Deco Historic District has more than 800 historic buildings", "source": "Greater Miami & Miami Beach"}],
+     "beats": [
+        {"say": "GTA 6's Vice City is Miami. Here's how close the copy is.", "head": ["VICE CITY IS ", "MIAMI", ""], "focus": "all", "tilt": 10},
+        {"say": "The game puts it in Vice-Dale County. In real life: Miami-Dade.", "head": ["VICE-DALE = ", "MIAMI-DADE", ""], "focus": "all",
+         "card": {"big": "2.7M", "line": "people live in real Miami-Dade", "src": "US Census 2020"}},
+        {"say": "Ocean Beach is South Beach, on the thin island across the bay.", "head": ["OCEAN BEACH = ", "SOUTH BEACH", ""], "show": ["pin:beach"], "focus": "pin:beach",
+         "card": {"big": "800+", "line": "historic Art Deco buildings there", "src": "Greater Miami & Miami Beach"}},
+        {"say": "Little Cuba is the game's Little Havana.", "head": ["LITTLE CUBA = ", "LITTLE HAVANA", ""], "show": ["pin:cuba"], "focus": "pin:cuba"},
+        {"say": "Even the cruise port islands in the bay are there.", "head": ["THE PORT? ", "COPIED", ""], "show": ["pin:port"], "focus": "pin:port"},
+        {"say": "Vice City or real Miami: where would you rather live?", "head": ["VICE CITY OR ", "MIAMI", "?"], "ask": True, "focus": "pin:port"}]},
 ]
 
 
