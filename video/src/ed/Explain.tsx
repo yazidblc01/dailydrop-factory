@@ -13,7 +13,8 @@ type Card = {big: string; line: string; myth?: string; src?: string};
 type Beat = {say: string; head: [string, string, string]; cam: [number, number, number]; tilt?: number; show?: string[]; hide?: string[];
   pulse?: string[]; card?: Card; ask?: boolean; stagger?: number; start: number; end: number};
 export type EdExplainProps = {els: El[]; base: string[]; beats: Beat[]; theme: {bg: string; accent: string; fade: string; stars?: boolean};
-  voice: string | null; music: string | null; outroAt: number; duration: number};
+  voice: string | null; music: string | null; outroAt: number; duration: number;
+  series?: string};   // series: a small tag on the masthead's right, e.g. 'LEONIDA VS REAL LIFE · EP 1'
 
 const CX = 540, CY = 1020, INK = '#111';
 const ANTON = 'Anton';
@@ -208,6 +209,9 @@ export const EdExplain: React.FC<EdExplainProps> = (p) => {
 
       <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 560, background: `linear-gradient(${p.theme.fade} 68%, transparent)`, opacity: fade}} />
       <Masthead P={PAL.night} label="" top={160} />
+      {p.series && <div style={{position: 'absolute', top: 160, right: 84, height: 44, display: 'flex', alignItems: 'center', opacity: fade}}>
+        <div style={{fontFamily: SANS, fontWeight: 800, fontSize: 22, letterSpacing: '0.12em', color: INK, background: p.theme.accent, padding: '7px 14px 6px', borderRadius: 6}}>{p.series}</div>
+      </div>}
       <div style={{position: 'absolute', left: 60, right: 60, top: 248, height: 280, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center',
         fontFamily: ANTON, fontSize: (head.join('').length > 34 ? 84 : 96), lineHeight: 1.08, color: '#fff', opacity: hk * fade, transform: `translateY(${(1 - outCubic(hk)) * 24}px)`}}>
         <span>{head[0]}<span style={{display: 'inline-block', padding: '0 14px', margin: '0 -2px', color: INK, transform: 'rotate(-1.5deg)',

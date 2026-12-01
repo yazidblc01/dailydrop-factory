@@ -17,6 +17,7 @@ import random
 import subprocess
 import sys
 from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 
 from config import DATA_DIR, MEDIA_DIR
 from engine import recipes
@@ -602,11 +603,16 @@ def make_next(dry=False, flat_only=False, today=None, kind=None, clip=None):
         except Exception as e:
             print(f"      spike skipped: {e}")
             return None, None
-    if kind == "explain":                      # the 7:13 PM explainer: the next one in the queue (engine/explain.py), or nothing
-        from engine import explain
-        got = explain.next_queued(dry, today)
-        if got == (None, None):                # before the explainers start (Dec 5): the slot posts an original
-            return next_original(dry, today)
+    if kind == "explain":                      # the explainer slots (3:07 and 7:13 PM)
+        from engine import explain, leonida
+        afternoon = datetime.now(ZoneInfo("America/Toronto")).hour < 17
+        if afternoon:                          # 3:07 PM: LEONIDA VS REAL LIFE, one episode a day until the series is done
+            got = leonida.next_episode(dry, today)
+            if got != (None, None):
+                return got
+        got = explain.next_queued(dry, today)  # the next one in the queue, or the automatic writer from Dec 5
+        if got == (None, None) and (afternoon or f"{today or date.today()}" >= explain.START):
+            return next_original(dry, today)   # nothing ready: an original instead (before Dec 5 the 7:13 PM explainers are hand-scheduled)
         return got
     if kind in ("texts", "scale", "coins", "data", "chat", "hl", "pawn", "flip", "bars") or kind is None:
         if kind is None:                             # the 6:07 PM original: the next one in the rotation
