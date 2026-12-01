@@ -548,7 +548,7 @@ def to_props(spec):
             raise ValueError(f"beat {i + 1}: headline too long")
         cam = list(c.spots[f])
         if b.get("card"):
-            cam[1] = round(cam[1] + 150 / cam[2], 1)
+            cam[1] = round(cam[1] + 300 / cam[2], 1)       # the card sits mid-screen (safe zone): aim lower so the subject stays above it
         nb = {"say": say, "head": head, "cam": cam, "show": sum((c.groups[g] for g in show), []), "hide": sum((c.groups[g] for g in hide), []),
               "pulse": sum((c.groups[g] for g in b.get("pulse", [])), []), "tilt": min(max(b.get("tilt", 0), 0), 20)}
         if len(nb["show"]) > 12:

@@ -6,7 +6,7 @@
 // stat card 1460-1690, caption under it.
 import React, {useEffect, useState} from 'react';
 import {AbsoluteFill, Audio, Sequence, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {LogoOutro, Masthead, PAL, SANS, clamp01, lerp, outBack, outCubic, smooth, useEdFonts} from './kit';
+import {LogoOutro, Masthead, PAL, SAFE, SANS, clamp01, lerp, outBack, outCubic, smooth, useEdFonts} from './kit';
 
 type El = {id: string; type: string; anim?: string; dur?: number; delay?: number; [k: string]: any};
 type Card = {big: string; line: string; myth?: string; src?: string};
@@ -219,7 +219,7 @@ export const EdExplain: React.FC<EdExplainProps> = (p) => {
       </div>
 
       {card && ck > 0 && (
-        <div style={{position: 'absolute', left: 70, right: 70, top: 1460, background: '#fff', borderRadius: 6, padding: '26px 34px', opacity: fade,
+        <div style={{position: 'absolute', left: 70, right: 1080 - SAFE.rightLow, top: 1080, background: '#fff', borderRadius: 6, padding: '26px 34px', opacity: fade,
           boxShadow: '0 18px 40px rgba(0,0,0,0.5)', transform: `scale(${ck})`, transformOrigin: '50% 100%'}}>
           <div style={{display: 'flex', alignItems: 'center', gap: 28}}>
             <div style={{fontFamily: ANTON, fontSize: counted && counted.length > 6 ? 110 : 150, lineHeight: 0.9, color: INK, whiteSpace: 'nowrap'}}>{counted}</div>
@@ -232,7 +232,7 @@ export const EdExplain: React.FC<EdExplainProps> = (p) => {
         </div>
       )}
 
-      <div style={{position: 'absolute', left: 80, right: 80, top: card ? 1745 : 1640, textAlign: 'center', opacity: smooth(0, 0.2, since) * fade}}>
+      <div style={{position: 'absolute', left: 80, right: 1080 - SAFE.rightLow, top: card ? 1316 : 1290, textAlign: 'center', opacity: smooth(0, 0.2, since) * fade}}>
         <span style={{background: cur.ask ? p.theme.accent : '#fff', color: INK, fontFamily: SANS, fontWeight: 800, fontSize: card ? 38 : 44, lineHeight: 1.5, padding: '6px 16px',
           boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone'}}>{cur.say}</span>
       </div>

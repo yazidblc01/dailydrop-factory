@@ -6,7 +6,7 @@
 // 4. the anchor's sign-off
 import React from 'react';
 import {AbsoluteFill, Audio, Freeze, Sequence, staticFile, useCurrentFrame} from 'remotion';
-import {Drop, SANS, MONO, clamp01, outBack, outCubic, useEdFonts} from './kit';
+import {Drop, SANS, MONO, SAFE, clamp01, outBack, outCubic, useEdFonts} from './kit';
 import {Seg, Win, zoomBand} from './Clip';
 
 const FPS = 30;
@@ -145,7 +145,7 @@ const LiveBug: React.FC<{copy: NewsCopy; f: number}> = ({copy, f}) => {
 const Chyron: React.FC<{copy: NewsCopy; top: number; t: number}> = ({copy, top, t}) => {
   const tab = outCubic(t / 0.3), bar = outCubic((t - 0.12) / 0.45), sub = outCubic((t - 0.35) / 0.4);
   return (
-    <div style={{position: 'absolute', top, left: 48, width: 984}}>
+    <div style={{position: 'absolute', top, left: 48, width: SAFE.rightLow - 48}}>
       <div style={{display: 'flex', alignItems: 'stretch', transform: `translateX(${(1 - tab) * -400}px)`, opacity: tab}}>
         <div style={{background: RED, color: '#fff', fontFamily: SANS, fontWeight: 800, fontSize: 26, letterSpacing: '0.18em', padding: '9px 18px'}}>BREAKING NEWS</div>
         <div style={{background: INK, color: GOLD, fontFamily: SANS, fontWeight: 800, fontSize: 24, letterSpacing: '0.12em', padding: '10px 16px'}}>{copy.place} · GTA 6</div>
@@ -417,7 +417,7 @@ const Quiz: React.FC<{copy: NewsCopy; t: number; secs: number}> = ({copy, t, sec
   const left = Math.max(0, secs - Math.max(0, t - 0.3));
   const R = 46, C = 2 * Math.PI * R;
   return (
-    <div style={{position: 'absolute', top: 560, left: 60, width: 960, transform: `scale(${k})`, transformOrigin: '50% 30%'}}>
+    <div style={{position: 'absolute', top: 560, left: 48, width: SAFE.rightLow - 48, transform: `scale(${k})`, transformOrigin: '50% 30%'}}>
       <div style={{background: CREAM, borderRadius: 30, padding: '30px 34px 34px', boxShadow: '0 40px 90px rgba(0,0,0,0.7), 0 0 0 6px rgba(255,79,160,0.9)'}}>
         <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
           <div>
@@ -504,7 +504,9 @@ export const EdNews: React.FC<EdNewsProps> = ({seg, copy, open, freezeAt, freeze
   const clipT = T < p2 ? T - p1 : T < p3 ? freezeAt : T - freezeFor - p1;     // seconds into the clip
   const peak = seg.peak ?? freezeAt + 0.5;
   const crop = mode === 'crop';
-  const lower = crop ? under - 340 : under + 96, tick = crop ? under - 78 : under + 356, info = crop ? under + 10 : under + 432;
+  const CLIP_BOTTOM = 1530;                                     // clips post only to Facebook and TikTok: their caption area starts lower than YouTube's
+  const up = crop ? Math.max(0, under + 10 - (CLIP_BOTTOM - 84)) : 0;      // crop: lift the lower third and ticker out of the apps' caption area
+  const lower = crop ? under - 340 - up : under + 96, tick = crop ? under - 78 - up : under + 356, info = crop ? under + 10 : under + 432;
   const capTop = crop ? lower - 100 : under + 8, plate = info + 110;
   const frozen = T >= p2 && T < p3;
   const grey = quiz === 'show' && frozen ? clamp01((T - p2) / 0.25) : 0;
@@ -551,8 +553,8 @@ export const EdNews: React.FC<EdNewsProps> = ({seg, copy, open, freezeAt, freeze
           {quiz !== 'none' && T >= p3 && T < p3 + 1.9 && <Confirmed copy={copy} t={T - p3} top={lower} show={quiz === 'show'} />}
           {quiz !== 'none' && T >= p3 + 1.85 && <Chyron copy={copy} top={lower} t={T - p3 - 1.85} />}
           <Ticker copy={copy} top={tick} f={f} />
-          <InfoStrip copy={copy} top={info} />
-          <Plate top={plate} f={f} />
+          {info + 74 <= CLIP_BOTTOM && <InfoStrip copy={copy} top={info} />}
+          {plate + 90 <= CLIP_BOTTOM && <Plate top={plate} f={f} />}
           </AbsoluteFill>
           {frozen && quiz === 'show' && <Quiz copy={copy} t={T - p2} secs={freezeFor - 0.5} />}
         </>
