@@ -1939,5 +1939,20 @@
     "posted_at": "2026-12-01T00:16:15+00:00",
     "url": "https://www.youtube.com/watch?v=UdGTlz9OyjE",
     "slot": "waited"
+  },
+  "clip__20261130__CleverFragileTubersOpieO": {
+    "urls": {
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7714143220380273926",
+      "facebook": "https://www.facebook.com/reel/1671884561006892"
+    },
+    "title": "GTA 6: Alanzoka Frees A Chimp And Regrets It Instantly",
+    "platforms": [
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b0e2463ff3fcdb722f0c9e1",
+    "posted_at": "2026-12-01T01:36:36+00:00",
+    "slot": "waited"
   }
 }
