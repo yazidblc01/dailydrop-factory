@@ -1921,5 +1921,23 @@
     "posted_at": "2026-11-30T23:18:44+00:00",
     "url": "https://www.youtube.com/watch?v=tvYoOVPdF4o",
     "slot": "waited"
+  },
+  "bars__gdp__20261130": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=UdGTlz9OyjE",
+      "facebook": "https://www.facebook.com/reel/1622442459113140",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7714122665560132882"
+    },
+    "title": "The world's biggest economies, 1990 to now 🏁",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b0e11b99485f147c96f763a",
+    "posted_at": "2026-12-01T00:16:15+00:00",
+    "url": "https://www.youtube.com/watch?v=UdGTlz9OyjE",
+    "slot": "waited"
   }
 }
