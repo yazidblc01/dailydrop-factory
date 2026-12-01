@@ -1990,5 +1990,25 @@
     "posted_at": "2026-12-01T20:24:15+00:00",
     "url": "https://www.youtube.com/watch?v=xiNa6rg8vKE",
     "slot": "waited"
+  },
+  "gta_coins__20261201__21": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=e7tkVy2ufXg",
+      "facebook": "https://www.facebook.com/reel/1399177812082298",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7714481734896815380",
+      "instagram": "https://www.instagram.com/reel/DgbKcw7BF1B/"
+    },
+    "title": "GTA 6: $100 from GTA V day is now worth $69 😬",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b0f5844be0c329f2f118413",
+    "posted_at": "2026-12-01T23:29:28+00:00",
+    "url": "https://www.youtube.com/watch?v=e7tkVy2ufXg",
+    "slot": "waited"
   }
 }
