@@ -13,7 +13,7 @@ import {BLUE, F, PH, PW, PD, Phone3D, SH, SW, SoftShadow, homeBar, statusBar, us
 import {Seg, Shot, Win, gameRegion} from './Clip';
 
 export type ChatMsg = {who: string; text: string; at: number; clip?: boolean; taps?: string[]; big?: boolean};
-export type EdChatProps = {msgs: ChatMsg[]; hook: string; cast: string[]; duration: number; outroAt: number; introDur: number;
+export type EdChatProps = {msgs: ChatMsg[]; hook: string; series?: string; cast: string[]; duration: number; outroAt: number; introDur: number;
   intro?: Seg | null; bubble?: Seg | null; credit?: string; music?: string | null; clock?: string};
 
 // ---------- memoji-style avatars (our own drawings) ----------
@@ -284,6 +284,9 @@ export const EdChat: React.FC<EdChatProps> = (p) => {
       )}
 
       <Masthead P={P} label="" top={160} />
+      {p.series && <div style={{position: 'absolute', top: 160, right: 84, height: 44, display: 'flex', alignItems: 'center'}}>
+        <div style={{fontFamily: SANS, fontWeight: 800, fontSize: 22, letterSpacing: '0.12em', color: '#1A0A2E', background: '#FFD23F', padding: '7px 14px 6px', borderRadius: 6}}>{p.series}</div>
+      </div>}
       <Title text={p.hook} k={outBack(clamp01(t / 0.3), 1.6)} />
       <LogoOutro t={t} at={outro} />
     </AbsoluteFill>

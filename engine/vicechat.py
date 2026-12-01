@@ -28,11 +28,12 @@ LOOP = 3.0                      # then the video bubble loops just the payoff
 OUTRO = 1.6                     # the logo outro
 CAST = {"lucia": "Lucia, GTA 6's lead: sharp, sarcastic, the brains, roasts Jason",
         "jason": "Jason, Lucia's partner, the player: deadpan, impulsive, always the one who did it. His texts are the blue ones",
-        "grandma": "Grandma, a Vice City NPC: always the victim, dramatic, types in caps when upset",
-        "cop": "Officer Diaz, a Vice City cop: tired, useless, short replies",
-        "tourist": "a confused tourist NPC: new to Vice City, horrified by everything",
-        "bro": "a gym bro NPC: loud, proud, makes it about himself",
+        "grandma": "Grandma, a Vice City NPC: always the victim (her car, her purse, her lawn), dramatic, types in caps when upset",
+        "cop": "Officer Diaz, a Vice City cop: tired, useless, short replies, keeps a count of the tickets Jason never paid",
+        "tourist": "the tourist NPC: here on vacation, horrified by everything, keeps a list of everything stolen from him since he landed",
+        "bro": "Gym Bro NPC: loud, proud, makes it about himself, swears he 'didn't even flinch'",
         "npc": "a random NPC: chaotic bystander energy"}
+SERIES = "VICE CHAT"             # Dec 2026: the chats are a series with a recurring cast, running jokes and the odd "part 2"
 TAPS = ["😂", "‼️", "💀", "👍", "❓", "❤️"]
 SYS = """You write a short, very funny iMessage group chat between GTA 6 characters and Vice City NPCs, reacting to a clip
 of something a streamer just did in the game. The clip plays first, so the viewer already saw what happened: the chat is the
@@ -41,7 +42,11 @@ Funny = escalating, absurd, deadpan, quick back-and-forth, a punchline in the LA
 NPC victims are dramatic, the cop is useless, Lucia roasts Jason, Jason (the player) is unbothered and guilty.
 Rules: 5 to 7 messages after the clip, each 2 to 9 words, texting style (lowercase fine, caps for yelling). Max 4 characters
 in the chat including Jason. Never name the streamer or Twitch: the player is "some guy", "a man screaming into a webcam", etc.
-No slurs, no sexual content, no real politics. Tapbacks: 2 or 3 messages get one, the punchline gets 2 or 3."""
+No slurs, no sexual content, no real politics. Tapbacks: 2 or 3 messages get one, the punchline gets 2 or 3.
+This is a SERIES with a recurring cast. Fans who follow should get rewarded: about one chat in three brings back a running
+joke from a previous episode (the cop's unpaid-ticket count goes up, the tourist's stolen list grows, grandma's grudge
+against Jason...), in one line, never explained. A new viewer must still get the whole chat without knowing the old ones.
+If the last episode ended on a cliffhanger, one early message picks it up in a few words, then the chat moves on to this clip."""
 TOOL = {"name": "chat", "description": "The group chat.", "input_schema": {"type": "object", "properties": {
     "hook": {"type": "string", "description": "the on-screen title, stays on top the whole reel: what happened in the clip, "
              "funny and clear, max 40 characters, no spoiler of the punchline, e.g. 'HE STOLE A CAR WITH GRANDMA STILL IN IT'"},
@@ -52,12 +57,29 @@ TOOL = {"name": "chat", "description": "The group chat.", "input_schema": {"type
         "required": ["who", "text", "taps"]}},
     "title": {"type": "string", "description": "starts with 'GTA 6: ', the joke in a few words, max 60 characters"},
     "description": {"type": "string", "description": "1 sentence"},
-    "pinned_comment": {"type": "string", "description": "a question that gets replies"}},
-    "required": ["hook", "poster", "msgs", "title", "description", "pinned_comment"]}}
+    "pinned_comment": {"type": "string", "description": "a question that gets replies"},
+    "running_joke": {"type": "string", "description": "for the next episodes: the running joke this chat starts or moves on, in a few words "
+                     "with its current number if any (e.g. 'Diaz: Jason owes 13 tickets'), or empty"},
+    "cliffhanger": {"type": "string", "description": "usually empty. About one chat in four: a loose end the last message leaves open, "
+                    "for the next episode to pick up (e.g. 'grandma is coming to find Jason'), in a few words"}},
+    "required": ["hook", "poster", "msgs", "title", "description", "pinned_comment", "running_joke", "cliffhanger"]}}
 
 
 def load_state():
-    return json.loads(STATE.read_text()) if STATE.exists() else {"count": 0, "used": []}
+    st = json.loads(STATE.read_text()) if STATE.exists() else {"count": 0, "used": []}
+    st.setdefault("lore", [])                 # the last episodes: number, hook, running joke, cliffhanger
+    return st
+
+
+def lore_text(st):
+    """What the writer knows about the last episodes."""
+    if not st["lore"]:
+        return "This is the first episode of the series."
+    lines = [f"EP {x['ep']}: {x['hook']}" + (f" | running joke: {x['joke']}" if x.get("joke") else "")
+             + (f" | ended on: {x['cliff']}" if x.get("cliff") else "") for x in st["lore"][-5:]]
+    last = st["lore"][-1]
+    pick = f"\nThe last episode ended on a cliffhanger: {last['cliff']}. Pick it up early." if last.get("cliff") else ""
+    return "Previous episodes:\n" + "\n".join(lines) + pick
 
 
 def source():
@@ -160,13 +182,16 @@ def make(dry=False, today=None):
     intro_dur = round(ie - i0, 2)
     print(f"      intro {i0}-{ie} s, bubble loops {l0}-{l1} s")
     said = " ".join(w["w"] for w in info["words"] if i0 <= w["start"] <= ie)[:500]   # only what the viewer sees and hears
-    c = ask(f"Clip title: {v.get('title')}\nWhat happens: {v.get('setup') or ''}. {v.get('moment')}\n"
+    ep = st["count"] + 1
+    c = ask(f"{lore_text(st)}\nThis is EP {ep}.\n\n"
+            f"Clip title: {v.get('title')}\nWhat happens: {v.get('setup') or ''}. {v.get('moment')}\n"
             f"The viewer sees the last {intro_dur:.0f} seconds, ending on the payoff. What the streamer says in them: {said}\n"
             "The chat must only react to what's in those seconds. If 'what happens' mentions something the streamer's words "
             "don't confirm in those seconds, leave it out: never describe an outcome the viewer may not see.")
-    print(f"      title: {c['hook']}\n        {c['poster']:>8}: [the clip]")
+    print(f"      {SERIES} EP {ep}: {c['hook']}\n        {c['poster']:>8}: [the clip]")
     for m in c["msgs"]:
         print(f"        {m['who']:>8}: {m['text']}  {' '.join(m.get('taps', []))}")
+    print(f"      running joke: {c.get('running_joke') or '-'} | cliffhanger: {c.get('cliffhanger') or '-'}")
     if dry:
         return name, None
     info = streamclips.bleep(info, out)
@@ -176,7 +201,7 @@ def make(dry=False, today=None):
     intro = streamclips.seg(info, v, rel, credit, i0, ie, blurs=blurs)
     bubble = streamclips.seg(info, v, rel, credit, l0, l1, words=False, blurs=blurs)
     msgs, end = timed(c, intro_dur)
-    props = {"hook": c["hook"].upper()[:44], "cast": cast_of(c), "msgs": msgs, "introDur": intro_dur, "intro": intro, "bubble": bubble,
+    props = {"hook": c["hook"].upper()[:44], "series": f"{SERIES} · EP {ep}", "cast": cast_of(c), "msgs": msgs, "introDur": intro_dur, "intro": intro, "bubble": bubble,
              "credit": credit, "music": f"music/{random.choice(['chaos.mp3', 'headphonk.mp3'])}", "clock": "9:41",
              "duration": round(end + OUTRO, 2), "outroAt": end,
              "headA": c["hook"].capitalize(), "pal": "vice"}       # headA/pal: for the cover
@@ -199,6 +224,7 @@ def make(dry=False, today=None):
         indent=2, ensure_ascii=False))
     st["count"] += 1
     st["used"] = (st["used"] + [topic])[-100:]
+    st["lore"] = (st["lore"] + [{"ep": ep, "hook": c["hook"], "joke": c.get("running_joke", ""), "cliff": c.get("cliffhanger", "")}])[-10:]
     STATE.write_text(json.dumps(st, indent=2))
     return name, final
 
