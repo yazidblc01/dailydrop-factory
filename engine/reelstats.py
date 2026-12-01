@@ -115,6 +115,17 @@ def report(days=7):
         for p in PLATS:
             line += f"{fmt(avg([s['per_platform'][p] for s in g if p in s['per_platform']])):>11}"
         print(line + f"{fmt(avg([watch_s(s) for s in g]), 1):>9}")
+    ours = [s for s in rows if s["kind"] in ("auto", "series", "chat", "explain", "map") and s.get("posted_at")]
+    if ours:                                    # the outro test (until Dec 15): even days end without the logo outro
+        from zoneinfo import ZoneInfo
+        day = lambda s: datetime.fromisoformat(s["posted_at"]).astimezone(ZoneInfo("America/Toronto")).day
+        print("\nOUTRO TEST: explainers, series and chats, logo outro (odd days) vs cut (even days)\n")
+        print(f"{'outro':<14}{'reels':>6}{'avg views':>11}{'watch s':>9}{'complete':>10}")
+        for lab, keep in (("with outro", 1), ("cut", 0)):
+            g = [s for s in ours if day(s) % 2 == keep]
+            if g:
+                print(f"{lab:<14}{len(g):>6}{fmt(avg([s['views'] for s in g])):>11}{fmt(avg([watch_s(s) for s in g]), 1):>9}"
+                      f"{fmt(avg([s.get('completion') for s in g]), 1):>10}")
     ab = [s for s in rows if s["kind"] == "clip" and s.get("fmt") in ("news", "plain")]
     if ab:
         print(f"\nA/B TEST, single clips: A news vs B plain (Facebook, TikTok, Instagram)\n")

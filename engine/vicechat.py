@@ -165,6 +165,7 @@ def cast_of(c):
 
 def make(dry=False, today=None):
     from engine import streamclips
+    from engine.autoexplain import outro_len
     today = today or datetime.now().date()
     st = load_state()
     src = source()
@@ -203,7 +204,7 @@ def make(dry=False, today=None):
     msgs, end = timed(c, intro_dur)
     props = {"hook": c["hook"].upper()[:44], "series": f"{SERIES} · EP {ep}", "cast": cast_of(c), "msgs": msgs, "introDur": intro_dur, "intro": intro, "bubble": bubble,
              "credit": credit, "music": f"music/{random.choice(['chaos.mp3', 'headphonk.mp3'])}", "clock": "9:41",
-             "duration": round(end + OUTRO, 2), "outroAt": end,
+             "duration": round(end + outro_len(today), 2), "outroAt": end,
              "headA": c["hook"].capitalize(), "pal": "vice"}       # headA/pal: for the cover
     (out / "props.json").write_text(json.dumps(props, indent=2, ensure_ascii=False))
     final = out / "final.mp4"

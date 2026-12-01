@@ -739,10 +739,19 @@ def look(meter, frames):
 # ======================================================================
 # render
 # ======================================================================
+OUTRO_TEST_UNTIL = "2026-12-15"   # Dec 2026 test: explainers, series and chats end on the 1.6 s logo outro on odd days, cut on even days
+
+
+def outro_len(day=None):
+    """1.6 s of logo outro, or 0 on the test's even days (the last frame flows straight back into the loop)."""
+    day = day or date.today()
+    return 0.0 if f"{day}" < OUTRO_TEST_UNTIL and day.day % 2 == 0 else 1.6
+
+
 def render(props, out, name):
     end = mapx.timeline(props["beats"])
     props["voice"] = None
-    props["outroAt"], props["duration"] = round(end, 2), round(end + 1.6, 2)
+    props["outroAt"], props["duration"] = round(end, 2), round(end + outro_len(), 2)
     music = sorted((PUBLIC / "music").glob("*.mp3")) if (PUBLIC / "music").exists() else []
     props["music"] = f"music/{music[sum(map(ord, name)) % len(music)].name}" if music else None
     if not props["music"]:
