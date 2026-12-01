@@ -344,6 +344,9 @@ def canvas_versus(d):
     sides = [max(side(i["value"]), 60) for i in items]
     gap = 120
     total = sum(sides) + gap * (len(items) - 1)
+    if total > 860:                                # 3-4 near-equal squares: shrink all so the row and its labels fit the screen
+        k = 860 / total
+        sides, gap, total = [s * k for s in sides], gap * k, 860
     x, base = (1080 - total) / 2, 1250
     for k, (it, s) in enumerate(zip(items, sides)):
         col = it.get("color") or PALETTE[k % len(PALETTE)]

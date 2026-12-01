@@ -1,4 +1,6 @@
-"""LEONIDA VS REAL LIFE: a series of map explainers, GTA 6's Leonida next to the real Florida (Nov 30 2026).
+"""Our own explainer series, one episode a day at 3:07 PM: LEONIDA VS REAL LIFE, then GTA THROUGH THE YEARS.
+
+LEONIDA VS REAL LIFE: a series of map explainers, GTA 6's Leonida next to the real Florida (Nov 30 2026).
 
 100% our own reels (real map data, our graphics, checked facts), one episode a day in the 3:07 PM explainer slot until the
 series is done; then that slot goes back to the automatic explainers. Each episode is a hand-written spec for the map canvas
@@ -7,7 +9,8 @@ cents); an episode that fails is skipped that day and retried the next.
 
 Place pairings come from Rockstar's official region list and the big GTA sites (GTABase, PC Gamer, GTA Boom), which agree.
 
-    python -m engine.leonida --ep 1      render one episode (no posting) and open it
+    python -m engine.leonida --ep 1                    render one episode (no posting) and open it
+    python -m engine.leonida --series years --ep 4
 """
 import argparse
 import json
@@ -154,21 +157,110 @@ EPISODES = [
 ]
 
 
+YEARS_TITLE = "GTA THROUGH THE YEARS"
+US = [-127.0, 14.0, -55.0, 58.0]
+YEARS = [
+    {"ep": 1, "canvas": "map", "topic": "gta_cities",
+     "title": "Every GTA City Is a Real American City 🗺️",
+     "description": "Liberty City, Vice City, Los Santos, San Fierro, Las Venturas: the real cities behind every GTA. "
+                    "GTA Through the Years, episode 1. #gta6 #gta #gtav #vicecity #libertycity",
+     "pinned": "Which real city should the next GTA copy? 👇",
+     "data": {"focus": "USA", "bbox": US, "cities": 0, "city_labels": 0, "areas": [],
+              "pins": [{"id": "lc", "name": "Liberty City", "lon": -74.0, "lat": 40.71},
+                       {"id": "vc", "name": "Vice City", "lon": -80.19, "lat": 25.77},
+                       {"id": "ls", "name": "Los Santos", "lon": -118.24, "lat": 34.05},
+                       {"id": "sf", "name": "San Fierro", "lon": -122.42, "lat": 37.77},
+                       {"id": "lv", "name": "Las Venturas", "lon": -115.14, "lat": 36.17}]},
+     "facts": [{"claim": "Liberty City, the setting of GTA III (2001) and GTA IV (2008), is based on New York City", "source": "Rockstar Games"},
+               {"claim": "GTA London 1969 (1999) is set in London, the only GTA city outside the United States", "source": "Rockstar Games"}],
+     "beats": [
+        {"say": "Every GTA city is a real American city. Here's which one.", "head": ["EVERY GTA CITY ", "IS REAL", ""], "focus": "all", "tilt": 8},
+        {"say": "Liberty City is New York: GTA III in 2001, GTA IV in 2008.", "head": ["LIBERTY CITY = ", "NEW YORK", ""], "show": ["pin:lc"], "focus": "pin:lc"},
+        {"say": "Vice City is Miami: first in 2002, and again in GTA 6.", "head": ["VICE CITY = ", "MIAMI", ""], "show": ["pin:vc"], "focus": "pin:vc"},
+        {"say": "Los Santos is Los Angeles, the city of San Andreas and GTA V.", "head": ["LOS SANTOS = ", "L.A.", ""], "show": ["pin:ls"], "focus": "pin:ls"},
+        {"say": "San Andreas added San Francisco and Las Vegas too.", "head": ["PLUS ", "SF + VEGAS", ""], "show": ["pin:sf", "pin:lv"], "focus": "pin:ls"},
+        {"say": "Only one GTA city was ever outside the US: London, in 1999.", "head": ["ONLY ONE ", "LEFT THE US", ""], "focus": "all",
+         "card": {"big": "1", "line": "GTA city outside the US: London", "src": "Rockstar Games"}},
+        {"say": "Which city should the next GTA copy?", "head": ["NEXT GTA: ", "WHERE", "?"], "ask": True, "focus": "all"}]},
+    {"ep": 2, "canvas": "versus", "topic": "gta_waits",
+     "title": "GTA 6 Took 13 Years. Here's Every GTA Wait ⏳",
+     "description": "Vice City took 1 year. GTA 6 took 13. The wait for every Grand Theft Auto. "
+                    "GTA Through the Years, episode 2. #gta6 #gta #gtav #rockstargames",
+     "pinned": "How long did you wait for GTA 6? 👇",
+     "data": {"items": [{"id": "vc", "label": "Vice City", "value": 1, "display": "1 yr"},
+                        {"id": "g4", "label": "GTA IV", "value": 4, "display": "4 yrs"},
+                        {"id": "g5", "label": "GTA V", "value": 5, "display": "5 yrs"},
+                        {"id": "g6", "label": "GTA 6", "value": 13, "display": "13 yrs"}]},
+     "facts": [{"claim": "GTA III came out in 2001 and GTA Vice City in 2002; San Andreas in 2004 and GTA IV in 2008", "source": "Rockstar Games"},
+               {"claim": "GTA V came out in 2013 and GTA 6 on November 19, 2026", "source": "Rockstar Games"}],
+     "beats": [
+        {"say": "GTA 6 took 13 years. Here is how crazy that is.", "head": ["GTA 6 TOOK ", "13 YEARS", ""], "show": ["item:g6"], "focus": "all"},
+        {"say": "Vice City came out just one year after GTA III.", "head": ["VICE CITY: ", "1 YEAR", ""], "show": ["item:vc"], "focus": "all"},
+        {"say": "GTA IV took four years after San Andreas.", "head": ["GTA IV: ", "4 YEARS", ""], "show": ["item:g4"], "focus": "all"},
+        {"say": "GTA V took five years after GTA IV.", "head": ["GTA V: ", "5 YEARS", ""], "show": ["item:g5"], "focus": "all"},
+        {"say": "Now look at GTA 6 next to them.", "head": ["NOW LOOK AT ", "GTA 6", ""], "pulse": ["item:g6"], "focus": "all"},
+        {"say": "A kid born when GTA V came out was 13 when GTA 6 did.", "head": ["BORN AT GTA V, ", "13", " AT GTA 6"], "pulse": ["item:g6"], "focus": "all",
+         "card": {"big": "13 yrs", "line": "from GTA V (2013) to GTA 6 (2026)", "src": "Rockstar Games"}},
+        {"say": "How long did you wait for GTA 6?", "head": ["HOW LONG ", "DID YOU WAIT", "?"], "ask": True, "focus": "all"}]},
+    {"ep": 3, "canvas": "versus", "topic": "gta5_vs_all",
+     "title": "GTA V Sold Almost As Much As Every Other GTA Combined 🤯",
+     "description": "GTA V: over 230 million copies. Every other GTA together: about 245 million. Source: Take-Two Interactive. "
+                    "GTA Through the Years, episode 3. #gta6 #gtav #gta #rockstargames",
+     "pinned": "Can GTA 6 beat GTA V? 👇",
+     "data": {"items": [{"id": "v", "label": "GTA V", "value": 230, "display": "230M"},
+                        {"id": "rest", "label": "every other GTA", "value": 245, "display": "245M"}]},
+     "facts": [{"claim": "GTA V has sold over 230 million units", "source": "Take-Two Interactive, August 2026"},
+               {"claim": "The Grand Theft Auto series has sold almost 475 million units in total", "source": "Take-Two Interactive, August 2026"}],
+     "beats": [
+        {"say": "GTA V sold so much it almost beats every other GTA combined.", "head": ["GTA V VS ", "ALL GTAS", ""], "show": ["item:v"], "focus": "all"},
+        {"say": "Since 2013, GTA V has sold over 230 million copies.", "head": ["", "230 MILLION", " COPIES"], "focus": "item:v",
+         "card": {"big": "230M+", "line": "copies of GTA V sold", "src": "Take-Two Interactive"}},
+        {"say": "The whole series has sold almost 475 million.", "head": ["THE WHOLE SERIES: ", "475M", ""], "focus": "all"},
+        {"say": "So every other GTA put together: about 245 million.", "head": ["ALL THE REST: ", "245M", ""], "show": ["item:rest"], "focus": "all"},
+        {"say": "One game is almost half of everything GTA ever sold.", "head": ["ONE GAME, ", "ALMOST HALF", ""], "pulse": ["item:v"], "focus": "all"},
+        {"say": "Can GTA 6 beat it?", "head": ["CAN GTA 6 ", "BEAT IT", "?"], "ask": True, "focus": "all"}]},
+    {"ep": 4, "canvas": "versus", "topic": "gta_prices",
+     "title": "Is GTA 6 Really Expensive? Every GTA Price in Today's Money 💸",
+     "description": "GTA III cost $49.99 in 2001, about $92 today. GTA V cost $59.99 in 2013, about $84 today. GTA 6: $79.99. "
+                    "Inflation from the US CPI. GTA Through the Years, episode 4. #gta6 #gta #gtav #gaming",
+     "pinned": "Is $80 too much for GTA 6? 👇",
+     "data": {"items": [{"id": "g3", "label": "GTA III, 2001", "value": 92, "display": "$92"},
+                        {"id": "g5", "label": "GTA V, 2013", "value": 84, "display": "$84"},
+                        {"id": "g6", "label": "GTA 6, 2026", "value": 80, "display": "$80"}]},
+     "facts": [{"claim": "GTA III launched at $49.99 in 2001, which is roughly $90 to $95 in 2026 dollars using the US CPI", "source": "BLS CPI inflation calculator"},
+               {"claim": "GTA V launched at $59.99 in 2013, which is roughly $82 to $87 in 2026 dollars using the US CPI", "source": "BLS CPI inflation calculator"},
+               {"claim": "GTA 6's standard edition costs $79.99", "source": "Rockstar Games"}],
+     "beats": [
+        {"say": "Everyone says GTA 6 is expensive at 80 dollars. Is it?", "head": ["IS GTA 6 ", "EXPENSIVE", "?"], "show": ["item:g6"], "focus": "all"},
+        {"say": "GTA III cost 50 dollars in 2001. In today's money, that's about 92.", "head": ["GTA III: ", "$92 TODAY", ""], "show": ["item:g3"], "focus": "all"},
+        {"say": "GTA V cost 60 dollars in 2013. Today, that's about 84.", "head": ["GTA V: ", "$84 TODAY", ""], "show": ["item:g5"], "focus": "all"},
+        {"say": "And GTA 6 costs 80 dollars.", "head": ["GTA 6: ", "$80", ""], "pulse": ["item:g6"], "focus": "all"},
+        {"say": "After inflation, GTA 6 is the cheapest of the three.", "head": ["THE ", "CHEAPEST", " ONE"], "pulse": ["item:g6"], "focus": "all"},
+        {"say": "Still too expensive for you?", "head": ["STILL ", "TOO MUCH", "?"], "ask": True, "focus": "all"}]},
+]
+
+# the series, in the order they run: (key, masthead tag, episodes)
+ALL = [("leonida", SERIES, EPISODES), ("years", YEARS_TITLE, YEARS)]
+
+
 def load():
-    return json.loads(STATE.read_text()) if STATE.exists() else {"done": [], "last": None}
+    st = json.loads(STATE.read_text()) if STATE.exists() else {"done": [], "last": None}
+    st["done"] = [d if isinstance(d, str) else f"leonida:{d}" for d in st["done"]]   # old entries were Leonida episode numbers
+    return st
 
 
-def build(ep, check=True):
+def build(key, ep, check=True):
     """Fact check, props, render. Returns (name, final) or raises."""
     from engine import autoexplain as ax
-    e = next(x for x in EPISODES if x["ep"] == ep)
-    spec = {"canvas": "map", **{k: e[k] for k in ("topic", "title", "description", "data", "beats", "facts")}, "pinned": e["pinned"]}
+    _, tag, eps = next(s for s in ALL if s[0] == key)
+    e = next(x for x in eps if x["ep"] == ep)
+    spec = {"canvas": e.get("canvas", "map"), **{k: e[k] for k in ("topic", "title", "description", "data", "beats", "facts")}, "pinned": e["pinned"]}
     if check:
         ok, info = ax.factcheck(ax.Meter(), spec)
         if not ok:
             raise ValueError(f"facts did not pass: {info}")
     props = ax.to_props(spec)
-    props["series"] = f"{SERIES} · EP {ep}"
+    props["series"] = f"{tag} · EP {ep}"
     name = f"series__{e['topic']}"
     out = MEDIA_DIR / name
     out.mkdir(parents=True, exist_ok=True)
@@ -179,22 +271,23 @@ def build(ep, check=True):
 
 
 def next_episode(dry=False, today=None):
-    """Today's episode (one a day), or (None, None) when the series is done, already ran today, or failed."""
+    """Today's episode (one a day, the series in order), or (None, None) when all are done, one already ran today, or it failed."""
     from engine.texts import warn
     today = (today or date.today()).isoformat()
     st = load()
-    left = [e["ep"] for e in EPISODES if e["ep"] not in st["done"]]
+    left = [(k, tag, e["ep"]) for k, tag, eps in ALL for e in eps if f"{k}:{e['ep']}" not in st["done"]]
     if not left or st.get("last") == today:
         return None, None
+    key, tag, ep = left[0]
     try:
-        name, final = build(left[0])
+        name, final = build(key, ep)
     except Exception as e:
         if not dry:
-            warn(f"🌴 {SERIES} EP {left[0]} skipped today: {str(e)[:300]}")
+            warn(f"🌴 {tag} EP {ep} skipped today: {str(e)[:300]}")
         print(f"      series failed: {e}")
         return None, None
     if not dry:
-        st["done"].append(left[0])
+        st["done"].append(f"{key}:{ep}")
         st["last"] = today
         STATE.write_text(json.dumps(st, indent=2))
     return name, final
@@ -206,10 +299,11 @@ if __name__ == "__main__":
     from dotenv import load_dotenv
     load_dotenv(".env")
     ap = argparse.ArgumentParser()
+    ap.add_argument("--series", choices=[s[0] for s in ALL], default="leonida")
     ap.add_argument("--ep", type=int, default=1)
     ap.add_argument("--nocheck", action="store_true", help="skip the fact check")
     a = ap.parse_args()
-    name, final = build(a.ep, not a.nocheck)
+    name, final = build(a.series, a.ep, not a.nocheck)
     print(f"      rendered: {final}")
     subprocess.run(["osascript", "-e", 'quit app "QuickTime Player"'])
     time.sleep(2)                                     # QuickTime needs a moment to close before open works
