@@ -1954,5 +1954,23 @@
     "zernio_id": "6b0e2463ff3fcdb722f0c9e1",
     "posted_at": "2026-12-01T01:36:36+00:00",
     "slot": "waited"
+  },
+  "chat__20261201__8": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=Q-rXWRkyXyc",
+      "facebook": "https://www.facebook.com/reel/1829998891562047",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7714386689132662037"
+    },
+    "title": "GTA 6: Surprise Entrance, Unrecoverable Stash",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b0f01cf515dc6b70b1741df",
+    "posted_at": "2026-12-01T17:20:39+00:00",
+    "url": "https://www.youtube.com/watch?v=Q-rXWRkyXyc",
+    "slot": "waited"
   }
 }
