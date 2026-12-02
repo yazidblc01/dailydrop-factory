@@ -2061,5 +2061,25 @@
     "zernio_id": "6b107beb55e5976229fa5e20",
     "posted_at": "2026-12-02T20:13:56+00:00",
     "slot": "waited"
+  },
+  "chat__20261202__10": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=a-MIuWshCsc",
+      "facebook": "https://www.facebook.com/reel/1862022428466325",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7714848788841499956",
+      "instagram": "https://www.instagram.com/reel/Dgdtny3Kc6e/"
+    },
+    "title": "GTA 6: He Freed a Chimp Named Jeremy",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b10a6a55e4171de00b6a3b9",
+    "posted_at": "2026-12-02T23:16:09+00:00",
+    "url": "https://www.youtube.com/watch?v=a-MIuWshCsc",
+    "slot": "waited"
   }
 }

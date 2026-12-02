@@ -1,5 +1,5 @@
 {
-  "count": 10,
+  "count": 11,
   "used": [
     "clip__20261122__SuccessfulEnticingCurlew",
     "clip__20261121__ReliableAverageWebFUNgin",
@@ -10,7 +10,8 @@
     "clip__20261127__SneakySpicyFriseeMrDestr",
     "clip__20261128__CulturedRichPlumberSoBay",
     "clip__20261129__SmokyBusyPartridgeFranke",
-    "clip__20261130__SuperEmpathicDragonRuleF"
+    "clip__20261130__SuperEmpathicDragonRuleF",
+    "clip__20261130__CleverFragileTubersOpieO"
   ],
   "lore": [
     {
@@ -23,6 +24,12 @@
       "ep": 10,
       "hook": "HE RODE A SCOOTER INTO A TRUCK",
       "joke": "Diaz: Jason owes 2 tickets (trespassing + invented scooter ticket)",
+      "cliff": ""
+    },
+    {
+      "ep": 11,
+      "hook": "HE LET A CHIMP OUT AT NIGHT",
+      "joke": "Diaz: Jason owes 3 tickets (trespassing + scooter + chimp release)",
       "cliff": ""
     }
   ]
