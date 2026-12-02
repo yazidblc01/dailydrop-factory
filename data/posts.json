@@ -2025,5 +2025,23 @@
     "zernio_id": "6b0f74fe1ad087a4a9e5f973",
     "posted_at": "2026-12-02T01:32:59+00:00",
     "slot": "waited"
+  },
+  "chat__20261202__9": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=xGpZuIvFXjc",
+      "facebook": "https://www.facebook.com/reel/1016480717551535",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7714759084670651656"
+    },
+    "url": "https://www.youtube.com/watch?v=xGpZuIvFXjc",
+    "title": "GTA 6: Jason Almost Made It Past A Truck",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b1054889f36a7c8e43c79a7",
+    "posted_at": "2026-12-02T17:25:52+00:00",
+    "slot": "waited"
   }
 }

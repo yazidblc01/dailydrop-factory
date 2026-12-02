@@ -1,5 +1,5 @@
 {
-  "count": 9,
+  "count": 10,
   "used": [
     "clip__20261122__SuccessfulEnticingCurlew",
     "clip__20261121__ReliableAverageWebFUNgin",
@@ -9,13 +9,20 @@
     "clip__20261124__WrongTolerantKangarooDBs",
     "clip__20261127__SneakySpicyFriseeMrDestr",
     "clip__20261128__CulturedRichPlumberSoBay",
-    "clip__20261129__SmokyBusyPartridgeFranke"
+    "clip__20261129__SmokyBusyPartridgeFranke",
+    "clip__20261130__SuperEmpathicDragonRuleF"
   ],
   "lore": [
     {
       "ep": 9,
       "hook": "HE JUMPED INTO A GANG HIDEOUT FROM THE ROOF",
       "joke": "Diaz: Jason owes 1 ticket (trespassing)",
+      "cliff": ""
+    },
+    {
+      "ep": 10,
+      "hook": "HE RODE A SCOOTER INTO A TRUCK",
+      "joke": "Diaz: Jason owes 2 tickets (trespassing + invented scooter ticket)",
       "cliff": ""
     }
   ]
