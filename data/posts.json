@@ -2010,5 +2010,20 @@
     "posted_at": "2026-12-01T23:29:28+00:00",
     "url": "https://www.youtube.com/watch?v=e7tkVy2ufXg",
     "slot": "waited"
+  },
+  "clip__20261201__EsteemedSolidShallotWTRu": {
+    "urls": {
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7714513332312591636",
+      "facebook": "https://www.facebook.com/reel/1175566674975033"
+    },
+    "title": "GTA 6: Two Hunters Fight Over A Wife In The Truck",
+    "platforms": [
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b0f74fe1ad087a4a9e5f973",
+    "posted_at": "2026-12-02T01:32:59+00:00",
+    "slot": "waited"
   }
 }

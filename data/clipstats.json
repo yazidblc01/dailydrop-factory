@@ -720,7 +720,7 @@
     "avg_watch_ms": 5068,
     "layout": "zoom",
     "ig_delayed": false,
-    "at": "2026-11-30T17:08:26.794347+00:00"
+    "at": "2026-12-02T01:08:49.608294+00:00"
   },
   "clip__20261124__WrongTolerantKangarooDBs": {
     "logins": [
@@ -736,7 +736,7 @@
     "avg_watch_ms": 6346,
     "layout": "zoom",
     "ig_delayed": false,
-    "at": "2026-11-30T17:08:26.794347+00:00"
+    "at": "2026-12-02T01:08:49.608294+00:00"
   },
   "clip__20261125__ImpossibleLazyAntelopeJo": {
     "logins": [
@@ -752,7 +752,7 @@
     "avg_watch_ms": 2146,
     "layout": "zoom",
     "ig_delayed": false,
-    "at": "2026-11-30T17:08:26.794347+00:00"
+    "at": "2026-12-02T01:08:49.608294+00:00"
   },
   "clip__20261125__KnottyClumsyPepperPogCha": {
     "logins": [
@@ -768,198 +768,265 @@
     "avg_watch_ms": 3380,
     "layout": "zoom",
     "ig_delayed": false,
-    "at": "2026-11-30T17:08:26.794347+00:00"
+    "at": "2026-12-02T01:08:49.608294+00:00"
   },
   "clip__20261125__CrackyApatheticMeatloafS": {
     "logins": [
       "illojuan"
     ],
     "star": "reaction",
-    "views": 592,
+    "views": 693,
     "per_platform": {
       "youtube": 1,
-      "facebook": 238,
-      "tiktok": 353,
+      "facebook": 239,
+      "tiktok": 453,
       "instagram": 0
     },
-    "completion": 0.010953405017921147,
-    "avg_watch_ms": 4214,
+    "completion": 0.011700865800865799,
+    "avg_watch_ms": 4431,
     "layout": "crop",
     "ig_delayed": true,
-    "at": "2026-11-30T17:08:26.794347+00:00"
+    "at": "2026-12-02T01:08:49.608294+00:00"
   },
   "clip__20261126__IronicAntsyMeerkatHotPok": {
     "logins": [
       "theburntpeanut"
     ],
     "star": "gameplay",
-    "views": 976,
+    "views": 1190,
     "per_platform": {
       "youtube": 1,
       "facebook": 240,
-      "tiktok": 724,
+      "tiktok": 938,
       "instagram": 12
     },
-    "completion": 0.006083402489626556,
+    "completion": 0.006449745331069609,
     "avg_watch_ms": 4732,
     "layout": "crop",
     "ig_delayed": true,
-    "at": "2026-11-30T17:08:26.794347+00:00"
+    "at": "2026-12-02T01:08:49.608294+00:00"
   },
   "clip__20261126__FriendlyDarlingRamenKeep": {
     "logins": [
       "missmikkaa"
     ],
     "star": "reaction",
-    "views": 875,
+    "views": 876,
     "per_platform": {
       "youtube": 0,
       "facebook": 304,
-      "tiktok": 571
+      "tiktok": 572
     },
     "completion": 0.01869449541284404,
     "avg_watch_ms": 4943,
     "layout": "zoom",
     "ig_delayed": false,
-    "at": "2026-11-30T17:08:26.794347+00:00"
+    "at": "2026-12-02T01:08:49.608294+00:00"
   },
   "clip__20261126__CloudyBeautifulSageAlien": {
     "logins": [
       "joe_bartolozzi"
     ],
     "star": "reaction",
-    "views": 609,
+    "views": 626,
     "per_platform": {
       "youtube": 13,
-      "facebook": 179,
-      "tiktok": 417
+      "facebook": 180,
+      "tiktok": 433
     },
     "completion": 0.005614778325123153,
     "avg_watch_ms": 3390,
     "layout": "zoom",
     "ig_delayed": false,
-    "at": "2026-11-30T17:08:26.794347+00:00"
+    "at": "2026-12-02T01:08:49.608294+00:00"
   },
   "clip__20261127__GoldenWildPepperoniTwitc": {
     "logins": [
       "ohnepixel"
     ],
     "star": "reaction",
-    "views": 817,
+    "views": 819,
     "per_platform": {
       "youtube": 2,
-      "facebook": 282,
-      "tiktok": 399,
+      "facebook": 283,
+      "tiktok": 400,
       "instagram": 134
     },
     "completion": 0.04177488986784141,
     "avg_watch_ms": 6527,
     "layout": "zoom",
     "ig_delayed": true,
-    "at": "2026-11-30T17:08:26.794347+00:00"
+    "at": "2026-12-02T01:08:49.608294+00:00"
   },
   "clip__20261127__SmokyCaringPineappleHone": {
     "logins": [
       "loserfruit"
     ],
     "star": "reaction",
-    "views": 647,
+    "views": 651,
     "per_platform": {
       "youtube": 0,
-      "facebook": 205,
-      "tiktok": 442
+      "facebook": 206,
+      "tiktok": 445
     },
     "completion": 0.006301570680628272,
-    "avg_watch_ms": 3763,
+    "avg_watch_ms": 3768,
     "layout": "zoom",
     "ig_delayed": false,
-    "at": "2026-11-30T17:08:26.794347+00:00"
+    "at": "2026-12-02T01:08:49.608294+00:00"
   },
   "clip__20261127__SneakySpicyFriseeMrDestr": {
     "logins": [
       "alanzoka"
     ],
     "star": "reaction",
-    "views": 405,
+    "views": 407,
     "per_platform": {
       "youtube": 0,
-      "facebook": 215,
+      "facebook": 217,
       "tiktok": 190
     },
     "completion": 0.007055639097744361,
     "avg_watch_ms": 4479,
     "layout": "zoom",
     "ig_delayed": false,
-    "at": "2026-11-30T17:08:26.794347+00:00"
+    "at": "2026-12-02T01:08:49.608294+00:00"
   },
   "clip__20261128__TsundereSpeedyHareReside": {
     "logins": [
       "hasanabi"
     ],
     "star": null,
-    "views": 587,
+    "views": 589,
     "per_platform": {
       "youtube": 0,
-      "facebook": 315,
-      "tiktok": 272,
+      "facebook": 316,
+      "tiktok": 273,
       "instagram": 0
     },
     "completion": 0.004497297297297297,
     "avg_watch_ms": 3621,
     "layout": "zoom",
     "ig_delayed": true,
-    "at": "2026-11-30T17:08:26.794347+00:00"
+    "at": "2026-12-02T01:08:49.608294+00:00"
   },
   "clip__20261128__CulturedRichPlumberSoBay": {
     "logins": [
       "bratishkinoff"
     ],
     "star": "reaction",
-    "views": 703,
+    "views": 708,
     "per_platform": {
       "youtube": 1,
-      "facebook": 294,
-      "tiktok": 408
+      "facebook": 296,
+      "tiktok": 411
     },
     "completion": 0.029424751066856332,
     "avg_watch_ms": 4840,
     "layout": "zoom",
     "ig_delayed": false,
-    "at": "2026-11-30T17:08:26.794347+00:00"
+    "at": "2026-12-02T01:08:49.608294+00:00"
   },
   "clip__20261128__ZanySeductivePotStoneLig": {
     "logins": [
       "djmariio"
     ],
     "star": "reaction",
-    "views": 383,
+    "views": 406,
     "per_platform": {
       "youtube": 2,
-      "facebook": 215,
-      "tiktok": 166
+      "facebook": 218,
+      "tiktok": 187
     },
-    "completion": 0.005244386422976501,
-    "avg_watch_ms": 3202,
+    "completion": 0.007000985221674877,
+    "avg_watch_ms": 3439,
     "layout": "zoom",
     "ig_delayed": false,
-    "at": "2026-11-30T17:08:26.794347+00:00"
+    "at": "2026-12-02T01:08:49.608294+00:00"
   },
   "clip__20261129__InnocentCallousPidgeonCo": {
     "logins": [
       "montanablack88"
     ],
     "star": "reaction",
-    "views": 402,
+    "views": 562,
     "per_platform": {
       "youtube": 0,
-      "facebook": 257,
-      "tiktok": 130,
-      "instagram": 15
+      "facebook": 258,
+      "tiktok": 288,
+      "instagram": 16
     },
-    "completion": 0,
-    "avg_watch_ms": 2911,
+    "completion": 0.00749010989010989,
+    "avg_watch_ms": 4116,
     "layout": "zoom",
     "ig_delayed": true,
-    "at": "2026-11-30T17:08:26.794347+00:00"
+    "at": "2026-12-02T01:08:49.608294+00:00"
+  },
+  "clip__20261129__ProudKnottyShallotCurseL": {
+    "logins": [
+      "ohnepixel"
+    ],
+    "star": "reaction",
+    "views": 934,
+    "per_platform": {
+      "youtube": 0,
+      "facebook": 276,
+      "tiktok": 658
+    },
+    "completion": 0.032125053533190576,
+    "avg_watch_ms": 5704,
+    "layout": "crop",
+    "ig_delayed": false,
+    "at": "2026-12-02T01:08:49.608294+00:00"
+  },
+  "clip__20261130__NurturingNastyOilUncleNo": {
+    "logins": [
+      "ironmouse"
+    ],
+    "star": "gameplay",
+    "views": 523,
+    "per_platform": {
+      "youtube": 1,
+      "facebook": 212,
+      "tiktok": 307,
+      "instagram": 3
+    },
+    "completion": 0.0099775,
+    "avg_watch_ms": 5400,
+    "layout": "crop",
+    "ig_delayed": true,
+    "at": "2026-12-02T01:08:49.608294+00:00"
+  },
+  "clip__20261130__SuperEmpathicDragonRuleF": {
+    "logins": [
+      "bratishkinoff"
+    ],
+    "star": "reaction",
+    "views": 670,
+    "per_platform": {
+      "facebook": 222,
+      "tiktok": 448
+    },
+    "completion": 0.038247164179104474,
+    "avg_watch_ms": 5883,
+    "layout": "zoom",
+    "ig_delayed": false,
+    "at": "2026-12-02T01:08:49.608294+00:00"
+  },
+  "clip__20261130__CleverFragileTubersOpieO": {
+    "logins": [
+      "alanzoka"
+    ],
+    "star": "reaction",
+    "views": 202,
+    "per_platform": {
+      "facebook": 191,
+      "tiktok": 11
+    },
+    "completion": 0.0045361386138613865,
+    "avg_watch_ms": 6583,
+    "layout": "crop",
+    "ig_delayed": false,
+    "at": "2026-12-02T01:08:49.608294+00:00"
   }
 }
