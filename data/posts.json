@@ -2114,5 +2114,23 @@
     "zernio_id": "6b11a4690c0a672953947e55",
     "posted_at": "2026-12-03T17:18:58+00:00",
     "slot": "waited"
+  },
+  "series__leonida_grassrivers": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=LKx3-_Eqrik",
+      "facebook": "https://www.facebook.com/reel/1142849861485739",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7715173627133496594"
+    },
+    "url": "https://www.youtube.com/watch?v=LKx3-_Eqrik",
+    "title": "GTA 6's Grassrivers vs the Real Everglades 🐊",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b11cda2588d565687156031",
+    "posted_at": "2026-12-03T20:14:57+00:00",
+    "slot": "waited"
   }
 }
