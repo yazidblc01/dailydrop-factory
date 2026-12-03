@@ -2132,5 +2132,25 @@
     "zernio_id": "6b11cda2588d565687156031",
     "posted_at": "2026-12-03T20:14:57+00:00",
     "slot": "waited"
+  },
+  "race__cars__2015": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=YnK6dblC6sg",
+      "facebook": "https://www.facebook.com/reel/1867959801141768",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7715219048388168980",
+      "instagram": "https://www.instagram.com/reel/DggR0hxhcPy/"
+    },
+    "url": "https://www.youtube.com/watch?v=YnK6dblC6sg",
+    "title": "$1,000 in car stocks since 2015: who won?",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b11f6d7621ff9ab527cfc85",
+    "posted_at": "2026-12-03T23:10:38+00:00",
+    "slot": "waited"
   }
 }
