@@ -2096,5 +2096,23 @@
     "zernio_id": "6b10c8c9b6b0a5b2f4af2bc7",
     "posted_at": "2026-12-03T01:42:37+00:00",
     "slot": "waited"
+  },
+  "chat__20261203__11": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=-Y7pEj6hgcM",
+      "facebook": "https://www.facebook.com/reel/1474759667372131",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7715128426985737490"
+    },
+    "url": "https://www.youtube.com/watch?v=-Y7pEj6hgcM",
+    "title": "GTA 6: Florida Man Fights in a Moving Truck",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b11a4690c0a672953947e55",
+    "posted_at": "2026-12-03T17:18:58+00:00",
+    "slot": "waited"
   }
 }

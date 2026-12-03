@@ -1,5 +1,5 @@
 {
-  "count": 11,
+  "count": 12,
   "used": [
     "clip__20261122__SuccessfulEnticingCurlew",
     "clip__20261121__ReliableAverageWebFUNgin",
@@ -11,7 +11,8 @@
     "clip__20261128__CulturedRichPlumberSoBay",
     "clip__20261129__SmokyBusyPartridgeFranke",
     "clip__20261130__SuperEmpathicDragonRuleF",
-    "clip__20261130__CleverFragileTubersOpieO"
+    "clip__20261130__CleverFragileTubersOpieO",
+    "clip__20261201__EsteemedSolidShallotWTRu"
   ],
   "lore": [
     {
@@ -30,6 +31,12 @@
       "ep": 11,
       "hook": "HE LET A CHIMP OUT AT NIGHT",
       "joke": "Diaz: Jason owes 3 tickets (trespassing + scooter + chimp release)",
+      "cliff": ""
+    },
+    {
+      "ep": 12,
+      "hook": "TWO GUYS BRAWLING IN A MOVING TRUCK",
+      "joke": "Diaz: Jason owes 4 tickets (trespassing + scooter + chimp release + truck brawl)",
       "cliff": ""
     }
   ]
