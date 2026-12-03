@@ -2081,5 +2081,20 @@
     "posted_at": "2026-12-02T23:16:09+00:00",
     "url": "https://www.youtube.com/watch?v=a-MIuWshCsc",
     "slot": "waited"
+  },
+  "clip__20261202__SparklingRockyWitchLitty": {
+    "urls": {
+      "facebook": "https://www.facebook.com/reel/2101838027183843",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7714886960615001350"
+    },
+    "title": "GTA 6: MissMikkaa's Getaway Car Goes Totally Wrong",
+    "platforms": [
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b10c8c9b6b0a5b2f4af2bc7",
+    "posted_at": "2026-12-03T01:42:37+00:00",
+    "slot": "waited"
   }
 }
