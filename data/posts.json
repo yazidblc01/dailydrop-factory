@@ -2202,5 +2202,25 @@
     "zernio_id": "6b131ec94e50ee74cc8610d3",
     "posted_at": "2026-12-04T20:13:21+00:00",
     "slot": "waited"
+  },
+  "gta_consoles__20261204__22": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=1ND_QXBYVMQ",
+      "facebook": "https://www.facebook.com/reel/1208220828438661",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7715589993028193542",
+      "instagram": "https://www.instagram.com/reel/Dgi2l7wBCbh/"
+    },
+    "title": "GTA 6: Console launch prices: higher or lower? 🎮",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b134842c6205be89f44ba18",
+    "posted_at": "2026-12-04T23:10:08+00:00",
+    "url": "https://www.youtube.com/watch?v=1ND_QXBYVMQ",
+    "slot": "waited"
   }
 }
