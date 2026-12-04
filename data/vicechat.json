@@ -1,5 +1,5 @@
 {
-  "count": 12,
+  "count": 13,
   "used": [
     "clip__20261122__SuccessfulEnticingCurlew",
     "clip__20261121__ReliableAverageWebFUNgin",
@@ -12,7 +12,8 @@
     "clip__20261129__SmokyBusyPartridgeFranke",
     "clip__20261130__SuperEmpathicDragonRuleF",
     "clip__20261130__CleverFragileTubersOpieO",
-    "clip__20261201__EsteemedSolidShallotWTRu"
+    "clip__20261201__EsteemedSolidShallotWTRu",
+    "clip__20261202__SparklingRockyWitchLitty"
   ],
   "lore": [
     {
@@ -37,6 +38,12 @@
       "ep": 12,
       "hook": "TWO GUYS BRAWLING IN A MOVING TRUCK",
       "joke": "Diaz: Jason owes 4 tickets (trespassing + scooter + chimp release + truck brawl)",
+      "cliff": ""
+    },
+    {
+      "ep": 13,
+      "hook": "ALMOST A PERFECT GETAWAY",
+      "joke": "Diaz: Jason owes 5 tickets (trespassing + scooter + chimp release + truck brawl + scooter again)",
       "cliff": ""
     }
   ]

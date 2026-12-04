@@ -2166,5 +2166,23 @@
     "zernio_id": "6b1216428b3d49cf4c60c6ca",
     "posted_at": "2026-12-04T01:25:17+00:00",
     "slot": "waited"
+  },
+  "chat__20261204__12": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=sC3e9f3x7Hw",
+      "facebook": "https://www.facebook.com/reel/1906613107152892",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7715500343982869761"
+    },
+    "url": "https://www.youtube.com/watch?v=sC3e9f3x7Hw",
+    "title": "GTA 6: Perfect Getaway, Terrible Landing",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b12f6aa4913ffd548844c8a",
+    "posted_at": "2026-12-04T17:22:29+00:00",
+    "slot": "waited"
   }
 }
