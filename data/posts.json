@@ -2184,5 +2184,23 @@
     "zernio_id": "6b12f6aa4913ffd548844c8a",
     "posted_at": "2026-12-04T17:22:29+00:00",
     "slot": "waited"
+  },
+  "series__leonida_ambrosia": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=bKpRZ6yq4ec",
+      "facebook": "https://www.facebook.com/reel/1796423284984839",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7715544452294544660"
+    },
+    "url": "https://www.youtube.com/watch?v=bKpRZ6yq4ec",
+    "title": "GTA 6's Ambrosia vs Real Florida Sugar Country 🍬",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b131ec94e50ee74cc8610d3",
+    "posted_at": "2026-12-04T20:13:21+00:00",
+    "slot": "waited"
   }
 }
