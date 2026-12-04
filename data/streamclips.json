@@ -557,9 +557,13 @@
     "CourageousReliablePotatoDancingBaby-fN6NsbkNmeOuxqWh",
     "BetterHeadstrongToothRaccAttack-IR4_1LRFYixQAKB-",
     "FrigidElatedJamPanicVis-_CgbD8_jNxMueZ2e",
-    "CovertZanyWoodcockMingLee-wA5dzB4SyZHAodwV"
+    "CovertZanyWoodcockMingLee-wA5dzB4SyZHAodwV",
+    "ClearSpoopyPartridgeTooSpicy-OcHiMe6OjZVqykq5",
+    "CovertSquareJackalJonCarnage-Ci6XY7eKo7jlrzgo",
+    "PowerfulCoweringEggPoooound-Kj6TIlL9Kvrms20V",
+    "InexpensiveBashfulPanDAESuppy-kdbZQ5zk8zfqNEnQ"
   ],
-  "count": 63,
+  "count": 64,
   "seen": {
     "PeacefulGlutenFreeVultureShazBotstix-KgHnVnwwgZOeO6Xs": {
       "at": "2026-11-18T19:34:57.856938+00:00",
@@ -18588,7 +18592,7 @@
       "name": "ohnePixel",
       "url": "https://www.twitch.tv/ohnepixel/clip/DaintyEndearingFiddleheadsChocolateRain-DAntBYcGD0dwitB-",
       "title": "A gatti is a gatii",
-      "views": 11155,
+      "views": 11581,
       "language": "en",
       "use": true,
       "why": "A crashed supercar in a garage, then the streamer complains about a $6K repair bill and decides to drive the wrecked car anyway. Funny dialogue and a clear reaction, but the payoff is mostly talk, and the gameplay is a garage and a slow drive.",
@@ -19068,7 +19072,7 @@
       "name": "ohnePixel",
       "url": "https://www.twitch.tv/ohnepixel/clip/CovertZanyWoodcockMingLee-wA5dzB4SyZHAodwV",
       "title": "Daydreaming Ohne causes major incident",
-      "views": 144,
+      "views": 178,
       "language": "en",
       "use": true,
       "why": "A car flips off a highway bridge into the water, and the streamer's webcam shows him reacting with hands raised. The crash is strong and visual, but his reaction is fairly mild and the funniest beat is the \"What?\" line.",
@@ -19098,7 +19102,161 @@
       "face_visible": true,
       "captioned": false,
       "dark": false,
+      "dead": [],
+      "growth": 1.4
+    },
+    "ClearSpoopyPartridgeTooSpicy-OcHiMe6OjZVqykq5": {
+      "at": "2026-12-04T01:11:58.758216+00:00",
+      "login": "ohnepixel",
+      "name": "ohnePixel",
+      "url": "https://www.twitch.tv/ohnepixel/clip/ClearSpoopyPartridgeTooSpicy-OcHiMe6OjZVqykq5",
+      "title": "Girl GTA real life realization",
+      "views": 3614,
+      "language": "en",
+      "use": false,
+      "why": "no story: No gameplay action, just a streamer reading a Reddit post and rambling about GTA screenshots looking like real life. Nothing chaotic happens, and the reaction is mild, so it's a low-energy clip. No rejection rule applies.",
+      "score": 2,
+      "star": "reaction",
+      "moment": "reacting to real-looking GTA screenshots",
+      "action": "none",
+      "facecam": {
+        "x": 0.05,
+        "y": 0.67,
+        "w": 0.13,
+        "h": 0.33
+      },
+      "gamebox": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "start": 0.0,
+      "end": 30.1,
+      "peak": 14.0,
+      "story": false,
+      "setup": "ohnePixel reacts to a Reddit post of eerily real GTA screenshots",
+      "cold_open": false,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": false,
+      "dark": false,
       "dead": []
+    },
+    "CovertSquareJackalJonCarnage-Ci6XY7eKo7jlrzgo": {
+      "at": "2026-12-04T01:13:48.800201+00:00",
+      "login": "illojuan",
+      "name": "IlloJuan",
+      "url": "https://www.twitch.tv/illojuan/clip/CovertSquareJackalJonCarnage-Ci6XY7eKo7jlrzgo",
+      "title": "gore D:",
+      "views": 875,
+      "language": "es",
+      "use": true,
+      "why": "A wanted-level chase across a bridge with a pedestrian clipped and the car crashing at the end. The streamer's panicked reactions (\"Holy s***!\", \"I'm dodging it!\") carry the payoff, and the story is easy to follow.",
+      "score": 6,
+      "star": "reaction",
+      "moment": "police chase across the bridge",
+      "action": null,
+      "facecam": {
+        "x": 0.023,
+        "y": 0.42,
+        "w": 0.156,
+        "h": 0.285
+      },
+      "gamebox": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "start": 0.0,
+      "end": 30.1,
+      "peak": 20.25,
+      "story": true,
+      "setup": "IlloJuan speeds across a bridge with the cops on his tail",
+      "cold_open": true,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": false,
+      "dark": false,
+      "dead": []
+    },
+    "PowerfulCoweringEggPoooound-Kj6TIlL9Kvrms20V": {
+      "at": "2026-12-04T01:14:52.308954+00:00",
+      "login": "ohnepixel",
+      "name": "ohnePixel",
+      "url": "https://www.twitch.tv/ohnepixel/clip/PowerfulCoweringEggPoooound-Kj6TIlL9Kvrms20V",
+      "title": "gta-6-motor-crash-20",
+      "views": 781,
+      "language": "en",
+      "use": true,
+      "why": "Motorcycle ride through Miami traffic ends in a crash into a barrier and a Wasted screen, with the streamer's face cracking in pain and a clear \"don't die, please\" line. Clear action and consequence, with a visible reaction on the webcam. Modest score because the crash is fairly ordinary.",
+      "score": 6,
+      "star": "reaction",
+      "moment": "motorcycle crash off the bridge",
+      "action": "motorcycle",
+      "facecam": {
+        "x": 0.0,
+        "y": 0.6,
+        "w": 0.22,
+        "h": 0.4
+      },
+      "gamebox": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "start": 0.0,
+      "end": 20.2,
+      "peak": 17.3,
+      "story": true,
+      "setup": "ohnePixel speeds a motorcycle through Miami traffic, dodging cars on the highway",
+      "cold_open": false,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": false,
+      "dark": false,
+      "dead": []
+    },
+    "InexpensiveBashfulPanDAESuppy-kdbZQ5zk8zfqNEnQ": {
+      "at": "2026-12-04T01:15:49.314567+00:00",
+      "login": "missmikkaa",
+      "name": "MissMikkaa",
+      "url": "https://www.twitch.tv/missmikkaa/clip/InexpensiveBashfulPanDAESuppy-kdbZQ5zk8zfqNEnQ",
+      "title": "Mikkaa terrifies an NPC",
+      "views": 1184,
+      "language": "en",
+      "use": true,
+      "why": "An NPC in a tie-dye shirt keeps saying \"we're connecting, I feel it\" and reaches toward a seated man, who snaps \"Get out of my head!\" and she flails and panics. MissMikkaa's reaction is clear on the webcam. Real NPC chaos with a clear setup and payoff, though not a huge spectacle.",
+      "score": 6,
+      "star": "reaction",
+      "moment": "NPC mind-reading freakout",
+      "action": "none",
+      "facecam": {
+        "x": 0.66,
+        "y": 0.52,
+        "w": 0.34,
+        "h": 0.46
+      },
+      "gamebox": {
+        "x": 0,
+        "y": 0.05,
+        "w": 1,
+        "h": 0.9
+      },
+      "start": 0.0,
+      "end": 36.4,
+      "peak": 25.5,
+      "story": true,
+      "setup": "An NPC claims she's connecting to a seated man's mind",
+      "cold_open": false,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": false,
+      "dark": false,
+      "dead": [],
+      "posted": true
     }
   },
   "posted": [
@@ -19716,9 +19874,21 @@
       "layout": "zoom",
       "layout_by": "claude",
       "fmt": "news"
+    },
+    {
+      "topic": "clip__20261203__InexpensiveBashfulPanDAE",
+      "logins": [
+        "missmikkaa"
+      ],
+      "star": "reaction",
+      "moment": "NPC mind-reading freakout",
+      "date": "2026-12-03",
+      "layout": "zoom",
+      "layout_by": "claude",
+      "fmt": "plain"
     }
   ],
-  "house": "2026-12-02",
+  "house": "2026-12-03",
   "seen5": {
     "TriumphantArtisticPlumageMrDestructoid-u5Wdapw98-mqa4WN": {
       "at": "2026-11-18T21:16:59.699365+00:00",
