@@ -2255,5 +2255,23 @@
     "posted_at": "2026-12-05T17:16:59+00:00",
     "url": "https://www.youtube.com/watch?v=1BdQNfh97zM",
     "slot": "waited"
+  },
+  "series__leonida_gellhorn": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=v8sJbpyre2s",
+      "facebook": "https://www.facebook.com/reel/1581158097373990",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7715916620949982470"
+    },
+    "url": "https://www.youtube.com/watch?v=v8sJbpyre2s",
+    "title": "GTA 6's Port Gellhorn vs the Real Florida Panhandle 🏖️",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b147153babbf7b3abd18490",
+    "posted_at": "2026-12-05T20:17:57+00:00",
+    "slot": "waited"
   }
 }
