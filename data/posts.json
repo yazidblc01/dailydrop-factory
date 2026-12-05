@@ -2222,5 +2222,20 @@
     "posted_at": "2026-12-04T23:10:08+00:00",
     "url": "https://www.youtube.com/watch?v=1ND_QXBYVMQ",
     "slot": "waited"
+  },
+  "clip__20261204__RockyWildCurlewCopyThis_": {
+    "urls": {
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7715629712655043848",
+      "facebook": "https://www.facebook.com/reel/1612518577314334"
+    },
+    "title": "GTA 6: Corpses Breakdance On The Gun Store Floor",
+    "platforms": [
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b136c554773447b7b714477",
+    "posted_at": "2026-12-05T01:45:15+00:00",
+    "slot": "waited"
   }
 }
