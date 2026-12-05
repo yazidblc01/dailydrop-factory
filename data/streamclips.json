@@ -566,7 +566,8 @@
     "KawaiiLovelyWasabiM4xHeh-r6y6xOYUXXge-8Ii",
     "RockyWildCurlewCopyThis-w-97yV9d2XjWQfVo",
     "ToughCutePlumTF2John-iF7OfHrtPAP1b1dy",
-    "ScrumptiousBelovedClipsdadOptimizePrime-FW0Q5vIZJ9E40X10"
+    "ScrumptiousBelovedClipsdadOptimizePrime-FW0Q5vIZJ9E40X10",
+    "CoyTenderDelicataSaltBae-i8lQdxreDY67gR1z"
   ],
   "count": 65,
   "seen": {
@@ -19440,6 +19441,44 @@
       "captioned": null,
       "dark": null,
       "dead": null
+    },
+    "CoyTenderDelicataSaltBae-i8lQdxreDY67gR1z": {
+      "at": "2026-12-05T16:04:27.678008+00:00",
+      "login": "cohhcarnage",
+      "name": "CohhCarnage",
+      "url": "https://www.twitch.tv/cohhcarnage/clip/CoyTenderDelicataSaltBae-i8lQdxreDY67gR1z",
+      "title": "Cohh absolutely LOST it after meeting this Cyclist",
+      "views": 2870,
+      "language": "en",
+      "use": true,
+      "why": "Funny escalating argument with a stranger, then a bike chase and a laugh-out-loud reaction at the end. The streamer's face is clearly reacting throughout. Payoff is a bit small, so not a top score.",
+      "score": 7,
+      "star": "reaction",
+      "moment": "cyclist argument then bike chase",
+      "action": "none",
+      "facecam": {
+        "x": 0.0,
+        "y": 0.15,
+        "w": 0.16,
+        "h": 0.5
+      },
+      "gamebox": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 0.9
+      },
+      "start": 0.0,
+      "end": 60.0,
+      "peak": 58.5,
+      "story": true,
+      "setup": "Cohh argues with a stranger who demands a sincere apology, then the stranger rides off",
+      "cold_open": false,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": false,
+      "dark": false,
+      "dead": []
     }
   },
   "posted": [
