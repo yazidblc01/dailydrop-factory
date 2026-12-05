@@ -1,5 +1,5 @@
 {
-  "count": 13,
+  "count": 14,
   "used": [
     "clip__20261122__SuccessfulEnticingCurlew",
     "clip__20261121__ReliableAverageWebFUNgin",
@@ -13,7 +13,8 @@
     "clip__20261130__SuperEmpathicDragonRuleF",
     "clip__20261130__CleverFragileTubersOpieO",
     "clip__20261201__EsteemedSolidShallotWTRu",
-    "clip__20261202__SparklingRockyWitchLitty"
+    "clip__20261202__SparklingRockyWitchLitty",
+    "clip__20261204__RockyWildCurlewCopyThis_"
   ],
   "lore": [
     {
@@ -44,6 +45,12 @@
       "ep": 13,
       "hook": "ALMOST A PERFECT GETAWAY",
       "joke": "Diaz: Jason owes 5 tickets (trespassing + scooter + chimp release + truck brawl + scooter again)",
+      "cliff": ""
+    },
+    {
+      "ep": 14,
+      "hook": "THE DEAD BODIES STARTED BREAKDANCING",
+      "joke": "Diaz: Jason owes 6 tickets (trespassing + scooter + chimp release + truck brawl + scooter again + corpse dance permit)",
       "cliff": ""
     }
   ]

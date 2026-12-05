@@ -2237,5 +2237,23 @@
     "zernio_id": "6b136c554773447b7b714477",
     "posted_at": "2026-12-05T01:45:15+00:00",
     "slot": "waited"
+  },
+  "chat__20261205__13": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=1BdQNfh97zM",
+      "facebook": "https://www.facebook.com/reel/1470797641810506",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7715870134048460053"
+    },
+    "title": "GTA 6: Corpses Breakdance In The Gun Store",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b1446f4555d5d82fa666f6c",
+    "posted_at": "2026-12-05T17:16:59+00:00",
+    "url": "https://www.youtube.com/watch?v=1BdQNfh97zM",
+    "slot": "waited"
   }
 }
