@@ -2273,5 +2273,25 @@
     "zernio_id": "6b147153babbf7b3abd18490",
     "posted_at": "2026-12-05T20:17:57+00:00",
     "slot": "waited"
+  },
+  "gta_pawn__20261205__23": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=lb2VS7goec4",
+      "facebook": "https://www.facebook.com/reel/1177739788416411",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7715961147211500806",
+      "instagram": "https://www.instagram.com/reel/DglbZwwK3XS/"
+    },
+    "url": "https://www.youtube.com/watch?v=lb2VS7goec4",
+    "title": "GTA 6: Breakfast on GTA V day vs today 🧾",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b1499d5834547132b849313",
+    "posted_at": "2026-12-05T23:10:33+00:00",
+    "slot": "waited"
   }
 }

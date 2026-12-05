@@ -1,5 +1,5 @@
 {
-  "count": 23,
+  "count": 24,
   "finales": [
     "AMD",
     "AAPL",
@@ -31,7 +31,8 @@
     "gta_bestsellers__20261126__19",
     "gta_pawn__20261128__20",
     "gta_coins__20261201__21",
-    "gta_consoles__20261204__22"
+    "gta_consoles__20261204__22",
+    "gta_pawn__20261205__23"
   ],
   "other": {
     "board": 4,
@@ -39,7 +40,7 @@
     "bestsellers": 3,
     "consoles": 3,
     "coins": 2,
-    "pawn": 1
+    "pawn": 2
   },
-  "orig": 19
+  "orig": 20
 }
