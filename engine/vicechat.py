@@ -23,7 +23,7 @@ from config import CLAUDE_MODEL, DATA_DIR, MEDIA_DIR
 from engine.render import PUBLIC, VIDEO_DIR
 
 STATE = DATA_DIR / "vicechat.json"
-INTRO_MIN, INTRO_MAX = 4.0, 8.0  # the clip plays full screen first, through to the payoff
+INTRO_MIN, INTRO_MAX = 4.0, 12.0  # the clip plays full screen first, from the start of the action through to the payoff (12 s since Dec 6: the setup too)
 LOOP = 3.0                      # then the video bubble loops just the payoff
 OUTRO = 1.6                     # the logo outro
 CAST = {"lucia": "Lucia, GTA 6's lead: sharp, sarcastic, the brains, roasts Jason",
@@ -41,7 +41,10 @@ reaction, not the explanation. Audience: gamers 13 to 25.
 Funny = escalating, absurd, deadpan, quick back-and-forth, a punchline in the LAST message (short, hits hard, often a callback).
 NPC victims are dramatic, the cop is useless, Lucia roasts Jason, Jason (the player) is unbothered and guilty.
 Rules: 5 to 7 messages after the clip, each 2 to 9 words, texting style (lowercase fine, caps for yelling). Max 4 characters
-in the chat including Jason. Never name the streamer or Twitch: the player is "some guy", "a man screaming into a webcam", etc.
+in the chat including Jason. JASON IS WHOEVER DOES THE MAIN ACTION ON SCREEN (the player's character or the car they drive),
+whatever that character looks like: never "she did it" or "he did it" about someone else. The chat only talks about things the
+viewer can SEE in the clip (you get a frame-by-frame description): never about something that happened before it, and never
+about the streamer, a webcam, a stream, chat or Twitch: these are game characters texting about what happened in the game.
 No slurs, no sexual content, no real politics. Tapbacks: 2 or 3 messages get one, the punchline gets 2 or 3.
 This is a SERIES with a recurring cast. Fans who follow should get rewarded: about one chat in three brings back a running
 joke from a previous episode (the cop's unpaid-ticket count goes up, the tourist's stolen list grows, grandma's grudge
@@ -56,7 +59,7 @@ TOOL = {"name": "chat", "description": "The group chat.", "input_schema": {"type
         "taps": {"type": "array", "items": {"type": "string", "enum": TAPS}, "description": "tapbacks on this message, often empty"}},
         "required": ["who", "text", "taps"]}},
     "title": {"type": "string", "description": "starts with 'GTA 6: ', the joke in a few words, max 60 characters"},
-    "description": {"type": "string", "description": "1 sentence"},
+    "description": {"type": "string", "description": "1 sentence about what happens in the game. Never mention a streamer, webcam or Twitch"},
     "pinned_comment": {"type": "string", "description": "a question that gets replies"},
     "running_joke": {"type": "string", "description": "for the next episodes: the running joke this chat starts or moves on, in a few words "
                      "with its current number if any (e.g. 'Diaz: Jason owes 13 tickets'), or empty"},
@@ -82,14 +85,14 @@ def lore_text(st):
     return "Previous episodes:\n" + "\n".join(lines) + pick
 
 
-def source():
-    """The best single stream clip we posted in the last 2 days that no chat has used: (score, topic, clip id, seen entry).
+def source(days=2, reuse=False):
+    """The stream clips we posted in the last 2 days that no chat has used, best first: [(score, topic, clip id, seen entry)].
     Since Nov 30 we post 1 clip a day, so clips the screener approved in the last 3 days but never posted count too."""
     from engine import streamclips
     st = streamclips.load_state()
-    used = set(load_state()["used"])
-    cut = (datetime.now() - timedelta(days=2)).strftime("%Y-%m-%d")
-    best = None
+    used = set() if reuse else set(load_state()["used"])
+    cut = (datetime.now() - timedelta(days=days)).strftime("%Y-%m-%d")
+    cands = []
     for p in st["posted"]:
         if p["date"] < cut or p["topic"] in used or "__vs_" in p["topic"] or "__react_" in p["topic"]:
             continue
@@ -98,19 +101,15 @@ def source():
         v = st["seen"].get(cid or "")
         if not v or not v.get("url") or v.get("start") is None or v.get("nudity"):
             continue
-        cand = (v.get("score") or 0, p["topic"], cid, v)
-        if not best or cand[0] > best[0]:
-            best = cand
-    cut3 = (datetime.now(timezone.utc) - timedelta(days=3)).isoformat()
+        cands.append((v.get("score") or 0, p["topic"], cid, v))
+    cut3 = (datetime.now(timezone.utc) - timedelta(days=days + 1)).isoformat()
     for cid, v in st["seen"].items():                      # approved, never posted (the bank)
         key = f"seen__{cid}"
         if (key in used or not v.get("use") or v.get("posted") or v.get("failed") or v.get("final_no") or v.get("nudity") is not False
                 or v.get("mined") or not v.get("url") or v.get("start") is None or v.get("at", "") < cut3):
             continue
-        cand = (v.get("score") or 0, key, cid, v)
-        if not best or cand[0] > best[0]:
-            best = cand
-    return best
+        cands.append((v.get("score") or 0, key, cid, v))
+    return sorted(cands, key=lambda c: -c[0])
 
 
 def ask(context):
@@ -119,6 +118,30 @@ def ask(context):
     msg = client.messages.create(model=CLAUDE_MODEL, max_tokens=1500, system=SYS, tools=[TOOL],
                                  messages=[{"role": "user", "content": f"{context}\nCast: {json.dumps(CAST)}"}])
     return next(b.input for b in msg.content if b.type == "tool_use")
+
+
+LOOK = {"name": "look", "description": "What the viewer sees.", "input_schema": {"type": "object", "properties": {
+    "visible_action": {"type": "boolean", "description": "true only if something clearly happens IN THE GAME that a viewer with the sound "
+                       "off would get and find funny or wild (a crash, a fall, a chase, a fight, an explosion, a weird glitch). False if it's "
+                       "mostly walking, driving calmly, talking, standing, a menu or loading screen, or if the funny part is only what someone says"},
+    "what": {"type": "string", "description": "what happens in the game across the frames, in order, in 2 or 3 plain sentences. Describe "
+             "characters and vehicles by what they look like. Ignore any webcam, overlay or chat box"},
+    "doer": {"type": "string", "description": "who does the main action, as seen: e.g. 'a man in a green sports car', 'a woman on a dirt bike'"},
+    "starts_at": {"type": "integer", "description": "the number of the first frame where the action has started (1 to 5)"}},
+    "required": ["visible_action", "what", "doer", "starts_at"]}}
+
+
+def look(lvl, i0, ie, out, dur):
+    """5 frames across the seconds the viewer sees, described by Claude: does something visible happen, and what?"""
+    from engine import streamclips
+    end = min(ie, dur - 0.3)                               # a frame exactly at the clip's end doesn't exist
+    ts = [round(i0 + (end - i0) * k / 4, 2) for k in range(5)]
+    fs = streamclips.frames(lvl, ts, out, "look")
+    content = [x for i, f in enumerate(fs) for x in ({"type": "text", "text": f"Frame {i + 1} ({ts[i] - i0:.1f} s):"}, streamclips.img(f))]
+    content.append({"type": "text", "text": "These frames are the only seconds of this GTA 6 clip a viewer will see, in order. What happens in the game?"})
+    r = streamclips.ask(content, LOOK, "You describe GTA 6 gameplay frames plainly and accurately. Never guess at things you can't see.")
+    k = min(max(int(r.get("starts_at") or 1), 1), 5) - 1
+    return r, ts[k]
 
 
 def windows(v, dur):
@@ -163,32 +186,47 @@ def cast_of(c):
     return out[:4]
 
 
-def make(dry=False, today=None):
+def make(dry=False, today=None, test=False):
     from engine import streamclips
     from engine.autoexplain import outro_len
     today = today or datetime.now().date()
     st = load_state()
-    src = source()
-    if not src:
-        raise RuntimeError("no stream clip from the last 2 days left for a chat")
-    _, topic, cid, v = src
     name = f"chat__{today:%Y%m%d}__{st['count']}"
     out = MEDIA_DIR / name
-    subprocess.run(["rm", "-rf", str(out)])                # a fresh folder: never reuse a half-downloaded clip
-    out.mkdir(parents=True, exist_ok=True)
-    print(f"      chat about: {v.get('name') or v.get('login')}: {v.get('moment')} ({topic})")
-    lvl = streamclips.download(v["url"], out)
-    info = streamclips.media_info(lvl, v.get("language"))
-    i0, ie, l0, l1 = windows(v, info["dur"])
+    seen = None
+    for _, topic, cid, v in (source(7, True) if test and dry else source())[:4]:                     # the best clip where something VISIBLE happens in the seconds we show
+        subprocess.run(["rm", "-rf", str(out)])            # a fresh folder: never reuse a half-downloaded clip
+        out.mkdir(parents=True, exist_ok=True)
+        print(f"      chat about? {v.get('name') or v.get('login')}: {v.get('moment')} ({topic})")
+        try:
+            lvl = streamclips.download(v["url"], out)
+        except Exception:                                  # the streamer deleted the clip: skip it for good
+            print("        clip no longer available")
+            st["used"] = (st["used"] + [topic])[-100:]
+            continue
+        info = streamclips.media_info(lvl, v.get("language"))
+        i0, ie, l0, l1 = windows(v, info["dur"])
+        seen, start = look(lvl, i0, ie, out, info["dur"])
+        print(f"        sees: {seen['what']} | action: {seen['visible_action']}")
+        if seen["visible_action"]:
+            i0 = round(max(i0, min(start - 0.5, ie - INTRO_MIN)), 2)   # skip the dead seconds before the action
+            l0 = max(l0, i0)
+            break
+        st["used"] = (st["used"] + [topic])[-100:]          # nothing to see: never try this clip again
+        seen = None
+    if not seen:
+        if not dry:
+            STATE.write_text(json.dumps(st, indent=2))
+        raise RuntimeError("no recent clip with a visible moment for a chat")
     intro_dur = round(ie - i0, 2)
     print(f"      intro {i0}-{ie} s, bubble loops {l0}-{l1} s")
     said = " ".join(w["w"] for w in info["words"] if i0 <= w["start"] <= ie)[:500]   # only what the viewer sees and hears
     ep = st["count"] + 1
     c = ask(f"{lore_text(st)}\nThis is EP {ep}.\n\n"
-            f"Clip title: {v.get('title')}\nWhat happens: {v.get('setup') or ''}. {v.get('moment')}\n"
-            f"The viewer sees the last {intro_dur:.0f} seconds, ending on the payoff. What the streamer says in them: {said}\n"
-            "The chat must only react to what's in those seconds. If 'what happens' mentions something the streamer's words "
-            "don't confirm in those seconds, leave it out: never describe an outcome the viewer may not see.")
+            f"WHAT THE VIEWER SEES (the {intro_dur:.0f} seconds of the clip, frame by frame): {seen['what']}\n"
+            f"The one doing it (= Jason in the chat): {seen['doer']}\n"
+            f"Words heard in those seconds (the player talking, may be partial): {said}\n"
+            "React only to what the viewer sees. Nothing that happened before or after these seconds.")
     print(f"      {SERIES} EP {ep}: {c['hook']}\n        {c['poster']:>8}: [the clip]")
     for m in c["msgs"]:
         print(f"        {m['who']:>8}: {m['text']}  {' '.join(m.get('taps', []))}")
@@ -235,5 +273,6 @@ if __name__ == "__main__":
     load_dotenv()
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--test", action="store_true", help="with --dry: any clip from the last 7 days, used or not")
     a = ap.parse_args()
-    print(make(a.dry))
+    print(make(a.dry, test=a.test))
