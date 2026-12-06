@@ -2346,5 +2346,23 @@
     "zernio_id": "6b1596cbd06c59e116233c9a",
     "posted_at": "2026-12-06T17:09:47+00:00",
     "slot": "waited"
+  },
+  "series__leonida_wildlife": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=FCLPHeuDzcE",
+      "facebook": "https://www.facebook.com/reel/1828414481824938",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7716288648198589704"
+    },
+    "title": "GTA 6's Wild Animals vs Real Florida's 🐊🐍",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b15c3b205238db5d726735b",
+    "posted_at": "2026-12-06T20:21:33+00:00",
+    "url": "https://www.youtube.com/watch?v=FCLPHeuDzcE",
+    "slot": "waited"
   }
 }
