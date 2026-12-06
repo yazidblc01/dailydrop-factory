@@ -567,9 +567,12 @@
     "RockyWildCurlewCopyThis-w-97yV9d2XjWQfVo",
     "ToughCutePlumTF2John-iF7OfHrtPAP1b1dy",
     "ScrumptiousBelovedClipsdadOptimizePrime-FW0Q5vIZJ9E40X10",
-    "CoyTenderDelicataSaltBae-i8lQdxreDY67gR1z"
+    "CoyTenderDelicataSaltBae-i8lQdxreDY67gR1z",
+    "HotCharmingBillSwiftRage-PXmeY-lEhHcMK1HQ",
+    "SpeedyEasyGrouseCclamChamp-FR4YG5sUnmYtG4Sh",
+    "BloodyTolerantThymeGivePLZ-JaJpXOJjW52Y2i78"
   ],
-  "count": 65,
+  "count": 66,
   "seen": {
     "PeacefulGlutenFreeVultureShazBotstix-KgHnVnwwgZOeO6Xs": {
       "at": "2026-11-18T19:34:57.856938+00:00",
@@ -19078,7 +19081,7 @@
       "name": "ohnePixel",
       "url": "https://www.twitch.tv/ohnepixel/clip/CovertZanyWoodcockMingLee-wA5dzB4SyZHAodwV",
       "title": "Daydreaming Ohne causes major incident",
-      "views": 195,
+      "views": 216,
       "language": "en",
       "use": true,
       "why": "A car flips off a highway bridge into the water, and the streamer's webcam shows him reacting with hands raised. The crash is strong and visual, but his reaction is fairly mild and the funniest beat is the \"What?\" line.",
@@ -19155,7 +19158,7 @@
       "name": "IlloJuan",
       "url": "https://www.twitch.tv/illojuan/clip/CovertSquareJackalJonCarnage-Ci6XY7eKo7jlrzgo",
       "title": "gore D:",
-      "views": 2703,
+      "views": 8618,
       "language": "es",
       "use": true,
       "why": "A wanted-level chase across a bridge with a pedestrian clipped and the car crashing at the end. The streamer's panicked reactions (\"Holy s***!\", \"I'm dodging it!\") carry the payoff, and the story is easy to follow.",
@@ -19186,7 +19189,7 @@
       "captioned": false,
       "dark": false,
       "dead": [],
-      "growth": 76.4
+      "growth": 123.4
     },
     "PowerfulCoweringEggPoooound-Kj6TIlL9Kvrms20V": {
       "at": "2026-12-04T01:14:52.308954+00:00",
@@ -19194,7 +19197,7 @@
       "name": "ohnePixel",
       "url": "https://www.twitch.tv/ohnepixel/clip/PowerfulCoweringEggPoooound-Kj6TIlL9Kvrms20V",
       "title": "gta-6-motor-crash-20",
-      "views": 1187,
+      "views": 1452,
       "language": "en",
       "use": true,
       "why": "Motorcycle ride through Miami traffic ends in a crash into a barrier and a Wasted screen, with the streamer's face cracking in pain and a clear \"don't die, please\" line. Clear action and consequence, with a visible reaction on the webcam. Modest score because the crash is fairly ordinary.",
@@ -19305,7 +19308,7 @@
       "name": "DjMaRiiO",
       "url": "https://www.twitch.tv/djmariio/clip/KawaiiLovelyWasabiM4xHeh-r6y6xOYUXXge-8Ii",
       "title": "BUG PARA ENTRAR EN CASA DE MANDY | ROAD TO 100% DEL EN GTA 6 Y EASTER EGGS | MAÑANA EVENTAZO PREMIER FC 27 (REGALAN 1 SOBRE SOLO POR ENTRAR)",
-      "views": 1317,
+      "views": 2240,
       "language": "es",
       "use": true,
       "why": "Chat dares the streamer to do stunts in a biplane over Vice City. He attempts a loop near a bridge, clips it, and crashes into the water with a loud reaction. Clear action, consequence, and a visible facecam reaction.",
@@ -19330,7 +19333,8 @@
           23.8,
           28.5
         ]
-      ]
+      ],
+      "growth": 38.6
     },
     "RockyWildCurlewCopyThis-w-97yV9d2XjWQfVo": {
       "at": "2026-12-05T01:15:29.990747+00:00",
@@ -19448,7 +19452,7 @@
       "name": "CohhCarnage",
       "url": "https://www.twitch.tv/cohhcarnage/clip/CoyTenderDelicataSaltBae-i8lQdxreDY67gR1z",
       "title": "Cohh absolutely LOST it after meeting this Cyclist",
-      "views": 2870,
+      "views": 16004,
       "language": "en",
       "use": true,
       "why": "Funny escalating argument with a stranger, then a bike chase and a laugh-out-loud reaction at the end. The streamer's face is clearly reacting throughout. Payoff is a bit small, so not a top score.",
@@ -19478,7 +19482,113 @@
       "face_visible": true,
       "captioned": false,
       "dark": false,
+      "dead": [],
+      "growth": 1447.4
+    },
+    "HotCharmingBillSwiftRage-PXmeY-lEhHcMK1HQ": {
+      "at": "2026-12-06T01:10:15.887854+00:00",
+      "login": "missmikkaa",
+      "name": "MissMikkaa",
+      "url": "https://www.twitch.tv/missmikkaa/clip/HotCharmingBillSwiftRage-PXmeY-lEhHcMK1HQ",
+      "title": "bigfoot is a troll",
+      "views": 138,
+      "language": "en",
+      "use": true,
+      "why": "Setup of her hunting for Bigfoot with binoculars, then a creature with glowing orange eyes and a loud \"Rahh!\" jump-scare at 12.7s, followed by her reaction. Clear action and consequence, with a visible face reaction, though the payoff is brief and the reaction is modest.",
+      "score": 6,
+      "star": "reaction",
+      "moment": "searching for bigfoot with binoculars",
+      "action": null,
+      "facecam": {
+        "x": 0.7,
+        "y": 0.45,
+        "w": 0.3,
+        "h": 0.55
+      },
+      "gamebox": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "start": 0.0,
+      "end": 20.2,
+      "peak": 12.7,
+      "story": true,
+      "setup": "MissMikkaa searches the riverside for Bigfoot, using binoculars to look across the water",
+      "cold_open": false,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": true,
+      "dark": false,
       "dead": []
+    },
+    "SpeedyEasyGrouseCclamChamp-FR4YG5sUnmYtG4Sh": {
+      "at": "2026-12-06T01:11:26.033866+00:00",
+      "login": "missmikkaa",
+      "name": "MissMikkaa",
+      "url": "https://www.twitch.tv/missmikkaa/clip/SpeedyEasyGrouseCclamChamp-FR4YG5sUnmYtG4Sh",
+      "title": "MissMikkaa in \"The Great Escape\"",
+      "views": 1758,
+      "language": "en",
+      "use": true,
+      "why": "Clear action and consequence: she grabs a duffel bag, runs to a helicopter, and the escape ends in a crash, with her laughing and narrating \"easy, easy\" through it. Her face is visible on the facecam the whole time, and the crash at 22s is a strong payoff.",
+      "score": 7,
+      "star": "reaction",
+      "moment": "helicopter escape with the bag",
+      "action": null,
+      "facecam": {
+        "x": 0.78,
+        "y": 0.32,
+        "w": 0.22,
+        "h": 0.6
+      },
+      "gamebox": null,
+      "start": 0.0,
+      "end": 40.0,
+      "peak": 22.0,
+      "story": true,
+      "setup": "She sprints off with a duffel bag while planning a helicopter getaway",
+      "cold_open": true,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": true,
+      "dark": false,
+      "dead": []
+    },
+    "BloodyTolerantThymeGivePLZ-JaJpXOJjW52Y2i78": {
+      "at": "2026-12-06T01:12:28.946647+00:00",
+      "login": "montanablack88",
+      "name": "MontanaBlack88",
+      "url": "https://www.twitch.tv/montanablack88/clip/BloodyTolerantThymeGivePLZ-JaJpXOJjW52Y2i78",
+      "title": "moses explodiert",
+      "views": 455,
+      "language": "de",
+      "use": true,
+      "why": "A burning buggy is aimed straight at Moses, the explosion lands, then the Wasted screen. The streamer's loud reaction and \"clip of the year\" line make it land. Burned-in German captions carry the dialogue.",
+      "score": 6,
+      "star": "reaction",
+      "moment": "driving buggy into Moses explodes",
+      "action": null,
+      "facecam": null,
+      "gamebox": null,
+      "start": 0.0,
+      "end": 22.5,
+      "peak": 14.0,
+      "story": true,
+      "setup": "He tries to ram Moses with a burning buggy to test a wild idea",
+      "cold_open": true,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": true,
+      "dark": false,
+      "dead": [
+        [
+          22.5,
+          25.5
+        ]
+      ],
+      "posted": true
     }
   },
   "posted": [
@@ -20120,9 +20230,21 @@
       "layout": "crop",
       "layout_by": "claude",
       "fmt": "news"
+    },
+    {
+      "topic": "clip__20261205__BloodyTolerantThymeGiveP",
+      "logins": [
+        "montanablack88"
+      ],
+      "star": "reaction",
+      "moment": "driving buggy into Moses explodes",
+      "date": "2026-12-05",
+      "layout": "zoom",
+      "layout_by": "claude",
+      "fmt": "plain"
     }
   ],
-  "house": "2026-12-04",
+  "house": "2026-12-05",
   "seen5": {
     "TriumphantArtisticPlumageMrDestructoid-u5Wdapw98-mqa4WN": {
       "at": "2026-11-18T21:16:59.699365+00:00",

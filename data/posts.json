@@ -2313,5 +2313,20 @@
     "posted_at": "2026-12-06T00:25:17+00:00",
     "url": "https://www.youtube.com/watch?v=LXF-XAGcTNM",
     "slot": "waited"
+  },
+  "clip__20261205__BloodyTolerantThymeGiveP": {
+    "urls": {
+      "facebook": "https://www.facebook.com/reel/4776868865891471",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7715994052776267028"
+    },
+    "title": "GTA 6: Streamer Drives A Burning Buggy Into Moses",
+    "platforms": [
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b14b7a1f1b60d259721e76b",
+    "posted_at": "2026-12-06T01:17:59+00:00",
+    "slot": "waited"
   }
 }
