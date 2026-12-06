@@ -2293,5 +2293,25 @@
     "zernio_id": "6b1499d5834547132b849313",
     "posted_at": "2026-12-05T23:10:33+00:00",
     "slot": "waited"
+  },
+  "chat__20261205__14": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=LXF-XAGcTNM",
+      "facebook": "https://www.facebook.com/reel/1708768264117277",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7715979730188635393",
+      "instagram": "https://www.instagram.com/reel/Dglj68Whvz_/"
+    },
+    "title": "GTA 6: Sincere Apology Required",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b14ab59cc612a06da468939",
+    "posted_at": "2026-12-06T00:25:17+00:00",
+    "url": "https://www.youtube.com/watch?v=LXF-XAGcTNM",
+    "slot": "waited"
   }
 }

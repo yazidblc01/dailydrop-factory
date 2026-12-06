@@ -1,5 +1,5 @@
 {
-  "count": 14,
+  "count": 15,
   "used": [
     "clip__20261122__SuccessfulEnticingCurlew",
     "clip__20261121__ReliableAverageWebFUNgin",
@@ -14,7 +14,8 @@
     "clip__20261130__CleverFragileTubersOpieO",
     "clip__20261201__EsteemedSolidShallotWTRu",
     "clip__20261202__SparklingRockyWitchLitty",
-    "clip__20261204__RockyWildCurlewCopyThis_"
+    "clip__20261204__RockyWildCurlewCopyThis_",
+    "seen__CoyTenderDelicataSaltBae-i8lQdxreDY67gR1z"
   ],
   "lore": [
     {
@@ -51,6 +52,12 @@
       "ep": 14,
       "hook": "THE DEAD BODIES STARTED BREAKDANCING",
       "joke": "Diaz: Jason owes 6 tickets (trespassing + scooter + chimp release + truck brawl + scooter again + corpse dance permit)",
+      "cliff": ""
+    },
+    {
+      "ep": 15,
+      "hook": "HE YELLED AT A CYCLIST OVER AN APOLOGY",
+      "joke": "Diaz: Jason owes 7 tickets (trespassing + scooter + chimp release + truck brawl + scooter again + corpse dance permit + insincere apology)",
       "cliff": ""
     }
   ]
