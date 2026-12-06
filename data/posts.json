@@ -2328,5 +2328,23 @@
     "zernio_id": "6b14b7a1f1b60d259721e76b",
     "posted_at": "2026-12-06T01:17:59+00:00",
     "slot": "waited"
+  },
+  "gta_flip__20261206__24": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=y6TrZLvdBTk",
+      "facebook": "https://www.facebook.com/reel/1525833546032194",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7716239323489651989"
+    },
+    "url": "https://www.youtube.com/watch?v=y6TrZLvdBTk",
+    "title": "GTA 6: Everything that happened while we waited for GTA 6 ⏳",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b1596cbd06c59e116233c9a",
+    "posted_at": "2026-12-06T17:09:47+00:00",
+    "slot": "waited"
   }
 }
