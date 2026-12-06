@@ -2364,5 +2364,25 @@
     "posted_at": "2026-12-06T20:21:33+00:00",
     "url": "https://www.youtube.com/watch?v=FCLPHeuDzcE",
     "slot": "waited"
+  },
+  "chat__20261206__15": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=VK0uQiy5OJI",
+      "facebook": "https://www.facebook.com/reel/3449318038603090",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7716334347640458517",
+      "instagram": "https://www.instagram.com/reel/DgoBEyBBFI5/"
+    },
+    "title": "GTA 6: We Just Killed Moses",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b15ed359159e39239bdcf76",
+    "posted_at": "2026-12-06T23:18:31+00:00",
+    "url": "https://www.youtube.com/watch?v=VK0uQiy5OJI",
+    "slot": "waited"
   }
 }
