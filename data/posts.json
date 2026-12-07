@@ -2419,5 +2419,23 @@
     "zernio_id": "6b160ac2b519445db0d6e4d9",
     "posted_at": "2026-12-07T01:24:45+00:00",
     "slot": "waited"
+  },
+  "chat__20261207__16": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=4I_jFWLGPZY",
+      "facebook": "https://www.facebook.com/reel/28882055948140959",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7716613288276151572"
+    },
+    "title": "GTA 6: Helicopter Delivers Patient To The Morgue",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b16eae8b1b09294df2920d7",
+    "posted_at": "2026-12-07T17:21:07+00:00",
+    "url": "https://www.youtube.com/watch?v=4I_jFWLGPZY",
+    "slot": "waited"
   }
 }

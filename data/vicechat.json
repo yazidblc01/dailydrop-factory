@@ -1,5 +1,5 @@
 {
-  "count": 16,
+  "count": 17,
   "used": [
     "clip__20261122__SuccessfulEnticingCurlew",
     "clip__20261121__ReliableAverageWebFUNgin",
@@ -17,7 +17,9 @@
     "clip__20261204__RockyWildCurlewCopyThis_",
     "seen__CoyTenderDelicataSaltBae-i8lQdxreDY67gR1z",
     "seen__SpeedyEasyGrouseCclamChamp-FR4YG5sUnmYtG4Sh",
-    "clip__20261205__BloodyTolerantThymeGiveP"
+    "clip__20261205__BloodyTolerantThymeGiveP",
+    "seen__MiniatureSmallChowderPermaSmug-QIT6yQvbz9T-XLMt",
+    "clip__20261206__ScrumptiousWanderingSpro"
   ],
   "lore": [
     {
@@ -66,6 +68,12 @@
       "ep": 16,
       "hook": "HE BLEW UP HIS OWN BUGGY IN THE GARAGE",
       "joke": "Diaz: Jason owes 8 tickets (trespassing + scooter + chimp release + truck brawl + scooter again + corpse dance permit + insincere apology + garage explosion)",
+      "cliff": ""
+    },
+    {
+      "ep": 17,
+      "hook": "HE LANDED AT THE HOSPITAL AND DIED ANYWAY",
+      "joke": "Diaz: Jason owes 9 tickets (trespassing + scooter + chimp release + truck brawl + scooter again + corpse dance permit + insincere apology + garage explosion + hospital lot incident)",
       "cliff": ""
     }
   ]
