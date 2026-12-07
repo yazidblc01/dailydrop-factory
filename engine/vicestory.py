@@ -94,7 +94,11 @@ WHAT MAKES THESE GO VIRAL (follow all of it):
    Crime and chaos are welcome (robberies, cops, schemes, getaways), but nothing gory or graphic. Never meta: no game,
    player, mission, NPC, streamer, wanted level or anything that breaks the world.
 
-FORMAT: 34 to 46 messages. Texting style: lowercase is fine, CAPS for shock, a few emojis only at big moments. Each message
+KEEP IT SIMPLE: the premise fits in one line a 13-year-old gets instantly ("he robbed a bank to win employee of the month").
+Each reveal is one short, clear sentence anyone gets on first read. No bookkeeping: no receipts, accounts, payment plans,
+paperwork or multi-step logistics the viewer has to track. If a reveal needs explaining, it's the wrong reveal.
+
+FORMAT: 34 to 42 messages. Texting style: lowercase is fine, CAPS for shock, a few emojis only at big moments. Each message
 2 to 12 words, most 3 to 8. One idea per message: whoever reveals sends 2 to 4 short messages in a row. Mark as "hit" the 3
 reveal messages and the last message (exactly 4 hits). No slurs, no sexual content, no drug details, no real politics, no
 real people.
@@ -165,29 +169,38 @@ def judge(c, cast):
 
 
 def write(cast, st):
-    """Write, judge, and rewrite once if any score is under 7."""
-    c = ask(SYS, TOOL, brief(cast, st), WRITER)
-    v = judge(c, cast)
-    print(f"      judge: hook {v['hook']}, logic {v['logic']}, flips {v['flips']}, funny {v['funny']}")
-    if min(v["hook"], v["logic"], v["flips"], v["funny"]) < 7:
-        print(f"      rewriting: {v['fix']}")
-        c = ask(SYS, TOOL, brief(cast, st, v["fix"], as_text(c, cast)), WRITER)
+    """Write, judge, and try again (up to 3 drafts) until every score is 7 or more; keeps the best draft, never a worse rewrite."""
+    best, best_v, notes, draft = None, None, None, None
+    for n in range(3):
+        c = ask(SYS, TOOL, brief(cast, st, notes, draft), WRITER)
         v = judge(c, cast)
-        print(f"      judge again: hook {v['hook']}, logic {v['logic']}, flips {v['flips']}, funny {v['funny']}")
-    return c
+        print(f"      draft {n + 1}: hook {v['hook']}, logic {v['logic']}, flips {v['flips']}, funny {v['funny']}")
+        score = (min(v["hook"], v["logic"], v["flips"], v["funny"]), v["hook"] + v["logic"] + v["flips"] + v["funny"])
+        if best is None or score > best_v:
+            best, best_v = c, score
+        if score[0] >= 7:
+            break
+        notes, draft = v["fix"], as_text(c, cast)
+        print(f"        fix: {notes[:300]}")
+    return best
 
 
-def timed(msgs):
-    """When each message lands: about 1.4 s apart, longer messages stay longer, a beat before and after each reveal."""
-    out, t = [], 0.7
+def timed(msgs, cap=58.0):
+    """When each message lands: about 1.35 s apart (Textify: 42 messages in 59 s), longer messages stay a bit longer,
+    a beat before and after each reveal; squeezed evenly if the story would run past cap seconds."""
+    gaps = []
+    for i in range(1, len(msgs)):
+        prev, m = msgs[i - 1], msgs[i]
+        g = min(2.0, max(0.8, 0.45 + 0.035 * len(prev["text"])))
+        g += 0.3 if prev.get("hit") else 0
+        g += 0.25 if m.get("hit") else 0
+        gaps.append(g)
+    t0 = 0.7
+    k = min(1.0, (cap - HOLD - t0) / sum(gaps)) if gaps else 1.0
+    out, t = [], t0
     for i, m in enumerate(msgs):
         if i:
-            prev = msgs[i - 1]
-            t += min(2.4, max(0.95, 0.6 + 0.045 * len(prev["text"])))
-            if prev.get("hit"):
-                t += 0.5
-            if m.get("hit"):
-                t += 0.35
+            t += gaps[i - 1] * k
         out.append({"me": bool(m["me"]), "text": m["text"].strip(), "hit": bool(m.get("hit")), "at": round(t, 2)})
     return out, round(t + HOLD, 2)
 
@@ -226,7 +239,7 @@ def background(out, dur, st):
             continue
         w, h, cd = streamclips.probe(lvl)
         box, covered = crop_box(v, w, h)
-        if covered:                                            # a face would show in the background: skip this clip
+        if covered or v.get("captioned"):                      # a face or the streamer's own subtitles would show: skip this clip
             continue
         t0 = min(1.0, cd / 4)
         part = d / "part.mp4"
