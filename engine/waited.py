@@ -435,9 +435,8 @@ OTHER = {"pawn": pawn, "board": board, "receipt": receipt, "coins": coins, "cons
 
 # ---------- video ----------
 def pick_music(topic):
-    files = sorted(f.name for f in (PUBLIC / "music").glob("*.mp3")) if (PUBLIC / "music").exists() else []
-    pref = [f for f in files if f in ("headphonk.mp3", "chaos.mp3", "born-to-win.mp3")] or files
-    return pref[sum(map(ord, topic)) % len(pref)] if pref else None
+    from engine import music
+    return music.pick("gta", topic)
 
 
 def render(out, final, flat_only=False):

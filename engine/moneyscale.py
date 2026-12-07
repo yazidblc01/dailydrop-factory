@@ -141,10 +141,8 @@ def pick_music(topic):
     files = sorted(f.name for f in folder.glob("*.mp3")) if folder.exists() else []
     if not files:
         return None, 0
-    lib = load_music_lib()
-    fitting = [f for f in files if "invest" in lib.get(f, {}).get("pool", [])] or files
-    name = fitting[sum(map(ord, topic)) % len(fitting)]
-    return name, float(lib.get(name, {}).get("start", 0))
+    from engine import music
+    return music.pick_start("invest", topic)
 
 
 def make(group=None, year=None, dry=False, gaming=False, flat_only=False):

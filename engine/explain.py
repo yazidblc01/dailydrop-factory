@@ -452,8 +452,9 @@ def make(topic, use_voice=True, dry=False):
     end = mapx.timeline(props["beats"], starts, total)
     props["outroAt"] = round(end, 2)
     props["duration"] = round(end + 1.6, 2)
-    music = sorted((PUBLIC / "music").glob("*.mp3")) if (PUBLIC / "music").exists() else []
-    props["music"] = f"music/{music[sum(map(ord, topic)) % len(music)].name}" if music else None
+    from engine import music
+    track = music.pick("gta", topic)
+    props["music"] = f"music/{track}" if track else None
     (out / "props.json").write_text(json.dumps(props, ensure_ascii=False))
     final = out / "final.mp4"
     (out / "upload.json").write_text(json.dumps({"topic": name, **meta, "file": str(final)}, indent=2, ensure_ascii=False))

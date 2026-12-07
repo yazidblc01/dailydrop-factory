@@ -163,7 +163,7 @@ def make(dry=False, today=None):
              "style": "bars", "months": [str(int(y)) for y in years], "what": what, "since": y0,
              "guess": GUESS, "race": RACE, "podium": POD, "outroAt": GUESS + RACE + HOLD + POD, "duration": round(GUESS + RACE + HOLD + POD + 1.6, 2),
              "source": f"Yahoo Finance, adjusted close, {d0:%b %-d %Y} to {d1:%b %-d %Y}. Not financial advice.",
-             "music": f"music/{random.choice(['born-to-win.mp3', 'take-off.mp3', 'headphonk.mp3'])}",
+             "music": f"music/{__import__('engine.music', fromlist=['pick']).pick('hype', phrase)}",
              "headA": f"$1,000 {phrase}", "pal": "vice"}       # headA/pal: for the cover
     (out / "props.json").write_text(json.dumps(props, indent=2, ensure_ascii=False))
     final = out / "final.mp4"

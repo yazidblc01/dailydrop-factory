@@ -1,8 +1,184 @@
 {
-  "_help": "One entry per file in video/public/music. pool = which topic types use it (invest, wb, gta). start = seconds of intro to skip. credit = the line added to the YouTube description (the free license requires it).",
-  "born-to-win.mp3": {"pool": ["invest", "wb"], "start": 0, "credit": "Music track: Born to Win by Aylex\nSource: https://freetouse.com/music\nFree To Use Music for Video"},
-  "take-off.mp3": {"pool": ["invest", "wb"], "start": 0, "credit": "Music track: Take Off by Luke Bergs & Waesto\nSource: https://freetouse.com/music\nFree To Use Music for Video"},
-  "explore-your-dreams.mp3": {"pool": ["invest", "wb"], "start": 0, "credit": "Music track: Explore Your Dreams by Bluewave\nSource: https://freetouse.com/music\nFree To Use Music for Video"},
-  "headphonk.mp3": {"pool": ["gta"], "start": 0, "credit": "Music track: HEADPHONK by Walen\nSource: https://freetouse.com/music\nFree To Use Music for Video"},
-  "chaos.mp3": {"pool": ["gta"], "start": 0, "credit": "Music track: Chaos by Damtaro\nSource: https://freetouse.com/music\nFree To Use Music for Video"}
+  "_help": "One entry per file in video/public/music. pool = which topic types use it (gta, hype, fun, tense, invest, wb; engine/music.py). start = seconds of intro to skip. credit = the line added to the YouTube description (the free license requires it).",
+  "born-to-win.mp3": {
+    "pool": [
+      "hype",
+      "invest",
+      "wb"
+    ],
+    "start": 0,
+    "credit": "Music track: Born to Win by Aylex\nSource: https://freetouse.com/music\nFree To Use Music for Video"
+  },
+  "take-off.mp3": {
+    "pool": [
+      "hype",
+      "invest",
+      "wb"
+    ],
+    "start": 0,
+    "credit": "Music track: Take Off by Luke Bergs & Waesto\nSource: https://freetouse.com/music\nFree To Use Music for Video"
+  },
+  "explore-your-dreams.mp3": {
+    "pool": [
+      "invest",
+      "wb"
+    ],
+    "start": 0,
+    "credit": "Music track: Explore Your Dreams by Bluewave\nSource: https://freetouse.com/music\nFree To Use Music for Video"
+  },
+  "headphonk.mp3": {
+    "pool": [
+      "fun",
+      "gta",
+      "hype"
+    ],
+    "start": 0,
+    "credit": "Music track: HEADPHONK by Walen\nSource: https://freetouse.com/music\nFree To Use Music for Video"
+  },
+  "chaos.mp3": {
+    "pool": [
+      "fun",
+      "gta",
+      "hype"
+    ],
+    "start": 0,
+    "credit": "Music track: Chaos by Damtaro\nSource: https://freetouse.com/music\nFree To Use Music for Video"
+  },
+  "better-times.mp3": {
+    "pool": [
+      "gta",
+      "fun",
+      "invest",
+      "wb"
+    ],
+    "start": 0,
+    "credit": "Music track: Better Times are Coming by Alejandro Magaña\nSource: https://mixkit.co (Mixkit License)"
+  },
+  "sun-in-your-eyes.mp3": {
+    "pool": [
+      "gta",
+      "fun",
+      "invest",
+      "wb"
+    ],
+    "start": 0,
+    "credit": "Music track: Sun in Your Eyes by Alejandro Magaña\nSource: https://mixkit.co (Mixkit License)"
+  },
+  "lonerism.mp3": {
+    "pool": [
+      "gta",
+      "fun",
+      "wb"
+    ],
+    "start": 0,
+    "credit": "Music track: Lonerism by Alejandro Magaña\nSource: https://mixkit.co (Mixkit License)"
+  },
+  "need-for-speed.mp3": {
+    "pool": [
+      "gta",
+      "hype"
+    ],
+    "start": 0,
+    "credit": "Music track: Need for speed by Arulo\nSource: https://mixkit.co (Mixkit License)"
+  },
+  "complicated.mp3": {
+    "pool": [
+      "gta",
+      "tense"
+    ],
+    "start": 0,
+    "credit": "Music track: Complicated by Arulo\nSource: https://mixkit.co (Mixkit License)"
+  },
+  "uk-grime.mp3": {
+    "pool": [
+      "gta",
+      "hype",
+      "tense"
+    ],
+    "start": 0,
+    "credit": "Music track: UK by Arulo\nSource: https://mixkit.co (Mixkit License)"
+  },
+  "kk-quirky.mp3": {
+    "pool": [
+      "gta",
+      "fun"
+    ],
+    "start": 0,
+    "credit": "Music track: K. K. by Arulo\nSource: https://mixkit.co (Mixkit License)"
+  },
+  "quirky-trap.mp3": {
+    "pool": [
+      "gta",
+      "fun"
+    ],
+    "start": 0,
+    "credit": "Music track: Lil Pump Type by Arulo\nSource: https://mixkit.co (Mixkit License)"
+  },
+  "head-bang.mp3": {
+    "pool": [
+      "gta",
+      "hype",
+      "fun"
+    ],
+    "start": 0,
+    "credit": "Music track: Head Bang by Arulo\nSource: https://mixkit.co (Mixkit License)"
+  },
+  "trap-hamza.mp3": {
+    "pool": [
+      "gta",
+      "fun"
+    ],
+    "start": 0,
+    "credit": "Music track: Trap Hamza by Arulo\nSource: https://mixkit.co (Mixkit License)"
+  },
+  "cbpd.mp3": {
+    "pool": [
+      "gta",
+      "fun"
+    ],
+    "start": 0,
+    "credit": "Music track: C.B.P.D by Arulo\nSource: https://mixkit.co (Mixkit License)"
+  },
+  "trill-beat.mp3": {
+    "pool": [
+      "gta",
+      "tense"
+    ],
+    "start": 0,
+    "credit": "Music track: Trill Beat by Arulo\nSource: https://mixkit.co (Mixkit License)"
+  },
+  "basketball-training.mp3": {
+    "pool": [
+      "gta",
+      "hype",
+      "invest"
+    ],
+    "start": 0,
+    "credit": "Music track: Basketball Training by Arulo\nSource: https://mixkit.co (Mixkit License)"
+  },
+  "gimme-that-groove.mp3": {
+    "pool": [
+      "gta",
+      "fun",
+      "hype"
+    ],
+    "start": 0,
+    "credit": "Music track: Gimme that Groove! by Michael Ramir C.\nSource: https://mixkit.co (Mixkit License)"
+  },
+  "dirty-thinkin.mp3": {
+    "pool": [
+      "gta",
+      "fun"
+    ],
+    "start": 0,
+    "credit": "Music track: Dirty Thinkin' by Michael Ramir C.\nSource: https://mixkit.co (Mixkit License)"
+  },
+  "propulsive.mp3": {
+    "pool": [
+      "gta",
+      "hype"
+    ],
+    "start": 0,
+    "credit": "Music track: Infected Mushroom Vibes by Alejandro Magaña\nSource: https://mixkit.co (Mixkit License)"
+  }
 }

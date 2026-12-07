@@ -76,10 +76,8 @@ def pick_music(topic, recipe):
     files = sorted(f.name for f in folder.glob("*.mp3")) if folder.exists() else []
     if not files:
         return None, 0
-    lib = load_music_lib()
-    fitting = [f for f in files if recipe in lib.get(f, {}).get("pool", [])] or files
-    name = fitting[sum(map(ord, topic)) % len(fitting)]
-    return name, float(lib.get(name, {}).get("start", 0))
+    from engine import music                      # the least recently used track of the pool (the library rotates)
+    return music.pick_start(recipe, topic)
 
 
 def music_credit(topic):

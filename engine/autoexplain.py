@@ -761,8 +761,9 @@ def render(props, out, name):
     end = mapx.timeline(props["beats"])
     props["voice"] = None
     props["outroAt"], props["duration"] = round(end, 2), round(end + outro_len(), 2)
-    music = sorted((PUBLIC / "music").glob("*.mp3")) if (PUBLIC / "music").exists() else []
-    props["music"] = f"music/{music[sum(map(ord, name)) % len(music)].name}" if music else None
+    from engine import music
+    track = music.pick("gta", name)
+    props["music"] = f"music/{track}" if track else None
     if not props["music"]:
         print("      ⚠️ no music found in video/public/music")
     (out / "props.json").write_text(json.dumps(props, ensure_ascii=False))

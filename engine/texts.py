@@ -341,11 +341,8 @@ def pick_music(story):
     files = sorted(f.name for f in folder.glob("*.mp3")) if folder.exists() else []
     if not files:
         return None, 0
-    lib = load_music_lib()
-    pool = story.get("music") or "invest"
-    fitting = [f for f in files if pool in lib.get(f, {}).get("pool", [])] or files
-    name = fitting[sum(map(ord, story["id"])) % len(fitting)]
-    return name, float(lib.get(name, {}).get("start", 0))
+    from engine import music
+    return music.pick_start(story.get("music") or "invest", story["id"])
 
 
 # ---------- the whole thing ----------

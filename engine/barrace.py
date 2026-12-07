@@ -158,7 +158,8 @@ def make(dry=False, today=None):
     out = MEDIA_DIR / topic
     subprocess.run(["rm", "-rf", str(out)])
     out.mkdir(parents=True, exist_ok=True)
-    props["music"] = f"music/{random.choice(['born-to-win.mp3', 'take-off.mp3', 'headphonk.mp3'])}"
+    from engine import music
+    props["music"] = f"music/{music.pick('hype', topic)}"
     (out / "props.json").write_text(json.dumps(props, indent=2, ensure_ascii=False))
     final = out / "final.mp4"
     subprocess.run(["npx", "remotion", "render", "src/index.ts", "EdBarRace", str(final), f"--props={out / 'props.json'}",

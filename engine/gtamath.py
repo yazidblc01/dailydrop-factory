@@ -434,8 +434,8 @@ def make(dry=False, today=None, style=None, topic=None):
     music = None
     music_dir = render.PUBLIC / "music"
     if music_dir.exists():
-        pool = [f for f in ("headphonk.mp3", "chaos.mp3") if (music_dir / f).exists()]
-        music = pool[n % len(pool)] if pool else None
+        from engine import music as _music
+        music = _music.pick("fun", name)
     pub = render.PUBLIC / "voice"
     pub.mkdir(parents=True, exist_ok=True)
     subprocess.run(["cp", str(out / "voice.wav"), str(pub / f"{name}.wav")], check=True)

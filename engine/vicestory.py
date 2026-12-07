@@ -331,9 +331,10 @@ def make(dry=False, today=None, mock=False):
     (PUBLIC / "clips").mkdir(parents=True, exist_ok=True)
     rel = f"clips/{name}_bg.mp4"
     subprocess.run(["cp", str(bg), str(PUBLIC / rel)], check=True)
-    music = sorted(p.name for p in (PUBLIC / "music").glob("*.mp3"))
+    from engine import music as _music
+    music = _music.pick("fun", name)
     props = {"top": cast["top"], "sub": "A VICE CITY STORY", "contact": cast["them"], "msgs": msgs, "bg": rel,
-             "music": f"music/{random.choice(music)}" if music else None, "duration": dur, "outroAt": end,
+             "music": f"music/{music}" if music else None, "duration": dur, "outroAt": end,
              "headA": c["title"], "pal": "vice"}                       # headA/pal: for the cover (engine/cover.py)
     (out / "props.json").write_text(json.dumps(props, indent=2, ensure_ascii=False))
     final = out / "final.mp4"

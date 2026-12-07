@@ -127,4 +127,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # merges with what is on GitHub now, so two runs saving at once never lose a record (that made a daily twice)
           python3 .github/scripts/save_state.py "state: $(date +%F) ${{ steps.m.outputs.mode }} ${{ steps.m.outputs.slot }}" \
-            data/history.json data/posts.json data/images_used.json
+            data/history.json data/posts.json data/images_used.json data/music_used.json
