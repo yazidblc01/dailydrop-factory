@@ -23,6 +23,10 @@ const fmt = (v: number, unit: string) => {
   if (unit === 'usd') return `$${Math.round(v).toLocaleString('en-US')}`;
   if (unit === 'pct') return `${v.toFixed(0)}%`;
   if (unit === 'years') return `${v.toFixed(1)} yrs`;
+  if (unit === 'mt') return v >= 1000 ? `${(v / 1000).toFixed(1)} Gt` : `${Math.round(v).toLocaleString('en-US')} Mt`;
+  if (unit === 'km2') return v >= 1e6 ? `${(v / 1e6).toFixed(2)}M km²` : `${Math.round(v / 1e3).toLocaleString('en-US')}K km²`;
+  if (unit === 'dec') return v.toFixed(1);
+  if (unit === 'pct1') return `${v.toFixed(1)}%`;
   return v.toLocaleString('en-US');
 };
 const tick = (max: number, unit: string) => {

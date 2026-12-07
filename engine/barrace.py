@@ -17,6 +17,11 @@ from engine.render import VIDEO_DIR
 STATE = DATA_DIR / "barrace.json"
 BIG = ["USA", "CHN", "JPN", "DEU", "IND", "GBR", "FRA", "ITA", "BRA", "CAN", "RUS", "KOR", "AUS", "ESP", "MEX", "IDN", "SAU", "TUR", "NGA", "PAK"]
 RICH = ["CHE", "NOR", "USA", "IRL", "SGP", "QAT", "DNK", "AUS", "NLD", "SWE", "CAN", "DEU", "JPN", "GBR", "ARE", "ISL", "LUX", "AUT"]
+TOUR = ["FRA", "ESP", "USA", "CHN", "ITA", "TUR", "MEX", "THA", "DEU", "GBR", "AUT", "GRC", "JPN", "MYS", "RUS", "CAN", "PRT", "POL", "NLD", "ARE"]
+REMIT = ["IND", "MEX", "CHN", "PHL", "EGY", "PAK", "FRA", "BGD", "NGA", "DEU", "VNM", "UKR", "MAR", "GTM", "IDN", "LKA", "NPL", "BEL", "ITA", "ESP"]
+PORTS = ["CHN", "USA", "SGP", "KOR", "MYS", "ARE", "JPN", "DEU", "NLD", "BEL", "IND", "ESP", "VNM", "IDN", "THA", "EGY", "BRA", "GBR", "TUR", "SAU"]
+FOREST = ["BRA", "RUS", "CAN", "USA", "CHN", "COD", "AUS", "IDN", "PER", "IND", "MEX", "COL", "AGO", "BOL", "VEN", "ZMB", "ARG", "MMR", "PNG", "SWE"]
+OLD = ["JPN", "ITA", "PRT", "FIN", "GRC", "DEU", "FRA", "ESP", "SWE", "KOR", "CHN", "USA", "GBR", "CAN", "AUS", "RUS", "BRA", "IND", "MEX", "TUR"]
 # theme key: (badge, title, title highlight, World Bank code, unit, countries, start year, question at the start, question at the end)
 THEMES = {
     "gdp": ("🌍 ECONOMIES", "The world's biggest economies, ", "1990 to now", "NY.GDP.MKTP.CD", "usd_big", BIG, 1990,
@@ -31,9 +36,51 @@ THEMES = {
                 "Guess who wins 👇", "Did you guess #1? 👇"),
     "life": ("❤️ LIFE EXPECTANCY", "Where people live the longest, ", "1990 to now", "SP.DYN.LE00.IN", "years", RICH + ["CHN", "KOR", "ITA", "ESP", "FRA"], 1990,
              "Guess who's #1 👇", "Did you guess #1? 👇"),
+    # Dec 7 2026: the bank grows from 6 to 28 themes (never repeat a reel: each theme is posted once, engine/norepeat.py)
+    "internet": ("🌐 ONLINE", "Who got online first, ", "1995 to now", "IT.NET.USER.ZS", "pct", BIG, 1995,
+                 "Guess who's #1 👇", "Did you guess #1? 👇"),
+    "mobile": ("📱 PHONES", "The most mobile phones, ", "1995 to now", "IT.CEL.SETS", "people", BIG, 1995,
+               "Watch who explodes 👇", "Did you see that coming? 👇"),
+    "tourcash": ("💸 TOURIST MONEY", "Who earns the most from tourists, ", "1995 to now", "ST.INT.RCPT.CD", "usd_big", TOUR, 1995,
+                 "Guess who's #1 👇", "Did you guess #1? 👇"),
+    "co2": ("🏭 CO2", "The biggest polluters, ", "1990 to now", "EN.GHG.CO2.MT.CE.AR5", "mt", BIG, 1990,
+            "Watch who takes #1 👇", "Did you see that coming? 👇"),
+    "flyers": ("🛫 AIR TRAVEL", "Where the most people fly, ", "1990 to now", "IS.AIR.PSGR", "people", BIG, 1990,
+               "Guess who's #2 👇", "Did you guess #2? 👇"),
+    "remit": ("💌 MONEY SENT HOME", "Who gets the most money from family abroad, ", "1990 to now", "BX.TRF.PWKR.CD.DT", "usd_big", REMIT, 1990,
+              "Guess who's #1 👇", "Did you guess #1? 👇"),
+    "jobless": ("📉 UNEMPLOYMENT", "Where jobs are hardest to find, ", "1991 to now", "SL.UEM.TOTL.ZS", "pct", BIG, 1991,
+                "Guess who ends #1 👇", "Did you guess it? 👇"),
+    "women": ("👩‍💼 WOMEN AT WORK", "Where the most women work, ", "1990 to now", "SL.TLF.CACT.FE.ZS", "pct", BIG, 1990,
+              "Guess who's #1 👇", "Did you guess #1? 👇"),
+    "cities": ("🏙️ CITY PEOPLE", "The most people living in cities, ", "1970 to now", "SP.URB.TOTL", "people", BIG, 1970,
+               "Watch who takes #1 👇", "Did you see that coming? 👇"),
+    "forest": ("🌳 FORESTS", "The countries with the most forest, ", "1990 to now", "AG.LND.FRST.K2", "km2", FOREST, 1990,
+               "Watch who's shrinking 👇", "Did you spot it? 👇"),
+    "hightech": ("🔬 HIGH-TECH", "Who sells the most high-tech, ", "2007 to now", "TX.VAL.TECH.CD", "usd_big", BIG, 2007,
+                 "Guess who's #1 👇", "Did you guess #1? 👇"),
+    "factories": ("🏗️ FACTORIES", "The world's factories, ", "1997 to now", "NV.IND.MANF.CD", "usd_big", BIG, 1997,
+                  "Watch who takes #1 👇", "Did you see that coming? 👇"),
+    "farms": ("🌾 FARMING", "Who farms the most, ", "1990 to now", "NV.AGR.TOTL.CD", "usd_big", BIG, 1990,
+              "Guess who's #1 👇", "Did you guess #1? 👇"),
+    "health": ("🏥 HEALTH SPENDING", "Who spends the most on health per person, ", "2000 to now", "SH.XPD.CHEX.PC.CD", "usd", RICH, 2000,
+               "Guess who's #1 👇", "Did you guess #1? 👇"),
+    "research": ("🧪 RESEARCH", "Who spends the most on research, ", "1996 to now", "GB.XPD.RSDV.GD.ZS", "pct1", BIG + ["ISR", "SWE", "CHE", "FIN", "DNK"], 1996,
+                 "Guess who's #1 👇", "Did you guess #1? 👇"),
+    "kids": ("👶 BIG FAMILIES", "Where families have the most kids, ", "1970 to now", "SP.DYN.TFRT.IN", "dec", BIG, 1970,
+             "Watch who falls 👇", "Did you see that coming? 👇"),
+    "old": ("👴 OLDEST COUNTRIES", "The countries getting old the fastest, ", "1970 to now", "SP.POP.65UP.TO.ZS", "pct", OLD, 1970,
+            "Guess who's #1 👇", "Did you guess #1? 👇"),
+    "imports": ("🛒 IMPORTS", "The world's biggest shoppers, ", "1990 to now", "NE.IMP.GNFS.CD", "usd_big", BIG, 1990,
+                "Guess who's #2 👇", "Did you guess #2? 👇"),
+    "armies": ("🎖️ ARMIES", "The biggest armies, ", "1990 to now", "MS.MIL.TOTL.P1", "people", BIG, 1990,
+               "Guess who's #1 👇", "Did you guess #1? 👇"),
+    "ports": ("🚢 PORTS", "The busiest ports, ", "2000 to now", "IS.SHP.GOOD.TU", "people", PORTS, 2000,
+              "Guess who's #2 👇", "Did you guess #2? 👇"),
 }
 NAMES = {"United States": "USA", "United Kingdom": "UK", "Korea, Rep.": "South Korea", "Russian Federation": "Russia", "Turkiye": "Turkey",
-         "United Arab Emirates": "UAE", "Saudi Arabia": "Saudi Arabia", "Iran, Islamic Rep.": "Iran", "Egypt, Arab Rep.": "Egypt", "Hong Kong SAR, China": "Hong Kong"}
+         "United Arab Emirates": "UAE", "Saudi Arabia": "Saudi Arabia", "Iran, Islamic Rep.": "Iran", "Egypt, Arab Rep.": "Egypt", "Hong Kong SAR, China": "Hong Kong",
+         "Congo, Dem. Rep.": "DR Congo", "Venezuela, RB": "Venezuela", "Viet Nam": "Vietnam", "Papua New Guinea": "PNG", "Czechia": "Czechia"}
 COLORS = {"USA": "#3C6DF0", "CHN": "#E8433A", "JPN": "#F06AA0", "DEU": "#F5A623", "IND": "#FF8A3D", "GBR": "#7C5CFF", "FRA": "#2FB6FF", "ITA": "#1FB85A",
           "BRA": "#00B89C", "CAN": "#FF5E5E", "RUS": "#8E9BFF", "KOR": "#4FD1FF", "AUS": "#FFC23D", "ESP": "#FF7A59", "MEX": "#2ECC71", "IDN": "#E35D6A",
           "SAU": "#16A085", "TUR": "#D63A5A", "NGA": "#27AE60", "PAK": "#1E8449", "CHE": "#E74C3C", "NOR": "#5D6DFF", "IRL": "#2ECC71", "SGP": "#FF6B81",
@@ -85,6 +132,8 @@ def build(theme):
         out.append({"iso3": iso3, "name": s["name"], "flag": flag(s["iso2"]), "color": COLORS.get(iso3, PALETTE[k % len(PALETTE)]), "v": [round(x, 3) for x in v]})
     if len(out) < 8:
         raise ValueError("not enough countries with a full history")
+    if all(c["v"][-1] == c["v"][0] for c in out):
+        raise ValueError("the data never moves")
     # overtakes among the top 5, as banners (at most 5, at least 1.5 s apart)
     toasts, last = [], -9
     steps = (len(years) - 1) * 8
@@ -106,6 +155,8 @@ def build(theme):
                         last = t
                     break
         prev = order
+    if not toasts:
+        raise ValueError("no overtake in the top 5: a boring race")
     final = sorted(out, key=lambda c: -c["v"][-1])
     for c in out:
         del c["iso3"]
@@ -125,6 +176,14 @@ def money(v, unit):
         return f"${v:,.0f}"
     if unit == "years":
         return f"{v:.1f} years"
+    if unit == "mt":
+        return f"{v / 1000:.1f} Gt" if v >= 1000 else f"{v:,.0f} Mt"
+    if unit == "km2":
+        return f"{v / 1e6:.2f}M km²" if v >= 1e6 else f"{v / 1e3:,.0f}K km²"
+    if unit == "dec":
+        return f"{v:.1f}"
+    if unit == "pct1":
+        return f"{v:.1f}%"
     return f"{v:.0f}%"
 
 
@@ -185,5 +244,21 @@ if __name__ == "__main__":
     load_dotenv()
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--check", action="store_true", help="build every theme not posted yet: which ones work (no render)")
     a = ap.parse_args()
-    print(make(a.dry))
+    if a.check:
+        from engine import norepeat
+        ok = 0
+        for t in THEMES:
+            if norepeat.seen("barrace", t):
+                continue
+            try:
+                props, final, y0, y1 = build(t)
+                ok += 1
+                print(f"  OK    {t:<10} {y0}-{y1}  {len(props['countries'])} countries, {len(props['toasts'])} overtakes, top: "
+                      + ", ".join(f"{c['name']} {money(c['v'][-1], props['unit'])}" for c in final[:3]))
+            except Exception as e:
+                print(f"  SKIP  {t:<10} {str(e)[:90]}")
+        print(f"{ok} bar races ready")
+    else:
+        print(make(a.dry))
