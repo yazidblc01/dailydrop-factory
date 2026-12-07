@@ -12,7 +12,8 @@ The reel (video/src/ed/ViceStory.tsx), 1080x1920, about 55 to 60 s:
   the background          2 or 3 recent GTA 6 stream clips, cropped to the game (no facecam), muted, back to back
   sound                   music under it, a sent / received sound per message, a hit on each reveal
 
-The story follows the Textify structure (written by the strongest model, then checked by a second pass):
+The story follows the Textify structure. Outline first: the writer pitches 5 plots, an editor picks the tightest one, then
+the writer turns it into messages and a judge checks them (one rewrite if a score is under 7):
   bombshell, a half answer, 2 rounds of escalation ("there's more"), the WHY mystery with 3 reveals that each flip the story,
   then the consequence and an unrepentant last line that pays off the title.
 
@@ -127,6 +128,27 @@ CHECK = {"name": "verdict", "description": "Your verdict.", "input_schema": {"ty
     "required": ["hook", "logic", "flips", "funny", "fix"]}}
 
 
+PITCH = {"name": "pitches", "description": "5 story pitches.", "input_schema": {"type": "object", "properties": {
+    "pitches": {"type": "array", "minItems": 5, "maxItems": 5, "items": {"type": "object", "properties": {
+        "secret": {"type": "string", "description": "the hidden truth behind the whole story, 1 or 2 plain sentences"},
+        "bombshell": {"type": "string", "description": "the first message"},
+        "reveals": {"type": "array", "items": {"type": "string"}, "description": "the 3 reveals, one short sentence each, each flipping what we thought"},
+        "last_line": {"type": "string", "description": "the final punchline message"},
+        "title": {"type": "string", "description": "a tease that only makes sense at the end, max 40 characters, ends with one emoji"}},
+        "required": ["secret", "bombshell", "reveals", "last_line", "title"]}}},
+    "required": ["pitches"]}}
+
+PICK = {"name": "pick", "description": "Your pick.", "input_schema": {"type": "object", "properties": {
+    "scores": {"type": "array", "items": {"type": "object", "properties": {
+        "logic": {"type": "integer", "description": "1 to 10: does every step follow, with no holes or hand-waving?"},
+        "flips": {"type": "integer", "description": "1 to 10: does each reveal reverse what we believed (not just add detail)?"},
+        "hook": {"type": "integer"}, "funny": {"type": "integer"}}, "required": ["logic", "flips", "hook", "funny"]},
+        "description": "one score per pitch, in order"},
+    "best": {"type": "integer", "description": "the index (0 to 4) of the best pitch"},
+    "fix": {"type": "string", "description": "how to make the best pitch airtight: any hole to close, any reveal to sharpen. Concrete"}},
+    "required": ["scores", "best", "fix"]}}
+
+
 def load_state():
     return json.loads(STATE.read_text()) if STATE.exists() else {"count": 0, "recent": [], "used_bg": []}
 
@@ -150,13 +172,33 @@ def ask(system, tool, content, model, tokens=6000):
     return json.loads(text[text.find("{"): text.rfind("}") + 1])
 
 
-def brief(cast, st, notes=None, draft=None):
+def brief(cast, st, notes=None, draft=None, plan=None):
     recent = "\n".join(f"- {r}" for r in st["recent"][-20:]) or "- (none yet)"
     s = (f"The two people: {cast['who']}.\nThe phone is {cast['me']}'s: \"me\": true is {cast['me']}, false is {cast['them']}.\n"
          f"Recent stories (don't reuse their premise, scheme or twist):\n{recent}\n")
+    if plan:
+        s += (f"\nWRITE THIS STORY, already planned and approved (keep its plot, reveals and last line; you write the messages):\n"
+              f"{json.dumps(plan['pitch'], ensure_ascii=False, indent=1)}\nThe editor's notes to make it airtight: {plan['fix']}\n")
     if notes:
-        s += f"\nA reviewer read your draft and scored it too low. Rewrite it, fixing this:\n{notes}\n\nThe draft:\n{draft}\n"
+        s += f"\nA reviewer read your draft and scored it too low. Rewrite it (same plot), fixing this:\n{notes}\n\nThe draft:\n{draft}\n"
     return s + "\nWrite the story."
+
+
+def plan_story(cast, st):
+    """Outline first: 5 pitches, the editor picks the tightest one and says how to close its holes, before any message exists."""
+    recent = "\n".join(f"- {r}" for r in st["recent"][-20:]) or "- (none yet)"
+    ps = ask(SYS, PITCH, f"The two people: {cast['who']}.\nRecent stories (don't reuse their premise, scheme or twist):\n{recent}\n\n"
+             "Pitch 5 DIFFERENT stories (different premises, not variations of one). Plot only, no messages yet.", WRITER, 4000)["pitches"]
+    listing = "\n\n".join(f"PITCH {i}: {p['title']}\nsecret: {p['secret']}\nbombshell: {p['bombshell']}\n"
+                           + "\n".join(f"reveal {j + 1}: {r}" for j, r in enumerate(p["reveals"])) + f"\nlast line: {p['last_line']}"
+                           for i, p in enumerate(ps))
+    k = ask("You are the editor of a viral texting-story channel (Textify style). You judge plots harshly: holes, hand-waving and "
+            "reveals that only add detail instead of flipping the story are fatal. Simple beats clever.", PICK, listing, CHECKER, 1500)
+    for i, (p, sc) in enumerate(zip(ps, k["scores"])):
+        print(f"      pitch {i}: logic {sc['logic']}, flips {sc['flips']}, hook {sc['hook']}, funny {sc['funny']}  {p['title']}")
+    best = min(max(int(k["best"]), 0), len(ps) - 1)
+    print(f"      picked {best}: {k['fix'][:300]}")
+    return {"pitch": ps[best], "fix": k["fix"]}
 
 
 def as_text(c, cast):
@@ -169,10 +211,12 @@ def judge(c, cast):
 
 
 def write(cast, st):
-    """Write, judge, and try again (up to 3 drafts) until every score is 7 or more; keeps the best draft, never a worse rewrite."""
+    """Plan the plot first (5 pitches, the best one picked), then write it; judged, and rewritten once if a score is under 7.
+    Keeps the better draft, never a worse rewrite."""
+    plan = plan_story(cast, st)
     best, best_v, notes, draft = None, None, None, None
-    for n in range(3):
-        c = ask(SYS, TOOL, brief(cast, st, notes, draft), WRITER)
+    for n in range(2):
+        c = ask(SYS, TOOL, brief(cast, st, notes, draft, plan), WRITER)
         v = judge(c, cast)
         print(f"      draft {n + 1}: hook {v['hook']}, logic {v['logic']}, flips {v['flips']}, funny {v['funny']}")
         score = (min(v["hook"], v["logic"], v["flips"], v["funny"]), v["hook"] + v["logic"] + v["flips"] + v["funny"])
