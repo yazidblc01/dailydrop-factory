@@ -2384,5 +2384,25 @@
     "posted_at": "2026-12-06T23:18:31+00:00",
     "url": "https://www.youtube.com/watch?v=VK0uQiy5OJI",
     "slot": "waited"
+  },
+  "bars__people__20261206": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=afh0dBE7GKE",
+      "facebook": "https://www.facebook.com/reel/2080993899270460",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7716352514756496661",
+      "instagram": "https://www.instagram.com/reel/DgoJInohal8/"
+    },
+    "title": "The countries with the most people, 1970 to now 🏁",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b15fdb7db6f771e4d4ff795",
+    "posted_at": "2026-12-07T00:29:03+00:00",
+    "url": "https://www.youtube.com/watch?v=afh0dBE7GKE",
+    "slot": "waited"
   }
 }
