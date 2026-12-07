@@ -530,7 +530,7 @@ def make_other(kind, dry=False, today=None):
 # the 6:07 PM original, the only original of the day: these take turns (texts from the future lost its own 10:37 AM slot on Nov 25,
 # and left the rotation on Nov 30: 99 to 183 views on TikTok; its turns went to the chat skit, our best original there)
 # Dec 7 2026: coins (1 version), flip (2), pawn (4) and higher or lower (7 games, 9 consoles) were posting the same reel again and
-# again. They are out until each has a real data bank behind it. Only formats that can't repeat yet stay in the rotation.
+# again. They are out until each has a real data bank behind it (never repeat a reel: engine/norepeat.py).
 ORIGINALS = ["chat", "data", "chat", "bars", "chat", "scale"]
 
 

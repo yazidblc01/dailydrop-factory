@@ -797,6 +797,11 @@ def make_auto(dry=False, canvas=None):
     spec = props = None
     try:
         spec = write(meter, canvas, done)
+        from engine import norepeat                                 # never repeat: a topic or title already made gets one rewrite
+        if norepeat.seen("explain", spec["topic"]) or norepeat.seen("explain", spec["title"]) or spec["topic"] in done:
+            spec = write(meter, canvas, done + [spec["topic"], spec["title"]])     # the done list tells the writer what to avoid
+            if norepeat.seen("explain", spec["topic"]) or norepeat.seen("explain", spec["title"]) or spec["topic"] in done:
+                raise ValueError(f"the writer repeated a topic twice: {spec['topic']}")
         for attempt in range(2):                                    # build errors (unknown piece, too long) get one fix
             try:
                 props = to_props(spec)
@@ -844,6 +849,7 @@ def make_auto(dry=False, canvas=None):
                                                  "file": str(final)}, indent=2, ensure_ascii=False))
     (out / "spec.json").write_text(json.dumps(spec, indent=2, ensure_ascii=False))
     if not dry:
+        norepeat.mark("explain", spec["topic"], spec["title"])
         auto.append({"topic": spec["topic"], "canvas": canvas, "date": date.today().isoformat(), "cost": round(meter.spent, 3), "score": verdict.get("score")})
         STATE.write_text(json.dumps(st, indent=2))
         warn(f"🗺️ Explainer made: {spec['title']}\nCanvas: {canvas}, look {verdict.get('score')}/10, cost ${meter.spent:.2f}\n"

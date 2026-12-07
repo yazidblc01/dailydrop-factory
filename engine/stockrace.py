@@ -120,9 +120,12 @@ def logos(lines):
 
 
 def candidates():
-    used = set(load_state()["used"])
-    out = [(t, b) for t in THEMES for b in YEARS_BACK if f"{t}__{date.today().year - b}" not in used]
+    """Themes never made before (never repeat: a theme is one reel, whatever the start year), each with its start years."""
+    from engine import norepeat
+    out = [(t, b) for t in THEMES for b in YEARS_BACK if not norepeat.seen("stockrace", t)]
     random.shuffle(out)
+    if not out:
+        norepeat.exhausted("stockrace", "theme")
     return out
 
 
@@ -180,6 +183,8 @@ def make(dry=False, today=None):
     st = load_state()
     st["used"] = (st["used"] + [f"{theme}__{y0}"])[-200:]
     STATE.write_text(json.dumps(st, indent=2))
+    from engine import norepeat
+    norepeat.mark("stockrace", theme)
     return topic, final
 
 

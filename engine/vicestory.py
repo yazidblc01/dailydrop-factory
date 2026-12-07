@@ -317,7 +317,13 @@ def make(dry=False, today=None, mock=False):
     name = f"story__{today:%Y%m%d}__{st['count']}"
     out = MEDIA_DIR / name
     print(f"      A VICE CITY STORY: {cast['top']}")
+    from engine import norepeat
     c = write(cast, st)
+    if norepeat.seen("vicestory", c["title"]) or norepeat.seen("vicestory", c["secret"]):   # never repeat: one more try, then give up
+        st["recent"] = st["recent"] + [f"{cast['top']}: {c['title']} ({c['secret']})"]
+        c = write(cast, st)
+        if norepeat.seen("vicestory", c["title"]) or norepeat.seen("vicestory", c["secret"]):
+            raise RuntimeError("vicestory: the writer repeated a story twice")
     msgs, end = timed(c["msgs"])
     print(f"      {c['title']}  ({len(msgs)} messages, {end:.0f} s)\n      secret: {c['secret']}")
     for m in msgs:
@@ -354,6 +360,7 @@ def make(dry=False, today=None, mock=False):
         "description": f"{c['description']}\n\nA Vice City Story. The texts are made up.\n🎮 Gameplay: {who} on Twitch\n#GTA6 #ViceCity #textingstory"},
         indent=2, ensure_ascii=False))
     if not mock:
+        norepeat.mark("vicestory", c["title"], c["secret"])
         st["count"] += 1
         st["recent"] = (st["recent"] + [f"{cast['top']}: {c['title']} ({c['secret']})"])[-30:]
         st["used_bg"] = (st["used_bg"] + keys)[-60:]

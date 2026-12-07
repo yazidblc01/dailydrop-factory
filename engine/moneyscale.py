@@ -130,10 +130,12 @@ def pick(groups=None, recent=RECENT):
         if not got:
             continue
         topic = got[0]
-        if topic in done or topic.split("__")[1] in recent_heroes:
-            continue
+        from engine import norepeat
+        if topic in done or topic.split("__")[1] in recent_heroes or norepeat.seen("moneyscale", topic.split("__")[1]):
+            continue                                   # never repeat: the same hero company stacked again is the same reel
         return got
-    raise RuntimeError("no money-to-scale video left")
+    from engine import norepeat
+    norepeat.exhausted("moneyscale", "hero company")
 
 
 def pick_music(topic):
@@ -168,6 +170,9 @@ def make(group=None, year=None, dry=False, gaming=False, flat_only=False):
     if dry:
         return topic, None
     render(out, final, flat_only)
+    if final:
+        from engine import norepeat
+        norepeat.mark("moneyscale", topic.split("__")[1])
     return topic, final
 
 

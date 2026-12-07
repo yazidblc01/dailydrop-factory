@@ -135,10 +135,13 @@ def load_state():
 def make(dry=False, today=None):
     today = today or datetime.now().date()
     st = load_state()
-    keys = list(THEMES)
+    from engine import norepeat
+    keys = [k for k in THEMES if not norepeat.seen("barrace", k)]     # never repeat: a theme is one reel
+    if not keys:
+        norepeat.exhausted("barrace", "theme")
     errors = []
     for k in range(len(keys)):
-        theme = keys[(st["count"] + k) % len(keys)]
+        theme = keys[k]
         try:
             props, final_rank, y0, y1 = build(theme)
             break
@@ -173,6 +176,7 @@ def make(dry=False, today=None):
         "pinned_comment": props["endAsk"]}, indent=2, ensure_ascii=False))
     st["count"] += 1
     STATE.write_text(json.dumps(st, indent=2))
+    norepeat.mark("barrace", theme)
     return topic, final
 
 
