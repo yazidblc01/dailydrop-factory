@@ -115,7 +115,7 @@ def report(days=7):
         for p in PLATS:
             line += f"{fmt(avg([s['per_platform'][p] for s in g if p in s['per_platform']])):>11}"
         print(line + f"{fmt(avg([watch_s(s) for s in g]), 1):>9}")
-    ours = [s for s in rows if s["kind"] in ("auto", "series", "chat", "explain", "map") and s.get("posted_at")]
+    ours = [s for s in rows if s["kind"] in ("auto", "series", "chat", "story", "explain", "map") and s.get("posted_at")]
     if ours:                                    # the outro test (until Dec 15): even days end without the logo outro
         from zoneinfo import ZoneInfo
         day = lambda s: datetime.fromisoformat(s["posted_at"]).astimezone(ZoneInfo("America/Toronto")).day

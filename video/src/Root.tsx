@@ -12,6 +12,7 @@ import {EdSkit} from './ed/Skit';
 import {Cover} from './ed/Cover';
 import {EdClip, EdVs} from './ed/Clip';
 import {EdChat} from './ed/Chat';
+import {EdViceStory} from './ed/ViceStory';
 import {EdRace} from './ed/Race';
 import {EdHL2} from './ed/HL2';
 import {EdPawn} from './ed/Pawn';
@@ -104,6 +105,9 @@ export const RemotionRoot: React.FC = () => {
       defaultProps={edwaited as any} calculateMetadata={({props}: any) => ({durationInFrames: Math.ceil(props.duration * FPS)})} />
     <Composition id="EdChat" component={EdChat as any} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(10 * FPS)}
       defaultProps={{msgs: [], hook: '', cast: [], introDur: 2.5, duration: 10, outroAt: 8.8} as any}
+      calculateMetadata={({props}: any) => ({durationInFrames: Math.ceil(props.duration * FPS)})} />
+    <Composition id="EdViceStory" component={EdViceStory as any} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(10 * FPS)}
+      defaultProps={{top: 'Jason & Lucia', sub: 'A VICE CITY STORY', contact: 'Jason', msgs: [], bg: '', duration: 10, outroAt: 8.4} as any}
       calculateMetadata={({props}: any) => ({durationInFrames: Math.ceil(props.duration * FPS)})} />
     <Composition id="EdRace" component={EdRace as any} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(10 * FPS)}
       defaultProps={{lines: [], years: [], pre: '', em: '', post: '', guess: 3.2, race: 9, podium: 3.6, outroAt: 15.8, duration: 17.4, source: ''} as any}

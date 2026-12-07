@@ -541,9 +541,9 @@ def make_original(kind, dry=False, today=None):
     errors = []
     for k in order:
         try:
-            if k == "chat":                          # the Vice City group chat skit
-                from engine import vicechat
-                topic, final = vicechat.make(dry, today)
+            if k == "chat":                          # A Vice City Story (Dec 7): a Textify-style text story over gameplay (was the group chat skit)
+                from engine import vicestory
+                topic, final = vicestory.make(dry, today)
                 if dry:
                     return topic, None
             elif k == "texts":
