@@ -2455,5 +2455,25 @@
     "zernio_id": "6b171790c03954bca2a03fac",
     "posted_at": "2026-12-07T20:31:43+00:00",
     "slot": "waited"
+  },
+  "story__20261207__0": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=ZRedffz2jiU",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7716705395376491783",
+      "facebook": "https://www.facebook.com/reel/1705466804707504",
+      "instagram": "https://www.instagram.com/reel/Dgql2vvgaUt/"
+    },
+    "url": "https://www.youtube.com/watch?v=ZRedffz2jiU",
+    "title": "GTA 6: Your mom finally likes me 🥹",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b173eaafc53c39af9fb6093",
+    "posted_at": "2026-12-07T23:19:13+00:00",
+    "slot": "waited"
   }
 }
