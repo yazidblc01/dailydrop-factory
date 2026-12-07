@@ -2404,5 +2404,20 @@
     "posted_at": "2026-12-07T00:29:03+00:00",
     "url": "https://www.youtube.com/watch?v=afh0dBE7GKE",
     "slot": "waited"
+  },
+  "clip__20261206__ScrumptiousWanderingSpro": {
+    "urls": {
+      "facebook": "https://www.facebook.com/reel/2212243492750354",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7716366218474638598"
+    },
+    "title": "GTA 6: IlloJuan Brags About His Perfect Landing",
+    "platforms": [
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b160ac2b519445db0d6e4d9",
+    "posted_at": "2026-12-07T01:24:45+00:00",
+    "slot": "waited"
   }
 }

@@ -570,9 +570,13 @@
     "CoyTenderDelicataSaltBae-i8lQdxreDY67gR1z",
     "HotCharmingBillSwiftRage-PXmeY-lEhHcMK1HQ",
     "SpeedyEasyGrouseCclamChamp-FR4YG5sUnmYtG4Sh",
-    "BloodyTolerantThymeGivePLZ-JaJpXOJjW52Y2i78"
+    "BloodyTolerantThymeGivePLZ-JaJpXOJjW52Y2i78",
+    "ScrumptiousWanderingSproutANELE-SxsVrtRBDZn39UgL",
+    "ColdSpookyLobsterKippa-lCIxDV2eOlXz4wM4",
+    "TangentialStormyMinkBleedPurple-gUiBQqJRNrhW-chc",
+    "MiniatureSmallChowderPermaSmug-QIT6yQvbz9T-XLMt"
   ],
-  "count": 66,
+  "count": 67,
   "seen": {
     "PeacefulGlutenFreeVultureShazBotstix-KgHnVnwwgZOeO6Xs": {
       "at": "2026-11-18T19:34:57.856938+00:00",
@@ -19308,7 +19312,7 @@
       "name": "DjMaRiiO",
       "url": "https://www.twitch.tv/djmariio/clip/KawaiiLovelyWasabiM4xHeh-r6y6xOYUXXge-8Ii",
       "title": "BUG PARA ENTRAR EN CASA DE MANDY | ROAD TO 100% DEL EN GTA 6 Y EASTER EGGS | MAÑANA EVENTAZO PREMIER FC 27 (REGALAN 1 SOBRE SOLO POR ENTRAR)",
-      "views": 2240,
+      "views": 2696,
       "language": "es",
       "use": true,
       "why": "Chat dares the streamer to do stunts in a biplane over Vice City. He attempts a loop near a bridge, clips it, and crashes into the water with a loud reaction. Clear action, consequence, and a visible facecam reaction.",
@@ -19452,7 +19456,7 @@
       "name": "CohhCarnage",
       "url": "https://www.twitch.tv/cohhcarnage/clip/CoyTenderDelicataSaltBae-i8lQdxreDY67gR1z",
       "title": "Cohh absolutely LOST it after meeting this Cyclist",
-      "views": 16004,
+      "views": 26359,
       "language": "en",
       "use": true,
       "why": "Funny escalating argument with a stranger, then a bike chase and a laugh-out-loud reaction at the end. The streamer's face is clearly reacting throughout. Payoff is a bit small, so not a top score.",
@@ -19491,7 +19495,7 @@
       "name": "MissMikkaa",
       "url": "https://www.twitch.tv/missmikkaa/clip/HotCharmingBillSwiftRage-PXmeY-lEhHcMK1HQ",
       "title": "bigfoot is a troll",
-      "views": 138,
+      "views": 629,
       "language": "en",
       "use": true,
       "why": "Setup of her hunting for Bigfoot with binoculars, then a creature with glowing orange eyes and a loud \"Rahh!\" jump-scare at 12.7s, followed by her reaction. Clear action and consequence, with a visible face reaction, though the payoff is brief and the reaction is modest.",
@@ -19521,7 +19525,8 @@
       "face_visible": true,
       "captioned": true,
       "dark": false,
-      "dead": []
+      "dead": [],
+      "growth": 20.5
     },
     "SpeedyEasyGrouseCclamChamp-FR4YG5sUnmYtG4Sh": {
       "at": "2026-12-06T01:11:26.033866+00:00",
@@ -19529,7 +19534,7 @@
       "name": "MissMikkaa",
       "url": "https://www.twitch.tv/missmikkaa/clip/SpeedyEasyGrouseCclamChamp-FR4YG5sUnmYtG4Sh",
       "title": "MissMikkaa in \"The Great Escape\"",
-      "views": 1758,
+      "views": 3154,
       "language": "en",
       "use": true,
       "why": "Clear action and consequence: she grabs a duffel bag, runs to a helicopter, and the escape ends in a crash, with her laughing and narrating \"easy, easy\" through it. Her face is visible on the facecam the whole time, and the crash at 22s is a strong payoff.",
@@ -19554,7 +19559,8 @@
       "face_visible": true,
       "captioned": true,
       "dark": false,
-      "dead": []
+      "dead": [],
+      "growth": 58.3
     },
     "BloodyTolerantThymeGivePLZ-JaJpXOJjW52Y2i78": {
       "at": "2026-12-06T01:12:28.946647+00:00",
@@ -19589,6 +19595,158 @@
         ]
       ],
       "posted": true
+    },
+    "ScrumptiousWanderingSproutANELE-SxsVrtRBDZn39UgL": {
+      "at": "2026-12-07T01:11:01.295604+00:00",
+      "login": "illojuan",
+      "name": "IlloJuan",
+      "url": "https://www.twitch.tv/illojuan/clip/ScrumptiousWanderingSproutANELE-SxsVrtRBDZn39UgL",
+      "title": "0 IQ",
+      "views": 588,
+      "language": "es",
+      "use": true,
+      "why": "He brags about a perfect landing, then the red \"ELIMINADO\" screen hits twice, and he cracks up with his hands on his face. Burned-in Spanish captions and a clear fail-then-reaction make it followable. Score is held back by the Spanish-only dialogue and the dead black gap.",
+      "score": 6,
+      "star": "reaction",
+      "moment": "perfect landing then eliminated",
+      "action": null,
+      "facecam": null,
+      "gamebox": null,
+      "start": 0.0,
+      "end": 13.5,
+      "peak": 6.3,
+      "story": true,
+      "setup": "IlloJuan lands from a big jump and calls it a perfect landing",
+      "cold_open": false,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": true,
+      "dark": null,
+      "dead": [
+        [
+          13.5,
+          17.0
+        ]
+      ],
+      "posted": true
+    },
+    "ColdSpookyLobsterKippa-lCIxDV2eOlXz4wM4": {
+      "at": "2026-12-07T01:12:23.825138+00:00",
+      "login": "illojuan",
+      "name": "IlloJuan",
+      "url": "https://www.twitch.tv/illojuan/clip/ColdSpookyLobsterKippa-lCIxDV2eOlXz4wM4",
+      "title": "adio",
+      "views": 1233,
+      "language": "es",
+      "use": false,
+      "why": "too much pause/menu/black screen: Funny, chaotic moment: a streamer flying a small plane, reacts to thunder and lightning, then the plane goes down and he's sprawled on the beach. The face reaction is visible and the spoken lines carry the build-up. Score held back because the middle stretch is a blurred menu-style overlay and the payoff is brief.",
+      "score": 6,
+      "star": "reaction",
+      "moment": "lightning strike mid-flight",
+      "action": null,
+      "facecam": null,
+      "gamebox": null,
+      "start": 0.0,
+      "end": 24.3,
+      "peak": 21.5,
+      "story": true,
+      "setup": "IlloJuan hears thunder while flying a small plane over the water",
+      "cold_open": false,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": false,
+      "dark": false,
+      "dead": [
+        [
+          3,
+          19
+        ]
+      ]
+    },
+    "TangentialStormyMinkBleedPurple-gUiBQqJRNrhW-chc": {
+      "at": "2026-12-07T01:14:12.797529+00:00",
+      "login": "montanablack88",
+      "name": "MontanaBlack88",
+      "url": "https://www.twitch.tv/montanablack88/clip/TangentialStormyMinkBleedPurple-gUiBQqJRNrhW-chc",
+      "title": "GTA Fluch",
+      "views": 3652,
+      "language": "de",
+      "use": true,
+      "why": "Streamer brags about a clean drive with no accidents, then a car swerves and a vehicle flips on the highway, and he reacts ironically about the \"GTA 6 curse.\" The setup-payoff works, though the crash is modest and the reaction is mostly talk.",
+      "score": 6,
+      "star": "reaction",
+      "moment": "jinxing a no-accident drive",
+      "action": "car crash",
+      "facecam": {
+        "x": 0.64,
+        "y": 0.62,
+        "w": 0.24,
+        "h": 0.38
+      },
+      "gamebox": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "start": 0.0,
+      "end": 49.6,
+      "peak": 43.4,
+      "story": true,
+      "setup": "MontanaBlack88 brags about a clean drive with no accidents yet",
+      "cold_open": false,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": false,
+      "dark": false,
+      "dead": []
+    },
+    "MiniatureSmallChowderPermaSmug-QIT6yQvbz9T-XLMt": {
+      "at": "2026-12-07T01:16:00.131352+00:00",
+      "login": "missmikkaa",
+      "name": "MissMikkaa",
+      "url": "https://www.twitch.tv/missmikkaa/clip/MiniatureSmallChowderPermaSmug-QIT6yQvbz9T-XLMt",
+      "title": "pancaked by truck",
+      "views": 1717,
+      "language": "en",
+      "use": true,
+      "why": "Chaotic payoff: she wrecks on a motorcycle, gets flattened under a truck tire, then blames chat's jinx comment on camera. Clear action, funny reaction, burned-in captions, and no spoilers or nudity.",
+      "score": 7,
+      "star": "reaction",
+      "moment": "motorcycle wreck under a truck",
+      "action": "car crash",
+      "facecam": {
+        "x": 0.78,
+        "y": 0.45,
+        "w": 0.22,
+        "h": 0.55
+      },
+      "gamebox": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.92
+      },
+      "start": 25.0,
+      "end": 51.2,
+      "peak": 35.5,
+      "story": true,
+      "setup": "MissMikkaa rides a motorcycle down a country road, trying to stay upright",
+      "cold_open": false,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": true,
+      "dark": false,
+      "dead": [
+        [
+          10,
+          12.5
+        ],
+        [
+          23,
+          25
+        ]
+      ]
     }
   },
   "posted": [
@@ -20242,9 +20400,21 @@
       "layout": "zoom",
       "layout_by": "claude",
       "fmt": "plain"
+    },
+    {
+      "topic": "clip__20261206__ScrumptiousWanderingSpro",
+      "logins": [
+        "illojuan"
+      ],
+      "star": "reaction",
+      "moment": "perfect landing then eliminated",
+      "date": "2026-12-06",
+      "layout": "zoom",
+      "layout_by": "claude",
+      "fmt": "news"
     }
   ],
-  "house": "2026-12-05",
+  "house": "2026-12-06",
   "seen5": {
     "TriumphantArtisticPlumageMrDestructoid-u5Wdapw98-mqa4WN": {
       "at": "2026-11-18T21:16:59.699365+00:00",
