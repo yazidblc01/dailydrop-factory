@@ -224,7 +224,7 @@ def make(dry=False, today=None):
     props["music"] = f"music/{music.pick('hype', topic)}"
     (out / "props.json").write_text(json.dumps(props, indent=2, ensure_ascii=False))
     final = out / "final.mp4"
-    subprocess.run(["npx", "remotion", "render", "src/index.ts", "EdBarRace", str(final), f"--props={out / 'props.json'}",
+    subprocess.run(["npx", "remotion", "render", "src/index.ts", "EdPodium", str(final), f"--props={out / 'props.json'}",
                     "--codec=h264", "--crf=16", "--image-format=png"], cwd=VIDEO_DIR, check=True)
     top = final_rank[:3]
     (out / "upload.json").write_text(json.dumps({

@@ -15,6 +15,7 @@ import {EdChat} from './ed/Chat';
 import {EdViceStory} from './ed/ViceStory';
 import {EdRace} from './ed/Race';
 import {EdCards} from './ed/Cards';
+import {EdPodium} from './ed/Podium';
 import {EdHL2} from './ed/HL2';
 import {EdPawn} from './ed/Pawn';
 import {EdMap} from './ed/MapX';
@@ -115,6 +116,9 @@ export const RemotionRoot: React.FC = () => {
       calculateMetadata={({props}: any) => ({durationInFrames: Math.ceil(props.duration * FPS)})} />
     <Composition id="EdCards" component={EdCards as any} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(10 * FPS)}
       defaultProps={{lines: [], years: [], pre: '', em: '', post: '', guess: 3.2, race: 9, podium: 4, outroAt: 18.6, duration: 20.2, source: ''} as any}
+      calculateMetadata={({props}: any) => ({durationInFrames: Math.ceil(props.duration * FPS)})} />
+    <Composition id="EdPodium" component={EdPodium as any} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(10 * FPS)}
+      defaultProps={{theme: '', titleA: '', titleEm: '', unit: '', years: [], countries: [], toasts: [], hook: 2, race: 12, outroAt: 20, duration: 21.6, ask: '', endAsk: '', source: ''} as any}
       calculateMetadata={({props}: any) => ({durationInFrames: Math.ceil(props.duration * FPS)})} />
     <Composition id="EdHL2" component={EdHL2 as any} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(10 * FPS)}
       defaultProps={{hookA: '', hookB: '', endA: '', endB: '', unit: '', items: [], start: 2.2, round: 3.3, outroAt: 18, duration: 19.6} as any}
