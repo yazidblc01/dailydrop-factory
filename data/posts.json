@@ -2475,5 +2475,25 @@
     "zernio_id": "6b173eaafc53c39af9fb6093",
     "posted_at": "2026-12-07T23:19:13+00:00",
     "slot": "waited"
+  },
+  "bars__rich__20261207": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=1N5pv074ebM",
+      "facebook": "https://www.facebook.com/reel/1461854826158009",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7716725099864395028",
+      "instagram": "https://www.instagram.com/reel/Dgqut_ZB9lT/"
+    },
+    "url": "https://www.youtube.com/watch?v=1N5pv074ebM",
+    "title": "The richest countries per person, 1990 to now 🏁",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b175099e4fa984f8c22f434",
+    "posted_at": "2026-12-08T00:34:53+00:00",
+    "slot": "waited"
   }
 }
