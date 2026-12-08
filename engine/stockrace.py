@@ -32,7 +32,7 @@ LABELS = {"fastfood": "🍔 FAST FOOD", "drinks": "🥤 DRINKS", "sneakers": "�
 # no gaming here on purpose: this format is about everyday brands, not GTA (Nov 25 2026)
 THEMES = {
     "fastfood": ("fast food stocks", [("MCD", "McDonald's", "#DA291C", "#FFC72C", "mcdonalds.com"), ("CMG", "Chipotle", "#A81612", "#FFFFFF", "chipotle.com"),
-                                       ("DPZ", "Domino's", "#006491", "#FFFFFF", "dominos.com"), ("SBUX", "Starbucks", "#00704A", "#FFFFFF", "starbucks.com")]),
+                                       ("YUMC", "KFC China", "#E4002B", "#FFFFFF", "yumchina.com"), ("SBUX", "Starbucks", "#00704A", "#FFFFFF", "starbucks.com")]),
     "drinks": ("drink stocks", [("KO", "Coca-Cola", "#F40009", "#FFFFFF", "coca-cola.com"), ("PEP", "Pepsi", "#004B93", "#FFFFFF", "pepsi.com"),
                                 ("MNST", "Monster", "#95D600", "#000000", "monsterenergy.com"), ("KDP", "Dr Pepper", "#7A1F2B", "#FFFFFF", "keurigdrpepper.com")]),
     "sneakers": ("sneaker stocks", [("NKE", "Nike", "#F15A22", "#FFFFFF", "nike.com"), ("ADDYY", "Adidas", "#0A0A0A", "#FFFFFF", "adidas.com"),
@@ -178,6 +178,19 @@ def money(v):
     return f"${v:,.0f}" if v < 10_000 else f"${round(v, -2):,.0f}" if v < 1_000_000 else f"${v / 1e6:.1f}M"
 
 
+def build_props(theme, lines, years, d0, d1):
+    """The video's props (EdCards: the trading cards race; EdRace reads the same props)."""
+    what, _ = THEMES[theme]
+    phrase = f"since {d0.year}"
+    GUESS, RACE, HOLD, POD = 3.2, 9.0, 2.4, 4.0          # HOLD: the race stops and the finish sinks in before the results
+    return {"hold": HOLD, "lines": lines, "years": years, "theme": LABELS[theme], "pre": f"in {what} ", "em": phrase, "post": "",
+            "style": "bars", "months": [str(int(y)) for y in years], "what": what, "since": d0.year,
+            "guess": GUESS, "race": RACE, "podium": POD, "outroAt": GUESS + RACE + HOLD + POD, "duration": round(GUESS + RACE + HOLD + POD + 1.6, 2),
+            "source": f"Yahoo Finance, adjusted close, {d0:%b %-d %Y} to {d1:%b %-d %Y}. Not financial advice.",
+            "music": f"music/{__import__('engine.music', fromlist=['pick']).pick('hype', phrase)}",
+            "headA": f"$1,000 {phrase}", "pal": "vice"}       # headA/pal: for the cover
+
+
 def make(dry=False, today=None):
     errors = []
     for theme, back in candidates()[:15]:
@@ -206,16 +219,10 @@ def make(dry=False, today=None):
     subprocess.run(["rm", "-rf", str(out)])
     out.mkdir(parents=True, exist_ok=True)
     logos(lines)
-    GUESS, RACE, HOLD, POD = 3.2, 9.0, 2.4, 4.0          # HOLD: the bars stop and the finish sinks in before the results
-    props = {"hold": HOLD, "lines": lines, "years": years, "theme": LABELS[theme], "pre": f"in {what} ", "em": f"since {y0}", "post": "",
-             "style": "bars", "months": [str(int(y)) for y in years], "what": what, "since": y0,
-             "guess": GUESS, "race": RACE, "podium": POD, "outroAt": GUESS + RACE + HOLD + POD, "duration": round(GUESS + RACE + HOLD + POD + 1.6, 2),
-             "source": f"Yahoo Finance, adjusted close, {d0:%b %-d %Y} to {d1:%b %-d %Y}. Not financial advice.",
-             "music": f"music/{__import__('engine.music', fromlist=['pick']).pick('hype', phrase)}",
-             "headA": f"$1,000 {phrase}", "pal": "vice"}       # headA/pal: for the cover
+    props = build_props(theme, lines, years, d0, d1)
     (out / "props.json").write_text(json.dumps(props, indent=2, ensure_ascii=False))
     final = out / "final.mp4"
-    subprocess.run(["npx", "remotion", "render", "src/index.ts", "EdRace", str(final), f"--props={out / 'props.json'}",
+    subprocess.run(["npx", "remotion", "render", "src/index.ts", "EdCards", str(final), f"--props={out / 'props.json'}",
                     "--codec=h264", "--crf=16", "--image-format=png"], cwd=VIDEO_DIR, check=True)
     w = finals[0]
     (out / "upload.json").write_text(json.dumps({
