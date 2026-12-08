@@ -182,7 +182,8 @@ export const EdExplain: React.FC<EdExplainProps> = (p) => {
   const num = card ? parseNum(card.big) : null;
   const counted = num ? `${num.pre}${fmtNum(num.n * outCubic(clamp01((since - 0.5) / 0.7)), num.dec, num.comma)}${num.suf}` : card?.big;
 
-  const PL = {x: 14, y: 590, w: 1052, h: 850};     // the map table, on screen
+  const PL = {x: 14, y: 590, w: 1052, h: 700};     // the map table, on screen: it ends above the caption so nothing ever sits on the map
+  const MZ = isMap ? 0.84 : 1, MY = isMap ? 940 : CY;   // maps: a bit smaller and higher, centred on the table
   const hlen = head.join('').length;
   const scene = (
     <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={isMap ? {position: 'absolute', left: -PL.x, top: -PL.y} : undefined}>
@@ -197,7 +198,7 @@ export const EdExplain: React.FC<EdExplainProps> = (p) => {
           <marker key={n} id={`head_${n}`} viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
             <path d="M0,0 L10,5 L0,10 Z" fill={c} /></marker>))}
       </defs>
-      <g transform={`translate(${CX},${CY}) scale(${z}) translate(${-cx},${-cy})`}>
+      <g transform={`translate(${CX},${MY}) scale(${z * MZ}) translate(${-cx},${-cy})`}>
         {p.els.filter((e) => !e.fixed).map(render)}
       </g>
     </svg>
@@ -213,7 +214,7 @@ export const EdExplain: React.FC<EdExplainProps> = (p) => {
       {!isMap && <AbsoluteFill style={{background: 'rgba(10,2,24,0.42)'}} />}{/* charts float on the scene: dim the sun behind them */}
 
       <AbsoluteFill style={{opacity: fade * intro, perspective: 1800, perspectiveOrigin: '50% 40%'}}>
-        <AbsoluteFill style={{transform: `rotateX(${tilt}deg)`, transformOrigin: '50% 60%'}}>
+        <AbsoluteFill style={{transform: `rotateX(${tilt}deg)`, transformOrigin: isMap ? '50% 49%' : '50% 60%'}}>
           {isMap ? <>
             {/* the table: an extruded edge under a plate with a glowing pink-to-cyan rim */}
             <div style={{position: 'absolute', left: PL.x, top: PL.y + 20, width: PL.w, height: PL.h, borderRadius: 44, background: 'linear-gradient(#a8346a, #4a0f33)',
