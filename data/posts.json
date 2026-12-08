@@ -2513,5 +2513,23 @@
     "zernio_id": "6b183c6a37cf00a6b20f2d44",
     "posted_at": "2026-12-08T17:22:06+00:00",
     "slot": "waited"
+  },
+  "story__20261208__2": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=Pi7XcGcSvJ4",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7717034385664412946",
+      "facebook": "https://www.facebook.com/reel/1206551478716353"
+    },
+    "url": "https://www.youtube.com/watch?v=Pi7XcGcSvJ4",
+    "title": "GTA 6: I asked your dad for your hand 💍",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b1869e2a8869453d5f75bcc",
+    "posted_at": "2026-12-08T20:35:57+00:00",
+    "slot": "waited"
   }
 }
