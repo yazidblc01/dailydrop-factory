@@ -2495,5 +2495,23 @@
     "zernio_id": "6b175099e4fa984f8c22f434",
     "posted_at": "2026-12-08T00:34:53+00:00",
     "slot": "waited"
+  },
+  "story__20261208__1": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=--JkqyeGt1A",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7716984398108790034",
+      "facebook": "https://www.facebook.com/reel/1689043549667103"
+    },
+    "url": "https://www.youtube.com/watch?v=--JkqyeGt1A",
+    "title": "GTA 6: Mom's been so proud of me lately 🥹",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b183c6a37cf00a6b20f2d44",
+    "posted_at": "2026-12-08T17:22:06+00:00",
+    "slot": "waited"
   }
 }
