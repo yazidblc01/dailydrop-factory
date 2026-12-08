@@ -2531,5 +2531,25 @@
     "zernio_id": "6b1869e2a8869453d5f75bcc",
     "posted_at": "2026-12-08T20:35:57+00:00",
     "slot": "waited"
+  },
+  "race__toys__2016": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=_kktbCad6ME",
+      "facebook": "https://www.facebook.com/reel/2372002850262460",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7717074589897067783",
+      "instagram": "https://www.instagram.com/reel/DgtJ3sKhMlI/"
+    },
+    "title": "$1,000 in toy stocks since 2016: who won?",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b188e7e98987efab0432576",
+    "posted_at": "2026-12-08T23:11:10+00:00",
+    "url": "https://www.youtube.com/watch?v=_kktbCad6ME",
+    "slot": "waited"
   }
 }
