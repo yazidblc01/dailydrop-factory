@@ -8,6 +8,14 @@
 import React from 'react';
 import {AbsoluteFill, Audio, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Drop, Follow, LogoOutro, SANS, MONO, clamp01, outBack, useEdFonts} from './kit';
+import {MONT, NEO, NeoHead, useNeoFonts} from './neo';
+
+// the streamer's credit: a glass pill with a Twitch-purple dot (Dec 2026 look)
+const Credit: React.FC<{text: string; size?: number}> = ({text, size = 21}) => (
+  <span style={{display: 'inline-flex', alignItems: 'center', gap: 9, fontFamily: MONT, fontWeight: 800, fontSize: size, letterSpacing: 0.5, padding: '7px 16px', borderRadius: 999,
+    background: 'rgba(20,6,40,0.82)', border: '1.5px solid rgba(255,255,255,.18)', color: '#fff', whiteSpace: 'nowrap'}}>
+    <span style={{width: 12, height: 12, borderRadius: 6, background: '#a970ff', boxShadow: '0 0 10px #a970ff'}} />{text.replace(/^🎥\s*/, '')}</span>
+);
 
 type Box = {x: number; y: number; w: number; h: number};   // fractions of the source frame
 type Word = {w: string; start: number; end: number};       // seconds into the segment
@@ -101,7 +109,7 @@ const ZoomShot: React.FC<{s: Seg; t: number; zoom: number}> = ({s, t, zoom}) => 
         <Win s={s} r={band.r} W={1080} H={band.h} top={0} zoom={zoom} t={t} />
       </div>
       <div style={{position: 'absolute', top: BAND_Y - 52, left: 40}}>
-        <span style={{fontFamily: SANS, fontWeight: 800, fontSize: 22, padding: '5px 12px', borderRadius: 999, background: 'rgba(13,7,24,0.7)', color: '#fff'}}>🎥 {s.credit}</span>
+        <Credit text={s.credit} />
       </div>
     </>
   );
@@ -127,26 +135,28 @@ export const Shot: React.FC<{s: Seg; t: number; camY?: number}> = ({s, t, camY =
     <AbsoluteFill style={{background: '#0d0718'}}>
       {zl ? <ZoomShot s={s} t={t} zoom={zoom} /> : <Win s={s} r={game} W={1080} H={1920} top={0} zoom={zoom} t={t} />}
       {!zl && cam && (
-        <div style={{position: 'absolute', left: SQX, top: camY, width: SQ, height: SQ, borderRadius: 28, overflow: 'hidden', border: '5px solid #FF4FA0',
-          boxShadow: '0 14px 34px rgba(0,0,0,0.6)'}}>
-          <Win s={s} r={square(cam, s)} W={SQ - 10} H={SQ - 10} top={0} muted t={t} />
+        <div style={{position: 'absolute', left: SQX, top: camY, width: SQ, height: SQ, borderRadius: 28, overflow: 'hidden', padding: 5, boxSizing: 'border-box',
+          background: `linear-gradient(135deg, ${NEO.pink}, ${NEO.cyan})`, boxShadow: '0 14px 34px rgba(0,0,0,0.6), 0 0 28px rgba(255,79,168,.45)'}}>
+          <div style={{position: 'relative', width: SQ - 10, height: SQ - 10, borderRadius: 23, overflow: 'hidden'}}><Win s={s} r={square(cam, s)} W={SQ - 10} H={SQ - 10} top={0} muted t={t} /></div>
         </div>
       )}
       {!zl && <div style={{position: 'absolute', top: cam ? camY + SQ + 14 : camY, left: SQX}}>
-        <span style={{fontFamily: SANS, fontWeight: 800, fontSize: 22, padding: '5px 12px', borderRadius: 999, background: 'rgba(13,7,24,0.7)', color: '#fff'}}>🎥 {s.credit}</span>
+        <Credit text={s.credit} />
       </div>}
       {s.label && (
         <div style={{position: 'absolute', left: 0, right: 0, top: 700, textAlign: 'center'}}>
-          <span style={{display: 'inline-block', fontFamily: SANS, fontWeight: 900, fontSize: 44, padding: '8px 22px', borderRadius: 16, background: '#FF4FA0', color: '#fff',
+          <span style={{display: 'inline-block', fontFamily: MONT, fontWeight: 900, fontSize: 40, letterSpacing: 2, padding: '8px 24px', borderRadius: 999, color: '#fff',
+            background: 'linear-gradient(90deg, #ff4fa8, #ff7a6a)', boxShadow: '0 0 26px rgba(255,79,168,.6)',
             transform: `scale(${outBack(clamp01(t / 0.3), 2)})`}}>{s.label}</span>
         </div>
       )}
       {cap && (
         <div style={{position: 'absolute', left: 40, right: 40, top: spots.cap, textAlign: 'center'}}>
-          <span style={{fontFamily: SANS, fontWeight: 900, fontSize: 54, lineHeight: 1.2, color: '#fff', WebkitTextStroke: '9px #000', paintOrder: 'stroke fill'}}>
+          <span style={{fontFamily: MONT, fontWeight: 900, fontSize: 56, lineHeight: 1.35, color: '#fff'}}>
             {cap.map((w, i) => {
               const now = t >= w.start - 0.03 && t <= w.end + 0.08;
-              return <span key={i} style={{margin: '0 6px', color: now ? '#FFE07A' : '#fff'}}>{w.w}</span>;
+              return <span key={i} style={{margin: '0 4px', padding: '0 10px', borderRadius: 12, color: now ? '#14051f' : '#fff', background: now ? NEO.pink : 'transparent',
+                boxShadow: now ? '0 0 22px rgba(255,79,168,.7)' : 'none', textShadow: now ? 'none' : '0 4px 0 #12021f, 0 0 16px rgba(0,0,0,.9), 0 0 4px #000'}}>{w.w}</span>;
             })}
           </span>
         </div>
@@ -160,10 +170,10 @@ export const Shot: React.FC<{s: Seg; t: number; camY?: number}> = ({s, t, camY =
 const Hook: React.FC<{text: string; t: number; top?: number}> = ({text, t, top = 660}) => {
   if (!text || t > 3.3) return null;
   const k = outBack(clamp01(t / 0.35), 1.8) * (1 - clamp01((t - 3.0) / 0.3));
+  const up = text.toUpperCase().trim(), cut = up.lastIndexOf(' ');
   return (
-    <div style={{position: 'absolute', left: 60, right: 60, top, textAlign: 'center', opacity: clamp01(k * 1.5), transform: `scale(${0.8 + 0.2 * k})`}}>
-      <span style={{fontFamily: SANS, fontWeight: 900, fontSize: text.length > 18 ? 52 : 60, lineHeight: 1.08, color: '#FFE07A', textTransform: 'uppercase',
-        WebkitTextStroke: '8px #1a0a2e', paintOrder: 'stroke fill', textShadow: '0 6px 20px rgba(0,0,0,0.6)'}}>{text}</span>
+    <div style={{position: 'absolute', left: 50, right: 50, top, opacity: clamp01(k * 1.5), transform: `scale(${0.8 + 0.2 * k})`}}>
+      <NeoHead parts={[cut > 0 ? up.slice(0, cut + 1) : '', cut > 0 ? up.slice(cut + 1) : up, '']} size={up.length > 22 ? 76 : up.length > 14 ? 88 : 100} />
     </div>
   );
 };
@@ -206,6 +216,7 @@ export const EdClip: React.FC<EdClipProps> = (p) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   useEdFonts();
+  useNeoFonts();
   let at = 0;
   const parts = p.segs.map((s, i) => {
     const from = Math.round(at * fps), len = Math.max(1, Math.round(s.dur * fps));
@@ -254,7 +265,7 @@ const Half: React.FC<{s: Seg; top: number; label: string; tone: string; t: numbe
           boxShadow: '0 10px 30px rgba(0,0,0,0.5)'}}>{label}</span>
       </div>
       <div style={{position: 'absolute', left: 40, top: top === 0 ? 386 : 136}}>
-        <span style={{fontFamily: SANS, fontWeight: 800, fontSize: 24, padding: '6px 14px', borderRadius: 999, background: 'rgba(13,7,24,0.75)', color: '#fff'}}>🎥 {s.credit}</span>
+        <Credit text={s.credit} size={23} />
       </div>
     </div>
   );
@@ -264,6 +275,7 @@ export const EdVs: React.FC<EdVsProps> = (p) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   useEdFonts();
+  useNeoFonts();
   let at = 0;
   const parts = p.pairs.map((pr, i) => {
     const from = Math.round(at * fps), len = Math.max(1, Math.round(pr.dur * fps));
