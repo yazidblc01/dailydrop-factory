@@ -207,7 +207,7 @@ export const EdExplain: React.FC<EdExplainProps> = (p) => {
   return (
     <AbsoluteFill style={{background: NEO.deep, overflow: 'hidden'}}>
       {p.voice && <Audio src={staticFile(p.voice)} volume={1} />}
-      {p.music && <Audio src={staticFile(p.music)} volume={p.voice ? 0.1 : 0.26} loop />}
+      {p.music && <Audio src={staticFile(p.music)} volume={p.voice ? 0.32 : 0.26} loop />}
       {sfx.map(([at, f, v], i) => <Sequence key={i} from={Math.max(0, Math.round(at * fps))} durationInFrames={30}><Audio src={staticFile(f)} volume={v} /></Sequence>)}
 
       <MiamiBg t={t} dof={1} dur={p.duration} />

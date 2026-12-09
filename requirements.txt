@@ -10,3 +10,5 @@ nudenet
 pillow
 shapely>=2.0
 pyproj>=3.6
+kokoro-onnx
+soundfile

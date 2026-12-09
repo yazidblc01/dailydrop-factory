@@ -76,6 +76,12 @@ jobs:
             ~/.cache/huggingface
           key: chrome-models-v1
 
+      - name: Cache the voice model (Kokoro, explainer narration)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/kokoro
+          key: kokoro-v1
+
       - name: Cache the map data (Natural Earth, historical borders)
         uses: actions/cache@v4
         with:
