@@ -45,8 +45,8 @@ CASTS = [
     {"top": "Jason & Mom", "me": "Jason", "them": "Mom",
      "who": "Jason (blue, the phone owner): a Vice City criminal who hides it from his mom, deadpan. "
             "Mom (gray): sweet, chaotic, oversharing, secretly more dangerous than her son"},
-    {"top": "Cop & His Wife", "me": "Wife", "them": "Babe",
-     "who": "the Wife (blue, the phone owner): sharp, fed up, practical. Her husband (gray, saved as 'Babe'): a Vice City cop, "
+    {"top": "Cop & His Wife", "me": "Wife", "them": "Ricky",
+     "who": "the Wife (blue, the phone owner): sharp, fed up, practical. Her husband Ricky (gray): a Vice City cop, "
             "useless at his job, always in over his head, oddly cheerful about it"},
     {"top": "Lucia & Her Ex", "me": "Lucia", "them": "Marco",
      "who": "Lucia (blue, the phone owner): sharp, sarcastic, done with him. Marco (gray): her ex, smooth talker, "
@@ -111,7 +111,8 @@ TOOL = {"name": "story", "description": "The text story.", "input_schema": {"typ
     "secret": {"type": "string", "description": "plan the ending FIRST: the hidden truth behind the whole story, in 1 or 2 sentences"},
     "reveals": {"type": "array", "items": {"type": "string"}, "description": "the 3 reveals in order, each one flipping what we thought"},
     "title": {"type": "string", "description": "the post title: a tease that only makes sense at the very end, never spoils a reveal, "
-              "max 40 characters, ends with one emoji, e.g. 'He finally got a real job 💼'"},
+              "max 40 characters, ends with one emoji, e.g. 'He finally got a real job 💼'. Never start it with a name, 'Babe' or a pet name, "
+              "and never reuse the opening words of a recent title"},
     "msgs": {"type": "array", "items": {"type": "object", "properties": {
         "me": {"type": "boolean", "description": "true: sent by the phone owner (blue)"},
         "text": {"type": "string"}, "hit": {"type": "boolean"}}, "required": ["me", "text", "hit"]}},
@@ -254,6 +255,7 @@ def crop_box(v, w, h):
     """The part of the frame that is the game, cut to 9:16 and slid off the facecam (same as gameRegion in Clip.tsx)."""
     cam = v.get("facecam") if v.get("facecam") and v["facecam"].get("w", 0) > 0.05 else None
     g = v.get("gamebox") if v.get("gamebox") and v["gamebox"].get("w", 0) > 0.2 and v["gamebox"].get("h", 0) > 0.2 else {"x": 0, "y": 0, "w": 1, "h": 1}
+    g = {**g, "h": g["h"] * 0.76}             # the game's own subtitles and the minimap sit in the bottom quarter: cut it off
     gw = min(g["w"], g["h"] * h * (9 / 16) / w)
     gx = g["x"] + (g["w"] - gw) / 2
     if cam and cam["y"] < g["y"] + g["h"] and cam["y"] + cam["h"] > g["y"]:
@@ -307,19 +309,20 @@ def background(out, dur, st):
     return bg, credits, keys
 
 
-def make(dry=False, today=None, mock=False):
-    """dry: write and print the story only. mock: render for review, but save no state (the pipeline calls make())."""
+def make(dry=False, today=None, mock=False, story=None, cast=None, name=None):
+    """dry: write and print the story only. mock: render for review, but save no state (the pipeline calls make()).
+    story/cast/name: render a story already written (tools/poststory.py), no writer call."""
     from engine import streamclips
     from engine.autoexplain import outro_len
     today = today or datetime.now().date()
     st = load_state()
-    cast = pick_cast(st)
-    name = f"story__{today:%Y%m%d}__{st['count']}"
+    cast = cast or pick_cast(st)
+    name = name or f"story__{today:%Y%m%d}__{st['count']}"
     out = MEDIA_DIR / name
     print(f"      A VICE CITY STORY: {cast['top']}")
     from engine import norepeat
-    c = write(cast, st)
-    if norepeat.seen("vicestory", c["title"]) or norepeat.seen("vicestory", c["secret"]):   # never repeat: one more try, then give up
+    c = story or write(cast, st)
+    if not story and (norepeat.seen("vicestory", c["title"]) or norepeat.seen("vicestory", c["secret"])):   # never repeat: one more try, then give up
         st["recent"] = st["recent"] + [f"{cast['top']}: {c['title']} ({c['secret']})"]
         c = write(cast, st)
         if norepeat.seen("vicestory", c["title"]) or norepeat.seen("vicestory", c["secret"]):
@@ -378,7 +381,7 @@ if __name__ == "__main__":
     if a.cast is not None:
         _pick = CASTS[a.cast]
         pick_cast = lambda st: _pick                                    # noqa: E731
-    name, final = make(a.dry, mock=True)
+    name, final = make(a.dry, mock=True, name=f"story__mock_{datetime.now():%Y%m%d_%H%M%S}")   # its own folder: two test runs never overwrite each other
     print(name, final or "")
     if final:
         import time
