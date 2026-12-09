@@ -4,7 +4,7 @@ The reel (video/src/ed/Race.tsx):
   0 to 3.2 s   guess first: 4 big brand tiles, "Pick one before it starts", 3 2 1
   the race     4 running bars from the start year to today: the leader on top with a crown, overtakes slide, live $ and %, the year top right
   the ending   a podium with the final amounts, then "Did you pick right?" and the logo outro
-Real prices: Yahoo Finance adjusted close (dividends reinvested). No voice, no Claude.
+Real prices: Yahoo Finance adjusted close (dividends reinvested). A narrator tells the race (engine/racevoice.py, Dec 9 2026).
 
     python -m engine.stockrace --dry      the race it would make, nothing rendered
     python -m engine.stockrace            renders media/race__<theme>__<start year>/final.mp4 (not posted)
@@ -220,6 +220,9 @@ def make(dry=False, today=None):
     out.mkdir(parents=True, exist_ok=True)
     logos(lines)
     props = build_props(theme, lines, years, d0, d1)
+    from engine import racevoice
+    racevoice.cards(props, finals, d0, d1, topic)
+    racevoice.show(props)
     (out / "props.json").write_text(json.dumps(props, indent=2, ensure_ascii=False))
     final = out / "final.mp4"
     subprocess.run(["npx", "remotion", "render", "src/index.ts", "EdCards", str(final), f"--props={out / 'props.json'}",

@@ -82,8 +82,9 @@ export const EdCards: React.FC<EdRaceProps> = (p) => {
   const phaseA = 1 - smooth(G - 0.25, G + 0.05, t);
   const raceK = 1 - smooth(E + 0.1, E + 0.45, t);
   const resK = smooth(E + 0.15, E + 0.4, t) * (1 - smooth(p.outroAt - 0.2, p.outroAt, t));
-  const count = t < 0.8 ? null : t < 1.6 ? 3 : t < 2.4 ? 2 : t < G ? 1 : null;
-  const cPop = outBack(clamp01(((t - 0.8) % 0.8) / 0.25), 2.2);
+  const C0 = G - 2.4;                    // the countdown ends with the guess phase (the narrator can make it longer)
+  const count = t < C0 ? null : t < C0 + 0.8 ? 3 : t < C0 + 1.6 ? 2 : t < G ? 1 : null;
+  const cPop = outBack(clamp01(((t - C0) % 0.8) / 0.25), 2.2);
   const what = (p.what ?? '').toUpperCase();
   const yEnd = p.months ? p.months[p.months.length - 1] : String(Math.round(p.years[N - 1]));
   const headK = (a: number, b: number) => smooth(a, a + 0.3, t) * (b < 0 ? 1 : 1 - smooth(b - 0.2, b, t));
@@ -138,8 +139,9 @@ export const EdCards: React.FC<EdRaceProps> = (p) => {
 
   return (
     <AbsoluteFill style={{background: NEO.deep}}>
-      {p.music && <Audio src={staticFile(p.music)} volume={0.3} loop />}
-      {[0.8, 1.6, 2.4].map((s) => <Sequence key={s} from={Math.round(s * fps)} durationInFrames={15}><Audio src={staticFile('sfx/tick.mp3')} volume={0.8} /></Sequence>)}
+      {p.voice && <Audio src={staticFile(p.voice)} volume={1} />}
+      {p.music && <Audio src={staticFile(p.music)} volume={p.voice ? 0.32 : 0.3} loop />}
+      {[G - 2.4, G - 1.6, G - 0.8].map((s) => <Sequence key={s} from={Math.round(s * fps)} durationInFrames={15}><Audio src={staticFile('sfx/tick.mp3')} volume={0.8} /></Sequence>)}
       <Sequence from={Math.round(G * fps)} durationInFrames={30}><Audio src={staticFile('sfx/whoosh.mp3')} volume={0.6} /></Sequence>
       <Sequence from={Math.round((G + R) * fps)} durationInFrames={30}><Audio src={staticFile('sfx/impact.mp3')} volume={0.8} /></Sequence>
       {swaps.map((c) => <Sequence key={c} from={c} durationInFrames={15}><Audio src={staticFile('sfx/pop.wav')} volume={0.7} /></Sequence>)}
@@ -148,6 +150,8 @@ export const EdCards: React.FC<EdRaceProps> = (p) => {
       <MiamiBg t={t} dof={1} dur={p.duration} />
       <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 600, background: 'linear-gradient(rgba(8,2,22,.85) 45%, transparent)'}} />
       <Masthead P={PAL.night} label="" top={160} />
+      {(p.subs ?? []).filter((s) => t >= s.a && t < s.b).map((s) => (
+        <div key={s.a} style={{position: 'absolute', left: 60, width: 840, top: 1500, zIndex: 30}}><Cap text={s.text} size={44} /></div>))}{/* what the narrator says */}
       <div style={{position: 'absolute', top: 262, left: 0, right: 0, textAlign: 'center'}}><Pill>STOCK RACE · {p.since ?? Math.floor(p.years[0])} → {yEnd}</Pill></div>
       <div style={{position: 'absolute', left: 50, right: 50, top: 322, height: 260, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: headK(0, E + 0.2)}}>
         <NeoHead parts={['$1,000 IN\n', what, '']} size={what.length > 16 ? 84 : 100} style={{whiteSpace: 'pre-line'}} />

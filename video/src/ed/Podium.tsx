@@ -153,7 +153,8 @@ export const EdPodium: React.FC<EdBarRaceProps> = (p) => {
 
   return (
     <AbsoluteFill style={{background: NEO.deep}}>
-      {p.music && <Audio src={staticFile(p.music)} volume={0.3} loop />}
+      {p.voice && <Audio src={staticFile(p.voice)} volume={1} />}
+      {p.music && <Audio src={staticFile(p.music)} volume={p.voice ? 0.32 : 0.3} loop />}
       {pops.map((x) => <Sequence key={x} from={x} durationInFrames={20}><Audio src={staticFile('sfx/pop.wav')} volume={0.8} /></Sequence>)}
       <Sequence from={Math.round(end * fps)} durationInFrames={30}><Audio src={staticFile('sfx/impact.mp3')} volume={0.8} /></Sequence>
       <Sequence from={Math.round(RS * fps)} durationInFrames={30}><Audio src={staticFile('sfx/whoosh.mp3')} volume={0.6} /></Sequence>
@@ -163,6 +164,8 @@ export const EdPodium: React.FC<EdBarRaceProps> = (p) => {
       <MiamiBg t={t} dof={1} dur={p.duration} />
       <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 600, background: 'linear-gradient(rgba(8,2,22,.85) 45%, transparent)'}} />
       <Masthead P={PAL.night} label="" top={160} />
+      {(p.subs ?? []).filter((s) => t >= s.a && t < s.b).map((s) => (
+        <div key={s.a} style={{position: 'absolute', left: 60, width: 840, top: 1500, zIndex: 30}}><Cap text={s.text} size={44} /></div>))}{/* what the narrator says */}
       <div style={{position: 'absolute', top: 262, left: 0, right: 0, textAlign: 'center'}}><Pill>{p.theme} · {p.years[0]} → {p.years[N - 1]}</Pill></div>
       <div style={{position: 'absolute', left: 50, right: 50, top: 322, height: 260, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: smooth(0, 0.3, t)}}>
         <NeoHead parts={[l1 + '\n', l2, '']} size={hlen > 22 ? 76 : hlen > 17 ? 88 : 100} style={{whiteSpace: 'pre-line'}} />

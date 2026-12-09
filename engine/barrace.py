@@ -222,6 +222,9 @@ def make(dry=False, today=None):
     out.mkdir(parents=True, exist_ok=True)
     from engine import music
     props["music"] = f"music/{music.pick('hype', topic)}"
+    from engine import racevoice
+    racevoice.podium(props, final_rank, y0, y1, lambda v: money(v, unit), topic)
+    racevoice.show(props)
     (out / "props.json").write_text(json.dumps(props, indent=2, ensure_ascii=False))
     final = out / "final.mp4"
     subprocess.run(["npx", "remotion", "render", "src/index.ts", "EdPodium", str(final), f"--props={out / 'props.json'}",

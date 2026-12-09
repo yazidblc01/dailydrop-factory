@@ -17,6 +17,12 @@ OUT = ROOT / "media" / "previews"
 ALL = ["explainer", "leonida", "cards", "podium", "story", "money"]
 
 
+def a_track():
+    """A music track for the narrated previews (to hear voice over music), without touching the rotation."""
+    fs = sorted((ROOT / "video" / "public" / "music").glob("*.mp3"))
+    return f"music/{fs[0].name}" if fs else None
+
+
 def render(comp, props, name, extra):
     f = OUT / f"{name}.json"
     f.write_text(json.dumps(props, ensure_ascii=False))
@@ -45,15 +51,23 @@ def leonida(extra):
 def cards(extra):
     from engine import stockrace
     from tools.cardstills import sample
-    p = stockrace.build_props("tech", *sample())
-    p["music"] = None
+    from engine import racevoice
+    lines, years, d0, d1 = sample()
+    p = stockrace.build_props("tech", lines, years, d0, d1)
+    p["music"] = a_track()
+    racevoice.cards(p, sorted(lines, key=lambda x: -x["final"]), d0, d1, "preview_cards")
+    racevoice.show(p)
     render("EdCards", p, "stock_cards", extra)
 
 
 def podium(extra):
     from tools.podiumstills import sample
+    from engine import barrace, racevoice
     p = sample()
-    p["music"] = None
+    p["music"] = a_track()
+    racevoice.podium(p, sorted(p["countries"], key=lambda c: -c["v"][-1]), p["years"][0], p["years"][-1],
+                     lambda v: barrace.money(v, p["unit"]), "preview_podium")
+    racevoice.show(p)
     render("EdPodium", p, "country_podium", extra)
 
 

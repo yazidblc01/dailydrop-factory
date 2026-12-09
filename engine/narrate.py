@@ -71,3 +71,26 @@ def take(beats, name):
     sf.write(dst / f"{name}.wav", audio, sr)
     print(f"      voice: {VOICE}, {pos:.1f}s")
     return starts, pos, f"mapvoice/{name}.wav"
+
+
+def speak(text):
+    """One line read aloud: (audio, sample rate)."""
+    a, sr = model().create(sayable(text), voice=VOICE, speed=SPEED, lang="en-us")
+    return np.asarray(a, dtype=np.float32), sr
+
+
+def place(clips, total, name):
+    """Lays (start second, audio) clips on one track of total seconds; writes video/public/mapvoice/<name>.wav. Returns its path for the video."""
+    import soundfile as sf
+    from engine.mapx import PUBLIC
+    sr = 24000
+    buf = np.zeros(int((total + 0.5) * sr), dtype=np.float32)
+    for t, a in clips:
+        i = int(t * sr)
+        n = min(len(a), len(buf) - i)
+        if n > 0:
+            buf[i:i + n] += a[:n]
+    dst = PUBLIC / "mapvoice"
+    dst.mkdir(parents=True, exist_ok=True)
+    sf.write(dst / f"{name}.wav", np.clip(buf, -1, 1), sr)
+    return f"mapvoice/{name}.wav"

@@ -8,7 +8,7 @@ import {LogoOutro, Masthead, PAL, SANS, clamp01, lerp, outBack, outCubic, smooth
 
 type Line = {name: string; color: string; fg: string; values: number[]; final: number; logo?: string | null};
 export type EdRaceProps = {lines: Line[]; years: number[]; theme?: string; pre: string; em: string; post: string; guess: number; race: number; podium: number;
-  outroAt: number; duration: number; source: string; music?: string | null; style?: 'lines' | 'bars'; months?: string[]; what?: string; since?: number; hold?: number};
+  outroAt: number; duration: number; source: string; music?: string | null; voice?: string | null; subs?: {a: number; b: number; text: string}[]; style?: 'lines' | 'bars'; months?: string[]; what?: string; since?: number; hold?: number};
 
 const P = PAL.vice;
 const money = (v: number) => v < 10000 ? `$${Math.round(v).toLocaleString('en-US')}` : v < 1e6 ? `$${(Math.round(v / 100) * 100).toLocaleString('en-US')}` : `$${(v / 1e6).toFixed(1)}M`;

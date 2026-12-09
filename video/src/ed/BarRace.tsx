@@ -11,7 +11,7 @@ import {LogoOutro, Masthead, PAL, SANS, clamp01, lerp, outBack, outCubic, smooth
 type Country = {name: string; flag: string; color: string; v: (number | null)[]};
 type Toast = {t: number; text: string};
 export type EdBarRaceProps = {theme: string; titleA: string; titleEm: string; unit: string; years: number[]; countries: Country[]; toasts: Toast[];
-  hook: number; race: number; outroAt: number; duration: number; ask: string; endAsk: string; source: string; music?: string | null;
+  hook: number; race: number; outroAt: number; duration: number; ask: string; endAsk: string; source: string; music?: string | null; voice?: string | null; subs?: {a: number; b: number; text: string}[];
   hold?: number; focus?: number};   // hold: seconds the bars stand still at the finish before the results card (none = old ending); focus: the rank the question is about
 
 const P = PAL.vice;
