@@ -28,7 +28,7 @@ const MED = [['#ffe28a', '#b8860b', '#ffd36a'], ['#f4f7ff', '#8d96ad', '#dfe6f5'
 const RIB = [['#e83a3a', '#ffffff'], ['#2f6bff', '#ffffff'], ['#2fbf71', '#ffffff']];
 // the podium: [x, width, height] for places 1, 2, 3 (1 in the middle); all left of the apps' buttons
 const BASE = 1150;
-const POD = [[330, 240, 220], [80, 240, 160], [580, 240, 110]];
+const POD = [[420, 240, 220], [170, 240, 160], [670, 240, 110]];
 const RAD = [92, 76, 76];
 const ROW0 = 1190, STEP = 50, RH = 44, SHOW = 5;    // the list: #4 to #8
 const COOL = 0.5, FLIP = 0.4, SLIDE = 0.35;
@@ -138,7 +138,7 @@ export const EdPodium: React.FC<EdBarRaceProps> = (p) => {
     const y = ROW0 + lerp(from, r, sk) * STEP, c = C[i];
     const dim = done ? 1 - 0.55 * clamp01((t - end) / 0.3) : 1;
     return (
-      <div key={c.name} style={{position: 'absolute', left: 84, width: 820, top: y, height: RH, borderRadius: 14, overflow: 'hidden', opacity: dim * (from === SHOW ? sk : 1),
+      <div key={c.name} style={{position: 'absolute', left: 130, width: 820, top: y, height: RH, borderRadius: 14, overflow: 'hidden', opacity: dim * (from === SHOW ? sk : 1),
         background: 'linear-gradient(90deg, rgba(40,12,72,.94), rgba(20,6,40,.92))', border: '1.5px solid rgba(255,255,255,.13)'}}>
         <div style={{position: 'absolute', left: 0, top: 0, bottom: 0, width: `${clamp01(vals[i] / four) * 100}%`, background: `linear-gradient(90deg, ${c.color}00, ${c.color}66)`}} />
         <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', gap: 14, padding: '0 18px'}}>
@@ -165,7 +165,7 @@ export const EdPodium: React.FC<EdBarRaceProps> = (p) => {
       <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 600, background: 'linear-gradient(rgba(8,2,22,.85) 45%, transparent)'}} />
       <Masthead P={PAL.night} label="" top={160} />
       {(p.subs ?? []).filter((s) => t >= s.a && t < s.b).map((s) => (
-        <div key={s.a} style={{position: 'absolute', left: 60, width: 840, top: 1500, zIndex: 30}}><Cap text={s.text} size={44} /></div>))}{/* what the narrator says */}
+        <div key={s.a} style={{position: 'absolute', left: 120, width: 840, top: 1500, zIndex: 30}}><Cap text={s.text} size={44} /></div>))}{/* what the narrator says */}
       <div style={{position: 'absolute', top: 262, left: 0, right: 0, textAlign: 'center'}}><Pill>{p.theme} · {p.years[0]} → {p.years[N - 1]}</Pill></div>
       <div style={{position: 'absolute', left: 50, right: 50, top: 322, height: 260, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: smooth(0, 0.3, t)}}>
         <NeoHead parts={[l1 + '\n', l2, '']} size={hlen > 22 ? 76 : hlen > 17 ? 88 : 100} style={{whiteSpace: 'pre-line'}} />
@@ -176,13 +176,13 @@ export const EdPodium: React.FC<EdBarRaceProps> = (p) => {
           <div style={{position: 'absolute', right: 110, top: 596, fontFamily: 'Anton', fontSize: 64, lineHeight: 1, color: 'transparent',
             WebkitTextStroke: `3px ${done ? NEO.gold : NEO.cyan}`, textShadow: `0 0 26px ${done ? 'rgba(255,211,106,.7)' : 'rgba(79,224,255,.6)'}`}}>{year}</div>
           {[1, 2, 0].map(medal)}
-          <div style={{position: 'absolute', left: 50, width: 860, top: BASE, height: 14, borderRadius: 7, background: `linear-gradient(90deg, ${NEO.cyan}, ${NEO.pink})`, boxShadow: `0 0 24px ${NEO.pink}`}} />
+          <div style={{position: 'absolute', left: 110, width: 860, top: BASE, height: 14, borderRadius: 7, background: `linear-gradient(90deg, ${NEO.cyan}, ${NEO.pink})`, boxShadow: `0 0 24px ${NEO.pink}`}} />
           {rows}
           {/* the question while it starts */}
           {t < p.hook + 0.8 && <div style={{position: 'absolute', inset: 0, zIndex: 5, opacity: smooth(0.3, 0.6, t) * (1 - smooth(p.hook + 0.4, p.hook + 0.8, t))}}>
-            <div style={{position: 'absolute', left: 40, width: 880, top: 600, height: 570, borderRadius: 36, background: 'rgba(10,2,24,.6)'}} />
-            <div style={{position: 'absolute', left: 0, width: 960, top: 840, textAlign: 'center'}}><Cap text={p.ask} hot size={52} /></div></div>}
-          {done && <div style={{position: 'absolute', left: 60, top: 604, zIndex: 10}}>
+            <div style={{position: 'absolute', left: 100, width: 880, top: 600, height: 570, borderRadius: 36, background: 'rgba(10,2,24,.6)'}} />
+            <div style={{position: 'absolute', left: 0, width: 1080, top: 840, textAlign: 'center'}}><Cap text={p.ask} hot size={52} /></div></div>}
+          {done && <div style={{position: 'absolute', left: 120, top: 604, zIndex: 10}}>
             <span style={{display: 'inline-block', transform: `scale(${fk}) rotate(-6deg)`, transformOrigin: 'left center', fontFamily: 'Anton', fontSize: 60, letterSpacing: 4, color: '#fff', background: NEO.pink,
               padding: '2px 34px', borderRadius: 16, boxShadow: '0 0 40px rgba(255,79,168,.8), 0 10px 30px rgba(0,0,0,.6)'}}>🏁 FINAL</span></div>}
           {done && <Confetti a={t - end} x={POD[0][0] + POD[0][1] / 2} y={700} />}
@@ -197,7 +197,7 @@ export const EdPodium: React.FC<EdBarRaceProps> = (p) => {
         const rest = forder.slice(0, 5).filter((i) => i !== fi);
         return (
           <AbsoluteFill style={{opacity: resK}}>
-            <Glass style={{position: 'absolute', left: 84, width: 820, top: 620, height: 290, transform: `scale(${ck})`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'}}>
+            <Glass style={{position: 'absolute', left: 130, width: 820, top: 620, height: 290, transform: `scale(${ck})`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'}}>
               <div style={{position: 'absolute', top: -26, left: '50%', transform: 'translateX(-50%)'}}>
                 <Pill style={{background: gold ? NEO.gold : '#dfe6f5', color: '#14051f', border: 'none'}}>{gold ? '🥇 #1' : '🥈 #2'} IN {p.years[N - 1]}</Pill></div>
               <div style={{display: 'flex', alignItems: 'center', gap: 20}}>
@@ -210,7 +210,7 @@ export const EdPodium: React.FC<EdBarRaceProps> = (p) => {
             {rest.map((i, q) => {
               const kk = outCubic(clamp01((a - 0.8 - q * 0.25) / 0.35)), r = forder.indexOf(i) + 1, cc = C[i], top1 = r === 1;
               return (
-                <Glass key={cc.name} radius={22} style={{position: 'absolute', left: 84, width: 820, top: 935 + q * 100, height: 88, opacity: kk, transform: `translateX(${(1 - kk) * 120}px)`,
+                <Glass key={cc.name} radius={22} style={{position: 'absolute', left: 130, width: 820, top: 935 + q * 100, height: 88, opacity: kk, transform: `translateX(${(1 - kk) * 120}px)`,
                   outline: top1 ? `3px solid ${NEO.gold}` : undefined, outlineOffset: -2}}>
                   <div style={{display: 'flex', alignItems: 'center', gap: 18, height: '100%', padding: '0 26px'}}>
                     <div style={{fontFamily: 'Anton', fontSize: 42, color: top1 ? NEO.gold : 'rgba(255,255,255,.45)', width: 30}}>{r}</div>
@@ -221,7 +221,7 @@ export const EdPodium: React.FC<EdBarRaceProps> = (p) => {
                 </Glass>
               );
             })}
-            <div style={{position: 'absolute', left: 0, width: 960, top: 1350, transform: `scale(${outBack(clamp01((a - 1.8) / 0.35), 1.8)})`}}><Cap text={p.endAsk} hot size={44} /></div>
+            <div style={{position: 'absolute', left: 0, width: 1080, top: 1350, transform: `scale(${outBack(clamp01((a - 1.8) / 0.35), 1.8)})`}}><Cap text={p.endAsk} hot size={44} /></div>
             <Confetti a={a - 0.4} x={480} y={640} />
           </AbsoluteFill>
         );

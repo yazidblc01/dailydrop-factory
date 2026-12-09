@@ -1,4 +1,4 @@
-"""The narrator for the race reels (Dec 9 2026): stock cards (EdCards) and the country podium (EdPodium).
+"""The narrator for the race reels (Dec 9 2026): stock cards (EdCards), the country podium (EdPodium) and the money series (EdMoney).
 
 The voice talks the whole time (no silent race). Three parts, written by Claude, read by the free Kokoro voice (engine/narrate.py):
   intro    over the countdown / the hook: what's racing, and pick one
@@ -143,6 +143,22 @@ def podium(props, final_rank, y0, y1, unit_fmt, name):
         props["outroAt"] = round(h + r + after, 2)
         props["duration"] = round(props["outroAt"] + 1.6, 2)
         clips, props["subs"] = clips
+        props["voice"] = narrate.place(clips, props["duration"], name)
+        props["narration"] = sc
+    except Exception as e:
+        print(f"      narrator failed ({str(e)[:200]}), music only")
+        props["voice"], props["subs"] = None, []
+
+
+def reel(props, system, data, name, start=0.3):
+    """Any reel with a hook, a growth and an ending (the money series): props hook, grow, outroAt. Changes props in place."""
+    try:
+        h0, g0 = props["hook"], props["grow"]
+        sc = write(system, data + budget(h0 - start, g0))
+        h, g, after, (clips, props["subs"]) = lay(sc, start, h0, g0, props["outroAt"] - h0 - g0)
+        props["hook"], props["grow"] = round(h, 2), round(g, 2)
+        props["outroAt"] = round(h + g + after, 2)
+        props["duration"] = round(props["outroAt"] + 1.6, 2)
         props["voice"] = narrate.place(clips, props["duration"], name)
         props["narration"] = sc
     except Exception as e:

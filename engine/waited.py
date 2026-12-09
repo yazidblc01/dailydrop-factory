@@ -532,8 +532,8 @@ def make_other(kind, dry=False, today=None):
 # Dec 7 2026: coins (1 version), flip (2), pawn (4) and higher or lower (7 games, 9 consoles) were posting the same reel again and
 # again. They are out until each has a real data bank behind it (never repeat a reel: engine/norepeat.py).
 # Dec 9 2026: the money series is out while it gets rebuilt (the previews looked weak); its slot goes to A Vice City Story,
-# the strongest format. Put "scale" back here once the money series is fixed.
-ORIGINALS = ["chat", "data", "chat", "bars", "chat", "chat"]
+# the strongest format. Dec 9 2026: the money series v2 (4 versions, narrated) is back, once every 6 originals.
+ORIGINALS = ["chat", "data", "chat", "bars", "chat", "scale"]
 
 
 def make_original(kind, dry=False, today=None):
@@ -556,7 +556,7 @@ def make_original(kind, dry=False, today=None):
                     topics.mark_done(topic)
                     if texts.left_count() < texts.LOW_STOCK:
                         warn(f"⚠️ Only {texts.left_count()} texts stories left. Time to add more to data/text_stories.csv.")
-            elif k == "scale":                       # the money series (Dec 8): 7 versions taking turns (engine/moneyx.py)
+            elif k == "scale":                       # the money series (Dec 9 v2): 4 versions taking turns (engine/moneyx.py)
                 from engine import moneyx
                 topic, final = moneyx.make(dry)
             elif k == "flip":

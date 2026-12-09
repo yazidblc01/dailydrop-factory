@@ -24,9 +24,9 @@ const lift = (c: string) => {
   return `rgb(${m(r)},${m(g)},${m(b)})`;
 };
 
-// the 2x2 grid, kept left of the apps' buttons (x < 912 below y 980)
+// the 2x2 grid, centered (Dec 9 2026: centered on the full width, the apps overlays no longer matter)
 const CW = 410, CH = 340;
-const SLOTS = [[60, 640], [490, 640], [60, 1000], [490, 1000]];
+const SLOTS = [[120, 640], [550, 640], [120, 1000], [550, 1000]];
 const SWAP = 0.4, COOL = 0.7;          // a swap slides for 0.4 s; at most one change of order every 0.7 s, so cards never jitter
 
 const Logo: React.FC<{l: Line; size: number}> = ({l, size}) => (
@@ -151,7 +151,7 @@ export const EdCards: React.FC<EdRaceProps> = (p) => {
       <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 600, background: 'linear-gradient(rgba(8,2,22,.85) 45%, transparent)'}} />
       <Masthead P={PAL.night} label="" top={160} />
       {(p.subs ?? []).filter((s) => t >= s.a && t < s.b).map((s) => (
-        <div key={s.a} style={{position: 'absolute', left: 60, width: 840, top: 1500, zIndex: 30}}><Cap text={s.text} size={44} /></div>))}{/* what the narrator says */}
+        <div key={s.a} style={{position: 'absolute', left: 120, width: 840, top: 1500, zIndex: 30}}><Cap text={s.text} size={44} /></div>))}{/* what the narrator says */}
       <div style={{position: 'absolute', top: 262, left: 0, right: 0, textAlign: 'center'}}><Pill>STOCK RACE · {p.since ?? Math.floor(p.years[0])} → {yEnd}</Pill></div>
       <div style={{position: 'absolute', left: 50, right: 50, top: 322, height: 260, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: headK(0, E + 0.2)}}>
         <NeoHead parts={['$1,000 IN\n', what, '']} size={what.length > 16 ? 84 : 100} style={{whiteSpace: 'pre-line'}} />
@@ -164,17 +164,17 @@ export const EdCards: React.FC<EdRaceProps> = (p) => {
       {raceK > 0.01 && (
         <AbsoluteFill style={{opacity: raceK}}>
           {lines.map(card)}
-          <div style={{position: 'absolute', left: 60, width: 840, top: 1370, textAlign: 'center', opacity: smooth(G - 0.2, G + 0.2, t)}}>
+          <div style={{position: 'absolute', left: 120, width: 840, top: 1370, textAlign: 'center', opacity: smooth(G - 0.2, G + 0.2, t)}}>
             <span style={{fontFamily: 'Anton', fontSize: 64, letterSpacing: 4, color: 'transparent', WebkitTextStroke: `3px ${NEO.cyan}`, textShadow: '0 0 26px rgba(79,224,255,.6)'}}>{label}</span>
           </div>
           {/* the countdown, over dimmed cards */}
           {phaseA > 0.01 && <div style={{opacity: phaseA, position: 'absolute', inset: 0, zIndex: 20}}>
-            <div style={{position: 'absolute', left: 40, width: 880, top: 620, height: 740, borderRadius: 36, background: 'rgba(10,2,24,.55)'}} />
-            <div style={{position: 'absolute', left: 0, width: 960, top: 760, textAlign: 'center'}}><Cap text="Pick one before it starts 👇" size={46} /></div>
-            {count && <div style={{position: 'absolute', left: 0, width: 960, top: 830, textAlign: 'center', fontFamily: 'Anton', fontSize: 220, color: '#fff',
+            <div style={{position: 'absolute', left: 100, width: 880, top: 620, height: 740, borderRadius: 36, background: 'rgba(10,2,24,.55)'}} />
+            <div style={{position: 'absolute', left: 0, width: 1080, top: 760, textAlign: 'center'}}><Cap text="Pick one before it starts 👇" size={46} /></div>
+            {count && <div style={{position: 'absolute', left: 0, width: 1080, top: 830, textAlign: 'center', fontFamily: 'Anton', fontSize: 220, color: '#fff',
               transform: `scale(${0.6 + 0.4 * cPop})`, textShadow: '0 8px 0 #4a0832, 0 0 50px rgba(255,79,168,.85)'}}>{count}</div>}
           </div>}
-          {fin && <div style={{position: 'absolute', left: 0, width: 960, top: 940, textAlign: 'center', zIndex: 10}}>
+          {fin && <div style={{position: 'absolute', left: 0, width: 1080, top: 940, textAlign: 'center', zIndex: 10}}>
             <span style={{display: 'inline-block', transform: `scale(${hk}) rotate(-4deg)`, fontFamily: 'Anton', fontSize: 80, letterSpacing: 4, color: '#fff', background: NEO.pink,
               padding: '2px 34px', borderRadius: 16, boxShadow: '0 0 40px rgba(255,79,168,.8), 0 10px 30px rgba(0,0,0,.6)'}}>🏁 FINAL</span></div>}
           <div style={{position: 'absolute', left: 84, right: 84, top: 1452, textAlign: 'center', fontFamily: MONT, fontWeight: 800, fontSize: 18, color: 'rgba(255,255,255,.5)'}}>Source: {p.source}</div>
@@ -187,7 +187,7 @@ export const EdCards: React.FC<EdRaceProps> = (p) => {
         const ck = outBack(clamp01((a - 0.25) / 0.45), 1.5), num = outCubic(clamp01((a - 0.5) / 0.9));
         return (
           <AbsoluteFill style={{opacity: resK}}>
-            <Glass style={{position: 'absolute', left: 84, right: 168, top: 620, height: 340, transform: `scale(${ck})`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'}}>
+            <Glass style={{position: 'absolute', left: 84, right: 84, top: 620, height: 340, transform: `scale(${ck})`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'}}>
               <div style={{position: 'absolute', top: -26, left: '50%', transform: 'translateX(-50%)'}}><Pill style={{background: GOLD, color: '#14051f', border: 'none', boxShadow: '0 0 26px rgba(255,211,106,.7)'}}>🏆 WINNER</Pill></div>
               <div style={{display: 'flex', alignItems: 'center', gap: 18}}>
                 <Logo l={w} size={66} />
@@ -201,7 +201,7 @@ export const EdCards: React.FC<EdRaceProps> = (p) => {
               const kk = outCubic(clamp01((a - 0.9 - i * 0.25) / 0.35)), last = i === order.length - 2;
               const pct = Math.round((l.final / 1000 - 1) * 100);
               return (
-                <Glass key={l.name} radius={22} style={{position: 'absolute', left: 84, right: 168, top: 990 + i * 116, height: 100, opacity: kk, transform: `translateX(${(1 - kk) * 120}px)`,
+                <Glass key={l.name} radius={22} style={{position: 'absolute', left: 84, right: 84, top: 990 + i * 116, height: 100, opacity: kk, transform: `translateX(${(1 - kk) * 120}px)`,
                   background: last ? 'linear-gradient(180deg,rgba(80,10,40,.9),rgba(40,6,24,.92))' : undefined}}>
                   <div style={{display: 'flex', alignItems: 'center', gap: 20, height: '100%', padding: '0 26px'}}>
                     <div style={{fontFamily: 'Anton', fontSize: 46, color: 'rgba(255,255,255,.45)', width: 30}}>{i + 2}</div>
@@ -215,7 +215,7 @@ export const EdCards: React.FC<EdRaceProps> = (p) => {
                 </Glass>
               );
             })}
-            <div style={{position: 'absolute', left: 0, width: 960, top: 1356, transform: `scale(${outBack(clamp01((a - 1.8) / 0.35), 1.8)})`}}><Cap text="Did you pick right? 👇" hot size={46} /></div>
+            <div style={{position: 'absolute', left: 0, width: 1080, top: 1356, transform: `scale(${outBack(clamp01((a - 1.8) / 0.35), 1.8)})`}}><Cap text="Did you pick right? 👇" hot size={46} /></div>
           </AbsoluteFill>
         );
       })()}

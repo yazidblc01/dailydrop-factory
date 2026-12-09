@@ -1,6 +1,6 @@
 """Preview videos of the new formats, rendered on this Mac: nothing posted, nothing saved (no music pick, no no-repeat mark).
     python -m tools.previews                 all of them -> media/previews/*.mp4, then the folder opens
-    python -m tools.previews cards story     only some: explainer, leonida, cards, podium, story, money (money = all 7 versions)
+    python -m tools.previews cards story     only some: explainer, leonida, cards, podium, story, money (money = all 4 versions)
 Real data where it's free (Yahoo, World Bank, recent clips); the story uses a fixed sample chat (no API cost).
 """
 import json
@@ -94,7 +94,10 @@ def money(extra):
     for k in moneyx.KINDS:
         got = moneyx.build_next(k)
         if got:
-            render("EdMoney", got[1], f"money_{k}", extra)
+            p = got[1]
+            p["music"] = a_track()
+            moneyx.narrate(p, f"preview_money_{k}")
+            render("EdMoney", p, f"money_{k}", extra)
 
 
 if __name__ == "__main__":

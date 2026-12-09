@@ -1,37 +1,34 @@
-"""The money series (Dec 8 2026): one slot, 7 versions that take turns, each with its own bank, never repeated.
+"""The money series: one slot, 4 versions that take turns, each with its own bank, never repeated.
 
-    stack     $10,000 (or $100,000) in a stock, stacked in $100 bills on a Miami beach, past a can, a cat... a hotel
+Dec 8 2026: 7 versions. Dec 9 2026, v2: weight, vault and distance dropped; the 4 strong ones rebuilt (video/src/ed/Money.tsx):
+    stack     $10,000 (or $100,000) in a stock, stacked in $100 bills on a Miami beach, a person there from the first frame
     product   you bought the thing (a game, a console, a phone...) at launch; the same money in the maker's stock instead
     famous    famous money (deals, jackpots, market values, the Bitcoin pizza) stacked in $100 bills against the world
     duel      $10,000 in A vs $10,000 in B, the two stacks racing year by year; pick one before it starts
-    weight    the stock money in $100 bills (1 g each) on a balance against things that weigh the same
-    vault     the stock money turned into 1 kg gold bars, piling up in a vault
-    distance  the stock money in $1 bills (15.6 cm each) laid end to end, passing real distances
+Every reel: the amounts strip always on screen (what went in, the live number), one continuous camera, and the narrator with
+subtitles (engine/racevoice.py): the hook, a story about the topic while it grows, then the specifics at the end.
 
 Never repeat: the key is the version and its subject (stack uses the old money-scale list, so old reels count).
 When one version runs dry the slot moves to the next; when all are dry, a Telegram warning.
 
     python -m engine.moneyx --list        what each bank has left (needs internet)
-    python -m engine.moneyx --stills      one still set per version on real data, nothing saved, nothing posted
     python -m engine.moneyx --dry         pick the next one and print it
     python -m engine.moneyx [kind]        render one (kind optional), media/mx__.../final.mp4
+    python -m tools.previews money        a narrated preview of each version, nothing saved, nothing posted
 """
 import argparse
 import json
-import math
 import subprocess
-import sys
 from datetime import date, timedelta
 
 from config import DATA_DIR, MEDIA_DIR
 from engine.render import VIDEO_DIR
 
-KINDS = ["stack", "product", "famous", "duel", "weight", "vault", "distance"]
-HERO_KINDS = ("stack", "weight", "vault", "distance")       # the versions built on the stock heroes
+KINDS = ["stack", "product", "famous", "duel"]
+HERO_KINDS = ("stack",)                            # the versions built on the stock heroes
 STATE = DATA_DIR / "moneyx.json"
-HOOK, GROW, HOLD, OUTRO = 2.6, 7.4, 3.6, 1.6
-BILL_MM, BILL_G, ONE_CM = 0.109, 1.0, 15.6        # a $100 bill: 0.109 mm thick, 1 gram; a $1 bill: 15.6 cm long
-OZ_PER_KG = 32.1507
+HOOK, GROW, HOLD, OUTRO = 2.6, 9.0, 3.6, 1.6       # the narrator stretches these to fit what it says
+BILL_MM = 0.109                                    # a $100 bill is 0.109 mm thick
 
 # ---------- the banks ----------
 # product: (key, the thing, US launch price, launch date, ticker, the company, icon). Launch prices are the US list prices.
@@ -58,7 +55,7 @@ PRODUCTS = [
     ("prime", "a year of Amazon Prime", 99, "2014-03-13", "AMZN", "Amazon", "📦"),
     ("minecraft", "Minecraft", 26.95, "2014-09-15", "MSFT", "Microsoft", "⛏️"),
 ]
-# famous: (key, the first headline line, amount in US$, what it is (for the card), source). Live ones are added in famous_bank().
+# famous: (key, the first headline line, amount in US$, what it is (for the strip), source). Live ones are added in famous_bank().
 FAMOUS = [
     ("twitter", "TWITTER WAS BOUGHT FOR $44B", 44e9, "Twitter's price, 2022", "SEC filings"),
     ("activision", "ACTIVISION COST MICROSOFT $68.7B", 68.7e9, "Activision Blizzard, 2023", "Microsoft"),
@@ -93,19 +90,13 @@ DUELS = [
     ("dal_ual", "DAL", "Delta", "UAL", "United", 2015), ("gld_slv", "GC=F", "Gold", "SI=F", "Silver", 2010),
     ("brk_spy", "BRK-B", "Berkshire", "SPY", "S&P 500", 2010), ("msft_googl", "MSFT", "Microsoft", "GOOGL", "Google", 2018),
 ]
-# what the stacks, weights and distances get measured against
+# what the stacks get measured against, in size order (each keeps its own slot on screen)
 BEACH = [("can", "a soda can", 12.2, "🥫"), ("cat", "a cat", 30, "🐈"), ("dog", "a dog", 60, "🐕"), ("person", "a person", 178, "🧍"),
          ("umbrella", "a beach umbrella", 250, "⛱️"), ("palm", "a palm tree", 1200, "🌴"), ("hotel", "a beach hotel", 3000, "🏨"),
          ("ship", "a cruise ship", 7000, "🛳️")]
 WORLD = [("person", "a person", 178, "🧍"), ("giraffe", "a giraffe", 550, "🦒"), ("liberty", "the Statue of Liberty", 9300, "🗽"),
          ("tokyo", "Tokyo Tower", 33300, "🗼"), ("burj", "the Burj Khalifa", 82800, "🏙️"), ("everest", "Mount Everest", 884900, "🏔️"),
          ("iss", "the space station", 4.0e7, "🛰️"), ("moon", "the Moon", 3.844e10, "🌕")]
-WEIGHTS = [("cat", "a cat", 4.5, "🐈"), ("dog", "a dog", 12, "🐕"), ("person", "a person", 70, "🧍"), ("motorbike", "a motorbike", 200, "🏍️"),
-           ("piano", "a grand piano", 450, "🎹"), ("cow", "a cow", 700, "🐄"), ("car", "a car", 1500, "🚗"), ("elephant", "an elephant", 6000, "🐘"),
-           ("bus", "a school bus", 11000, "🚌"), ("whale", "a blue whale", 150000, "🐋")]
-ROUTE = [("field", "a football field", 0.11, "🏈"), ("park", "Central Park", 4, "🌳"), ("marathon", "a marathon", 42.2, "🏃"),
-         ("niagara", "Toronto to Niagara Falls", 130, "🌊"), ("montreal", "Toronto to Montreal", 540, "🍁"),
-         ("coast", "New York to LA", 3940, "🇺🇸"), ("earth", "around the Earth", 40075, "🌍"), ("moon", "to the Moon", 384400, "🌕")]
 
 
 def money(v):
@@ -127,12 +118,8 @@ def length(cm):
     return f"{cm / 100000:,.0f} km" if cm >= 1e6 else f"{cm / 100000:.1f} km" if cm >= 1e5 else f"{cm / 100:.1f} m" if cm >= 100 else f"{cm:.0f} cm"
 
 
-def mass(kg):
-    return f"{kg / 1000:,.1f} tonnes" if kg >= 1000 else f"{kg:,.1f} kg"
-
-
-def km(x):
-    return f"{x:,.0f} km" if x >= 10 else f"{x:.1f} km"
+def times(x):
+    return f"{x:.0f}x" if x >= 10 else f"{x:.1f}x"
 
 
 def series(ticker, start):
@@ -146,11 +133,6 @@ def series(ticker, start):
     if px.empty or (px.index[0].date() - date.fromisoformat(start)).days > 10:
         raise ValueError(f"{ticker} has no price near {start}")
     return [(d.date(), float(v)) for d, v in px.items()]
-
-
-def gold_kg():
-    s = series("GC=F", (date.today() - timedelta(days=20)).isoformat())
-    return s[-1][1] * OZ_PER_KG
 
 
 # ---------- the state ----------
@@ -167,10 +149,10 @@ def seen(kind, key):
     return norepeat.seen(nkey(kind), key)
 
 
-# ---------- building one reel of each kind: (key, props, meta) ----------
-def base(kind, pill, head, ask, verdict, source, extra):
+# ---------- building one reel of each kind: (key, props, meta); props["brief"] is what the narrator gets ----------
+def base(kind, pill, head, ask, verdict, source, strip, brief, extra):
     dur = HOOK + GROW + HOLD
-    p = {"kind": kind, "pill": pill, "head": head, "ask": ask, "verdict": verdict, "source": source,
+    p = {"kind": kind, "pill": pill, "head": head, "ask": ask, "verdict": verdict, "source": source, "strip": strip, "brief": brief,
          "hook": HOOK, "grow": GROW, "outroAt": round(dur, 2), "duration": round(dur + OUTRO, 2), "music": None,
          "headA": " ".join(head).capitalize(), "pal": "vice"}          # headA/pal: for the cover (engine/cover.py)
     p.update(extra)
@@ -190,57 +172,38 @@ def heroes():
             yield topic.split("__")[1], props
 
 
-def from_hero(kind, tk, hp):
-    """A stock hero turned into a stack, weight, vault or distance reel."""
+def stack_of(tk, hp):
+    """A stock hero turned into a stack reel."""
     label, v, s, y0, y1 = hp["hero"]["label"], hp["hero"]["value"], hp["start"], hp["years"][0], hp["years"][1]
-    pill_amt = f"{nice(s)} IN {label.upper()} IN {y0}"
-    src = f"Source: Yahoo Finance, adjusted close, {y0} to {y1}. Not financial advice."
-    if kind == "stack":
-        cm = v / 100 * BILL_MM / 10
-        top = max((t for t in BEACH if t[2] < cm), key=lambda t: t[2], default=BEACH[0])
-        return base(kind, f"💵 MONEY TO SCALE · {label.upper()} {y0}", [pill_amt, "HOW TALL IS IT NOW?"], "Stacked in $100 bills, how tall now? 👇",
-                    f"Taller than {top[1]}", src + " A $100 bill is 0.109 mm thick.",
-                    {"scene": "beach", "things": BEACH, "from": s / 100 * BILL_MM / 10, "to": cm, "start": s, "value": v,
-                     "label": f"{money(v)} IN $100 BILLS", "loser": hp["loser"]})
-    if kind == "weight":
-        kg = v / 100 * BILL_G / 1000
-        near = min(WEIGHTS, key=lambda t: abs(math.log(kg / t[2])))         # the closest weight, as on screen
-        below = max((t for t in WEIGHTS if t[2] <= kg), key=lambda t: t[2], default=WEIGHTS[0])
-        verdict = f"As heavy as {near[1]}" if 0.8 <= kg / near[2] <= 1.25 else f"Heavier than {below[1]}"
-        return base(kind, f"⚖️ HOW HEAVY · {label.upper()} {y0}", [pill_amt, "HOW HEAVY IS IT NOW?"], "In $100 bills, how heavy now? 👇",
-                    verdict, src + " A $100 bill weighs about 1 gram.",
-                    {"things": WEIGHTS, "from": s / 100 * BILL_G / 1000, "to": kg, "start": s, "value": v, "label": f"{int(v / 100):,} $100 BILLS"})
-    if kind == "distance":
-        d = v * ONE_CM / 100000
-        top = max((t for t in ROUTE if t[2] <= d), key=lambda t: t[2], default=ROUTE[0])
-        return base(kind, f"📏 END TO END · {label.upper()} {y0}", [pill_amt, "IN $1 BILLS, END TO END"], "In $1 bills laid end to end, how far? 👇",
-                    f"Further than {top[1]}", src + " A $1 bill is 15.6 cm long.",
-                    {"things": ROUTE, "from": s * ONE_CM / 100000, "to": d, "start": s, "value": v, "label": f"{v:,.0f} $1 BILLS"})
-    if kind == "vault":
-        g = gold_kg()
-        bars = v / g
-        return base(kind, f"🥇 IN GOLD BARS · {label.upper()} {y0}", [pill_amt, "HOW MUCH GOLD IS THAT NOW?"], "How many gold bars now? 👇",
-                    f"From {nice(s)} to {bars:,.0f} gold bars" if bars >= 2 else f"From {nice(s)} to {bars:.1f} gold bars",
-                    src + f" Gold: {money(g)} per kg, today.",
-                    {"from": s / g, "to": bars, "start": s, "value": v, "label": f"OF 1 KG GOLD · {money(v)}"})
-    raise ValueError(kind)
+    cm = v / 100 * BILL_MM / 10
+    top = max((t for t in BEACH if t[2] < cm), key=lambda t: t[2], default=BEACH[0])
+    lo = hp.get("loser") or {}
+    brief = {"system": f"You narrate a 20-second reel: {nice(s)} put into {label} stock in {y0}, and what it's worth now, stacked in $100 bills "
+                       "on a beach next to real things (a can, a dog, a person, a palm tree). The intro plays over the headline "
+                       f"(e.g. '{nice(s)} in {label}, back in {y0}. How tall is it now?'). The story plays while the stack grows: about "
+                       "the company. The winner part plays over the result: what it's worth now, how tall the stack is and what it's "
+                       f"taller than, then ask 'What would you have bought in {y0}?'",
+             "data": f"{nice(s)} in {label} in {y0} is worth {money(v)} in {y1} ({times(v / s)}). Stacked in $100 bills: {length(cm)} tall, "
+                     f"taller than {top[1]}." + (f" The worst stock of its group, {lo.get('label')}, turned the same money into {money(lo.get('value', 0))}." if lo else "")}
+    return base("stack", f"💵 MONEY TO SCALE · {label.upper()} {y0}", [f"{nice(s)} IN {label.upper()} IN {y0}", "HOW TALL IS IT NOW?"],
+                "Stacked in $100 bills, how tall now? 👇", f"Taller than {top[1]}",
+                f"Source: Yahoo Finance, adjusted close, {y0} to {y1}. A $100 bill is 0.109 mm thick. Not financial advice.",
+                {"left": f"{nice(s)} IN {label.upper()} · {y0}", "right": "WORTH NOW"}, brief,
+                {"scene": "beach", "things": BEACH, "from": s / 100 * BILL_MM / 10, "to": cm, "start": s, "value": v})
 
 
 def build_next(kind):
     """The next unused reel of this kind, or None when its bank is dry."""
-    if kind in HERO_KINDS:
-        # spread the companies: first a hero none of the 4 stock versions has used yet, so the same company never comes back
-        # in the next slot as a weight, then a vault...; only when those run out, any hero this version hasn't used
-        got, done = [], set()
+    if kind == "stack":
+        got = []
         for tk, hp in heroes():
-            if tk not in done and not seen(kind, tk):
-                done.add(tk)
+            if not seen(kind, tk) and tk not in [g[0] for g in got]:
                 got.append((tk, hp))
-        fresh = [g for g in got if not any(seen(k, g[0]) for k in HERO_KINDS)]
+                break
         if not got:
             return None
-        tk, hp = (fresh or got)[0]
-        return tk, from_hero(kind, tk, hp), meta_of(kind, hp)
+        tk, hp = got[0]
+        return tk, stack_of(tk, hp), meta_of(hp)
     if kind == "product":
         for key, thing, price, day, tk, co, icon in PRODUCTS:
             if seen(kind, key):
@@ -256,14 +219,23 @@ def build_next(kind):
                 continue                                         # no story when the stock barely moved
             y0 = int(day[:4])
             short = thing.replace("a ", "", 1).replace("an ", "", 1).replace("the ", "", 1)
+            buys = int(mult)
+            brief = {"system": f"You narrate a 20-second reel: you bought {thing} for {nice(price)} at launch in {y0}. What if you had put "
+                               f"the same money in {co} stock instead? The intro plays over the headline (e.g. 'You paid {nice(price)} for "
+                               f"{thing} in {y0}. What if you bought the stock?'). The story plays while the stock grows: about {short} and "
+                               f"what happened to {co} since. The winner part plays over the result: what it's worth now, the multiple, how "
+                               "many of the thing it buys today, then ask 'What did you buy at launch that you wish was stock?'",
+                     "data": f"{thing}: {nice(price)} at launch, {day}. The same money in {co} stock ({tk}) is worth {money(v)} now, "
+                             f"{times(mult)} the price: enough for {buys} of them today."}
             props = base(kind, f"{icon} PRODUCT VS STOCK · {y0}", [f"YOU BOUGHT {short.upper()} FOR {nice(price)}", "WHAT IF YOU BOUGHT THE STOCK?"],
-                         f"The same {nice(price)} in {co} stock? 👇", f"{mult:.0f}x the price of {short}" if mult >= 10 else f"{mult:.1f}x the price of {short}",
+                         f"The same {nice(price)} in {co} stock? 👇", f"{times(mult)} the price of {short}",
                          f"Source: Yahoo Finance, {tk} adjusted close, {day} to {s[-1][0]:%b %Y}. US launch price. Not financial advice.",
+                         {"left": f"PAID {nice(price)} · {y0}", "right": f"IN {co.upper()} STOCK NOW"}, brief,
                          {"product": {"name": short, "price": price, "year": y0, "icon": icon, "company": co}, "value": v, "mult": mult})
             return key, props, {"title": f"You bought {thing} for {nice(price)} in {y0}. The stock instead? 💵",
                                 "description": f"{thing} cost {nice(price)} at launch ({day}). The same money in {co} stock is worth {money(v)} today.\n"
                                                f"Source: Yahoo Finance, {tk} adjusted close. Not financial advice.",
-                                "pinned_comment": f"What did you buy at launch that you wish was stock instead? 👇"}
+                                "pinned_comment": "What did you buy at launch that you wish was stock instead? 👇"}
         return None
     if kind == "famous":
         for key, line, amt, what, src in famous_bank():
@@ -271,9 +243,14 @@ def build_next(kind):
                 continue
             cm = amt / 100 * BILL_MM / 10
             top = max((t for t in WORLD if t[2] < cm), key=lambda t: t[2], default=WORLD[0])
+            brief = {"system": f"You narrate a 20-second reel about famous money: {what}, {money(amt)}, stacked in $100 bills against the "
+                               "world (a person, a giraffe, the Statue of Liberty, the Burj Khalifa...). The intro plays over the headline. "
+                               "The story plays while the stack grows: what this was and why it was famous. The winner part plays over the "
+                               "result: how tall the stack is and what it's taller than, then ask 'What should we stack next?'",
+                     "data": f"{what}: {money(amt)}. Stacked in $100 bills: {length(cm)} tall, taller than {top[1]}. Source: {src}."}
             props = base(kind, "🏆 FAMOUS MONEY", [line, "IN $100 BILLS, HOW TALL?"], "Stacked in $100 bills, how tall? 👇", f"Taller than {top[1]}",
-                         f"Source: {src}. A $100 bill is 0.109 mm thick.",
-                         {"scene": "world", "things": WORLD, "from": 1.0, "to": cm, "start": 0, "value": amt, "label": what.upper()})
+                         f"Source: {src}. A $100 bill is 0.109 mm thick.", {"left": what.upper(), "right": "THE MONEY"}, brief,
+                         {"scene": "world", "things": WORLD, "from": 1.0, "to": cm, "start": 0, "value": amt})
             return key, props, {"title": f"{what}: {money(amt)}, stacked in $100 bills 💵",
                                 "description": f"{what}: {money(amt)}. Stacked in $100 bills, that is {length(cm)} tall.\nSource: {src}.",
                                 "pinned_comment": "What should we stack next? 👇"}
@@ -290,9 +267,16 @@ def build_next(kind):
             sa, sb = monthly(a, b), monthly(b, a)
             va, vb = 10000 * a[-1][1] / a[0][1], 10000 * b[-1][1] / b[0][1]
             w, l = (la, lb) if va >= vb else (lb, la)
+            hi, lo_ = max(va, vb), min(va, vb)
+            brief = {"system": f"You narrate a 20-second reel: $10,000 in {la} vs $10,000 in {lb} since {y0}, two stacks of cash racing. "
+                               f"The intro plays over a 3-2-1 countdown where viewers pick one (e.g. 'Ten grand in {la} or ten grand in {lb}, "
+                               f"back in {y0}. Pick one.'). The story plays over the race: about the two and their rivalry. The winner part "
+                               "plays over the result: who won, by how much and why, then ask 'Did you pick right?'",
+                     "data": f"$10,000 in {y0}. {la} now: {money(va)}. {lb} now: {money(vb)}. {w} wins with {times(hi / max(1, lo_))} more than {l}."}
             props = base(kind, f"⚔️ HEAD TO HEAD · {y0} → NOW", [f"$10,000 IN {la.upper()}", f"VS $10,000 IN {lb.upper()}"], "Pick one before it starts 👇",
-                         f"{w} wins: {money(max(va, vb))} vs {money(min(va, vb))}",
+                         f"{w}: {times(hi / max(1, lo_))} more ({money(hi)} vs {money(lo_)})",
                          f"Source: Yahoo Finance, adjusted close, {y0} to {a[-1][0]:%b %Y}. Not financial advice.",
+                         {"left": f"BOTH START WITH $10,000 IN {y0}", "right": "YEAR"}, brief,
                          {"a": {"label": la, "v": sa}, "b": {"label": lb, "v": sb}, "years": [y0, a[-1][0].year], "start": 10000})
             return key, props, {"title": f"$10,000 in {la} vs $10,000 in {lb}, {y0} to now ⚔️",
                                 "description": f"$10,000 in {la} in {y0} is worth {money(va)} today. In {lb}: {money(vb)}.\n"
@@ -304,7 +288,7 @@ def build_next(kind):
 
 def monthly(s, other):
     """$10,000 in s, month by month, on the months both series have (Bitcoin trades on weekends, gold doesn't)."""
-    last = lambda x: {(d.year, d.month): v for d, v in x}
+    last = lambda x: {(d.year, d.month): v for d, v in x}        # noqa: E731
     ms, mo = last(s), last(other)
     months = sorted(set(ms) & set(mo))
     return [10000.0] + [round(10000 * ms[k] / s[0][1], 2) for k in months] + [round(10000 * s[-1][1] / s[0][1], 2)]
@@ -325,10 +309,9 @@ def famous_bank():
     return out
 
 
-def meta_of(kind, hp):
+def meta_of(hp):
     label, v, s, y0 = hp["hero"]["label"], hp["hero"]["value"], hp["start"], hp["years"][0]
-    what = {"stack": "stacked in $100 bills", "weight": "weighed in $100 bills", "vault": "in 1 kg gold bars", "distance": "in $1 bills, end to end"}[kind]
-    return {"title": f"{nice(s)} in {label} in {y0}, {what} 💵",
+    return {"title": f"{nice(s)} in {label} in {y0}, stacked in $100 bills 💵",
             "description": f"{nice(s)} put into {label} in {y0} is worth {money(v)} today (adjusted close). Not financial advice.",
             "pinned_comment": f"What would you have put {nice(s)} into in {y0}? 👇"}
 
@@ -347,21 +330,25 @@ def pick(kind=None):
             return k, got, i
         print(f"      {k}: bank dry")
     from engine import norepeat
-    norepeat.exhausted("money series", "subject in any of its 7 versions")
+    norepeat.exhausted("money series", "subject in any of its 4 versions")
 
 
-def render(props, out, still_frames=None, extra=()):
+def narrate(props, name):
+    """The narrator and subtitles (engine/racevoice.py); the reel stretches to fit. Music only if it fails."""
+    from engine import racevoice
+    b = props.pop("brief", None)
+    if b:
+        racevoice.reel(props, b["system"], b["data"], name)
+        racevoice.show(props)
+
+
+def render(props, out):
     from engine import music
-    if props.get("music") is None and not still_frames:
+    if props.get("music") is None:
         m = music.pick("invest", props["head"][0])
         props["music"] = f"music/{m}" if m else None
     f = out / "props.json"
     f.write_text(json.dumps(props, indent=2, ensure_ascii=False))
-    if still_frames:
-        for name, t in still_frames.items():
-            subprocess.run(["npx", "remotion", "still", "src/index.ts", "EdMoney", str(out / f"{name}.png"), f"--props={f}",
-                            f"--frame={int(t * 30)}", "--log=error", *extra], cwd=VIDEO_DIR, check=True)
-        return None
     final = out / "final.mp4"
     subprocess.run(["npx", "remotion", "render", "src/index.ts", "EdMoney", str(final), f"--props={f}", "--codec=h264", "--crf=18"],
                    cwd=VIDEO_DIR, check=True)
@@ -378,6 +365,7 @@ def make(dry=False, kind=None):
     out = MEDIA_DIR / topic
     subprocess.run(["rm", "-rf", str(out)])
     out.mkdir(parents=True)
+    narrate(props, topic)
     final = render(props, out)
     (out / "upload.json").write_text(json.dumps({"topic": topic, **meta, "file": str(final)}, indent=2, ensure_ascii=False))
     from engine import norepeat
@@ -389,30 +377,10 @@ def make(dry=False, kind=None):
     return topic, final
 
 
-def stills(extra):
-    """One set of stills per version on real data (the next unused subject), saving nothing."""
-    out = MEDIA_DIR / "moneystills"
-    subprocess.run(["rm", "-rf", str(out)])
-    out.mkdir(parents=True)
-    for k in KINDS:
-        got = build_next(k)
-        if not got:
-            print(f"      {k}: bank dry")
-            continue
-        key, props, _ = got
-        d = out / k
-        d.mkdir()
-        e = HOOK + GROW
-        render(props, d, {f"{k}_1": HOOK - 0.6, f"{k}_2": HOOK + GROW * 0.55, f"{k}_3": e + 1.6}, extra)
-        print(f"      {k}: {key}  ({' / '.join(props['head'])})")
-    if sys.platform == "darwin":
-        subprocess.run(["open", str(out)])
-
-
 def bank_list():
     for k in KINDS:
-        n, first = 0, None
-        if k in ("stack", "weight", "vault", "distance"):
+        n = 0
+        if k == "stack":
             seen_tk = set()
             for tk, _ in heroes():
                 if tk not in seen_tk:
@@ -434,11 +402,8 @@ if __name__ == "__main__":
     ap.add_argument("kind", nargs="?", choices=KINDS)
     ap.add_argument("--dry", action="store_true")
     ap.add_argument("--list", action="store_true")
-    ap.add_argument("--stills", action="store_true")
-    a, extra = ap.parse_known_args()
+    a = ap.parse_args()
     if a.list:
         bank_list()
-    elif a.stills:
-        stills(extra)
     else:
         print(make(a.dry, a.kind))

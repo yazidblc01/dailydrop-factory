@@ -3,9 +3,9 @@
 // on the left (their name over the first of each run), yours iMessage blue on the right. "•••" typing dots before each
 // incoming message. No page clears: when the stack reaches the bottom line the chat scrolls up like a real one, and the old
 // bubbles fade out under the wordmark. A soft dark band behind the bubbles and a strong shadow keep them readable on bright clips.
-// Layout (1080x1920), inside the apps' safe zone (top 270, bottom 1440, right 912 from y 980):
+// Layout (1080x1920), inside the apps' safe zone (top 270, bottom 1440, centered on the full width since Dec 9 2026):
 //   the wordmark   the cast in a brush script on sunset stripes (center ~355), "A VICE CITY STORY" under it (~505)
-//   the bubbles    x 90 to 912, between y 600 (fade line) and 1400 (bottom line)
+//   the bubbles    x 90 to 990 (centered), between y 600 (fade line) and 1400 (bottom line)
 //   background     the gameplay, full screen, muted
 // Sound: music under it, a sent / received sound per message, a hit on each reveal.
 import React, {useEffect, useMemo, useState} from 'react';
@@ -17,7 +17,7 @@ export type EdViceStoryProps = {top: string; sub: string; contact: string; msgs:
   duration: number; outroAt: number};
 
 const TXT = 'ViceStory Text', BRUSH = 'ViceStory Brush', CAPS = 'ViceStory Caps';
-const XL = 90, XR = 912, TOP = 610, FADE = 600, MAXY = 1400;
+const XL = 90, XR = 990, TOP = 610, FADE = 600, MAXY = 1400;
 const FS = 44, LH = 56, BW = 760, BPX = 30, BPY = 15, GAP_SAME = 12, GAP_SWAP = 22, NAME = 40;
 const BLUE = '#0A84FF';
 const TYPE = 0.55;               // the typing dots show up to this long before an incoming message

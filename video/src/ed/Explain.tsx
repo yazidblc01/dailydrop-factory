@@ -241,7 +241,7 @@ export const EdExplain: React.FC<EdExplainProps> = (p) => {
       </div>
 
       {/* the stat card and the subtitle, stacked and anchored above the apps' caption area (SAFE.bottom): never hidden, never overlapping */}
-      <div style={{position: 'absolute', left: 70, right: 1080 - SAFE.rightLow, bottom: 1920 - SAFE.bottom, display: 'flex', flexDirection: 'column', alignItems: 'stretch', gap: 22}}>
+      <div style={{position: 'absolute', left: 70, right: 70, bottom: 1920 - SAFE.bottom, display: 'flex', flexDirection: 'column', alignItems: 'stretch', gap: 22}}>
         {card && ck > 0 && (
           <Glass style={{padding: isMap ? '14px 26px' : '26px 34px', opacity: fade, transform: `scale(${ck})`, transformOrigin: '50% 100%'}}>
             <div style={{display: 'flex', alignItems: 'center', gap: 28}}>
