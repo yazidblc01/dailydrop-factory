@@ -193,8 +193,9 @@ WHAT MAKES THESE GO VIRAL (follow all of it):
 6. Payoff: a consequence, then the guilty one is unrepentant, and the LAST message is the punchline that pays off the
    title (bully story title "amazing side hustle 😎", last line "Worth it! Best $50 I ever made! 😎").
 7. Grounded: everyday stakes (a job, rent, family, an ex, school, money, the police) in Vice City, the GTA 6 world.
-   These are the real GTA 6 characters: stay true to who they are, their personality drives the comedy. You can build on
-   ONE of the real details given with the cast (or none), as everyday life.
+   These are the real GTA 6 characters: their real personalities are the starting point and drive the comedy (what would
+   THIS person do?). Beyond that, invent freely: new pets, relatives, jobs, places, events. You can also build on ONE of
+   the real details given with the cast (or none), as everyday life.
    Crime and chaos are welcome (robberies, cops, schemes, getaways), but nothing gory or graphic. Never meta: no game,
    player, mission, NPC, streamer, wanted level or anything that breaks the world.
 
@@ -323,11 +324,11 @@ def judge(c, cast):
 
 
 def write(cast, st):
-    """Plan the plot first (5 pitches, the best one picked), then write it; judged, and rewritten once if a score is under 7.
+    """Plan the plot first (5 pitches, the best one picked), then write it; judged, and rewritten up to twice if a score is under 7.
     Keeps the better draft, never a worse rewrite."""
     plan = plan_story(cast, st)
     best, best_v, notes, draft = None, None, None, None
-    for n in range(2):
+    for n in range(3):
         c = ask(SYS, TOOL, brief(cast, st, notes, draft, plan), WRITER)
         v = judge(c, cast)
         print(f"      draft {n + 1}: hook {v['hook']}, logic {v['logic']}, flips {v['flips']}, funny {v['funny']}")
