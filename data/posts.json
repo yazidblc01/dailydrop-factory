@@ -2622,5 +2622,25 @@
     "posted_at": "2026-12-09T20:20:25+00:00",
     "url": "https://www.youtube.com/watch?v=bRVAvMTsPtY",
     "slot": "waited"
+  },
+  "race__airlines__2014": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=zeQL7aHKa9c",
+      "facebook": "https://www.facebook.com/reel/1688836602712603",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7717445842776444181",
+      "instagram": "https://www.instagram.com/reel/DgvurUGMi7V/"
+    },
+    "url": "https://www.youtube.com/watch?v=zeQL7aHKa9c",
+    "title": "$1,000 in airline stocks since 2014: who won?",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b19e01b1236a3c68cd0e338",
+    "posted_at": "2026-12-09T23:11:46+00:00",
+    "slot": "waited"
   }
 }
