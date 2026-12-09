@@ -2586,5 +2586,23 @@
     "zernio_id": "6b18aca4275f742b57a6015b",
     "posted_at": "2026-12-09T01:20:05+00:00",
     "slot": "waited"
+  },
+  "story__20261209__3": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=-pjLlf7UhcA",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7717354624096701714",
+      "facebook": "https://www.facebook.com/reel/1657038798738908"
+    },
+    "url": "https://www.youtube.com/watch?v=-pjLlf7UhcA",
+    "title": "GTA 6: Babe finally made an arrest 🚔",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b198d1e157835de169d88d5",
+    "posted_at": "2026-12-09T17:18:44+00:00",
+    "slot": "waited"
   }
 }
