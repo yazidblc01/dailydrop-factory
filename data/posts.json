@@ -2604,5 +2604,23 @@
     "zernio_id": "6b198d1e157835de169d88d5",
     "posted_at": "2026-12-09T17:18:44+00:00",
     "slot": "waited"
+  },
+  "bars__exports__20261209": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=bRVAvMTsPtY",
+      "facebook": "https://www.facebook.com/reel/1899142268071555",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7717401455736524084"
+    },
+    "title": "The world's biggest exporters, 1990 to now 🏁",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b19b7f4ac079b54106adf20",
+    "posted_at": "2026-12-09T20:20:25+00:00",
+    "url": "https://www.youtube.com/watch?v=bRVAvMTsPtY",
+    "slot": "waited"
   }
 }
