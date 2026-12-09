@@ -531,15 +531,16 @@ def make_other(kind, dry=False, today=None):
 # and left the rotation on Nov 30: 99 to 183 views on TikTok; its turns went to the chat skit, our best original there)
 # Dec 7 2026: coins (1 version), flip (2), pawn (4) and higher or lower (7 games, 9 consoles) were posting the same reel again and
 # again. They are out until each has a real data bank behind it (never repeat a reel: engine/norepeat.py).
-# Dec 8 2026: money to scale ran out of new hero companies (never repeat), so it is out until its bank gets more.
-ORIGINALS = ["chat", "data", "chat", "bars"]
+# Dec 8 2026: money to scale ran out of new hero companies (never repeat); its bank grew the same day (any stock of a group
+# can be the hero, from $10,000 or $100,000, gaming companies first), so it is back.
+ORIGINALS = ["chat", "data", "chat", "bars", "chat", "scale"]
 
 
 def make_original(kind, dry=False, today=None):
     """One original reel: the Vice City chat, texts from the future, money to scale, coins, or the stocks race.
     Falls through the other originals if one fails, so the slot is never empty."""
     from engine.texts import warn
-    order = [kind] + [k for k in ("chat", "data", "bars") if k != kind]   # the fallbacks: never the formats that repeat
+    order = [kind] + [k for k in ("chat", "data", "bars", "scale") if k != kind]   # the fallbacks: never the formats that repeat
     errors = []
     for k in order:
         try:
@@ -555,11 +556,9 @@ def make_original(kind, dry=False, today=None):
                     topics.mark_done(topic)
                     if texts.left_count() < texts.LOW_STOCK:
                         warn(f"⚠️ Only {texts.left_count()} texts stories left. Time to add more to data/text_stories.csv.")
-            elif k == "scale":
-                from engine import moneyscale, topics
-                topic, final = moneyscale.make(dry=dry, gaming=True)
-                if not dry:
-                    topics.mark_done(topic)
+            elif k == "scale":                       # the money series (Dec 8): 7 versions taking turns (engine/moneyx.py)
+                from engine import moneyx
+                topic, final = moneyx.make(dry)
             elif k == "flip":
                 topic, final = make_flip(dry, today)
             elif k == "bars":                        # bars v2: a country bar chart race, World Bank data

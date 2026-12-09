@@ -1,4 +1,4 @@
-"""Money to scale: $10,000 in the best stock of a group, stacked in $100 bills next to real things.
+"""Money to scale: $10,000 (or $100,000) in a stock that grew a lot, stacked in $100 bills next to real things.
 
 Uses the same Yahoo data as the invest reels (groups and years in recipes.py). No voice and no Claude:
 the numbers and the text are all built here, so a video costs nothing.
@@ -19,7 +19,7 @@ from engine import recipes, topics
 from engine.render import PUBLIC, VIDEO_DIR, load_music_lib
 
 PREFIX = "ms__"
-START = 10_000
+STARTS = (10_000, 100_000)   # $10,000 when that stacks tall enough, else $100,000
 BILL_MM = 0.109
 MIN_CM = 80          # taller than a fire hydrant, so it passes at least 3 things (can, cat, hydrant)
 RECENT = 3           # the same company is not the hero twice in this many videos
@@ -64,27 +64,46 @@ def candidates(groups=None):
             yield group, year
 
 
+def start_for(end_per_1000):
+    """The starting amount: $10,000 when that stacks at least MIN_CM tall by now, else $100,000 (about 7x needed), else None."""
+    for start in STARTS:
+        if cm(end_per_1000 * start / 1000) >= MIN_CM:
+            return start
+    return None
+
+
 def build(group, year):
-    """Props + texts for one group/year, or None if it is not tall enough to be fun."""
+    """Every qualifying hero of one group/year: [(topic, props, meta)], tallest first. Any stock of the group can be the hero
+    (not only the #1), as long as its stack reaches MIN_CM from $10,000 or $100,000; the group's worst stock is the comparison."""
     payload = recipes.build_invest(f"invest__{group}__{year}")
     items = sorted(payload["items"], key=lambda it: it["end"])
-    hero, loser = items[-1], items[0]
-    hero_v, loser_v = hero["end"] * START / 1000, loser["end"] * START / 1000
+    loser = items[0]
+    out = []
+    for hero in reversed(items[1:]):
+        start = start_for(hero["end"])
+        if start:
+            out.append(one(group, year, payload, hero, loser, start))
+    return out
+
+
+def one(group, year, payload, hero, loser, start):
+    """Props + texts for one hero, bought for start dollars in year, against the group's worst stock."""
+    hero_v, loser_v = hero["end"] * start / 1000, loser["end"] * start / 1000
     hero_cm = cm(hero_v)
-    if hero_cm < MIN_CM:
-        return None
-    passes = sum(1 for h in OBJECT_CM if cm(START) < h < hero_cm)
+    passes = sum(1 for h in OBJECT_CM if cm(start) < h < hero_cm)
     grow_start = 2.6
     grow_end = grow_start + min(15.0, 2.3 * (passes + 1))
     compare_at = grow_end + 1.2
     s = hero["series"]
     t0, t1 = s[0][0], s[-1][0]
-    series = [[round((t - t0) / (t1 - t0), 4), round(v * START / 1000, 2)] for t, v in s]
+    series = [[round((t - t0) / (t1 - t0), 4), round(v * start / 1000, 2)] for t, v in s]
     as_of = date.fromisoformat(payload["data_as_of"])
+    amt = money(start)
     props = {
         "theme": "money",
+        "start": start,
         "duration": round(compare_at + 4.4, 2),
-        "kicker": f"$10,000 IN {hero['label'].upper()} IN {year}",
+        "kicker": f"{amt} IN {hero['label'].upper()} IN {year}",
         "question": "How tall is it now, in $100 bills?",
         "hero": {"label": hero["label"], "value": round(hero_v)},
         "loser": {"label": loser["label"], "value": round(loser_v)},
@@ -97,25 +116,31 @@ def build(group, year):
         # editorial design (EdScale 3D, EdScaleFlat backup); the fields above feed the old MoneyScale last resort
         "pal": "paper",
         "label": "MONEY TO SCALE",
-        "hookA": f"$10,000 of {hero['label']}, bought in {year}.",
+        "hookA": f"{amt} of {hero['label']}, bought in {year}.",
         "hookB": "Stacked in $100 bills, how tall is it now?",
         "edDuration": round(grow_end + 7.6, 2),
     }
     h, l = hero["label"], loser["label"]
     meta = {
-        "title": f"$10,000 in {h} in {year}, stacked in $100 bills 💵",
-        "description": (f"$10,000 put into {h} at the start of {year} is worth {money(hero_v)} today "
+        "title": f"{amt} in {h} in {year}, stacked in $100 bills 💵",
+        "description": (f"{amt} put into {h} at the start of {year} is worth {money(hero_v)} today "
                         f"(adjusted close, {as_of:%b %Y}). Stacked in $100 bills, that is {height(hero_cm)} tall. "
-                        f"The same $10,000 in {l} is {money(loser_v)}, a stack of {height(cm(loser_v))}. "
+                        f"The same {amt} in {l} is {money(loser_v)}, a stack of {height(cm(loser_v))}. "
                         f"Not financial advice."),
-        "pinned_comment": f"What would you have put $10,000 into in {year}? 👇",
+        "pinned_comment": f"What would you have put {amt} into in {year}? 👇",
     }
     topic = f"{PREFIX}{ticker_of(group, h).replace('-USD', '').replace('=F', '')}__{year}"
     return topic, props, meta
 
 
+def used(topic):
+    """Never repeat: one reel per hero company, whatever the year or the amount."""
+    from engine import norepeat
+    return topic in done_list() or norepeat.seen("moneyscale", topic.split("__")[1])
+
+
 def pick(groups=None, recent=RECENT):
-    """The next qualifying video: not made before, and not the same hero as the last few."""
+    """The next qualifying video: a hero company never stacked before, and not the same hero as the last few."""
     done = done_list()
     recent_heroes = {t.split("__")[1] for t in done[-recent:]} if recent else set()
     skip = bad_invest()
@@ -127,13 +152,10 @@ def pick(groups=None, recent=RECENT):
         except Exception as e:  # a data hiccup on one group never stops the day
             print(f"      skipped {group} {year}: {e}")
             continue
-        if not got:
-            continue
-        topic = got[0]
-        from engine import norepeat
-        if topic in done or topic.split("__")[1] in recent_heroes or norepeat.seen("moneyscale", topic.split("__")[1]):
-            continue                                   # never repeat: the same hero company stacked again is the same reel
-        return got
+        for g in got:
+            if g[0].split("__")[1] in recent_heroes or used(g[0]):
+                continue
+            return g
     from engine import norepeat
     norepeat.exhausted("moneyscale", "hero company")
 
@@ -147,14 +169,14 @@ def pick_music(topic):
     return music.pick_start("invest", topic)
 
 
-def make(group=None, year=None, dry=False, gaming=False, flat_only=False):
+def make(group=None, year=None, dry=False, gaming=False, flat_only=False, topic=None):
     """Builds one video. Returns (topic, final path), like run.make. gaming=True: the GTA slot (gaming groups only)."""
     if group:
-        got = build(group, int(year))
+        got = next((g for g in build(group, int(year)) if (g[0] == topic if topic else not used(g[0]))), None)   # topic: rebuild that one
         if not got:
-            raise RuntimeError(f"{group} {year} is not tall enough (needs {MIN_CM} cm)")
+            raise RuntimeError(f"{group} {year}: no new hero tall enough (needs {MIN_CM} cm)")
     else:
-        got = pick(GAMING_GROUPS, recent=1) if gaming else pick()
+        got = pick(GAMING_GROUPS + [g for g in recipes.INVEST_GROUPS if g not in GAMING_GROUPS], recent=1) if gaming else pick()   # the GTA slot: gaming companies first, then the rest
     topic, props, meta = got
     out = MEDIA_DIR / topic
     out.mkdir(parents=True, exist_ok=True)
@@ -209,18 +231,23 @@ if __name__ == "__main__":
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--flat", action="store_true", help="flat version only (no 3D)")
     a = ap.parse_args()
-    if a.list:
-        done, n = set(done_list()), 0
-        for g, y in candidates():
+    if a.list:                                   # every hero company, once (its first qualifying group/year), used or ready
+        seen, ready, n_used = set(), 0, 0
+        for g, y in candidates(GAMING_GROUPS + [g for g in recipes.INVEST_GROUPS if g not in GAMING_GROUPS]):
             try:
                 got = build(g, y)
             except Exception as e:
                 print(f"  error  {g} {y}: {e}")
                 continue
-            if got:
-                n += 1
-                print(f"  {'used ' if got[0] in done else 'ready'}  {got[0]:<20} {g} {y}: {got[1]['hero']['label']} {money(got[1]['hero']['value'])}")
-        print(f"{n} qualify")
+            for topic, props, _ in got:
+                tk = topic.split("__")[1]
+                if tk in seen:
+                    continue
+                seen.add(tk)
+                u = used(topic)
+                ready, n_used = ready + (not u), n_used + u
+                print(f"  {'used ' if u else 'ready'}  {topic:<20} {money(props['start']):>9} in {props['hero']['label']:<18} {money(props['hero']['value']):>13}")
+        print(f"{ready} ready, {n_used} used")
     else:
         topic, final = make(a.group, a.year, a.dry, flat_only=a.flat)
         if final:

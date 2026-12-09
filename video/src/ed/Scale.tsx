@@ -8,7 +8,8 @@ import {Backdrop, Cam, Em, Grain, Head, MONO, Masthead, PAL, Pal, PalName, Progr
 
 export {THINGS, cmOf, height, money};
 export type EdScaleProps = {pal: PalName; duration: number; label: string; hookA: string; hookB: string;
-  hero: {label: string; value: number}; loser: {label: string; value: number}; years: [number, number]; growStart: number; growEnd: number; music?: string | null};
+  hero: {label: string; value: number}; loser: {label: string; value: number}; years: [number, number]; growStart: number; growEnd: number; music?: string | null;
+  start?: number};   // start: the amount bought ($10,000 or $100,000)
 
 const BILL_MM = 0.109;
 const cmOf = (v: number) => (v / 100) * BILL_MM / 10;
@@ -98,7 +99,7 @@ export const EdScale: React.FC<EdScaleProps> = (p) => {
   const cash = useCash(P, ready);
 
   // growth: smooth on a log scale, lingering a little as it passes each thing
-  const startCm = cmOf(10000), finalCm = cmOf(p.hero.value), loserCm = cmOf(p.loser.value);
+  const startCm = cmOf(p.start ?? 10000), finalCm = cmOf(p.hero.value), loserCm = cmOf(p.loser.value);
   const L0 = Math.log(startCm), L1 = Math.log(finalCm);
   const goals = THINGS.filter((o) => o.h > startCm && o.h < finalCm);
   const marks = goals.map((o) => (Math.log(o.h) - L0) / (L1 - L0));
@@ -285,7 +286,7 @@ export const EdScale: React.FC<EdScaleProps> = (p) => {
       )}
       {dive > 0.02 && both < 0.05 && (
         <div style={{position: 'absolute', top: 372, left: 84, width: 912, opacity: smooth(0.5, 0.95, dive)}}>
-          <div style={{fontFamily: P.display, fontWeight: P.dWeight, fontSize: P.dItalic ? 78 : 66, lineHeight: 1, letterSpacing: P.dTrack + 'em', color: P.ink}}>The same $10,000 in {p.loser.label}:</div>
+          <div style={{fontFamily: P.display, fontWeight: P.dWeight, fontSize: P.dItalic ? 78 : 66, lineHeight: 1, letterSpacing: P.dTrack + 'em', color: P.ink}}>The same ${(p.start ?? 10000).toLocaleString('en-US')} in {p.loser.label}:</div>
           <div style={{display: 'flex', alignItems: 'baseline', gap: 26}}>
             <div style={{fontFamily: P.display, fontWeight: P.dWeight, fontSize: P.dItalic ? 190 : 160, lineHeight: 1, letterSpacing: P.dTrack + 'em', color: P.accent}}>{height(loserCm)}</div>
             <div style={{fontFamily: MONO, fontWeight: 700, fontSize: 30, color: P.ink}}>{money(p.loser.value)}</div>
@@ -297,7 +298,7 @@ export const EdScale: React.FC<EdScaleProps> = (p) => {
         const a = Pj(0, finalCm, 0), b = Pj(loserX, loserCm, 0);
         return (
           <>
-            <Head P={P} top={372} size={P.dItalic ? 92 : 78} style={{opacity: endK}}>Same $10,000. Same {p.years[1] - p.years[0]} years. <Em P={P}>{height(finalCm)} against {height(loserCm)}.</Em></Head>
+            <Head P={P} top={372} size={P.dItalic ? 92 : 78} style={{opacity: endK}}>Same ${(p.start ?? 10000).toLocaleString('en-US')}. Same {p.years[1] - p.years[0]} years. <Em P={P}>{height(finalCm)} against {height(loserCm)}.</Em></Head>
             <Tag P={P} x={Math.max(290, a.x)} y={a.y - 62} opacity={endK} solid>{p.hero.label.toUpperCase()} · {money(p.hero.value)}</Tag>
             <Tag P={P} x={Math.min(780, b.x)} y={b.y - 64} opacity={endK}>{p.loser.label.toUpperCase()} · {money(p.loser.value)}</Tag>
           </>

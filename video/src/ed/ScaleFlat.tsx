@@ -65,7 +65,7 @@ export const EdScaleFlat: React.FC<EdScaleProps> = (p) => {
   const P = PAL[p.pal];
 
   // growth: identical to EdScale (log scale, lingering a little at each thing)
-  const startCm = cmOf(10000), finalCm = cmOf(p.hero.value), loserCm = cmOf(p.loser.value);
+  const startCm = cmOf(p.start ?? 10000), finalCm = cmOf(p.hero.value), loserCm = cmOf(p.loser.value);
   const L0 = Math.log(startCm), L1 = Math.log(finalCm);
   const goals = THINGS.filter((o) => o.h > startCm && o.h < finalCm);
   const marks = goals.map((o) => (Math.log(o.h) - L0) / (L1 - L0));
@@ -233,7 +233,7 @@ export const EdScaleFlat: React.FC<EdScaleProps> = (p) => {
       )}
       {dive > 0.02 && both < 0.05 && (
         <div style={{position: 'absolute', top: 372, left: 84, width: 912, opacity: smooth(0.5, 0.95, dive)}}>
-          <div style={{fontFamily: P.display, fontWeight: P.dWeight, fontSize: P.dItalic ? 78 : 66, lineHeight: 1, letterSpacing: P.dTrack + 'em', color: P.ink}}>The same $10,000 in {p.loser.label}:</div>
+          <div style={{fontFamily: P.display, fontWeight: P.dWeight, fontSize: P.dItalic ? 78 : 66, lineHeight: 1, letterSpacing: P.dTrack + 'em', color: P.ink}}>The same ${(p.start ?? 10000).toLocaleString('en-US')} in {p.loser.label}:</div>
           <div style={{display: 'flex', alignItems: 'baseline', gap: 26}}>
             <div style={{fontFamily: P.display, fontWeight: P.dWeight, fontSize: P.dItalic ? 190 : 160, lineHeight: 1, letterSpacing: P.dTrack + 'em', color: P.accent}}>{height(loserCm)}</div>
             <div style={{fontFamily: MONO, fontWeight: 700, fontSize: 30, color: P.ink}}>{money(p.loser.value)}</div>
@@ -243,7 +243,7 @@ export const EdScaleFlat: React.FC<EdScaleProps> = (p) => {
       )}
       {endK > 0.02 && (
         <>
-          <Head P={P} top={372} size={P.dItalic ? 92 : 78} style={{opacity: endK}}>Same $10,000. Same {p.years[1] - p.years[0]} years. <Em P={P}>{height(finalCm)} against {height(loserCm)}.</Em></Head>
+          <Head P={P} top={372} size={P.dItalic ? 92 : 78} style={{opacity: endK}}>Same ${(p.start ?? 10000).toLocaleString('en-US')}. Same {p.years[1] - p.years[0]} years. <Em P={P}>{height(finalCm)} against {height(loserCm)}.</Em></Head>
           <Tag P={P} x={Math.max(290, X(0))} y={Y(finalCm) - 72} opacity={endK} solid>{p.hero.label.toUpperCase()} · {money(p.hero.value)}</Tag>
           <Tag P={P} x={Math.min(780, X(loserX))} y={Y(loserCm) - 74} opacity={endK}>{p.loser.label.toUpperCase()} · {money(p.loser.value)}</Tag>
         </>

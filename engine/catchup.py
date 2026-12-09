@@ -60,9 +60,8 @@ def scale_reel(topic):
     _, ticker, year = topic.split("__")
     for group, spec in recipes.INVEST_GROUPS.items():
         if any(m[0].replace("-USD", "").replace("=F", "") == ticker for m in spec[1]):
-            got = moneyscale.build(group, int(year))
-            if got and got[0] == topic:
-                return moneyscale.make(group, year)
+            if any(g[0] == topic for g in moneyscale.build(group, int(year))):
+                return moneyscale.make(group, year, topic=topic)
     raise RuntimeError(f"can't rebuild {topic}")
 
 
