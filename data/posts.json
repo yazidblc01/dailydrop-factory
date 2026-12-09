@@ -2551,5 +2551,25 @@
     "posted_at": "2026-12-08T23:11:10+00:00",
     "url": "https://www.youtube.com/watch?v=_kktbCad6ME",
     "slot": "waited"
+  },
+  "bars__military__20261208": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=kkrqipI-6SU",
+      "facebook": "https://www.facebook.com/reel/2213475719558116",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7717094293495680276",
+      "instagram": "https://www.instagram.com/reel/DgtSjxvONJw/"
+    },
+    "title": "Who spends the most on the military, 1990 to now 🏁",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b18a060343c3d6f44d647c8",
+    "posted_at": "2026-12-09T00:27:32+00:00",
+    "url": "https://www.youtube.com/watch?v=kkrqipI-6SU",
+    "slot": "waited"
   }
 }
