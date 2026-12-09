@@ -588,9 +588,12 @@
     "TsundereCleanKaleBigBrother-SUTg6edgCGYIXaEZ",
     "PerfectEntertainingAlbatrossANELE-IAJh6VK4KdpmSd_B",
     "VastIntelligentIcecreamSeemsGood-46OxGmrOqABnWTSx",
-    "TolerantJoyousRingMingLee-pXCAVe5x9LnhlOsa"
+    "TolerantJoyousRingMingLee-pXCAVe5x9LnhlOsa",
+    "SucculentEnchantingLarkMcaT-YSlYmho0o-IRdK5x",
+    "DeafDiligentPeafowl4Head-0v3RXSAZMKcSF7J3",
+    "SpeedyProudSpindleYouWHY-jREfb-ZwES7yCkVq"
   ],
-  "count": 68,
+  "count": 69,
   "seen": {
     "PeacefulGlutenFreeVultureShazBotstix-KgHnVnwwgZOeO6Xs": {
       "at": "2026-11-18T19:34:57.856938+00:00",
@@ -19684,7 +19687,7 @@
       "name": "MontanaBlack88",
       "url": "https://www.twitch.tv/montanablack88/clip/TangentialStormyMinkBleedPurple-gUiBQqJRNrhW-chc",
       "title": "GTA Fluch",
-      "views": 5207,
+      "views": 6645,
       "language": "de",
       "use": true,
       "why": "Streamer brags about a clean drive with no accidents, then a car swerves and a vehicle flips on the highway, and he reacts ironically about the \"GTA 6 curse.\" The setup-payoff works, though the crash is modest and the reaction is mostly talk.",
@@ -19715,7 +19718,7 @@
       "captioned": false,
       "dark": false,
       "dead": [],
-      "growth": 0.6
+      "growth": 30.0
     },
     "MiniatureSmallChowderPermaSmug-QIT6yQvbz9T-XLMt": {
       "at": "2026-12-07T01:16:00.131352+00:00",
@@ -19723,7 +19726,7 @@
       "name": "MissMikkaa",
       "url": "https://www.twitch.tv/missmikkaa/clip/MiniatureSmallChowderPermaSmug-QIT6yQvbz9T-XLMt",
       "title": "pancaked by truck",
-      "views": 3230,
+      "views": 3956,
       "language": "en",
       "use": true,
       "why": "Chaotic payoff: she wrecks on a motorcycle, gets flattened under a truck tire, then blames chat's jinx comment on camera. Clear action, funny reaction, burned-in captions, and no spoilers or nudity.",
@@ -19763,7 +19766,7 @@
           25
         ]
       ],
-      "growth": 0.5
+      "growth": 15.2
     },
     "ArtsyVictoriousWaffleHeyGirl-h5ewV2SYrBPdv0GF": {
       "at": "2026-12-08T01:12:10.402407+00:00",
@@ -20286,6 +20289,111 @@
           30
         ]
       ]
+    },
+    "SucculentEnchantingLarkMcaT-YSlYmho0o-IRdK5x": {
+      "at": "2026-12-09T01:10:46.622121+00:00",
+      "login": "illojuan",
+      "name": "IlloJuan",
+      "url": "https://www.twitch.tv/illojuan/clip/SucculentEnchantingLarkMcaT-YSlYmho0o-IRdK5x",
+      "title": "aparcado de emergensia beybee",
+      "views": 841,
+      "language": "es",
+      "use": true,
+      "why": "Chaotic payoff: a vehicle plows into a man on the road, the \"ELIMINADO\" wasted screen hits, and the streamer's pleading and \"that guy didn't brake\" reaction carries it. Burned-in Spanish captions are present, so the reel can use them as is.",
+      "score": 6,
+      "star": "reaction",
+      "moment": "pedestrian hit then wasted",
+      "action": "car crash",
+      "facecam": {
+        "x": 0.02,
+        "y": 0.42,
+        "w": 0.16,
+        "h": 0.29
+      },
+      "gamebox": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.9
+      },
+      "start": 0.0,
+      "end": 15.1,
+      "peak": 8.75,
+      "story": true,
+      "setup": "IlloJuan drives toward a man on the road, begging him to stop",
+      "cold_open": false,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": true,
+      "dark": false,
+      "dead": [],
+      "posted": true
+    },
+    "DeafDiligentPeafowl4Head-0v3RXSAZMKcSF7J3": {
+      "at": "2026-12-09T01:12:18.191668+00:00",
+      "login": "illojuan",
+      "name": "IlloJuan",
+      "url": "https://www.twitch.tv/illojuan/clip/DeafDiligentPeafowl4Head-0v3RXSAZMKcSF7J3",
+      "title": "gafada",
+      "views": 1542,
+      "language": "es",
+      "use": true,
+      "why": "Clear chaos with a visible reaction: a helicopter parking attempt goes wrong, the character is wrecked (ELIMINADO), and the streamer's face cracks up. Spanish dialogue is captioned and reads fine. Only moderate payoff, so not top tier.",
+      "score": 6,
+      "star": "reaction",
+      "moment": "helicopter parking fail",
+      "action": null,
+      "facecam": null,
+      "gamebox": null,
+      "start": 0.0,
+      "end": 34.5,
+      "peak": 23.2,
+      "story": true,
+      "setup": "IlloJuan parks a helicopter by the train tracks while talking Spanish",
+      "cold_open": false,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": null,
+      "dark": null,
+      "dead": null
+    },
+    "SpeedyProudSpindleYouWHY-jREfb-ZwES7yCkVq": {
+      "at": "2026-12-09T01:12:59.732200+00:00",
+      "login": "rubius",
+      "name": "Rubius",
+      "url": "https://www.twitch.tv/rubius/clip/SpeedyProudSpindleYouWHY-jREfb-ZwES7yCkVq",
+      "title": "POG VAR",
+      "views": 2606,
+      "language": "es",
+      "use": true,
+      "why": "Rubius holds a basketball on a high rooftop, then zooms in with a scope to follow it toward a court below. The payoff is his loud reaction at the end, and the streamer's face is clearly visible. No speech, but the stunt and his reaction carry the clip.",
+      "score": 6,
+      "star": "reaction",
+      "moment": "basketball thrown off rooftop",
+      "action": null,
+      "facecam": {
+        "x": 0.03,
+        "y": 0.22,
+        "w": 0.2,
+        "h": 0.27
+      },
+      "gamebox": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "start": 0.0,
+      "end": 15.8,
+      "peak": 14.8,
+      "story": true,
+      "setup": "Rubius stands on a skyscraper ledge holding a basketball",
+      "cold_open": false,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": false,
+      "dark": false,
+      "dead": []
     }
   },
   "posted": [
@@ -20963,9 +21071,21 @@
       "layout": "zoom",
       "layout_by": "claude",
       "fmt": "plain"
+    },
+    {
+      "topic": "clip__20261208__SucculentEnchantingLarkM",
+      "logins": [
+        "illojuan"
+      ],
+      "star": "reaction",
+      "moment": "pedestrian hit then wasted",
+      "date": "2026-12-08",
+      "layout": "zoom",
+      "layout_by": "claude",
+      "fmt": "news"
     }
   ],
-  "house": "2026-12-07",
+  "house": "2026-12-08",
   "seen5": {
     "TriumphantArtisticPlumageMrDestructoid-u5Wdapw98-mqa4WN": {
       "at": "2026-11-18T21:16:59.699365+00:00",
