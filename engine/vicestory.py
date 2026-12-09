@@ -17,7 +17,7 @@ the writer turns it into messages and a judge checks them (one rewrite if a scor
   bombshell, a half answer, 2 rounds of escalation ("there's more"), the WHY mystery with 3 reveals that each flip the story,
   then the consequence and an unrepentant last line that pays off the title.
 
-Casts: Jason & Lucia every other episode, the other Vice City relationships take turns in between.
+Casts: 26 real GTA 6 pairs, spoiler-free. Jason & Lucia every other episode, the others take turns in between.
 
     python -m engine.vicestory --dry      writes the story and prints it, nothing rendered
     python -m engine.vicestory            renders media/story__<date>__<n>/final.mp4 for review (state not saved, not posted)
@@ -37,29 +37,130 @@ WRITER = "claude-opus-5-5"          # the writing is the whole show: the stronge
 CHECKER = "claude-sonnet-5-5"
 HOLD = 2.6                          # seconds on the last message before the outro
 
-# whose phone it is ("me", the blue texts), who they text (the header), and how each one talks
+# whose phone it is ("me", the blue texts), who they text (the header), how each one talks, and real details of their life.
+# Dec 9 2026: real GTA 6 characters only (Rockstar's cast, game out Nov 19 2026). SPOILER RULE: only who they are and
+# their early-game, side-activity or trailer details; never a later story turn, betrayal, death or ending.
+J = "Jason Duval: ex-army, deadpan, impulsive, proud of his worst ideas, does the muscle work, eats chips at the worst moments"
+L = "Lucia Caminos: sharp, sarcastic, the brains, did time in Hamlet Correctional, loves Jason but he drives her crazy"
 CASTS = [
-    {"top": "Jason & Lucia", "me": "Lucia", "them": "Jason",
-     "who": "Lucia (blue, the phone owner): sharp, sarcastic, the brains, loves Jason but he drives her crazy. "
-            "Jason (gray): deadpan, impulsive, always the one who did it, proud of his worst ideas, calls her babe"},
-    {"top": "Jason & Mom", "me": "Jason", "them": "Mom",
-     "who": "Jason (blue, the phone owner): a Vice City criminal who hides it from his mom, deadpan. "
-            "Mom (gray): sweet, chaotic, oversharing, secretly more dangerous than her son"},
-    {"top": "Cop & His Wife", "me": "Wife", "them": "Ricky",
-     "who": "the Wife (blue, the phone owner): sharp, fed up, practical. Her husband Ricky (gray): a Vice City cop, "
-            "useless at his job, always in over his head, oddly cheerful about it"},
-    {"top": "Lucia & Her Ex", "me": "Lucia", "them": "Marco",
-     "who": "Lucia (blue, the phone owner): sharp, sarcastic, done with him. Marco (gray): her ex, smooth talker, "
-            "every plan is a scam, thinks he's a genius"},
-    {"top": "Clerk & His Boss", "me": "Boss", "them": "Kevin",
-     "who": "the Boss (blue, the phone owner): runs a Vice City gas station, stressed, cheap. Kevin (gray): the night-shift "
-            "clerk, calm, gets robbed every night and has turned it into something"},
-    {"top": "Lucia & Her Mom", "me": "Lucia", "them": "Mom",
-     "who": "Lucia (blue, the phone owner): sharp, hiding her life of crime from her mom. Mom (gray): nosy, dramatic, "
-            "wants grandkids, finds out everything"},
-    {"top": "Jason & His Landlord", "me": "Jason", "them": "Landlord",
-     "who": "Jason (blue, the phone owner): deadpan, never pays rent on time, always has an excuse. The Landlord (gray): "
-            "greedy, suspicious, slowly gets pulled into Jason's schemes"},
+    {"top": "Jason & Lucia", "me": "Lucia", "them": "Jason", "who": f"{L} (blue, the phone owner). {J} (gray)",
+     "bits": ["Jason lives rent-free at Brian's in exchange for collecting debts", "Jason repainted the house to impress Lucia",
+              "Jason can never say what he'd do with a big payday", "they race each other and crash into each other"]},
+    {"top": "Jason & Lucia", "me": "Jason", "them": "Lucia", "who": f"{J} (blue, the phone owner). {L} (gray)",
+     "bits": ["Lucia just got out of Hamlet Correctional and won't go back", "Lucia keeps the plans, Jason keeps 'improving' them",
+              "Jason's neighbors Shirley and Mandy keep texting him"]},
+    {"top": "Jason & Brian", "me": "Jason", "them": "Brian",
+     "who": "Jason (blue, the phone owner): deadpan, lives rent-free in exchange for shakedowns. Brian Heder (gray): his landlord and "
+            "boss, a beach bum who moves like a shark, old-school Keys smuggler on his third marriage, tells long stories about the 80s",
+     "bits": ["Brian runs things from a boatyard with his wife Lori", "Brian's tenants are Jason's problem, Mandy included"]},
+    {"top": "Jason & Cal", "me": "Jason", "them": "Cal",
+     "who": "Jason (blue, the phone owner): deadpan, practical. Cal Hampton (gray): his buddy, a paranoid homebody who listens to "
+            "Coast Guard radio for fun, lives on beer and private browsing, sees conspiracies everywhere, is right more often than he should be",
+     "bits": ["Cal is on dating apps and terrible at them", "Cal never leaves the house"]},
+    {"top": "Cal & Shirley", "me": "Cal", "them": "Shirley",
+     "who": "Cal Hampton (blue, the phone owner): paranoid homebody, beer, Coast Guard radio, awkward on dates. Shirley Baker (gray): "
+            "Jason's loud old neighbor on Key Lento, loves rum and Mai Tais, calls everyone honey, matched with Cal on a dating app",
+     "bits": ["Jason set up Cal's dating profile", "Shirley's favorite bar is The Salty Squid", "Shirley has a dog named Arugula"]},
+    {"top": "Lucia & Andy", "me": "Lucia", "them": "Andy",
+     "who": "Lucia (blue, the phone owner): sharp, sarcastic, trying to stay out of prison. Andy (gray): her loyal friend who works at "
+            "the Manatee's Rest, always ready to help, and the help always makes things worse",
+     "bits": ["Andy works at the Manatee's Rest"]},
+    {"top": "Jason & Mandy", "me": "Jason", "them": "Mandy",
+     "who": "Jason (blue, the phone owner): deadpan, polite, a little scared of her. Mandy (gray): Brian's tenant and his neighbor, "
+            "way too into him, sends long intense texts nobody asked for, knows things about him she shouldn't, cheerful and "
+            "unsettling (never violent, never sexual)",
+     "bits": ["Jason fixed her sink once and she hasn't let it go", "Jason has to collect her rent for Brian", "her neighbor is Bert"]},
+    {"top": "Lucia & Kat", "me": "Lucia", "them": "Kat",
+     "who": "Lucia (blue, the phone owner): sharp, careful. Katterina 'Kat' Roselli (gray): her old cellmate, glamorous, now dating "
+            "Mattia, a rich guy, always has an 'opportunity' and a drink at The Rusty Anchor",
+     "bits": ["Kat and Lucia shared a cell in Hamlet", "Kat's boyfriend Mattia has money and no sense"]},
+    {"top": "Brian & Lori", "me": "Lori", "them": "Brian",
+     "who": "Lori Heder (blue, the phone owner): Brian's third wife, runs the boatyard, smarter than him and knows it. Brian (gray): "
+            "old-school smuggler, stubborn, sentimental, terrible with new technology",
+     "bits": ["Lori calls herself Jason's unofficial Auntie", "Brian's two ex-wives"]},
+    {"top": "Jason & Lori", "me": "Jason", "them": "Lori",
+     "who": "Jason (blue, the phone owner): deadpan, can't say no to a mother figure. Lori Heder (gray): Brian's wife, calls herself his "
+            "'unofficial Auntie', sweet, nosy, runs the boatyard, mothers him and uses him for errands",
+     "bits": ["Lori wants Jason to settle down", "Brian can't know about some of Lori's plans"]},
+    {"top": "Jason & Shirley", "me": "Jason", "them": "Shirley",
+     "who": "Jason (blue, the phone owner): deadpan, can't say no to her. Shirley Baker (gray): his loud Key Lento neighbor, runs on "
+            "rum and Mai Tais, calls him the second he's slow, sends him on strange errands for 'good reasons', 'God I love you, honey!'",
+     "bits": ["she once had Jason steal her friend Peggy's mobility scooter to snap Peggy out of her depression",
+              "she owes money on her tab at Three Sheets Liquor", "her dog is named Arugula"]},
+    {"top": "Shirley & Peggy", "me": "Peggy", "them": "Shirley",
+     "who": "Peggy (blue, the phone owner): Shirley's best friend, a little down lately, suspicious. Shirley Baker (gray): loud, rum, "
+            "Mai Tais, meddling, swears everything she does is for Peggy's own good",
+     "bits": ["Peggy's mobility scooter got stolen and Shirley knows exactly who did it", "the neighbor Jason does anything Shirley asks"]},
+    {"top": "Jason & Ms. Sharleen", "me": "Jason", "them": "Ms. Sharleen",
+     "who": "Jason (blue, the phone owner): deadpan, needs cheap clothes fast. Ms. Sharleen (gray): his neighbor who runs a permanent "
+            "garage sale of cheap clothes, blunt and hilarious, lives with an alligator that hates Jason",
+     "bits": ["the alligator hates Jason personally", "her clothes are cheaper than any thrift shop"]},
+    {"top": "Jason & Linda", "me": "Jason", "them": "Linda",
+     "who": "Jason (blue, the phone owner): deadpan, always short on cash. Linda (gray): the motel desk clerk, tired, has seen everything, "
+            "sends rent reminders with zero patience",
+     "bits": ["the motel's rent is due every week"]},
+    {"top": "Lucia & Yolanda", "me": "Lucia", "them": "Yolanda",
+     "who": "Lucia (blue, the phone owner): out of Hamlet and staying out. Yolanda (gray): her old Hamlet cellmate, still inside, texts "
+            "from a phone she definitely shouldn't have, knows everyone's business, runs schemes from her bunk",
+     "bits": ["the guards Wilson and Johnson", "Stefanie Gates, the prison counselor"]},
+    {"top": "Jason & Mo", "me": "Jason", "them": "Mo",
+     "who": "Jason (blue, the phone owner): deadpan, finds cars for money. Mo Watkins (gray): the Port Gellhorn mechanic who buys them, "
+            "always wants one very specific car (a Bandito, a Vamos), picky, never happy with what Jason brings",
+     "bits": ["Mo's garage is in Port Gellhorn"]},
+    {"top": "Jason & Wyman", "me": "Jason", "them": "Wyman",
+     "who": "Jason (blue, the phone owner): deadpan. Wyman (gray): runs a scrapyard and pays a fortune for rare cars, a collector "
+            "who talks about cars like they're people",
+     "bits": []},
+    {"top": "Jason & Kenton", "me": "Jason", "them": "Kenton",
+     "who": "Jason (blue, the phone owner): deadpan, doesn't swim for free. Kenton Rees (gray): a treasure hunter who runs dive tours, "
+            "sure every wreck holds gold, at war with his rival Sir Todd Bancroft",
+     "bits": ["Kenton's dive tour clients include a bachelor party (Kyle, Jeremy and Dobbs)", "his rival Sir Todd Bancroft"]},
+    {"top": "Jason & Randy", "me": "Jason", "them": "Randy",
+     "who": "Jason (blue, the phone owner): deadpan. Randy Kozlov (gray): a car dealer who also buys cars with no questions asked, a "
+            "salesman who can't stop selling, even to Jason",
+     "bits": []},
+    {"top": "Lucia & Yasmani", "me": "Lucia", "them": "Yasmani",
+     "who": "Lucia (blue, the phone owner): sharp, bargains hard. Yasmani (gray): sells 'found' goods in Little Cuba, charming, "
+            "every item has a story and none of them are true",
+     "bits": []},
+    {"top": "Lucia & Evelyn", "me": "Lucia", "them": "Evelyn",
+     "who": "Lucia (blue, the phone owner): sharp. Evelyn (gray): runs an antiques shop, elegant, snobby, swears every object is priceless "
+            "and asks no questions about where it came from",
+     "bits": []},
+    {"top": "Jason & Boobie", "me": "Jason", "them": "Boobie",
+     "who": "Jason (blue, the phone owner): deadpan. Boobie Ike (gray): a Vice City businessman who came up from the streets, owns the "
+            "Jack of Hearts club and a record label, sees a business deal in everything, very proud of his image",
+     "bits": ["Boobie owns the Jack of Hearts club", "Boobie co-runs Only Raw Records with Dre'Quan"]},
+    {"top": "Bae-Luxe & Roxy", "me": "Roxy", "them": "Bae-Luxe",
+     "who": "Roxy (blue, the phone owner): the calm half of the rap duo Real Dimez. Bae-Luxe (gray): the other half, her best friend "
+            "since high school, all hustle and no brakes, turns every disaster into content or a song idea",
+     "bits": ["they want to blow up on social media", "they're signed to Only Raw Records"]},
+    {"top": "Bae-Luxe & Dre'Quan", "me": "Dre'Quan", "them": "Bae-Luxe",
+     "who": "Dre'Quan Priest (blue, the phone owner): runs Only Raw Records, wants a hit and hates surprises. Bae-Luxe (gray): of the "
+            "duo Real Dimez, all hustle and no brakes, has 'marketing ideas'",
+     "bits": ["Boobie Ike is Dre'Quan's partner in the label"]},
+    {"top": "Jason & Raul", "me": "Jason", "them": "Raul",
+     "who": "Jason (blue, the phone owner): deadpan, careful compared to Raul. Raul Bautista (gray): a veteran bank robber who loves "
+            "the thrill more than the money, reckless, smooth, always has a bigger idea",
+     "bits": []},
+    {"top": "Brian & Donnie", "me": "Brian", "them": "Donnie",
+     "who": "Brian Heder (blue, the phone owner): old-school smuggler and boss, suspicious. Donnie (gray): one of his guys, a bad liar "
+            "who keeps skimming a little off every run and has an excuse for everything",
+     "bits": []},
+]
+
+# real things from GTA 6's world, always as real life, never as a game mechanic; each story gets a few at random, uses one at most
+WORLD = [
+    "a dog in goggles that drives a jet ski (people call it Cool Dog, it goes to 'Dog Island')",
+    "cats that attack anyone who steals their owner's car", "alligators show up in pools, golf courses and driveways",
+    "Bigfoot rumors in the woods up by Mount Kalaga", "furries are banned in Leonida and secretly run a cult called the Furverts",
+    "cameras everywhere: cops track your car and your outfit, so you change both", "car repairs are absurdly expensive",
+    "everyone doomscrolls and fights in the comments", "gold teeth are a big trend", "Burger Shot",
+    "a robber so cowardly he apologizes to the cashier", "a cop's sobriety test that turned into a dance and then a date",
+    "a hungover stranger who fell asleep in someone else's car", "a living statue the cops want to arrest for taking tips",
+    "a guy balancing on a bridge railing for views", "the swamp weatherman whose love life is on air",
+    "the radio DJs who never stop talking", "the Leonida Keys, Port Gellhorn, Ambrosia, the Grassrivers swamps",
+    "a guy who sells the meat of whatever he finds on the road",
 ]
 
 EXAMPLE = """J: babe I got arrested today / L: WHAT?! / L: for what?? / J: robbing a bank / L: JASON. you PROMISED / L: you said you got a real job /
@@ -92,6 +193,8 @@ WHAT MAKES THESE GO VIRAL (follow all of it):
 6. Payoff: a consequence, then the guilty one is unrepentant, and the LAST message is the punchline that pays off the
    title (bully story title "amazing side hustle 😎", last line "Worth it! Best $50 I ever made! 😎").
 7. Grounded: everyday stakes (a job, rent, family, an ex, school, money, the police) in Vice City, the GTA 6 world.
+   These are the real GTA 6 characters: stay true to who they are, their personality drives the comedy. You can build on
+   ONE of the real details given with the cast (or none), as everyday life.
    Crime and chaos are welcome (robberies, cops, schemes, getaways), but nothing gory or graphic. Never meta: no game,
    player, mission, NPC, streamer, wanted level or anything that breaks the world.
 
@@ -157,7 +260,15 @@ def load_state():
 def pick_cast(st):
     """Jason & Lucia every other episode; the others take turns in between."""
     n = st["count"]
-    return CASTS[0] if n % 2 == 0 else CASTS[1 + (n // 2) % (len(CASTS) - 1)]
+    if n % 2 == 0:
+        return CASTS[(n // 2) % 2]                                     # Jason & Lucia, both phones in turn
+    return CASTS[2 + (n // 2) % (len(CASTS) - 2)]
+
+
+def people(cast):
+    """Who they are plus a few real details to build on (the cast's own and 3 from the world, new each story)."""
+    bits = cast.get("bits", []) + random.sample(WORLD, 3)
+    return f"{cast['who']}.\nReal details you can build on (one at most, or none): " + "; ".join(bits)
 
 
 def ask(system, tool, content, model, tokens=6000):
@@ -175,7 +286,7 @@ def ask(system, tool, content, model, tokens=6000):
 
 def brief(cast, st, notes=None, draft=None, plan=None):
     recent = "\n".join(f"- {r}" for r in st["recent"][-20:]) or "- (none yet)"
-    s = (f"The two people: {cast['who']}.\nThe phone is {cast['me']}'s: \"me\": true is {cast['me']}, false is {cast['them']}.\n"
+    s = (f"The two people: {people(cast)}.\nThe phone is {cast['me']}'s: \"me\": true is {cast['me']}, false is {cast['them']}.\n"
          f"Recent stories (don't reuse their premise, scheme or twist):\n{recent}\n")
     if plan:
         s += (f"\nWRITE THIS STORY, already planned and approved (keep its plot, reveals and last line; you write the messages):\n"
@@ -188,7 +299,7 @@ def brief(cast, st, notes=None, draft=None, plan=None):
 def plan_story(cast, st):
     """Outline first: 5 pitches, the editor picks the tightest one and says how to close its holes, before any message exists."""
     recent = "\n".join(f"- {r}" for r in st["recent"][-20:]) or "- (none yet)"
-    ps = ask(SYS, PITCH, f"The two people: {cast['who']}.\nRecent stories (don't reuse their premise, scheme or twist):\n{recent}\n\n"
+    ps = ask(SYS, PITCH, f"The two people: {people(cast)}.\nRecent stories (don't reuse their premise, scheme or twist):\n{recent}\n\n"
              "Pitch 5 DIFFERENT stories (different premises, not variations of one). Plot only, no messages yet.", WRITER, 4000)["pitches"]
     listing = "\n\n".join(f"PITCH {i}: {p['title']}\nsecret: {p['secret']}\nbombshell: {p['bombshell']}\n"
                            + "\n".join(f"reveal {j + 1}: {r}" for j, r in enumerate(p["reveals"])) + f"\nlast line: {p['last_line']}"
@@ -376,7 +487,7 @@ if __name__ == "__main__":
     load_dotenv()
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry", action="store_true", help="write and print the story only")
-    ap.add_argument("--cast", type=int, help="force a cast (0 = Jason & Lucia, 1 = Jason & Mom, ...)")
+    ap.add_argument("--cast", type=int, help="force a cast (0 = Jason & Lucia on her phone, 1 = on his, see CASTS)")
     a = ap.parse_args()
     if a.cast is not None:
         _pick = CASTS[a.cast]
