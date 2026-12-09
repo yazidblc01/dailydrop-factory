@@ -182,8 +182,8 @@ export const EdExplain: React.FC<EdExplainProps> = (p) => {
   const num = card ? parseNum(card.big) : null;
   const counted = num ? `${num.pre}${fmtNum(num.n * outCubic(clamp01((since - 0.5) / 0.7)), num.dec, num.comma)}${num.suf}` : card?.big;
 
-  const PL = {x: 14, y: 590, w: 1052, h: 700};     // the map table, on screen: it ends above the caption so nothing ever sits on the map
-  const MZ = isMap ? 0.84 : 1, MY = isMap ? 940 : CY;   // maps: a bit smaller and higher, centred on the table
+  const PL = {x: 14, y: 590, w: 1052, h: 580};   // ends at 1170: the compact card + caption stack (max ~265 px) sits fully under it     // the map table, on screen: it ends above the caption so nothing ever sits on the map
+  const MZ = isMap ? 0.7 : 1, MY = isMap ? 885 : CY;   // maps: a bit smaller and higher, centred on the table
   const hlen = head.join('').length;
   const scene = (
     <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={isMap ? {position: 'absolute', left: -PL.x, top: -PL.y} : undefined}>
@@ -214,7 +214,7 @@ export const EdExplain: React.FC<EdExplainProps> = (p) => {
       {!isMap && <AbsoluteFill style={{background: 'rgba(10,2,24,0.42)'}} />}{/* charts float on the scene: dim the sun behind them */}
 
       <AbsoluteFill style={{opacity: fade * intro, perspective: 1800, perspectiveOrigin: '50% 40%'}}>
-        <AbsoluteFill style={{transform: `rotateX(${tilt}deg)`, transformOrigin: isMap ? '50% 49%' : '50% 60%'}}>
+        <AbsoluteFill style={{transform: `rotateX(${tilt}deg)`, transformOrigin: isMap ? '50% 46%' : '50% 60%'}}>
           {isMap ? <>
             {/* the table: an extruded edge under a plate with a glowing pink-to-cyan rim */}
             <div style={{position: 'absolute', left: PL.x, top: PL.y + 20, width: PL.w, height: PL.h, borderRadius: 44, background: 'linear-gradient(#a8346a, #4a0f33)',
@@ -243,15 +243,15 @@ export const EdExplain: React.FC<EdExplainProps> = (p) => {
       {/* the stat card and the subtitle, stacked and anchored above the apps' caption area (SAFE.bottom): never hidden, never overlapping */}
       <div style={{position: 'absolute', left: 70, right: 1080 - SAFE.rightLow, bottom: 1920 - SAFE.bottom, display: 'flex', flexDirection: 'column', alignItems: 'stretch', gap: 22}}>
         {card && ck > 0 && (
-          <Glass style={{padding: '26px 34px', opacity: fade, transform: `scale(${ck})`, transformOrigin: '50% 100%'}}>
+          <Glass style={{padding: isMap ? '14px 26px' : '26px 34px', opacity: fade, transform: `scale(${ck})`, transformOrigin: '50% 100%'}}>
             <div style={{display: 'flex', alignItems: 'center', gap: 28}}>
-              <div style={{fontFamily: ANTON, fontSize: counted && counted.length > 6 ? 110 : 150, lineHeight: 0.95, whiteSpace: 'nowrap',
+              <div style={{fontFamily: ANTON, fontSize: isMap ? (counted && counted.length > 6 ? 64 : 84) : counted && counted.length > 6 ? 110 : 150, lineHeight: 0.95, whiteSpace: 'nowrap',
                 background: 'linear-gradient(180deg,#fff 0%,#ffe1f0 45%,#ff6fb6 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent',
                 filter: 'drop-shadow(0 6px 0 #12021f)'}}>{counted}</div>
-              <div style={{fontFamily: MONT, fontWeight: 800, fontSize: (card.line || '').length > 34 ? 30 : 36, lineHeight: 1.22, color: '#fff'}}>{card.line}</div>
+              <div style={{fontFamily: MONT, fontWeight: 800, fontSize: isMap ? 26 : (card.line || '').length > 34 ? 30 : 36, lineHeight: 1.22, color: '#fff'}}>{card.line}</div>
             </div>
-            {(card.myth || card.src) && <div style={{marginTop: 12, display: 'flex', alignItems: 'center', gap: 18, fontFamily: MONT, fontWeight: 800, fontSize: 22, letterSpacing: 1, color: NEO.mute}}>
-              {card.myth && <span style={{position: 'relative', fontFamily: ANTON, fontSize: 52, color: '#ff5c7a'}}>{card.myth}
+            {(card.myth || card.src) && <div style={{marginTop: isMap ? 4 : 12, display: 'flex', alignItems: 'center', gap: 18, fontFamily: MONT, fontWeight: 800, fontSize: isMap ? 17 : 22, letterSpacing: 1, color: NEO.mute}}>
+              {card.myth && <span style={{position: 'relative', fontFamily: ANTON, fontSize: isMap ? 36 : 52, color: '#ff5c7a'}}>{card.myth}
                 <span style={{position: 'absolute', left: -6, top: '52%', height: 7, background: '#ff5c7a', boxShadow: '0 0 12px #ff5c7a', width: `${smooth(1.2, 1.5, since) * 112}%`}} /></span>}
               {card.src && <span>SOURCE: {card.src.toUpperCase()}</span>}</div>}
           </Glass>
