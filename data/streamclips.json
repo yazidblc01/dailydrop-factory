@@ -591,9 +591,12 @@
     "TolerantJoyousRingMingLee-pXCAVe5x9LnhlOsa",
     "SucculentEnchantingLarkMcaT-YSlYmho0o-IRdK5x",
     "DeafDiligentPeafowl4Head-0v3RXSAZMKcSF7J3",
-    "SpeedyProudSpindleYouWHY-jREfb-ZwES7yCkVq"
+    "SpeedyProudSpindleYouWHY-jREfb-ZwES7yCkVq",
+    "ShortImpossibleWolverineKeyboardCat-en7eFJbCWLmm6DiJ",
+    "GrotesqueShinyMousePhilosoraptor-ds1eAF0Ww132o2k2",
+    "DepressedSmilingMosquitoPraiseIt-oWpUznsOGhecSBnI"
   ],
-  "count": 69,
+  "count": 70,
   "seen": {
     "PeacefulGlutenFreeVultureShazBotstix-KgHnVnwwgZOeO6Xs": {
       "at": "2026-11-18T19:34:57.856938+00:00",
@@ -20335,7 +20338,7 @@
       "name": "IlloJuan",
       "url": "https://www.twitch.tv/illojuan/clip/DeafDiligentPeafowl4Head-0v3RXSAZMKcSF7J3",
       "title": "gafada",
-      "views": 1542,
+      "views": 3737,
       "language": "es",
       "use": true,
       "why": "Clear chaos with a visible reaction: a helicopter parking attempt goes wrong, the character is wrecked (ELIMINADO), and the streamer's face cracks up. Spanish dialogue is captioned and reads fine. Only moderate payoff, so not top tier.",
@@ -20355,7 +20358,8 @@
       "face_visible": true,
       "captioned": null,
       "dark": null,
-      "dead": null
+      "dead": null,
+      "growth": 91.7
     },
     "SpeedyProudSpindleYouWHY-jREfb-ZwES7yCkVq": {
       "at": "2026-12-09T01:12:59.732200+00:00",
@@ -20363,7 +20367,7 @@
       "name": "Rubius",
       "url": "https://www.twitch.tv/rubius/clip/SpeedyProudSpindleYouWHY-jREfb-ZwES7yCkVq",
       "title": "POG VAR",
-      "views": 2606,
+      "views": 6804,
       "language": "es",
       "use": true,
       "why": "Rubius holds a basketball on a high rooftop, then zooms in with a scope to follow it toward a court below. The payoff is his loud reaction at the end, and the streamer's face is clearly visible. No speech, but the stunt and his reaction carry the clip.",
@@ -20392,6 +20396,117 @@
       "nudity": false,
       "face_visible": true,
       "captioned": false,
+      "dark": false,
+      "dead": [],
+      "growth": 175.4
+    },
+    "ShortImpossibleWolverineKeyboardCat-en7eFJbCWLmm6DiJ": {
+      "at": "2026-12-10T01:12:46.058257+00:00",
+      "login": "cohhcarnage",
+      "name": "CohhCarnage",
+      "url": "https://www.twitch.tv/cohhcarnage/clip/ShortImpossibleWolverineKeyboardCat-en7eFJbCWLmm6DiJ",
+      "title": "It is worth it?",
+      "views": 2197,
+      "language": "en",
+      "use": true,
+      "why": "Clear chaos with a full story: he grabs a delivery scooter, cops chase him, he crashes, gets wasted, and his dialogue (\"Is it worth it?\", \"you can have it, my dude\") lands the joke. Face is visible and reacting throughout. Loses points because the middle stretch is mostly riding and the payoff is modest.",
+      "score": 7,
+      "star": "reaction",
+      "moment": "stolen scooter, cops chase, wasted",
+      "action": null,
+      "facecam": {
+        "x": 0.0,
+        "y": 0.42,
+        "w": 0.2,
+        "h": 0.36
+      },
+      "gamebox": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "start": 0.0,
+      "end": 60.0,
+      "peak": 39.5,
+      "story": true,
+      "setup": "CohhCarnage grabs a delivery scooter with cops already on his tail",
+      "cold_open": false,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": false,
+      "dark": false,
+      "dead": [],
+      "posted": true
+    },
+    "GrotesqueShinyMousePhilosoraptor-ds1eAF0Ww132o2k2": {
+      "at": "2026-12-10T01:14:26.150146+00:00",
+      "login": "missmikkaa",
+      "name": "MissMikkaa",
+      "url": "https://www.twitch.tv/missmikkaa/clip/GrotesqueShinyMousePhilosoraptor-ds1eAF0Ww132o2k2",
+      "title": "Mikkaa finds the worlds sexiest mermaid.",
+      "views": 2227,
+      "language": "en",
+      "use": true,
+      "why": "Funny, absurd beach moment: a stranger in a mermaid tail, the streamer's laughing reactions and her own captioned lines (\"I'm shy\", \"Mua!\"). Build-up is short but the reveal carries it. Shirtless character, no nudity shown.",
+      "score": 6,
+      "star": "reaction",
+      "moment": "mermaid on the beach reveal",
+      "action": null,
+      "facecam": {
+        "x": 0.76,
+        "y": 0.3,
+        "w": 0.22,
+        "h": 0.45
+      },
+      "gamebox": null,
+      "start": 0.5,
+      "end": 44.3,
+      "peak": 35.5,
+      "story": true,
+      "setup": "Mikkaa asks a stranger about a secret club, then spots something odd on the beach.",
+      "cold_open": false,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": true,
+      "dark": false,
+      "dead": []
+    },
+    "DepressedSmilingMosquitoPraiseIt-oWpUznsOGhecSBnI": {
+      "at": "2026-12-10T01:15:34.300768+00:00",
+      "login": "vegetta777",
+      "name": "VEGETTA777",
+      "url": "https://www.twitch.tv/vegetta777/clip/DepressedSmilingMosquitoPraiseIt-oWpUznsOGhecSBnI",
+      "title": "ASI DE FACIL PODEMOS PERDER LA POLICIA !!!!",
+      "views": 232,
+      "language": "es",
+      "use": true,
+      "why": "Spanish-speaking streamer hides on a boat from police boats, then sums it up as \"so easy we can lose the cops.\" It has a clear setup and payoff, and the chase is visible in the background. The payoff is a bit mild, and the reaction is small, so it's a middling score.",
+      "score": 5,
+      "star": "reaction",
+      "moment": "hiding from cop boats at sea",
+      "action": null,
+      "facecam": {
+        "x": 0.81,
+        "y": 0.58,
+        "w": 0.19,
+        "h": 0.2
+      },
+      "gamebox": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.92
+      },
+      "start": 0.0,
+      "end": 23.9,
+      "peak": 20.5,
+      "story": true,
+      "setup": "Vegetta and his crew try to lose police boats by hiding on the water",
+      "cold_open": false,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": true,
       "dark": false,
       "dead": []
     }
@@ -21083,9 +21198,21 @@
       "layout": "zoom",
       "layout_by": "claude",
       "fmt": "news"
+    },
+    {
+      "topic": "clip__20261209__ShortImpossibleWolverine",
+      "logins": [
+        "cohhcarnage"
+      ],
+      "star": "reaction",
+      "moment": "stolen scooter, cops chase, wasted",
+      "date": "2026-12-09",
+      "layout": "zoom",
+      "layout_by": "coin",
+      "fmt": "plain"
     }
   ],
-  "house": "2026-12-08",
+  "house": "2026-12-09",
   "seen5": {
     "TriumphantArtisticPlumageMrDestructoid-u5Wdapw98-mqa4WN": {
       "at": "2026-11-18T21:16:59.699365+00:00",

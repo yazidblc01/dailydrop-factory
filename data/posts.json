@@ -2662,5 +2662,20 @@
     "posted_at": "2026-12-10T00:28:18+00:00",
     "url": "https://www.youtube.com/watch?v=XLXez2xUG6k",
     "slot": "waited"
+  },
+  "clip__20261209__ShortImpossibleWolverine": {
+    "urls": {
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7717483686035246356",
+      "facebook": "https://www.facebook.com/reel/1698992892011702"
+    },
+    "title": "GTA 6: Delivery Bike Theft Gets Him Wasted",
+    "platforms": [
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b1a0277abbd07a7f88f0a62",
+    "posted_at": "2026-12-10T01:39:44+00:00",
+    "slot": "waited"
   }
 }

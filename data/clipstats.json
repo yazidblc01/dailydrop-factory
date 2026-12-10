@@ -1034,16 +1034,16 @@
       "cohhcarnage"
     ],
     "star": "reaction",
-    "views": 852,
+    "views": 854,
     "per_platform": {
       "facebook": 264,
-      "tiktok": 588
+      "tiktok": 590
     },
     "completion": 0.01720530759951749,
     "avg_watch_ms": 8799,
     "layout": "crop",
     "ig_delayed": false,
-    "at": "2026-12-09T01:08:40.730487+00:00"
+    "at": "2026-12-10T01:08:44.424916+00:00"
   },
   "clip__20261202__SparklingRockyWitchLitty": {
     "logins": [
@@ -1059,7 +1059,7 @@
     "avg_watch_ms": 8018,
     "layout": "zoom",
     "ig_delayed": false,
-    "at": "2026-12-09T01:08:40.730487+00:00"
+    "at": "2026-12-10T01:08:44.424916+00:00"
   },
   "clip__20261203__InexpensiveBashfulPanDAE": {
     "logins": [
@@ -1075,7 +1075,7 @@
     "avg_watch_ms": 9675,
     "layout": "zoom",
     "ig_delayed": false,
-    "at": "2026-12-09T01:08:40.730487+00:00"
+    "at": "2026-12-10T01:08:44.424916+00:00"
   },
   "clip__20261204__RockyWildCurlewCopyThis_": {
     "logins": [
@@ -1091,23 +1091,23 @@
     "avg_watch_ms": 10861,
     "layout": "crop",
     "ig_delayed": false,
-    "at": "2026-12-09T01:08:40.730487+00:00"
+    "at": "2026-12-10T01:08:44.424916+00:00"
   },
   "clip__20261205__BloodyTolerantThymeGiveP": {
     "logins": [
       "montanablack88"
     ],
     "star": "reaction",
-    "views": 719,
+    "views": 725,
     "per_platform": {
-      "facebook": 129,
-      "tiktok": 590
+      "facebook": 131,
+      "tiktok": 594
     },
     "completion": 0.028845845272206308,
     "avg_watch_ms": 4766,
     "layout": "zoom",
     "ig_delayed": false,
-    "at": "2026-12-09T01:08:40.730487+00:00"
+    "at": "2026-12-10T01:08:44.424916+00:00"
   },
   "clip__20261206__ScrumptiousWanderingSpro": {
     "logins": [
@@ -1123,6 +1123,22 @@
     "avg_watch_ms": 4185,
     "layout": "zoom",
     "ig_delayed": false,
-    "at": "2026-12-09T01:08:40.730487+00:00"
+    "at": "2026-12-10T01:08:44.424916+00:00"
+  },
+  "clip__20261208__SucculentEnchantingLarkM": {
+    "logins": [
+      "illojuan"
+    ],
+    "star": "reaction",
+    "views": 559,
+    "per_platform": {
+      "facebook": 206,
+      "tiktok": 353
+    },
+    "completion": 0.013829516994633273,
+    "avg_watch_ms": 5154,
+    "layout": "zoom",
+    "ig_delayed": false,
+    "at": "2026-12-10T01:08:44.424916+00:00"
   }
 }
