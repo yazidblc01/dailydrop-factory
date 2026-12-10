@@ -2713,5 +2713,24 @@
     "posted_at": "2026-12-10T20:13:40+00:00",
     "url": "https://www.youtube.com/watch?v=hjKJCpbt51w",
     "slot": "waited"
+  },
+  "race__travel__2014": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=83x33LM5-XU",
+      "facebook": "https://www.facebook.com/reel/1153151980693892",
+      "instagram": "https://www.instagram.com/reel/DgyThdPuROY/"
+    },
+    "title": "$1,000 in travel stocks since 2014: who won?",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b1b31b6b288d91a108de711",
+    "posted_at": "2026-12-10T23:12:14+00:00",
+    "url": "https://www.youtube.com/watch?v=83x33LM5-XU",
+    "slot": "waited"
   }
 }
