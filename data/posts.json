@@ -2642,5 +2642,25 @@
     "zernio_id": "6b19e01b1236a3c68cd0e338",
     "posted_at": "2026-12-09T23:11:46+00:00",
     "slot": "waited"
+  },
+  "mx__stack__AMD__20261209": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=XLXez2xUG6k",
+      "facebook": "https://www.facebook.com/reel/1463267735396667",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7717465583092075796",
+      "instagram": "https://www.instagram.com/reel/Dgv3cN1PVEa/"
+    },
+    "title": "$10,000 in AMD in 2015, stacked in $100 bills 💵",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b19f20e5c5eb28af188f482",
+    "posted_at": "2026-12-10T00:28:18+00:00",
+    "url": "https://www.youtube.com/watch?v=XLXez2xUG6k",
+    "slot": "waited"
   }
 }
