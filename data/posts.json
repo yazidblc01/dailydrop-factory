@@ -2677,5 +2677,23 @@
     "zernio_id": "6b1a0277abbd07a7f88f0a62",
     "posted_at": "2026-12-10T01:39:44+00:00",
     "slot": "waited"
+  },
+  "story__20261210__4": {
+    "urls": {
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7717726402119748871",
+      "youtube": "https://www.youtube.com/watch?v=QZOk5KpSVUQ",
+      "facebook": "https://www.facebook.com/reel/2432001394209313"
+    },
+    "title": "GTA 6: He's never lost an argument 😤",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b1adf42c649dfda59085974",
+    "posted_at": "2026-12-10T17:21:14+00:00",
+    "url": "https://www.youtube.com/watch?v=QZOk5KpSVUQ",
+    "slot": "waited"
   }
 }
