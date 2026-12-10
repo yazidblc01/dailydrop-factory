@@ -2695,5 +2695,23 @@
     "posted_at": "2026-12-10T17:21:14+00:00",
     "url": "https://www.youtube.com/watch?v=QZOk5KpSVUQ",
     "slot": "waited"
+  },
+  "race__autoparts__2012": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=hjKJCpbt51w",
+      "facebook": "https://www.facebook.com/reel/1951173086046104",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7717771039266196757"
+    },
+    "title": "$1,000 in auto parts stocks since 2012: who won?",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b1b07df1d6b28172307e06d",
+    "posted_at": "2026-12-10T20:13:40+00:00",
+    "url": "https://www.youtube.com/watch?v=hjKJCpbt51w",
+    "slot": "waited"
   }
 }
