@@ -2751,5 +2751,19 @@
     "posted_at": "2026-12-11T00:18:22+00:00",
     "url": "https://www.youtube.com/watch?v=wD-H4JiAizc",
     "slot": "waited"
+  },
+  "clip__20261210__PleasantPlacidLasagnaSti": {
+    "urls": {
+      "facebook": "https://www.facebook.com/reel/1839851537095010"
+    },
+    "title": "GTA 6: Streamer Gets Ambushed By A Tiger In A Garage",
+    "platforms": [
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b1b51a9ad7e74b45126ba0a",
+    "posted_at": "2026-12-11T01:29:05+00:00",
+    "slot": "waited"
   }
 }

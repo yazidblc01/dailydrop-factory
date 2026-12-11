@@ -1059,7 +1059,7 @@
     "avg_watch_ms": 8018,
     "layout": "zoom",
     "ig_delayed": false,
-    "at": "2026-12-10T01:08:44.424916+00:00"
+    "at": "2026-12-11T01:08:42.888694+00:00"
   },
   "clip__20261203__InexpensiveBashfulPanDAE": {
     "logins": [
@@ -1075,7 +1075,7 @@
     "avg_watch_ms": 9675,
     "layout": "zoom",
     "ig_delayed": false,
-    "at": "2026-12-10T01:08:44.424916+00:00"
+    "at": "2026-12-11T01:08:42.888694+00:00"
   },
   "clip__20261204__RockyWildCurlewCopyThis_": {
     "logins": [
@@ -1091,54 +1091,70 @@
     "avg_watch_ms": 10861,
     "layout": "crop",
     "ig_delayed": false,
-    "at": "2026-12-10T01:08:44.424916+00:00"
+    "at": "2026-12-11T01:08:42.888694+00:00"
   },
   "clip__20261205__BloodyTolerantThymeGiveP": {
     "logins": [
       "montanablack88"
     ],
     "star": "reaction",
-    "views": 725,
+    "views": 735,
     "per_platform": {
       "facebook": 131,
-      "tiktok": 594
+      "tiktok": 604
     },
     "completion": 0.028845845272206308,
     "avg_watch_ms": 4766,
     "layout": "zoom",
     "ig_delayed": false,
-    "at": "2026-12-10T01:08:44.424916+00:00"
+    "at": "2026-12-11T01:08:42.888694+00:00"
   },
   "clip__20261206__ScrumptiousWanderingSpro": {
     "logins": [
       "illojuan"
     ],
     "star": "reaction",
-    "views": 545,
+    "views": 686,
     "per_platform": {
       "facebook": 251,
-      "tiktok": 294
+      "tiktok": 435
     },
-    "completion": 0.0065273394495412845,
+    "completion": 0.00811661807580175,
     "avg_watch_ms": 4185,
     "layout": "zoom",
     "ig_delayed": false,
-    "at": "2026-12-10T01:08:44.424916+00:00"
+    "at": "2026-12-11T01:08:42.888694+00:00"
   },
   "clip__20261208__SucculentEnchantingLarkM": {
     "logins": [
       "illojuan"
     ],
     "star": "reaction",
-    "views": 559,
+    "views": 577,
     "per_platform": {
       "facebook": 206,
-      "tiktok": 353
+      "tiktok": 371
     },
-    "completion": 0.013829516994633273,
-    "avg_watch_ms": 5154,
+    "completion": 0.01581733102253033,
+    "avg_watch_ms": 5462,
     "layout": "zoom",
     "ig_delayed": false,
-    "at": "2026-12-10T01:08:44.424916+00:00"
+    "at": "2026-12-11T01:08:42.888694+00:00"
+  },
+  "clip__20261209__ShortImpossibleWolverine": {
+    "logins": [
+      "cohhcarnage"
+    ],
+    "star": "reaction",
+    "views": 646,
+    "per_platform": {
+      "facebook": 225,
+      "tiktok": 421
+    },
+    "completion": 0.0022157894736842105,
+    "avg_watch_ms": 8778,
+    "layout": "zoom",
+    "ig_delayed": false,
+    "at": "2026-12-11T01:08:42.888694+00:00"
   }
 }

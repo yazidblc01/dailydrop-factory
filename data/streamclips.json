@@ -594,9 +594,12 @@
     "SpeedyProudSpindleYouWHY-jREfb-ZwES7yCkVq",
     "ShortImpossibleWolverineKeyboardCat-en7eFJbCWLmm6DiJ",
     "GrotesqueShinyMousePhilosoraptor-ds1eAF0Ww132o2k2",
-    "DepressedSmilingMosquitoPraiseIt-oWpUznsOGhecSBnI"
+    "DepressedSmilingMosquitoPraiseIt-oWpUznsOGhecSBnI",
+    "ColdbloodedMistyFennelSpicyBoy-kopoq9WoSaW5sgB-",
+    "PleasantPlacidLasagnaStinkyCheese-jviUmK8ty-KWjsGe",
+    "SmoggySpikyWalletNerfBlueBlaster-diNfIpZAm_DnW1nR"
   ],
-  "count": 70,
+  "count": 71,
   "seen": {
     "PeacefulGlutenFreeVultureShazBotstix-KgHnVnwwgZOeO6Xs": {
       "at": "2026-11-18T19:34:57.856938+00:00",
@@ -20338,7 +20341,7 @@
       "name": "IlloJuan",
       "url": "https://www.twitch.tv/illojuan/clip/DeafDiligentPeafowl4Head-0v3RXSAZMKcSF7J3",
       "title": "gafada",
-      "views": 3737,
+      "views": 5403,
       "language": "es",
       "use": true,
       "why": "Clear chaos with a visible reaction: a helicopter parking attempt goes wrong, the character is wrecked (ELIMINADO), and the streamer's face cracks up. Spanish dialogue is captioned and reads fine. Only moderate payoff, so not top tier.",
@@ -20367,7 +20370,7 @@
       "name": "Rubius",
       "url": "https://www.twitch.tv/rubius/clip/SpeedyProudSpindleYouWHY-jREfb-ZwES7yCkVq",
       "title": "POG VAR",
-      "views": 6804,
+      "views": 12728,
       "language": "es",
       "use": true,
       "why": "Rubius holds a basketball on a high rooftop, then zooms in with a scope to follow it toward a court below. The payoff is his loud reaction at the end, and the streamer's face is clearly visible. No speech, but the stunt and his reaction carry the clip.",
@@ -20445,7 +20448,7 @@
       "name": "MissMikkaa",
       "url": "https://www.twitch.tv/missmikkaa/clip/GrotesqueShinyMousePhilosoraptor-ds1eAF0Ww132o2k2",
       "title": "Mikkaa finds the worlds sexiest mermaid.",
-      "views": 2227,
+      "views": 3365,
       "language": "en",
       "use": true,
       "why": "Funny, absurd beach moment: a stranger in a mermaid tail, the streamer's laughing reactions and her own captioned lines (\"I'm shy\", \"Mua!\"). Build-up is short but the reveal carries it. Shirtless character, no nudity shown.",
@@ -20470,7 +20473,8 @@
       "face_visible": true,
       "captioned": true,
       "dark": false,
-      "dead": []
+      "dead": [],
+      "growth": 47.6
     },
     "DepressedSmilingMosquitoPraiseIt-oWpUznsOGhecSBnI": {
       "at": "2026-12-10T01:15:34.300768+00:00",
@@ -20478,7 +20482,7 @@
       "name": "VEGETTA777",
       "url": "https://www.twitch.tv/vegetta777/clip/DepressedSmilingMosquitoPraiseIt-oWpUznsOGhecSBnI",
       "title": "ASI DE FACIL PODEMOS PERDER LA POLICIA !!!!",
-      "views": 232,
+      "views": 867,
       "language": "es",
       "use": true,
       "why": "Spanish-speaking streamer hides on a boat from police boats, then sums it up as \"so easy we can lose the cops.\" It has a clear setup and payoff, and the chase is visible in the background. The payoff is a bit mild, and the reaction is small, so it's a middling score.",
@@ -20503,6 +20507,117 @@
       "peak": 20.5,
       "story": true,
       "setup": "Vegetta and his crew try to lose police boats by hiding on the water",
+      "cold_open": false,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": true,
+      "dark": false,
+      "dead": [],
+      "growth": 26.6
+    },
+    "ColdbloodedMistyFennelSpicyBoy-kopoq9WoSaW5sgB-": {
+      "at": "2026-12-11T01:11:31.760871+00:00",
+      "login": "missmikkaa",
+      "name": "MissMikkaa",
+      "url": "https://www.twitch.tv/missmikkaa/clip/ColdbloodedMistyFennelSpicyBoy-kopoq9WoSaW5sgB-",
+      "title": "Between the squirts!",
+      "views": 1535,
+      "language": "en",
+      "use": true,
+      "why": "Chaotic bike wreck with debris, fire and a ragdolled rider, then a stunned reaction (\"my god\", \"my bike! Please\"). A menu pause at 35s is the only dead time. Reaction is readable and face is clearly visible.",
+      "score": 7,
+      "star": "reaction",
+      "moment": "motorcycle wreck with debris",
+      "action": null,
+      "facecam": {
+        "x": 0.76,
+        "y": 0.32,
+        "w": 0.23,
+        "h": 0.66
+      },
+      "gamebox": {
+        "x": 0,
+        "y": 0,
+        "w": 0.75,
+        "h": 0.9
+      },
+      "start": 0.0,
+      "end": 34.5,
+      "peak": 5.2,
+      "story": true,
+      "setup": "MissMikkaa rides a motorcycle through a busy street in Vice City",
+      "cold_open": true,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": true,
+      "dark": false,
+      "dead": [
+        [
+          34.5,
+          37.5
+        ]
+      ]
+    },
+    "PleasantPlacidLasagnaStinkyCheese-jviUmK8ty-KWjsGe": {
+      "at": "2026-12-11T01:12:20.025867+00:00",
+      "login": "typicalgamer",
+      "name": "TypicalGamer",
+      "url": "https://www.twitch.tv/typicalgamer/clip/PleasantPlacidLasagnaStinkyCheese-jviUmK8ty-KWjsGe",
+      "title": "Tiger",
+      "views": 1472,
+      "language": "en",
+      "use": true,
+      "why": "Absurd moment: a Bengal tiger ambushes the streamer at a mansion garage, knocks him down, and chases him around the driveway. His shouted reactions (\"Oh my gosh!\", \"Back up!\") sell it. No nudity, slurs, or spoilers, and the face cam is clearly visible.",
+      "score": 7,
+      "star": "reaction",
+      "moment": "tiger attacks at the garage",
+      "action": "none",
+      "facecam": {
+        "x": 0.007,
+        "y": 0.39,
+        "w": 0.19,
+        "h": 0.26
+      },
+      "gamebox": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "start": 0.0,
+      "end": 29.5,
+      "peak": 6.5,
+      "story": true,
+      "setup": "TypicalGamer heads into a mansion driveway where a tiger is roaming",
+      "cold_open": true,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": false,
+      "dark": false,
+      "dead": [],
+      "posted": true
+    },
+    "SmoggySpikyWalletNerfBlueBlaster-diNfIpZAm_DnW1nR": {
+      "at": "2026-12-11T01:13:51.667130+00:00",
+      "login": "ludwig",
+      "name": "Ludwig",
+      "url": "https://www.twitch.tv/ludwig/clip/SmoggySpikyWalletNerfBlueBlaster-diNfIpZAm_DnW1nR",
+      "title": "CLip",
+      "views": 1246,
+      "language": "en",
+      "use": true,
+      "why": "Ludwig tries a risky parachute stunt into a pool, chat calls it a scam, and he reacts while running off from the pool. Decent setup and payoff with a visible webcam reaction, though the payoff is mild.",
+      "score": 6,
+      "star": "reaction",
+      "moment": "parachute into pool stunt",
+      "action": null,
+      "facecam": null,
+      "gamebox": null,
+      "start": 0.0,
+      "end": 20.0,
+      "peak": 9.2,
+      "story": true,
+      "setup": "Ludwig tries a parachute stunt that chat says is a scam",
       "cold_open": false,
       "nudity": false,
       "face_visible": true,
@@ -21210,9 +21325,21 @@
       "layout": "zoom",
       "layout_by": "coin",
       "fmt": "plain"
+    },
+    {
+      "topic": "clip__20261210__PleasantPlacidLasagnaSti",
+      "logins": [
+        "typicalgamer"
+      ],
+      "star": "reaction",
+      "moment": "tiger attacks at the garage",
+      "date": "2026-12-10",
+      "layout": "zoom",
+      "layout_by": "claude",
+      "fmt": "news"
     }
   ],
-  "house": "2026-12-09",
+  "house": "2026-12-10",
   "seen5": {
     "TriumphantArtisticPlumageMrDestructoid-u5Wdapw98-mqa4WN": {
       "at": "2026-11-18T21:16:59.699365+00:00",
