@@ -2764,6 +2764,7 @@
     "service": "zernio",
     "zernio_id": "6b1b51a9ad7e74b45126ba0a",
     "posted_at": "2026-12-11T01:29:05+00:00",
-    "slot": "waited"
+    "slot": "waited",
+    "failed": "tiktok: This TikTok account has been restricted from posting. Please check your TikTok account status."
   }
 }
