@@ -2766,5 +2766,22 @@
     "posted_at": "2026-12-11T01:29:05+00:00",
     "slot": "waited",
     "failed": "tiktok: This TikTok account has been restricted from posting. Please check your TikTok account status."
+  },
+  "story__20261211__5": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=plCSevtgitM",
+      "facebook": "https://www.facebook.com/reel/1479144521035858"
+    },
+    "url": "https://www.youtube.com/watch?v=plCSevtgitM",
+    "title": "GTA 6: He's never free on weekends 🦶",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b1c303abcd00847ab7866c2",
+    "posted_at": "2026-12-11T17:19:43+00:00",
+    "slot": "waited"
   }
 }
