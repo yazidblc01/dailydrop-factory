@@ -2732,5 +2732,24 @@
     "posted_at": "2026-12-10T23:12:14+00:00",
     "url": "https://www.youtube.com/watch?v=83x33LM5-XU",
     "slot": "waited"
+  },
+  "bars__life__20261210": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=wD-H4JiAizc",
+      "facebook": "https://www.facebook.com/reel/2280913669169291",
+      "instagram": "https://www.instagram.com/reel/DgybFykvU8O/"
+    },
+    "title": "Where people live the longest, 1990 to now 🏁",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b1b4136c8ebf54b0080cef2",
+    "posted_at": "2026-12-11T00:18:22+00:00",
+    "url": "https://www.youtube.com/watch?v=wD-H4JiAizc",
+    "slot": "waited"
   }
 }
