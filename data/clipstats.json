@@ -1075,55 +1075,55 @@
     "avg_watch_ms": 9675,
     "layout": "zoom",
     "ig_delayed": false,
-    "at": "2026-12-11T01:08:42.888694+00:00"
+    "at": "2026-12-12T01:08:47.203263+00:00"
   },
   "clip__20261204__RockyWildCurlewCopyThis_": {
     "logins": [
       "montanablack88"
     ],
     "star": "reaction",
-    "views": 964,
+    "views": 967,
     "per_platform": {
       "facebook": 269,
-      "tiktok": 695
+      "tiktok": 698
     },
     "completion": 0.00634588969823101,
     "avg_watch_ms": 10861,
     "layout": "crop",
     "ig_delayed": false,
-    "at": "2026-12-11T01:08:42.888694+00:00"
+    "at": "2026-12-12T01:08:47.203263+00:00"
   },
   "clip__20261205__BloodyTolerantThymeGiveP": {
     "logins": [
       "montanablack88"
     ],
     "star": "reaction",
-    "views": 735,
+    "views": 741,
     "per_platform": {
       "facebook": 131,
-      "tiktok": 604
+      "tiktok": 610
     },
     "completion": 0.028845845272206308,
     "avg_watch_ms": 4766,
     "layout": "zoom",
     "ig_delayed": false,
-    "at": "2026-12-11T01:08:42.888694+00:00"
+    "at": "2026-12-12T01:08:47.203263+00:00"
   },
   "clip__20261206__ScrumptiousWanderingSpro": {
     "logins": [
       "illojuan"
     ],
     "star": "reaction",
-    "views": 686,
+    "views": 694,
     "per_platform": {
       "facebook": 251,
-      "tiktok": 435
+      "tiktok": 443
     },
     "completion": 0.00811661807580175,
     "avg_watch_ms": 4185,
     "layout": "zoom",
     "ig_delayed": false,
-    "at": "2026-12-11T01:08:42.888694+00:00"
+    "at": "2026-12-12T01:08:47.203263+00:00"
   },
   "clip__20261208__SucculentEnchantingLarkM": {
     "logins": [
@@ -1139,22 +1139,38 @@
     "avg_watch_ms": 5462,
     "layout": "zoom",
     "ig_delayed": false,
-    "at": "2026-12-11T01:08:42.888694+00:00"
+    "at": "2026-12-12T01:08:47.203263+00:00"
   },
   "clip__20261209__ShortImpossibleWolverine": {
     "logins": [
       "cohhcarnage"
     ],
     "star": "reaction",
-    "views": 646,
+    "views": 649,
     "per_platform": {
-      "facebook": 225,
-      "tiktok": 421
+      "facebook": 227,
+      "tiktok": 422
     },
     "completion": 0.0022157894736842105,
     "avg_watch_ms": 8778,
     "layout": "zoom",
     "ig_delayed": false,
-    "at": "2026-12-11T01:08:42.888694+00:00"
+    "at": "2026-12-12T01:08:47.203263+00:00"
+  },
+  "clip__20261210__PleasantPlacidLasagnaSti": {
+    "logins": [
+      "typicalgamer"
+    ],
+    "star": "reaction",
+    "views": 257,
+    "per_platform": {
+      "facebook": 257,
+      "tiktok": 0
+    },
+    "completion": 0,
+    "avg_watch_ms": 10855,
+    "layout": "zoom",
+    "ig_delayed": false,
+    "at": "2026-12-12T01:08:47.203263+00:00"
   }
 }

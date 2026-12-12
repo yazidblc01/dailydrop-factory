@@ -597,9 +597,16 @@
     "DepressedSmilingMosquitoPraiseIt-oWpUznsOGhecSBnI",
     "ColdbloodedMistyFennelSpicyBoy-kopoq9WoSaW5sgB-",
     "PleasantPlacidLasagnaStinkyCheese-jviUmK8ty-KWjsGe",
-    "SmoggySpikyWalletNerfBlueBlaster-diNfIpZAm_DnW1nR"
+    "SmoggySpikyWalletNerfBlueBlaster-diNfIpZAm_DnW1nR",
+    "ThoughtfulSplendidTireThisIsSparta-Gfg7dyWLKYh3baQw",
+    "DifferentVastCardPermaSmug-nxKc9y4mUUHgD3V8",
+    "TalentedSpinelessTitanAMPEnergyCherry-yr4Cgpi9AakYcAXj",
+    "SpeedySavoryHerdTBTacoRight-gJkENj4VacqcHwsp",
+    "FriendlyObliqueFriesCoolStoryBro-zSiW0n1BXAXjHbaF",
+    "OilyRespectfulDotterelTheRinger-JH0t9buDu1ZWEmJa",
+    "WimpySpineyAlmondDuDudu-QphRQ9zQ4JW8LY49"
   ],
-  "count": 71,
+  "count": 72,
   "seen": {
     "PeacefulGlutenFreeVultureShazBotstix-KgHnVnwwgZOeO6Xs": {
       "at": "2026-11-18T19:34:57.856938+00:00",
@@ -20448,7 +20455,7 @@
       "name": "MissMikkaa",
       "url": "https://www.twitch.tv/missmikkaa/clip/GrotesqueShinyMousePhilosoraptor-ds1eAF0Ww132o2k2",
       "title": "Mikkaa finds the worlds sexiest mermaid.",
-      "views": 3365,
+      "views": 3928,
       "language": "en",
       "use": true,
       "why": "Funny, absurd beach moment: a stranger in a mermaid tail, the streamer's laughing reactions and her own captioned lines (\"I'm shy\", \"Mua!\"). Build-up is short but the reveal carries it. Shirtless character, no nudity shown.",
@@ -20482,7 +20489,7 @@
       "name": "VEGETTA777",
       "url": "https://www.twitch.tv/vegetta777/clip/DepressedSmilingMosquitoPraiseIt-oWpUznsOGhecSBnI",
       "title": "ASI DE FACIL PODEMOS PERDER LA POLICIA !!!!",
-      "views": 867,
+      "views": 2246,
       "language": "es",
       "use": true,
       "why": "Spanish-speaking streamer hides on a boat from police boats, then sums it up as \"so easy we can lose the cops.\" It has a clear setup and payoff, and the chase is visible in the background. The payoff is a bit mild, and the reaction is small, so it's a middling score.",
@@ -20513,7 +20520,7 @@
       "captioned": true,
       "dark": false,
       "dead": [],
-      "growth": 26.6
+      "growth": 28.8
     },
     "ColdbloodedMistyFennelSpicyBoy-kopoq9WoSaW5sgB-": {
       "at": "2026-12-11T01:11:31.760871+00:00",
@@ -20521,7 +20528,7 @@
       "name": "MissMikkaa",
       "url": "https://www.twitch.tv/missmikkaa/clip/ColdbloodedMistyFennelSpicyBoy-kopoq9WoSaW5sgB-",
       "title": "Between the squirts!",
-      "views": 1535,
+      "views": 2826,
       "language": "en",
       "use": true,
       "why": "Chaotic bike wreck with debris, fire and a ragdolled rider, then a stunned reaction (\"my god\", \"my bike! Please\"). A menu pause at 35s is the only dead time. Reaction is readable and face is clearly visible.",
@@ -20556,7 +20563,8 @@
           34.5,
           37.5
         ]
-      ]
+      ],
+      "growth": 53.9
     },
     "PleasantPlacidLasagnaStinkyCheese-jviUmK8ty-KWjsGe": {
       "at": "2026-12-11T01:12:20.025867+00:00",
@@ -20603,7 +20611,7 @@
       "name": "Ludwig",
       "url": "https://www.twitch.tv/ludwig/clip/SmoggySpikyWalletNerfBlueBlaster-diNfIpZAm_DnW1nR",
       "title": "CLip",
-      "views": 1246,
+      "views": 1473,
       "language": "en",
       "use": true,
       "why": "Ludwig tries a risky parachute stunt into a pool, chat calls it a scam, and he reacts while running off from the pool. Decent setup and payoff with a visible webcam reaction, though the payoff is mild.",
@@ -20623,7 +20631,265 @@
       "face_visible": true,
       "captioned": true,
       "dark": false,
+      "dead": [],
+      "growth": 9.5
+    },
+    "ThoughtfulSplendidTireThisIsSparta-Gfg7dyWLKYh3baQw": {
+      "at": "2026-12-12T01:10:49.818174+00:00",
+      "login": "carmen",
+      "name": "carmen",
+      "url": "https://www.twitch.tv/carmen/clip/ThoughtfulSplendidTireThisIsSparta-Gfg7dyWLKYh3baQw",
+      "title": "ON THE STATUE???",
+      "views": 150,
+      "language": "en",
+      "use": false,
+      "why": "Rejected: the clip shows nudity and sexual scenes throughout, which our rules don't allow. The streamer's dialogue is about sex scenes and a \"statue\" joke, but that doesn't change the rejection.",
+      "score": 1,
+      "star": "reaction",
+      "moment": "in-game sex scene reaction",
+      "action": null,
+      "facecam": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 0.2,
+        "h": 0.3
+      },
+      "gamebox": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "start": 0.0,
+      "end": 43.0,
+      "peak": 27.0,
+      "story": false,
+      "setup": "carmen reacts to the new sex scenes in GTA 6",
+      "cold_open": false,
+      "nudity": true,
+      "face_visible": true,
+      "captioned": false,
+      "dark": false,
       "dead": []
+    },
+    "DifferentVastCardPermaSmug-nxKc9y4mUUHgD3V8": {
+      "at": "2026-12-12T01:12:05.460961+00:00",
+      "login": "typicalgamer",
+      "name": "TypicalGamer",
+      "url": "https://www.twitch.tv/typicalgamer/clip/DifferentVastCardPermaSmug-nxKc9y4mUUHgD3V8",
+      "title": "lmaoo",
+      "views": 944,
+      "language": "en",
+      "use": false,
+      "why": "no story: Weak clip. He's in a gun shop grabbing guns and walking out, but most of it is him debating which weapons people want, with little visible payoff or big reaction. The face cam shows a real reaction at the end, but the chaos is minimal.",
+      "score": 3,
+      "star": "reaction",
+      "moment": "gun store weapons debate",
+      "action": "robbery",
+      "facecam": {
+        "x": 0.02,
+        "y": 0.39,
+        "w": 0.21,
+        "h": 0.27
+      },
+      "gamebox": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.9
+      },
+      "start": 0.0,
+      "end": 30.1,
+      "peak": 29.5,
+      "story": false,
+      "setup": "TypicalGamer browses a gun shop, debating which weapons people want",
+      "cold_open": false,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": true,
+      "dark": false,
+      "dead": []
+    },
+    "TalentedSpinelessTitanAMPEnergyCherry-yr4Cgpi9AakYcAXj": {
+      "at": "2026-12-12T01:12:52.472844+00:00",
+      "login": "vanillamace",
+      "name": "vanillamace",
+      "url": "https://www.twitch.tv/vanillamace/clip/TalentedSpinelessTitanAMPEnergyCherry-yr4Cgpi9AakYcAXj",
+      "title": "strip",
+      "views": 317,
+      "language": "en",
+      "use": false,
+      "why": "Chat calls out a \"nip flash\" around 11s, so nudity likely appears on screen. The clip is a strip-club pole-dance scene, which we skip under the sexual content rule. It also isn't clearly GTA 6 gameplay.",
+      "score": 3,
+      "star": "reaction",
+      "moment": "streamer watches strip club dancers",
+      "action": "none",
+      "facecam": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 0.2,
+        "h": 0.2
+      },
+      "gamebox": {
+        "x": 0.0,
+        "y": 0.35,
+        "w": 1.0,
+        "h": 0.65
+      },
+      "start": 0.0,
+      "end": 30.0,
+      "peak": 9.0,
+      "story": false,
+      "setup": "vanillamace watches dancers on a pole in a club",
+      "cold_open": false,
+      "nudity": true,
+      "face_visible": true,
+      "captioned": true,
+      "dark": false,
+      "dead": []
+    },
+    "SpeedySavoryHerdTBTacoRight-gJkENj4VacqcHwsp": {
+      "at": "2026-12-12T01:13:50.131003+00:00",
+      "login": "vegetta777",
+      "name": "VEGETTA777",
+      "url": "https://www.twitch.tv/vegetta777/clip/SpeedySavoryHerdTBTacoRight-gJkENj4VacqcHwsp",
+      "title": "final",
+      "views": 887,
+      "language": "es",
+      "use": false,
+      "why": "Talking head about side missions over a \"HISTORIA COMPLETADA\" menu screen. No action, no visible reaction payoff, and nothing on screen confirms GTA 6 (the Juan mention points to another game).",
+      "score": 2,
+      "star": "reaction",
+      "moment": "side missions opinion on story-complete screen",
+      "action": null,
+      "facecam": {
+        "x": 0.766,
+        "y": 0.509,
+        "w": 0.234,
+        "h": 0.231
+      },
+      "gamebox": null,
+      "start": 0.0,
+      "end": 30.1,
+      "peak": 27.25,
+      "story": false,
+      "setup": "VEGETTA777 talks about side missions while a story-completed menu sits on screen",
+      "cold_open": false,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": false,
+      "dark": false,
+      "dead": [
+        [
+          0,
+          30.1
+        ]
+      ]
+    },
+    "FriendlyObliqueFriesCoolStoryBro-zSiW0n1BXAXjHbaF": {
+      "at": "2026-12-12T01:14:49.384846+00:00",
+      "login": "vanillamace",
+      "name": "vanillamace",
+      "url": "https://www.twitch.tv/vanillamace/clip/FriendlyObliqueFriesCoolStoryBro-zSiW0n1BXAXjHbaF",
+      "title": "😭😭 slammed into her hard as HELL",
+      "views": 148,
+      "language": "en",
+      "use": true,
+      "why": "Driver in a green SUV on a phone call with Moses, then clips a pedestrian hard and the streamer reacts with \"are you kidding me\" and \"what the f***\". Clear action and consequence with a visible reaction. Mostly talk-heavy build-up, and the map screen around 9 to 12 s is dead time.",
+      "score": 7,
+      "star": "gameplay",
+      "moment": "hitting a pedestrian in a construction zone",
+      "action": null,
+      "facecam": null,
+      "gamebox": null,
+      "start": 0.0,
+      "end": 36.5,
+      "peak": 29.5,
+      "story": true,
+      "setup": null,
+      "cold_open": null,
+      "nudity": null,
+      "face_visible": null,
+      "captioned": null,
+      "dark": null,
+      "dead": null
+    },
+    "OilyRespectfulDotterelTheRinger-JH0t9buDu1ZWEmJa": {
+      "at": "2026-12-12T01:15:33.343081+00:00",
+      "login": "vanillamace",
+      "name": "vanillamace",
+      "url": "https://www.twitch.tv/vanillamace/clip/OilyRespectfulDotterelTheRinger-JH0t9buDu1ZWEmJa",
+      "title": "HELLO?? 😭",
+      "views": 364,
+      "language": "en",
+      "use": true,
+      "why": "A deer ambushes Lucia in the grass and knocks her flat, and the streamer's \"ouch did\" reaction and the \"hello??\" line sell it. Funny enough for a Short, with a clear setup and payoff, and the face cam is visible.",
+      "score": 5,
+      "star": "reaction",
+      "moment": "deer knocks Lucia down",
+      "action": "none",
+      "facecam": {
+        "x": 0,
+        "y": 0,
+        "w": 0.2,
+        "h": 0.27
+      },
+      "gamebox": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "start": 0.0,
+      "end": 19.7,
+      "peak": 8.0,
+      "story": true,
+      "setup": "Lucia wanders through tall grass while a deer closes in behind her",
+      "cold_open": false,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": false,
+      "dark": false,
+      "dead": []
+    },
+    "WimpySpineyAlmondDuDudu-QphRQ9zQ4JW8LY49": {
+      "at": "2026-12-12T01:17:31.289957+00:00",
+      "login": "cohhcarnage",
+      "name": "CohhCarnage",
+      "url": "https://www.twitch.tv/cohhcarnage/clip/WimpySpineyAlmondDuDudu-QphRQ9zQ4JW8LY49",
+      "title": "WHAT ARE YOU DOING COHH?!",
+      "views": 326,
+      "language": "en",
+      "use": true,
+      "why": "A vault heist goes sideways when the partner grabs the wrong thing, the streamer reacts loudly, and the cops show up mid-escape. Clear cause and effect with a visible, animated reaction on the webcam.",
+      "score": 6,
+      "star": "reaction",
+      "moment": "teammate messes up the vault heist",
+      "action": "police chase",
+      "facecam": {
+        "x": 0,
+        "y": 0.36,
+        "w": 0.15,
+        "h": 0.3
+      },
+      "gamebox": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.88
+      },
+      "start": 0.0,
+      "end": 53.3,
+      "peak": 28.5,
+      "story": true,
+      "setup": "CohhCarnage's partner is looting safe deposit boxes while cops close in",
+      "cold_open": false,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": false,
+      "dark": false,
+      "dead": [],
+      "posted": true
     }
   },
   "posted": [
@@ -21337,9 +21603,21 @@
       "layout": "zoom",
       "layout_by": "claude",
       "fmt": "news"
+    },
+    {
+      "topic": "clip__20261211__WimpySpineyAlmondDuDudu_",
+      "logins": [
+        "cohhcarnage"
+      ],
+      "star": "reaction",
+      "moment": "teammate messes up the vault heist",
+      "date": "2026-12-11",
+      "layout": "zoom",
+      "layout_by": "claude",
+      "fmt": "plain"
     }
   ],
-  "house": "2026-12-10",
+  "house": "2026-12-11",
   "seen5": {
     "TriumphantArtisticPlumageMrDestructoid-u5Wdapw98-mqa4WN": {
       "at": "2026-11-18T21:16:59.699365+00:00",
