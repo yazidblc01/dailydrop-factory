@@ -604,7 +604,8 @@
     "SpeedySavoryHerdTBTacoRight-gJkENj4VacqcHwsp",
     "FriendlyObliqueFriesCoolStoryBro-zSiW0n1BXAXjHbaF",
     "OilyRespectfulDotterelTheRinger-JH0t9buDu1ZWEmJa",
-    "WimpySpineyAlmondDuDudu-QphRQ9zQ4JW8LY49"
+    "WimpySpineyAlmondDuDudu-QphRQ9zQ4JW8LY49",
+    "ElatedComfortableNoodleTBTacoRight-MAQx7BXD5W_5-kBl"
   ],
   "count": 72,
   "seen": {
@@ -20890,6 +20891,34 @@
       "dark": false,
       "dead": [],
       "posted": true
+    },
+    "ElatedComfortableNoodleTBTacoRight-MAQx7BXD5W_5-kBl": {
+      "at": "2026-12-12T03:14:00.346261+00:00",
+      "login": "erobb221",
+      "name": "erobb221",
+      "url": "https://www.twitch.tv/erobb221/clip/ElatedComfortableNoodleTBTacoRight-MAQx7BXD5W_5-kBl",
+      "title": "Evicted from yet another house, Erobb dances with his new girl from Antarctica",
+      "views": 2735,
+      "language": "en",
+      "use": false,
+      "why": "This is real life, not GTA 6. It shows a man in a bedroom dancing with a penguin plush and a dog, with a real door, wall and mattress. No game HUD or game footage appears.",
+      "score": 1,
+      "star": "gameplay",
+      "moment": "none",
+      "action": "none",
+      "facecam": null,
+      "gamebox": null,
+      "start": 0.0,
+      "end": 21.6,
+      "peak": 18.75,
+      "story": false,
+      "setup": "A man in a bedroom dances with a penguin plush while a dog jumps around.",
+      "cold_open": false,
+      "nudity": false,
+      "face_visible": false,
+      "captioned": false,
+      "dark": false,
+      "dead": []
     }
   },
   "posted": [
