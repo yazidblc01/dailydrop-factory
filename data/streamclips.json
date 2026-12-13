@@ -605,9 +605,15 @@
     "FriendlyObliqueFriesCoolStoryBro-zSiW0n1BXAXjHbaF",
     "OilyRespectfulDotterelTheRinger-JH0t9buDu1ZWEmJa",
     "WimpySpineyAlmondDuDudu-QphRQ9zQ4JW8LY49",
-    "ElatedComfortableNoodleTBTacoRight-MAQx7BXD5W_5-kBl"
+    "ElatedComfortableNoodleTBTacoRight-MAQx7BXD5W_5-kBl",
+    "TentativeThirstyDonutPanicVis-RiKug7xrJ_s6ZUOb",
+    "BoldEnjoyableDillTheTarFu-zWse56oH3wNR4p6m",
+    "MushyAffluentCrabBigBrother-iO4Zu14RSuERgBwL",
+    "TameDistinctLEDMcaT-MItrjkwkQhR5PAQH",
+    "TransparentGenerousPistachioPogChamp-imkWrOUd9i8cQyo0",
+    "SecretiveViscousPonyPraiseIt-AANCRPoOcWiprd7Y"
   ],
-  "count": 72,
+  "count": 73,
   "seen": {
     "PeacefulGlutenFreeVultureShazBotstix-KgHnVnwwgZOeO6Xs": {
       "at": "2026-11-18T19:34:57.856938+00:00",
@@ -20529,7 +20535,7 @@
       "name": "MissMikkaa",
       "url": "https://www.twitch.tv/missmikkaa/clip/ColdbloodedMistyFennelSpicyBoy-kopoq9WoSaW5sgB-",
       "title": "Between the squirts!",
-      "views": 2826,
+      "views": 3337,
       "language": "en",
       "use": true,
       "why": "Chaotic bike wreck with debris, fire and a ragdolled rider, then a stunned reaction (\"my god\", \"my bike! Please\"). A menu pause at 35s is the only dead time. Reaction is readable and face is clearly visible.",
@@ -20612,7 +20618,7 @@
       "name": "Ludwig",
       "url": "https://www.twitch.tv/ludwig/clip/SmoggySpikyWalletNerfBlueBlaster-diNfIpZAm_DnW1nR",
       "title": "CLip",
-      "views": 1473,
+      "views": 1707,
       "language": "en",
       "use": true,
       "why": "Ludwig tries a risky parachute stunt into a pool, chat calls it a scam, and he reacts while running off from the pool. Decent setup and payoff with a visible webcam reaction, though the payoff is mild.",
@@ -20821,7 +20827,7 @@
       "name": "vanillamace",
       "url": "https://www.twitch.tv/vanillamace/clip/OilyRespectfulDotterelTheRinger-JH0t9buDu1ZWEmJa",
       "title": "HELLO?? 😭",
-      "views": 364,
+      "views": 613,
       "language": "en",
       "use": true,
       "why": "A deer ambushes Lucia in the grass and knocks her flat, and the streamer's \"ouch did\" reaction and the \"hello??\" line sell it. Funny enough for a Short, with a clear setup and payoff, and the face cam is visible.",
@@ -20851,7 +20857,8 @@
       "face_visible": true,
       "captioned": false,
       "dark": false,
-      "dead": []
+      "dead": [],
+      "growth": 10.4
     },
     "WimpySpineyAlmondDuDudu-QphRQ9zQ4JW8LY49": {
       "at": "2026-12-12T01:17:31.289957+00:00",
@@ -20919,6 +20926,249 @@
       "captioned": false,
       "dark": false,
       "dead": []
+    },
+    "TentativeThirstyDonutPanicVis-RiKug7xrJ_s6ZUOb": {
+      "at": "2026-12-13T01:11:01.716575+00:00",
+      "login": "darkviperau",
+      "name": "DarkViperAU",
+      "url": "https://www.twitch.tv/darkviperau/clip/TentativeThirstyDonutPanicVis-RiKug7xrJ_s6ZUOb",
+      "title": "we be wedgin",
+      "views": 146,
+      "language": "en",
+      "use": true,
+      "why": "A car goes off a pier into the water, then the streamer is stuck swimming and trying to reset, with a laugh on camera at the payoff. The chaos and his reaction make it readable, though the payoff is modest and the map pause in the middle is dead air.",
+      "score": 5,
+      "star": "reaction",
+      "moment": "car plunges off pier into water",
+      "action": null,
+      "facecam": {
+        "x": 0.81,
+        "y": 0.18,
+        "w": 0.17,
+        "h": 0.2
+      },
+      "gamebox": {
+        "x": 0,
+        "y": 0,
+        "w": 0.8,
+        "h": 0.9
+      },
+      "start": 13.8,
+      "end": 22.1,
+      "peak": 18.5,
+      "story": true,
+      "setup": "DarkViperAU drives a car toward the pier edge at night",
+      "cold_open": false,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": true,
+      "dark": false,
+      "dead": [
+        [
+          12.0,
+          13.8
+        ]
+      ]
+    },
+    "BoldEnjoyableDillTheTarFu-zWse56oH3wNR4p6m": {
+      "at": "2026-12-13T01:12:07.585922+00:00",
+      "login": "fanum",
+      "name": "Fanum",
+      "url": "https://www.twitch.tv/fanum/clip/BoldEnjoyableDillTheTarFu-zWse56oH3wNR4p6m",
+      "title": "fanut start is gta planning to rob a bank",
+      "views": 715,
+      "language": "en",
+      "use": false,
+      "why": "Mostly Fanum walking around and talking about planning a bank robbery in first person. No action or payoff lands, and the one joke (\"welcome to Jackass\") is weak. Clip has no story beyond wandering, so it's rejected.",
+      "score": 3,
+      "star": "reaction",
+      "moment": "planning a bank robbery",
+      "action": null,
+      "facecam": {
+        "x": 0.02,
+        "y": 0.33,
+        "w": 0.26,
+        "h": 0.22
+      },
+      "gamebox": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 0.85,
+        "h": 0.9
+      },
+      "start": 12.5,
+      "end": 28.8,
+      "peak": 17.25,
+      "story": false,
+      "setup": "Fanum walks around Vice City talking about planning a bank robbery",
+      "cold_open": false,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": true,
+      "dark": false,
+      "dead": [
+        [
+          0,
+          2.5
+        ],
+        [
+          10.5,
+          12.5
+        ]
+      ]
+    },
+    "MushyAffluentCrabBigBrother-iO4Zu14RSuERgBwL": {
+      "at": "2026-12-13T01:13:30.764178+00:00",
+      "login": "darkviperau",
+      "name": "DarkViperAU",
+      "url": "https://www.twitch.tv/darkviperau/clip/MushyAffluentCrabBigBrother-iO4Zu14RSuERgBwL",
+      "title": "absolutely insane!",
+      "views": 504,
+      "language": "en",
+      "use": false,
+      "why": "No GTA 6 gameplay anywhere. The streamer is eating snacks and reviewing their taste on a webcam in a real room, so this is off-topic for the channel.",
+      "score": 1,
+      "star": "reaction",
+      "moment": "none",
+      "action": null,
+      "facecam": {
+        "x": 0.2,
+        "y": 0.0,
+        "w": 0.6,
+        "h": 1.0
+      },
+      "gamebox": null,
+      "start": 0.0,
+      "end": 30.0,
+      "peak": 28.8,
+      "story": false,
+      "setup": "DarkViperAU tastes a spicy chip and rates it",
+      "cold_open": false,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": true,
+      "dark": false,
+      "dead": []
+    },
+    "TameDistinctLEDMcaT-MItrjkwkQhR5PAQH": {
+      "at": "2026-12-13T01:16:29.011230+00:00",
+      "login": "emiru",
+      "name": "Emiru",
+      "url": "https://www.twitch.tv/emiru/clip/TameDistinctLEDMcaT-MItrjkwkQhR5PAQH",
+      "title": "helping a lady",
+      "views": 229,
+      "language": "en",
+      "use": false,
+      "why": "Rejected: the clip is a staged sexual scene. The dialogue (\"I'm getting hard\", \"cream it up all over it\", \"sell the anticipation\", \"camera one, push in tighter\") makes the sexual content explicit, and the on-screen action is a sexual act. No visible nudity is shown, but the sexual scene alone is a reject.",
+      "score": 2,
+      "star": "reaction",
+      "moment": "staged pool scene with Sasha",
+      "action": null,
+      "facecam": {
+        "x": 0.0,
+        "y": 0.1,
+        "w": 0.12,
+        "h": 0.25
+      },
+      "gamebox": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 0.8,
+        "h": 1.0
+      },
+      "start": 0.1,
+      "end": 60.1,
+      "peak": 51.25,
+      "story": false,
+      "setup": "Emiru directs two characters through a sexual scene at a poolside lounger",
+      "cold_open": false,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": true,
+      "dark": false,
+      "dead": []
+    },
+    "TransparentGenerousPistachioPogChamp-imkWrOUd9i8cQyo0": {
+      "at": "2026-12-13T01:17:36.693413+00:00",
+      "login": "carmen",
+      "name": "carmen",
+      "url": "https://www.twitch.tv/carmen/clip/TransparentGenerousPistachioPogChamp-imkWrOUd9i8cQyo0",
+      "title": "penis amnesia",
+      "views": 464,
+      "language": "en",
+      "use": true,
+      "why": "Funny, relaxed reaction clip: Carmen wanders a red-lit club interior, then blurts about a giant something on a huge pink screen and loses her train of thought. The payoff is mostly a line of dialogue and a mild on-screen visual, not a big action moment. No clear nudity is visible; the billboard shows a figure in a strappy outfit.",
+      "score": 5,
+      "star": "reaction",
+      "moment": "giant billboard in the club",
+      "action": "none",
+      "facecam": {
+        "x": 0.02,
+        "y": 0.02,
+        "w": 0.2,
+        "h": 0.23
+      },
+      "gamebox": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "start": 0.0,
+      "end": 34.7,
+      "peak": 27.5,
+      "story": true,
+      "setup": "Carmen walks through a red club and tries to describe what she just saw",
+      "cold_open": false,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": false,
+      "dark": false,
+      "dead": []
+    },
+    "SecretiveViscousPonyPraiseIt-AANCRPoOcWiprd7Y": {
+      "at": "2026-12-13T01:18:30.312988+00:00",
+      "login": "carmen",
+      "name": "carmen",
+      "url": "https://www.twitch.tv/carmen/clip/SecretiveViscousPonyPraiseIt-AANCRPoOcWiprd7Y",
+      "title": "bus arson",
+      "views": 193,
+      "language": "en",
+      "use": true,
+      "why": "Lucia sets a packed city bus on fire, gets thrown off and wasted in a chaotic sequence, with the streamer's face visible reacting. Only the chat and post-death idle time at the end is cut.",
+      "score": 7,
+      "star": "reaction",
+      "moment": "bus set on fire",
+      "action": null,
+      "facecam": {
+        "x": 0.01,
+        "y": 0.03,
+        "w": 0.2,
+        "h": 0.3
+      },
+      "gamebox": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 0.75,
+        "h": 1.0
+      },
+      "start": 0.0,
+      "end": 19.0,
+      "peak": 6.0,
+      "story": true,
+      "setup": "Carmen rides a packed city bus while passengers sit around her",
+      "cold_open": false,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": false,
+      "dark": false,
+      "dead": [
+        [
+          19,
+          24
+        ]
+      ],
+      "posted": true
     }
   },
   "posted": [
@@ -21644,9 +21894,21 @@
       "layout": "zoom",
       "layout_by": "claude",
       "fmt": "plain"
+    },
+    {
+      "topic": "clip__20261212__SecretiveViscousPonyPrai",
+      "logins": [
+        "carmen"
+      ],
+      "star": "reaction",
+      "moment": "bus set on fire",
+      "date": "2026-12-12",
+      "layout": "crop",
+      "layout_by": "claude",
+      "fmt": "news"
     }
   ],
-  "house": "2026-12-11",
+  "house": "2026-12-12",
   "seen5": {
     "TriumphantArtisticPlumageMrDestructoid-u5Wdapw98-mqa4WN": {
       "at": "2026-11-18T21:16:59.699365+00:00",
