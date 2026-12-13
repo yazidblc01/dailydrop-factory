@@ -2800,5 +2800,22 @@
     "zernio_id": "6b1d823e577f3409a8d37cb2",
     "posted_at": "2026-12-12T17:21:10+00:00",
     "slot": "waited"
+  },
+  "story__20261213__8": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=363b1flyHqk",
+      "facebook": "https://www.facebook.com/reel/1513874794222056"
+    },
+    "url": "https://www.youtube.com/watch?v=363b1flyHqk",
+    "title": "GTA 6: He finally committed 💍",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b1eff9cee3e8f0055ff6d4d",
+    "posted_at": "2026-12-13T20:28:32+00:00",
+    "slot": "waited"
   }
 }
