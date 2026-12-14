@@ -286,7 +286,7 @@ def ask(system, tool, content, model, tokens=6000):
 
 
 def brief(cast, st, notes=None, draft=None, plan=None):
-    recent = "\n".join(f"- {r}" for r in st["recent"][-20:]) or "- (none yet)"
+    recent = "\n".join(f"- {r}" for r in st["recent"][-30:]) or "- (none yet)"
     s = (f"The two people: {people(cast)}.\nThe phone is {cast['me']}'s: \"me\": true is {cast['me']}, false is {cast['them']}.\n"
          f"Recent stories (don't reuse their premise, scheme or twist):\n{recent}\n")
     if plan:
@@ -299,7 +299,7 @@ def brief(cast, st, notes=None, draft=None, plan=None):
 
 def plan_story(cast, st):
     """Outline first: 5 pitches, the editor picks the tightest one and says how to close its holes, before any message exists."""
-    recent = "\n".join(f"- {r}" for r in st["recent"][-20:]) or "- (none yet)"
+    recent = "\n".join(f"- {r}" for r in st["recent"][-30:]) or "- (none yet)"
     ps = ask(SYS, PITCH, f"The two people: {people(cast)}.\nRecent stories (don't reuse their premise, scheme or twist):\n{recent}\n\n"
              "Pitch 5 DIFFERENT stories (different premises, not variations of one). Plot only, no messages yet.", WRITER, 4000)["pitches"]
     listing = "\n\n".join(f"PITCH {i}: {p['title']}\nsecret: {p['secret']}\nbombshell: {p['bombshell']}\n"
@@ -477,7 +477,7 @@ def make(dry=False, today=None, mock=False, story=None, cast=None, name=None):
     if not mock:
         norepeat.mark("vicestory", c["title"], c["secret"])
         st["count"] += 1
-        st["recent"] = (st["recent"] + [f"{cast['top']}: {c['title']} ({c['secret']})"])[-30:]
+        st["recent"] = (st["recent"] + [f"{cast['top']}: {c['title']} ({c['secret']})"])[-40:]
         st["used_bg"] = (st["used_bg"] + keys)[-60:]
         STATE.write_text(json.dumps(st, indent=2, ensure_ascii=False))
     return name, final
