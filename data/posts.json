@@ -2833,5 +2833,23 @@
     "posted_at": "2026-12-14T17:11:46+00:00",
     "url": "https://www.youtube.com/watch?v=6Efu7bBGimc",
     "slot": "waited"
+  },
+  "story__20261214__10": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=F0cRUtvJLaw",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7719259858104552710",
+      "facebook": "https://www.facebook.com/reel/1560649849281047"
+    },
+    "url": "https://www.youtube.com/watch?v=F0cRUtvJLaw",
+    "title": "GTA 6: He's on our side, I swear 👮",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b2051f1c2eb4e6091992191",
+    "posted_at": "2026-12-14T20:32:00+00:00",
+    "slot": "waited"
   }
 }
