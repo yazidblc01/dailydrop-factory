@@ -347,6 +347,28 @@ def zjson(r, what):
     return body
 
 
+def restricted(r):
+    """The platform Zernio says is restricted from posting (422 account_restricted), or None."""
+    try:
+        body = r.json()
+    except ValueError:
+        return None
+    if r.status_code == 422 and body.get("code") == "account_restricted":
+        return (body.get("details") or {}).get("platform")
+    return None
+
+
+def alert_restricted(platform):
+    """One Telegram line a day while an account is restricted, so it's never silent."""
+    flag = DATA_DIR / f"restricted_{platform}.txt"
+    today = datetime.now(timezone.utc).date().isoformat()
+    if flag.exists() and flag.read_text().strip() == today:
+        return
+    flag.write_text(today)
+    from engine.texts import warn
+    warn(f"⚠️ {platform} is restricted from posting: reels go out everywhere else. Check the {platform} app.")
+
+
 def zernio_links(post_obj):
     """({platform: url}, [errors]) from a Zernio post."""
     urls, errors = {}, []
@@ -445,6 +467,15 @@ def gambling(topic, meta):
     return bool(GAMBLING.search(f"{topic.replace('_', ' ')} {meta.get('title', '')}"))
 
 
+# Dec 14 2026: TikTok flagged a stock race reel ("$1,000 became $X") and restricted the account from posting. TikTok's rules
+# go after content promising investment returns, so the stock and money reels never go to TikTok (they still post everywhere else).
+FINANCE = ("race__", "mx__", "invest__", "ms__", "scale__")
+
+
+def finance(topic):
+    return topic.startswith(FINANCE)
+
+
 def z_post(topic, when=None, only=None, draft=False):
     out = MEDIA_DIR / topic
     meta = seo(json.loads((out / "upload.json").read_text()))
@@ -456,6 +487,9 @@ def z_post(topic, when=None, only=None, draft=False):
     if record and "tiktok" in platforms and len(platforms) > 1 and gambling(topic, meta):
         platforms = [x for x in platforms if x != "tiktok"]
         print("      TikTok skipped (gambling topic: TikTok limits its reach)")
+    if record and "tiktok" in platforms and len(platforms) > 1 and finance(topic):
+        platforms = [x for x in platforms if x != "tiktok"]
+        print("      TikTok skipped (stock and money reels: TikTok flagged one as investment promotion)")
     delay_ig = (record and topic.startswith("clip__") and "instagram" in platforms and len(platforms) > 1
                 and datetime.now(timezone.utc).date().isoformat() < IG_DELAY_UNTIL)
     if delay_ig:
@@ -494,10 +528,23 @@ def z_post(topic, when=None, only=None, draft=False):
     except Exception as e:
         print(f"      cover not used ({e})")
 
-    # 3. create the post
-    r = requests.post(f"{ZAPI}/posts", headers=zheaders(), timeout=120,
-                      json=zernio_body(topic, meta, pre["publicUrl"], when, platforms, draft, cover_url, cover_ms))
-    created = zjson(r, "post")
+    # 3. create the post. If one account is restricted (TikTok, Dec 2026), Zernio refuses the whole post: post without that
+    # account instead of losing the reel everywhere (it was rendered, and its subject is already marked as used)
+    for _ in range(len(platforms)):
+        r = requests.post(f"{ZAPI}/posts", headers=zheaders(), timeout=120,
+                          json=zernio_body(topic, meta, pre["publicUrl"], when, platforms, draft, cover_url, cover_ms))
+        try:
+            created = zjson(r, "post")
+            break
+        except RuntimeError as e:
+            bad = restricted(r)
+            if not bad or bad not in platforms or len(platforms) < 2:
+                raise
+            platforms = [x for x in platforms if x != bad]
+            primary = PRIMARY if PRIMARY in platforms else platforms[0]
+            print(f"      {bad} skipped: the account is restricted from posting ({str(e)[:90]}...)")
+            if record:
+                alert_restricted(bad)
     p = created.get("post", created)
     post_id = p.get("_id") or p.get("id")
     if draft:
