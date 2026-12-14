@@ -2817,5 +2817,21 @@
     "zernio_id": "6b1eff9cee3e8f0055ff6d4d",
     "posted_at": "2026-12-13T20:28:32+00:00",
     "slot": "waited"
+  },
+  "bars__mobile__20261214": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=6Efu7bBGimc",
+      "facebook": "https://www.facebook.com/reel/1679986156927738"
+    },
+    "title": "The most mobile phones, 1995 to now 🏁",
+    "platforms": [
+      "youtube",
+      "facebook"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b2023362f11f073d1e8374e",
+    "posted_at": "2026-12-14T17:11:46+00:00",
+    "url": "https://www.youtube.com/watch?v=6Efu7bBGimc",
+    "slot": "waited"
   }
 }
