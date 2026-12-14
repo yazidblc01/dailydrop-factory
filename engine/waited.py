@@ -533,14 +533,16 @@ def make_other(kind, dry=False, today=None):
 # again. They are out until each has a real data bank behind it (never repeat a reel: engine/norepeat.py).
 # Dec 9 2026: the money series is out while it gets rebuilt (the previews looked weak); its slot goes to A Vice City Story,
 # the strongest format. Dec 9 2026: the money series v2 (4 versions, narrated) is back, once every 6 originals.
-ORIGINALS = ["chat", "data", "chat", "bars", "chat", "scale"]
+# Dec 14 2026: the stock race had the worst watch time (2.5 s) and got the TikTok account flagged: its turn goes to the stories,
+# the race keeps one turn in 12 (it never posts to TikTok, engine/upload.py), and it's the last fallback
+ORIGINALS = ["chat", "chat", "chat", "bars", "chat", "scale", "chat", "chat", "chat", "bars", "chat", "data"]
 
 
 def make_original(kind, dry=False, today=None):
     """One original reel: the Vice City chat, texts from the future, money to scale, coins, or the stocks race.
     Falls through the other originals if one fails, so the slot is never empty."""
     from engine.texts import warn
-    order = [kind] + [k for k in ("chat", "data", "bars") if k != kind]   # the fallbacks: never the formats that repeat
+    order = [kind] + [k for k in ("chat", "bars", "data") if k != kind]   # the fallbacks: never the formats that repeat
     errors = []
     for k in order:
         try:
