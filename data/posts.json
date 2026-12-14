@@ -2851,5 +2851,23 @@
     "zernio_id": "6b2051f1c2eb4e6091992191",
     "posted_at": "2026-12-14T20:32:00+00:00",
     "slot": "waited"
+  },
+  "mx__duel__btc_gold__20261214": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=zXYW1tazuAg",
+      "facebook": "https://www.facebook.com/reel/29318916054456129",
+      "instagram": "https://www.instagram.com/reel/Dg8miIPB_aY/"
+    },
+    "url": "https://www.youtube.com/watch?v=zXYW1tazuAg",
+    "title": "$10,000 in Bitcoin vs $10,000 in Gold, 2015 to now ⚔️",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b20775da18cc626b1d8a861",
+    "posted_at": "2026-12-14T23:10:56+00:00",
+    "slot": "waited"
   }
 }
