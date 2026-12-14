@@ -1,9 +1,9 @@
 """Stocks race v3: "$1,000 in car stocks since 2013: who won?". 4 brands from one theme race as running bars, 10 to 15 years.
 
 The reel (video/src/ed/Race.tsx):
-  0 to 3.2 s   guess first: 4 big brand tiles, "Pick one before it starts", 3 2 1
+  0 to 3.2 s   guess first: 4 big brand tiles, "Guess the winner before it starts", 3 2 1
   the race     4 running bars from the start year to today: the leader on top with a crown, overtakes slide, live $ and %, the year top right
-  the ending   a podium with the final amounts, then "Did you pick right?" and the logo outro
+  the ending   a podium with the final amounts, then "Did you guess right?" and the logo outro
 Real prices: Yahoo Finance adjusted close (dividends reinvested). A narrator tells the race (engine/racevoice.py, Dec 9 2026).
 
     python -m engine.stockrace --dry      the race it would make, nothing rendered
@@ -186,7 +186,7 @@ def build_props(theme, lines, years, d0, d1):
     return {"hold": HOLD, "lines": lines, "years": years, "theme": LABELS[theme], "pre": f"in {what} ", "em": phrase, "post": "",
             "style": "bars", "months": [str(int(y)) for y in years], "what": what, "since": d0.year,
             "guess": GUESS, "race": RACE, "podium": POD, "outroAt": GUESS + RACE + HOLD + POD, "duration": round(GUESS + RACE + HOLD + POD + 1.6, 2),
-            "source": f"Yahoo Finance, adjusted close, {d0:%b %-d %Y} to {d1:%b %-d %Y}. Not financial advice.",
+            "source": f"Yahoo Finance, adjusted close, {d0:%b %-d %Y} to {d1:%b %-d %Y}. Past results, not a prediction. Not financial advice.",
             "music": f"music/{__import__('engine.music', fromlist=['pick']).pick('hype', phrase)}",
             "headA": f"$1,000 {phrase}", "pal": "vice"}       # headA/pal: for the cover
 
@@ -230,11 +230,11 @@ def make(dry=False, today=None):
     w = finals[0]
     (out / "upload.json").write_text(json.dumps({
         "topic": topic, "file": str(final),
-        "title": f"$1,000 in {what} {phrase}: who won?",
-        "description": f"$1,000 in each of these {what} {phrase}. {w['name']} turned it into {money(w['final'])}, "
-                       f"{finals[-1]['name']} into {money(finals[-1]['final'])}.\n\nSource: Yahoo Finance, adjusted close "
+        "title": f"{what.capitalize()} {phrase}: which one grew the most?",
+        "description": f"$1,000 in each of these {what} {phrase}. {w['name']} would be worth {money(w['final'])} today, "
+                       f"{finals[-1]['name']} {money(finals[-1]['final'])}. Past results, not a prediction.\n\nSource: Yahoo Finance, adjusted close "
                        f"(dividends reinvested), {d0:%b %-d %Y} to {d1:%b %-d %Y}. Not financial advice.",
-        "pinned_comment": "Which one did you pick before it started? 👇"}, indent=2, ensure_ascii=False))
+        "pinned_comment": "Which one did you guess before it started? 👇"}, indent=2, ensure_ascii=False))
     st = load_state()
     st["used"] = (st["used"] + [f"{theme}__{y0}"])[-200:]
     STATE.write_text(json.dumps(st, indent=2))

@@ -4,7 +4,7 @@ Dec 8 2026: 7 versions. Dec 9 2026, v2: weight, vault and distance dropped; the 
     stack     $10,000 (or $100,000) in a stock, stacked in $100 bills on a Miami beach, a person there from the first frame
     product   you bought the thing (a game, a console, a phone...) at launch; the same money in the maker's stock instead
     famous    famous money (deals, jackpots, market values, the Bitcoin pizza) stacked in $100 bills against the world
-    duel      $10,000 in A vs $10,000 in B, the two stacks racing year by year; pick one before it starts
+    duel      $10,000 in A vs $10,000 in B, the two stacks racing year by year; guess the winner before it starts
 Every reel: the amounts strip always on screen (what went in, the live number), one continuous camera, and the narrator with
 subtitles (engine/racevoice.py): the hook, a story about the topic while it grows, then the specifics at the end.
 
@@ -184,10 +184,10 @@ def stack_of(tk, hp):
                        "the company. The winner part plays over the result: what it's worth now, how tall the stack is and what it's "
                        f"taller than, then ask 'What would you have bought in {y0}?'",
              "data": f"{nice(s)} in {label} in {y0} is worth {money(v)} in {y1} ({times(v / s)}). Stacked in $100 bills: {length(cm)} tall, "
-                     f"taller than {top[1]}." + (f" The worst stock of its group, {lo.get('label')}, turned the same money into {money(lo.get('value', 0))}." if lo else "")}
+                     f"taller than {top[1]}." + (f" The worst stock of its group, {lo.get('label')}, would be worth {money(lo.get('value', 0))}." if lo else "")}
     return base("stack", f"💵 MONEY TO SCALE · {label.upper()} {y0}", [f"{nice(s)} IN {label.upper()} IN {y0}", "HOW TALL IS IT NOW?"],
                 "Stacked in $100 bills, how tall now? 👇", f"Taller than {top[1]}",
-                f"Source: Yahoo Finance, adjusted close, {y0} to {y1}. A $100 bill is 0.109 mm thick. Not financial advice.",
+                f"Source: Yahoo Finance, adjusted close, {y0} to {y1}. A $100 bill is 0.109 mm thick. Past results, not a prediction. Not financial advice.",
                 {"left": f"{nice(s)} IN {label.upper()} · {y0}", "right": "WORTH NOW"}, brief,
                 {"scene": "beach", "things": BEACH, "from": s / 100 * BILL_MM / 10, "to": cm, "start": s, "value": v})
 
@@ -220,22 +220,22 @@ def build_next(kind):
             y0 = int(day[:4])
             short = thing.replace("a ", "", 1).replace("an ", "", 1).replace("the ", "", 1)
             buys = int(mult)
-            brief = {"system": f"You narrate a 20-second reel: you bought {thing} for {nice(price)} at launch in {y0}. What if you had put "
-                               f"the same money in {co} stock instead? The intro plays over the headline (e.g. 'You paid {nice(price)} for "
-                               f"{thing} in {y0}. What if you bought the stock?'). The story plays while the stock grows: about {short} and "
+            brief = {"system": f"You narrate a 20-second reel: you bought {thing} for {nice(price)} at launch in {y0}. Looking back, what would "
+                               f"the same money in {co} stock be worth today? The intro plays over the headline (e.g. 'You paid {nice(price)} for "
+                               f"{thing} in {y0}. What would that money be in {co} stock today?'). The story plays while the stock grows: about {short} and "
                                f"what happened to {co} since. The winner part plays over the result: what it's worth now, the multiple, how "
-                               "many of the thing it buys today, then ask 'What did you buy at launch that you wish was stock?'",
+                               "many of the thing it buys today, then ask 'What did you buy at launch?'",
                      "data": f"{thing}: {nice(price)} at launch, {day}. The same money in {co} stock ({tk}) is worth {money(v)} now, "
                              f"{times(mult)} the price: enough for {buys} of them today."}
-            props = base(kind, f"{icon} PRODUCT VS STOCK · {y0}", [f"YOU BOUGHT {short.upper()} FOR {nice(price)}", "WHAT IF YOU BOUGHT THE STOCK?"],
+            props = base(kind, f"{icon} PRODUCT VS STOCK · {y0}", [f"{short.upper()} COST {nice(price)} IN {y0}", f"THE SAME MONEY IN {co.upper()} STOCK?"],
                          f"The same {nice(price)} in {co} stock? 👇", f"{times(mult)} the price of {short}",
-                         f"Source: Yahoo Finance, {tk} adjusted close, {day} to {s[-1][0]:%b %Y}. US launch price. Not financial advice.",
+                         f"Source: Yahoo Finance, {tk} adjusted close, {day} to {s[-1][0]:%b %Y}. US launch price. Past results, not a prediction. Not financial advice.",
                          {"left": f"PAID {nice(price)} · {y0}", "right": f"IN {co.upper()} STOCK NOW"}, brief,
                          {"product": {"name": short, "price": price, "year": y0, "icon": icon, "company": co}, "value": v, "mult": mult})
-            return key, props, {"title": f"You bought {thing} for {nice(price)} in {y0}. The stock instead? 💵",
+            return key, props, {"title": f"{thing.capitalize()} cost {nice(price)} in {y0}. The same money in {co} stock today? 💵",
                                 "description": f"{thing} cost {nice(price)} at launch ({day}). The same money in {co} stock is worth {money(v)} today.\n"
-                                               f"Source: Yahoo Finance, {tk} adjusted close. Not financial advice.",
-                                "pinned_comment": "What did you buy at launch that you wish was stock instead? 👇"}
+                                               f"Source: Yahoo Finance, {tk} adjusted close. Past results, not a prediction. Not financial advice.",
+                                "pinned_comment": "What did you buy at launch? 👇"}
         return None
     if kind == "famous":
         for key, line, amt, what, src in famous_bank():
@@ -269,19 +269,19 @@ def build_next(kind):
             w, l = (la, lb) if va >= vb else (lb, la)
             hi, lo_ = max(va, vb), min(va, vb)
             brief = {"system": f"You narrate a 20-second reel: $10,000 in {la} vs $10,000 in {lb} since {y0}, two stacks of cash racing. "
-                               f"The intro plays over a 3-2-1 countdown where viewers pick one (e.g. 'Ten grand in {la} or ten grand in {lb}, "
-                               f"back in {y0}. Pick one.'). The story plays over the race: about the two and their rivalry. The winner part "
-                               "plays over the result: who won, by how much and why, then ask 'Did you pick right?'",
+                               f"The intro plays over a 3-2-1 countdown where viewers guess the winner (e.g. '{la} or {lb}, ten thousand dollars each, "
+                               f"back in {y0}. Guess the winner.'). The story plays over the race: about the two and their rivalry. The winner part "
+                               "plays over the result: who won, by how much and why, then ask 'Did you guess right?'",
                      "data": f"$10,000 in {y0}. {la} now: {money(va)}. {lb} now: {money(vb)}. {w} wins with {times(hi / max(1, lo_))} more than {l}."}
-            props = base(kind, f"⚔️ HEAD TO HEAD · {y0} → NOW", [f"$10,000 IN {la.upper()}", f"VS $10,000 IN {lb.upper()}"], "Pick one before it starts 👇",
+            props = base(kind, f"⚔️ HEAD TO HEAD · {y0} → NOW", [f"$10,000 IN {la.upper()}", f"VS $10,000 IN {lb.upper()}"], "Guess the winner before it starts 👇",
                          f"{w}: {times(hi / max(1, lo_))} more ({money(hi)} vs {money(lo_)})",
-                         f"Source: Yahoo Finance, adjusted close, {y0} to {a[-1][0]:%b %Y}. Not financial advice.",
+                         f"Source: Yahoo Finance, adjusted close, {y0} to {a[-1][0]:%b %Y}. Past results, not a prediction. Not financial advice.",
                          {"left": f"BOTH START WITH $10,000 IN {y0}", "right": "YEAR"}, brief,
                          {"a": {"label": la, "v": sa}, "b": {"label": lb, "v": sb}, "years": [y0, a[-1][0].year], "start": 10000})
             return key, props, {"title": f"$10,000 in {la} vs $10,000 in {lb}, {y0} to now ⚔️",
                                 "description": f"$10,000 in {la} in {y0} is worth {money(va)} today. In {lb}: {money(vb)}.\n"
-                                               f"Source: Yahoo Finance, adjusted close. Not financial advice.",
-                                "pinned_comment": "Which one did you pick? 👇"}
+                                               f"Source: Yahoo Finance, adjusted close. Past results, not a prediction. Not financial advice.",
+                                "pinned_comment": "Which one did you guess? 👇"}
         return None
     raise ValueError(kind)
 
@@ -312,7 +312,7 @@ def famous_bank():
 def meta_of(hp):
     label, v, s, y0 = hp["hero"]["label"], hp["hero"]["value"], hp["start"], hp["years"][0]
     return {"title": f"{nice(s)} in {label} in {y0}, stacked in $100 bills 💵",
-            "description": f"{nice(s)} put into {label} in {y0} is worth {money(v)} today (adjusted close). Not financial advice.",
+            "description": f"{nice(s)} put into {label} in {y0} is worth {money(v)} today (adjusted close). Past results, not a prediction. Not financial advice.",
             "pinned_comment": f"What would you have put {nice(s)} into in {y0}? 👇"}
 
 

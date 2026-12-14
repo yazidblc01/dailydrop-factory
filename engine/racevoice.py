@@ -1,7 +1,7 @@
 """The narrator for the race reels (Dec 9 2026): stock cards (EdCards), the country podium (EdPodium) and the money series (EdMoney).
 
 The voice talks the whole time (no silent race). Three parts, written by Claude, read by the free Kokoro voice (engine/narrate.py):
-  intro    over the countdown / the hook: what's racing, and pick one
+  intro    over the countdown / the hook: what's racing, and guess the winner
   story    over the race: about the TOPIC (what these companies or this measure are, what drives it, a surprising fact),
            never who passes whom; sized to fill the race
   winner   over the results: the specifics, who won, by how much and WHY (the real, well-known reason), then the question
@@ -25,6 +25,9 @@ TOOL = {"name": "narration", "description": "The narration.", "input_schema": {"
 
 RULES = """Write it to be SPOKEN by a narrator: short punchy sentences, plain words a 13-year-old gets, the energy of a good
 documentary narrator, never cheesy. Never use em dashes. Never say "pp". No financial advice.
+HISTORY, NEVER A PITCH (platforms flag anything that sounds like an investment promise): talk about the past as history,
+"looking back", "would be worth today". Never "you could have", "imagine if you", "your money", "get rich", "easy money",
+"turned into", "invest now", "buy", "next big", "don't miss", or anything about the future of a stock or what to do.
 The voice talks the WHOLE time, so hit the word counts: no silence in the race.
 STORY (over the race): about the topic itself, not the race. What these things are, why the numbers grow or shrink, a surprising
 real fact, what drives it. You may follow the decades loosely in order ("in the 90s... then the 2000s..."), but never say who is
@@ -103,9 +106,9 @@ def cards(props, finals, d0, d1, name):
                 + "\n\nValue of each $1,000 over time (for the winner part only):\n" + "\n".join(table)
                 + budget(props["guess"] - 0.3, props["race"]))
         sc = write("You narrate a 20-second reel: 4 stocks race as trading cards, $1,000 in each, from the start year to today. "
-                   "The intro plays over a 3-2-1 countdown where viewers pick a card (e.g. 'A thousand bucks in four drink stocks, "
-                   "back in 2013. Pick one.'). The story plays over the race: about these companies and their industry. "
-                   "The winner part plays over the final results; end it with 'Did you pick right?'", data)
+                   "The intro plays over a 3-2-1 countdown where viewers guess the winner (e.g. 'Four drink stocks, a thousand dollars each, "
+                   "back in 2013. Guess the winner.'). The story plays over the race: about these companies and their industry. "
+                   "The winner part plays over the final results; end it with 'Did you guess right?'", data)
         hold = props["hold"]
         g, r, after, clips = lay(sc, 0.3, props["guess"], props["race"], hold + props["podium"])
         props["guess"], props["race"], props["podium"] = round(g, 2), round(r, 2), round(after - hold, 2)

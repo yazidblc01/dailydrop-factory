@@ -130,7 +130,7 @@ export const EdCards: React.FC<EdRaceProps> = (p) => {
         {isLead && !fin && <div style={{position: 'absolute', right: -8, top: -24, transform: `scale(${1 + 0.25 * popK})`, fontFamily: MONT, fontWeight: 900, fontSize: 22, color: '#14051f',
           background: GOLD, padding: '5px 14px', borderRadius: 10, boxShadow: '0 0 22px rgba(255,211,106,.8)', whiteSpace: 'nowrap'}}>👑 LEADING</div>}
         {win && <div style={{position: 'absolute', right: -10, top: -28, transform: `scale(${hk}) rotate(3deg)`, fontFamily: MONT, fontWeight: 900, fontSize: 24, color: '#14051f',
-          background: GOLD, padding: '6px 16px', borderRadius: 12, boxShadow: '0 0 26px rgba(255,211,106,.9)', whiteSpace: 'nowrap'}}>🏆 {v >= 2000 ? `${mult(v)} YOUR MONEY` : 'WINNER'}</div>}
+          background: GOLD, padding: '6px 16px', borderRadius: 12, boxShadow: '0 0 26px rgba(255,211,106,.9)', whiteSpace: 'nowrap'}}>🏆 {v >= 2000 ? `${mult(v)}` : 'WINNER'}</div>}
         {low && <div style={{position: 'absolute', right: 14, top: -22, transform: `scale(${hk})`, fontFamily: MONT, fontWeight: 900, fontSize: 22, color: '#fff',
           background: '#7a1f33', padding: '5px 14px', borderRadius: 10, whiteSpace: 'nowrap'}}>📉 WORST</div>}
       </div>
@@ -157,7 +157,7 @@ export const EdCards: React.FC<EdRaceProps> = (p) => {
         <NeoHead parts={['$1,000 IN\n', what, '']} size={what.length > 16 ? 84 : 100} style={{whiteSpace: 'pre-line'}} />
       </div>
       <div style={{position: 'absolute', left: 50, right: 50, top: 322, height: 260, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: headK(E + 0.2, -1)}}>
-        <NeoHead parts={['WHO TURNED $1,000\n', 'INTO THE MOST', '?']} size={86} style={{whiteSpace: 'pre-line'}} />
+        <NeoHead parts={['LOOKING BACK:\n', 'WHO WON THE MOST', '?']} size={86} style={{whiteSpace: 'pre-line'}} />
       </div>
 
       {/* the race */}
@@ -170,7 +170,7 @@ export const EdCards: React.FC<EdRaceProps> = (p) => {
           {/* the countdown, over dimmed cards */}
           {phaseA > 0.01 && <div style={{opacity: phaseA, position: 'absolute', inset: 0, zIndex: 20}}>
             <div style={{position: 'absolute', left: 100, width: 880, top: 620, height: 740, borderRadius: 36, background: 'rgba(10,2,24,.55)'}} />
-            <div style={{position: 'absolute', left: 0, width: 1080, top: 760, textAlign: 'center'}}><Cap text="Pick one before it starts 👇" size={46} /></div>
+            <div style={{position: 'absolute', left: 0, width: 1080, top: 760, textAlign: 'center'}}><Cap text="Guess the winner before it starts 👇" size={46} /></div>
             {count && <div style={{position: 'absolute', left: 0, width: 1080, top: 830, textAlign: 'center', fontFamily: 'Anton', fontSize: 220, color: '#fff',
               transform: `scale(${0.6 + 0.4 * cPop})`, textShadow: '0 8px 0 #4a0832, 0 0 50px rgba(255,79,168,.85)'}}>{count}</div>}
           </div>}
@@ -193,7 +193,7 @@ export const EdCards: React.FC<EdRaceProps> = (p) => {
                 <Logo l={w} size={66} />
                 <div style={{fontFamily: MONT, fontWeight: 900, fontSize: 52, color: '#fff'}}>{w.name}</div>
               </div>
-              <div style={{fontFamily: MONT, fontWeight: 800, fontSize: 30, color: NEO.mute, marginTop: 8}}>$1,000 became</div>
+              <div style={{fontFamily: MONT, fontWeight: 800, fontSize: 30, color: NEO.mute, marginTop: 8}}>$1,000 would be worth</div>
               <div style={{fontFamily: 'Anton', fontSize: 110, lineHeight: 1.02, background: 'linear-gradient(180deg,#fff 0%,#ffe9b0 45%,#ffc04f 100%)', WebkitBackgroundClip: 'text',
                 backgroundClip: 'text', color: 'transparent', filter: 'drop-shadow(0 6px 0 #12021f)'}}>{money(1000 + (w.final - 1000) * num)}</div>
             </Glass>
@@ -215,7 +215,7 @@ export const EdCards: React.FC<EdRaceProps> = (p) => {
                 </Glass>
               );
             })}
-            <div style={{position: 'absolute', left: 0, width: 1080, top: 1356, transform: `scale(${outBack(clamp01((a - 1.8) / 0.35), 1.8)})`}}><Cap text="Did you pick right? 👇" hot size={46} /></div>
+            <div style={{position: 'absolute', left: 0, width: 1080, top: 1356, transform: `scale(${outBack(clamp01((a - 1.8) / 0.35), 1.8)})`}}><Cap text="Did you guess right? 👇" hot size={46} /></div>
           </AbsoluteFill>
         );
       })()}
