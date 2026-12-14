@@ -5343,26 +5343,26 @@
     "title": "GTA 6: Streamer Drives A Burning Buggy Into Moses",
     "posted_at": "2026-12-06T01:17:59+00:00",
     "slot": "waited",
-    "views": 744,
+    "views": 752,
     "per_platform": {
       "facebook": 131,
-      "tiktok": 613
+      "tiktok": 621
     },
     "completion": 0.02813370786516854,
     "avg_watch_ms": 4762,
     "raw": {
       "total": {
         "impressions": 131,
-        "reach": 726,
+        "reach": 732,
         "likes": 8,
         "comments": 1,
         "shares": 0,
         "saves": 1,
         "clicks": 0,
-        "views": 744,
+        "views": 752,
         "follows": 0,
         "reposts": 0,
-        "igReelsVideoViewTotalTime": 3664943,
+        "igReelsVideoViewTotalTime": 3665943,
         "igReelsAvgWatchTime": 4762,
         "reelsSkipRate": 0,
         "completionRate": 0.02813370786516854,
@@ -5394,16 +5394,16 @@
       },
       "tiktok": {
         "impressions": 0,
-        "reach": 604,
+        "reach": 610,
         "likes": 8,
         "comments": 0,
         "shares": 0,
         "saves": 1,
         "clicks": 0,
-        "views": 613,
+        "views": 621,
         "follows": 0,
         "igReelsAvgWatchTime": 4890,
-        "igReelsVideoViewTotalTime": 3157000,
+        "igReelsVideoViewTotalTime": 3158000,
         "reelsSkipRate": 0,
         "completionRate": 0.0343,
         "profileViews": 0,
@@ -5416,7 +5416,7 @@
     },
     "fmt": "plain",
     "layout": "zoom",
-    "at": "2026-12-13T01:08:44.759223+00:00"
+    "at": "2026-12-14T01:08:54.625520+00:00"
   },
   "gta_flip__20261206__24": {
     "kind": "gta_flip",
@@ -5518,34 +5518,34 @@
     },
     "fmt": null,
     "layout": null,
-    "at": "2026-12-13T01:08:44.759223+00:00"
+    "at": "2026-12-14T01:08:54.625520+00:00"
   },
   "series__leonida_wildlife": {
     "kind": "series",
     "title": "GTA 6's Wild Animals vs Real Florida's 🐊🐍",
     "posted_at": "2026-12-06T20:21:33+00:00",
     "slot": "waited",
-    "views": 811,
+    "views": 815,
     "per_platform": {
       "youtube": 1,
-      "facebook": 241,
-      "tiktok": 569
+      "facebook": 242,
+      "tiktok": 572
     },
     "completion": 0.012671641791044774,
     "avg_watch_ms": 5245,
     "raw": {
       "total": {
-        "impressions": 241,
-        "reach": 786,
+        "impressions": 242,
+        "reach": 787,
         "likes": 4,
         "comments": 2,
         "shares": 0,
         "saves": 1,
         "clicks": 0,
-        "views": 811,
+        "views": 815,
         "follows": 0,
         "reposts": 0,
-        "igReelsVideoViewTotalTime": 4235903,
+        "igReelsVideoViewTotalTime": 4245424,
         "igReelsAvgWatchTime": 5245,
         "reelsSkipRate": 0,
         "completionRate": 0.012671641791044774,
@@ -5577,17 +5577,17 @@
         "engagementRate": 100
       },
       "facebook": {
-        "impressions": 241,
-        "reach": 219,
+        "impressions": 242,
+        "reach": 220,
         "likes": 0,
         "comments": 1,
         "shares": 0,
         "saves": 0,
         "clicks": 0,
-        "views": 241,
+        "views": 242,
         "follows": 0,
         "igReelsAvgWatchTime": 6585,
-        "igReelsVideoViewTotalTime": 1421903,
+        "igReelsVideoViewTotalTime": 1425424,
         "reelsSkipRate": 0,
         "completionRate": 0,
         "profileViews": 0,
@@ -5604,10 +5604,10 @@
         "shares": 0,
         "saves": 1,
         "clicks": 0,
-        "views": 569,
+        "views": 572,
         "follows": 0,
         "igReelsAvgWatchTime": 4610,
-        "igReelsVideoViewTotalTime": 2814000,
+        "igReelsVideoViewTotalTime": 2820000,
         "reelsSkipRate": 0,
         "completionRate": 0.018,
         "profileViews": 0,
@@ -5620,18 +5620,18 @@
     },
     "fmt": null,
     "layout": null,
-    "at": "2026-12-13T01:08:44.759223+00:00"
+    "at": "2026-12-14T01:08:54.625520+00:00"
   },
   "chat__20261206__15": {
     "kind": "chat",
     "title": "GTA 6: We Just Killed Moses",
     "posted_at": "2026-12-06T23:18:31+00:00",
     "slot": "waited",
-    "views": 1016,
+    "views": 1023,
     "per_platform": {
       "youtube": 6,
       "facebook": 351,
-      "tiktok": 603,
+      "tiktok": 610,
       "instagram": 56
     },
     "completion": 0.031883567134268535,
@@ -5639,16 +5639,16 @@
     "raw": {
       "total": {
         "impressions": 407,
-        "reach": 947,
+        "reach": 951,
         "likes": 7,
         "comments": 3,
         "shares": 0,
         "saves": 0,
         "clicks": 2,
-        "views": 1016,
+        "views": 1023,
         "follows": 0,
         "reposts": 0,
-        "igReelsVideoViewTotalTime": 5227572,
+        "igReelsVideoViewTotalTime": 5248572,
         "igReelsAvgWatchTime": 4992,
         "reelsSkipRate": 2.8513238289205702,
         "completionRate": 0.031883567134268535,
@@ -5701,16 +5701,16 @@
       },
       "tiktok": {
         "impressions": 0,
-        "reach": 583,
+        "reach": 587,
         "likes": 7,
         "comments": 0,
         "shares": 0,
         "saves": 0,
         "clicks": 0,
-        "views": 603,
+        "views": 610,
         "follows": 0,
         "igReelsAvgWatchTime": 5040,
-        "igReelsVideoViewTotalTime": 3403000,
+        "igReelsVideoViewTotalTime": 3424000,
         "reelsSkipRate": 0,
         "completionRate": 0.0543,
         "profileViews": 0,
@@ -5743,7 +5743,7 @@
     },
     "fmt": null,
     "layout": null,
-    "at": "2026-12-13T01:08:44.759223+00:00"
+    "at": "2026-12-14T01:08:54.625520+00:00"
   },
   "bars__people__20261206": {
     "kind": "bars",
@@ -5866,7 +5866,7 @@
     },
     "fmt": null,
     "layout": null,
-    "at": "2026-12-13T01:08:44.759223+00:00"
+    "at": "2026-12-14T01:08:54.625520+00:00"
   },
   "clip__20261206__ScrumptiousWanderingSpro": {
     "kind": "clip",
@@ -5883,7 +5883,7 @@
     "raw": {
       "total": {
         "impressions": 251,
-        "reach": 666,
+        "reach": 672,
         "likes": 2,
         "comments": 1,
         "shares": 0,
@@ -5924,7 +5924,7 @@
       },
       "tiktok": {
         "impressions": 0,
-        "reach": 437,
+        "reach": 443,
         "likes": 2,
         "comments": 0,
         "shares": 0,
@@ -5946,34 +5946,34 @@
     },
     "fmt": "news",
     "layout": "zoom",
-    "at": "2026-12-13T01:08:44.759223+00:00"
+    "at": "2026-12-14T01:08:54.625520+00:00"
   },
   "chat__20261207__16": {
     "kind": "chat",
     "title": "GTA 6: Helicopter Delivers Patient To The Morgue",
     "posted_at": "2026-12-07T17:21:07+00:00",
     "slot": "waited",
-    "views": 712,
+    "views": 715,
     "per_platform": {
       "youtube": 3,
       "facebook": 237,
-      "tiktok": 472
+      "tiktok": 475
     },
     "completion": 0.005829535864978903,
     "avg_watch_ms": 4589,
     "raw": {
       "total": {
         "impressions": 237,
-        "reach": 685,
+        "reach": 686,
         "likes": 8,
         "comments": 2,
         "shares": 0,
         "saves": 0,
         "clicks": 0,
-        "views": 712,
+        "views": 715,
         "follows": 0,
         "reposts": 0,
-        "igReelsVideoViewTotalTime": 3682368,
+        "igReelsVideoViewTotalTime": 3688368,
         "igReelsAvgWatchTime": 4589,
         "reelsSkipRate": 0,
         "completionRate": 0.005829535864978903,
@@ -6026,16 +6026,16 @@
       },
       "tiktok": {
         "impressions": 0,
-        "reach": 471,
+        "reach": 472,
         "likes": 6,
         "comments": 0,
         "shares": 0,
         "saves": 0,
         "clicks": 0,
-        "views": 472,
+        "views": 475,
         "follows": 0,
         "igReelsAvgWatchTime": 3610,
-        "igReelsVideoViewTotalTime": 2439000,
+        "igReelsVideoViewTotalTime": 2445000,
         "reelsSkipRate": 0,
         "completionRate": 0.0088,
         "profileViews": 0,
@@ -6048,21 +6048,21 @@
     },
     "fmt": null,
     "layout": null,
-    "at": "2026-12-13T01:08:44.759223+00:00"
+    "at": "2026-12-14T01:08:54.625520+00:00"
   },
   "gta_coins__20261207__25": {
     "kind": "gta_coins",
     "title": "GTA 6: $100 from GTA V day is now worth $69 😬",
     "posted_at": "2026-12-07T20:31:43+00:00",
     "slot": "waited",
-    "views": 415,
+    "views": 560,
     "per_platform": {
       "youtube": 1,
       "facebook": 210,
-      "tiktok": 204
+      "tiktok": 349
     },
-    "completion": 0.017499759036144577,
-    "avg_watch_ms": 4631,
+    "completion": 0.02605035714285714,
+    "avg_watch_ms": 4814,
     "raw": {
       "total": {
         "impressions": 210,
@@ -6070,15 +6070,15 @@
         "likes": 0,
         "comments": 2,
         "shares": 0,
-        "saves": 0,
+        "saves": 1,
         "clicks": 1,
-        "views": 415,
+        "views": 560,
         "follows": 0,
         "reposts": 0,
-        "igReelsVideoViewTotalTime": 2169758,
-        "igReelsAvgWatchTime": 4631,
+        "igReelsVideoViewTotalTime": 2879758,
+        "igReelsAvgWatchTime": 4814,
         "reelsSkipRate": 0,
-        "completionRate": 0.017499759036144577,
+        "completionRate": 0.02605035714285714,
         "profileViews": 0,
         "websiteClicks": 0,
         "replays": 20,
@@ -6132,25 +6132,25 @@
         "likes": 0,
         "comments": 0,
         "shares": 0,
-        "saves": 0,
+        "saves": 1,
         "clicks": 0,
-        "views": 204,
+        "views": 349,
         "follows": 0,
-        "igReelsAvgWatchTime": 4470,
-        "igReelsVideoViewTotalTime": 1256000,
+        "igReelsAvgWatchTime": 4830,
+        "igReelsVideoViewTotalTime": 1966000,
         "reelsSkipRate": 0,
-        "completionRate": 0.0359,
+        "completionRate": 0.0418,
         "profileViews": 0,
         "websiteClicks": 0,
         "replays": 0,
         "reposts": 0,
         "videoDurationSeconds": 20.609,
-        "engagementRate": 0
+        "engagementRate": 0.49
       }
     },
     "fmt": null,
     "layout": null,
-    "at": "2026-12-13T01:08:44.759223+00:00"
+    "at": "2026-12-14T01:08:54.625520+00:00"
   },
   "story__20261207__0": {
     "kind": "story",
@@ -6273,7 +6273,7 @@
     },
     "fmt": null,
     "layout": null,
-    "at": "2026-12-13T01:08:44.759223+00:00"
+    "at": "2026-12-14T01:08:54.625520+00:00"
   },
   "bars__rich__20261207": {
     "kind": "bars",
@@ -6396,18 +6396,18 @@
     },
     "fmt": null,
     "layout": null,
-    "at": "2026-12-13T01:08:44.759223+00:00"
+    "at": "2026-12-14T01:08:54.625520+00:00"
   },
   "story__20261208__1": {
     "kind": "story",
     "title": "GTA 6: Mom's been so proud of me lately 🥹",
     "posted_at": "2026-12-08T17:22:06+00:00",
     "slot": "waited",
-    "views": 828,
+    "views": 829,
     "per_platform": {
       "youtube": 0,
       "facebook": 238,
-      "tiktok": 590
+      "tiktok": 591
     },
     "completion": 0.014061144945188795,
     "avg_watch_ms": 7502,
@@ -6420,7 +6420,7 @@
         "shares": 0,
         "saves": 1,
         "clicks": 0,
-        "views": 828,
+        "views": 829,
         "follows": 0,
         "reposts": 0,
         "igReelsVideoViewTotalTime": 6502461,
@@ -6482,7 +6482,7 @@
         "shares": 0,
         "saves": 1,
         "clicks": 0,
-        "views": 590,
+        "views": 591,
         "follows": 0,
         "igReelsAvgWatchTime": 6710,
         "igReelsVideoViewTotalTime": 4426000,
@@ -6498,7 +6498,7 @@
     },
     "fmt": null,
     "layout": null,
-    "at": "2026-12-13T01:08:44.759223+00:00"
+    "at": "2026-12-14T01:08:54.625520+00:00"
   },
   "story__20261208__2": {
     "kind": "story",
@@ -6516,7 +6516,7 @@
     "raw": {
       "total": {
         "impressions": 908,
-        "reach": 1249,
+        "reach": 1250,
         "likes": 5,
         "comments": 2,
         "shares": 0,
@@ -6525,7 +6525,7 @@
         "views": 1431,
         "follows": 0,
         "reposts": 0,
-        "igReelsVideoViewTotalTime": 22307621,
+        "igReelsVideoViewTotalTime": 22312621,
         "igReelsAvgWatchTime": 17573,
         "reelsSkipRate": 0,
         "completionRate": 0.022156570625439215,
@@ -6578,7 +6578,7 @@
       },
       "tiktok": {
         "impressions": 0,
-        "reach": 522,
+        "reach": 523,
         "likes": 2,
         "comments": 0,
         "shares": 0,
@@ -6587,7 +6587,7 @@
         "views": 523,
         "follows": 0,
         "igReelsAvgWatchTime": 10330,
-        "igReelsVideoViewTotalTime": 6337000,
+        "igReelsVideoViewTotalTime": 6342000,
         "reelsSkipRate": 0,
         "completionRate": 0.0604,
         "profileViews": 0,
@@ -6600,7 +6600,7 @@
     },
     "fmt": null,
     "layout": null,
-    "at": "2026-12-13T01:08:44.759223+00:00"
+    "at": "2026-12-14T01:08:54.625520+00:00"
   },
   "race__toys__2016": {
     "kind": "race",
@@ -6723,7 +6723,7 @@
     },
     "fmt": null,
     "layout": null,
-    "at": "2026-12-13T01:08:44.759223+00:00"
+    "at": "2026-12-14T01:08:54.625520+00:00"
   },
   "bars__military__20261208": {
     "kind": "bars",
@@ -6751,7 +6751,7 @@
         "views": 734,
         "follows": 0,
         "reposts": 0,
-        "igReelsVideoViewTotalTime": 4622813,
+        "igReelsVideoViewTotalTime": 4629813,
         "igReelsAvgWatchTime": 4895,
         "reelsSkipRate": 6.9890859481582535,
         "completionRate": 0.012504229195088677,
@@ -6813,7 +6813,7 @@
         "views": 402,
         "follows": 0,
         "igReelsAvgWatchTime": 4580,
-        "igReelsVideoViewTotalTime": 3016000,
+        "igReelsVideoViewTotalTime": 3023000,
         "reelsSkipRate": 0,
         "completionRate": 0.0228,
         "profileViews": 0,
@@ -6846,7 +6846,7 @@
     },
     "fmt": null,
     "layout": null,
-    "at": "2026-12-13T01:08:44.759223+00:00"
+    "at": "2026-12-14T01:08:54.625520+00:00"
   },
   "clip__20261208__SucculentEnchantingLarkM": {
     "kind": "clip",
@@ -6926,34 +6926,34 @@
     },
     "fmt": "news",
     "layout": "zoom",
-    "at": "2026-12-13T01:08:44.759223+00:00"
+    "at": "2026-12-14T01:08:54.625520+00:00"
   },
   "story__20261209__3": {
     "kind": "story",
     "title": "GTA 6: Babe finally made an arrest 🚔",
     "posted_at": "2026-12-09T17:18:44+00:00",
     "slot": "waited",
-    "views": 473,
+    "views": 474,
     "per_platform": {
       "youtube": 1,
-      "facebook": 216,
+      "facebook": 217,
       "tiktok": 256
     },
     "completion": 0,
     "avg_watch_ms": 5438,
     "raw": {
       "total": {
-        "impressions": 216,
-        "reach": 457,
+        "impressions": 217,
+        "reach": 458,
         "likes": 2,
         "comments": 2,
         "shares": 0,
         "saves": 0,
         "clicks": 0,
-        "views": 473,
+        "views": 474,
         "follows": 0,
         "reposts": 0,
-        "igReelsVideoViewTotalTime": 2782319,
+        "igReelsVideoViewTotalTime": 2783416,
         "igReelsAvgWatchTime": 5438,
         "reelsSkipRate": 0,
         "completionRate": 0,
@@ -6985,17 +6985,17 @@
         "engagementRate": 100
       },
       "facebook": {
-        "impressions": 216,
-        "reach": 201,
+        "impressions": 217,
+        "reach": 202,
         "likes": 0,
         "comments": 1,
         "shares": 0,
         "saves": 0,
         "clicks": 0,
-        "views": 216,
+        "views": 217,
         "follows": 0,
         "igReelsAvgWatchTime": 7818,
-        "igReelsVideoViewTotalTime": 1569319,
+        "igReelsVideoViewTotalTime": 1570416,
         "reelsSkipRate": 0,
         "completionRate": 0,
         "profileViews": 0,
@@ -7028,7 +7028,7 @@
     },
     "fmt": null,
     "layout": null,
-    "at": "2026-12-13T01:08:44.759223+00:00"
+    "at": "2026-12-14T01:08:54.625520+00:00"
   },
   "bars__exports__20261209": {
     "kind": "bars",
@@ -7046,7 +7046,7 @@
     "raw": {
       "total": {
         "impressions": 209,
-        "reach": 557,
+        "reach": 731,
         "likes": 2,
         "comments": 3,
         "shares": 0,
@@ -7108,7 +7108,7 @@
       },
       "tiktok": {
         "impressions": 0,
-        "reach": 363,
+        "reach": 537,
         "likes": 2,
         "comments": 1,
         "shares": 0,
@@ -7130,41 +7130,41 @@
     },
     "fmt": null,
     "layout": null,
-    "at": "2026-12-13T01:08:44.759223+00:00"
+    "at": "2026-12-14T01:08:54.625520+00:00"
   },
   "race__airlines__2014": {
     "kind": "race",
     "title": "$1,000 in airline stocks since 2014: who won?",
     "posted_at": "2026-12-09T23:11:46+00:00",
     "slot": "waited",
-    "views": 397,
+    "views": 399,
     "per_platform": {
       "youtube": 2,
-      "facebook": 174,
+      "facebook": 176,
       "tiktok": 214,
       "instagram": 7
     },
     "completion": 0.001714871794871795,
-    "avg_watch_ms": 2931,
+    "avg_watch_ms": 3009,
     "raw": {
       "total": {
-        "impressions": 181,
-        "reach": 283,
+        "impressions": 183,
+        "reach": 385,
         "likes": 1,
         "comments": 3,
         "shares": 0,
         "saves": 1,
         "clicks": 0,
-        "views": 397,
+        "views": 399,
         "follows": 0,
         "reposts": 0,
-        "igReelsVideoViewTotalTime": 1352924,
-        "igReelsAvgWatchTime": 2931,
+        "igReelsVideoViewTotalTime": 1406857,
+        "igReelsAvgWatchTime": 3009,
         "reelsSkipRate": 1.61,
         "completionRate": 0.001714871794871795,
         "profileViews": 0,
         "websiteClicks": 0,
-        "replays": 8,
+        "replays": 9,
         "videoDurationSeconds": 30,
         "engagementRate": 2.73
       },
@@ -7190,28 +7190,28 @@
         "engagementRate": 100
       },
       "facebook": {
-        "impressions": 174,
-        "reach": 166,
+        "impressions": 176,
+        "reach": 167,
         "likes": 0,
         "comments": 1,
         "shares": 0,
         "saves": 0,
         "clicks": 0,
-        "views": 174,
+        "views": 176,
         "follows": 0,
-        "igReelsAvgWatchTime": 3514,
-        "igReelsVideoViewTotalTime": 578818,
+        "igReelsAvgWatchTime": 3782,
+        "igReelsVideoViewTotalTime": 631751,
         "reelsSkipRate": 0,
         "completionRate": 0,
         "profileViews": 0,
         "websiteClicks": 0,
-        "replays": 8,
+        "replays": 9,
         "reposts": 0,
         "engagementRate": 0.58
       },
       "tiktok": {
         "impressions": 0,
-        "reach": 111,
+        "reach": 212,
         "likes": 1,
         "comments": 0,
         "shares": 0,
@@ -7220,7 +7220,7 @@
         "views": 214,
         "follows": 0,
         "igReelsAvgWatchTime": 2290,
-        "igReelsVideoViewTotalTime": 730000,
+        "igReelsVideoViewTotalTime": 731000,
         "reelsSkipRate": 0,
         "completionRate": 0.0032,
         "profileViews": 0,
@@ -7253,17 +7253,17 @@
     },
     "fmt": null,
     "layout": null,
-    "at": "2026-12-13T01:08:44.759223+00:00"
+    "at": "2026-12-14T01:08:54.625520+00:00"
   },
   "mx__stack__AMD__20261209": {
     "kind": "mx",
     "title": "$10,000 in AMD in 2015, stacked in $100 bills 💵",
     "posted_at": "2026-12-10T00:28:18+00:00",
     "slot": "waited",
-    "views": 586,
+    "views": 587,
     "per_platform": {
       "youtube": 1,
-      "facebook": 206,
+      "facebook": 207,
       "tiktok": 373,
       "instagram": 6
     },
@@ -7271,17 +7271,17 @@
     "avg_watch_ms": 3711,
     "raw": {
       "total": {
-        "impressions": 212,
-        "reach": 560,
+        "impressions": 213,
+        "reach": 572,
         "likes": 4,
         "comments": 3,
         "shares": 0,
         "saves": 0,
         "clicks": 0,
-        "views": 586,
+        "views": 587,
         "follows": 0,
         "reposts": 0,
-        "igReelsVideoViewTotalTime": 2977448,
+        "igReelsVideoViewTotalTime": 2978022,
         "igReelsAvgWatchTime": 3711,
         "reelsSkipRate": 0.5244755244755245,
         "completionRate": 0.01031160409556314,
@@ -7313,17 +7313,17 @@
         "engagementRate": 100
       },
       "facebook": {
-        "impressions": 206,
-        "reach": 192,
+        "impressions": 207,
+        "reach": 193,
         "likes": 0,
         "comments": 1,
         "shares": 0,
         "saves": 0,
         "clicks": 0,
-        "views": 206,
+        "views": 207,
         "follows": 0,
         "igReelsAvgWatchTime": 4004,
-        "igReelsVideoViewTotalTime": 768821,
+        "igReelsVideoViewTotalTime": 769395,
         "reelsSkipRate": 0,
         "completionRate": 0,
         "profileViews": 0,
@@ -7334,7 +7334,7 @@
       },
       "tiktok": {
         "impressions": 0,
-        "reach": 362,
+        "reach": 373,
         "likes": 4,
         "comments": 0,
         "shares": 0,
@@ -7376,33 +7376,33 @@
     },
     "fmt": null,
     "layout": null,
-    "at": "2026-12-13T01:08:44.759223+00:00"
+    "at": "2026-12-14T01:08:54.625520+00:00"
   },
   "clip__20261209__ShortImpossibleWolverine": {
     "kind": "clip",
     "title": "GTA 6: Delivery Bike Theft Gets Him Wasted",
     "posted_at": "2026-12-10T01:39:44+00:00",
     "slot": "waited",
-    "views": 649,
+    "views": 650,
     "per_platform": {
-      "facebook": 227,
+      "facebook": 228,
       "tiktok": 422
     },
     "completion": 0.0022157894736842105,
     "avg_watch_ms": 8778,
     "raw": {
       "total": {
-        "impressions": 227,
-        "reach": 633,
+        "impressions": 228,
+        "reach": 635,
         "likes": 2,
         "comments": 1,
         "shares": 0,
         "saves": 0,
         "clicks": 0,
-        "views": 649,
+        "views": 650,
         "follows": 0,
         "reposts": 0,
-        "igReelsVideoViewTotalTime": 6749002,
+        "igReelsVideoViewTotalTime": 6752857,
         "igReelsAvgWatchTime": 8778,
         "reelsSkipRate": 0,
         "completionRate": 0.0022157894736842105,
@@ -7413,17 +7413,17 @@
         "engagementRate": 0.46
       },
       "facebook": {
-        "impressions": 227,
-        "reach": 212,
+        "impressions": 228,
+        "reach": 213,
         "likes": 1,
         "comments": 1,
         "shares": 0,
         "saves": 0,
         "clicks": 0,
-        "views": 227,
+        "views": 228,
         "follows": 0,
         "igReelsAvgWatchTime": 11879,
-        "igReelsVideoViewTotalTime": 2501002,
+        "igReelsVideoViewTotalTime": 2504857,
         "reelsSkipRate": 0,
         "completionRate": 0,
         "profileViews": 0,
@@ -7434,7 +7434,7 @@
       },
       "tiktok": {
         "impressions": 0,
-        "reach": 421,
+        "reach": 422,
         "likes": 1,
         "comments": 0,
         "shares": 0,
@@ -7456,7 +7456,7 @@
     },
     "fmt": "plain",
     "layout": "zoom",
-    "at": "2026-12-13T01:08:44.759223+00:00"
+    "at": "2026-12-14T01:08:54.625520+00:00"
   },
   "story__20261210__4": {
     "kind": "story",
@@ -7474,7 +7474,7 @@
     "raw": {
       "total": {
         "impressions": 207,
-        "reach": 203,
+        "reach": 207,
         "likes": 1,
         "comments": 2,
         "shares": 0,
@@ -7536,7 +7536,7 @@
       },
       "tiktok": {
         "impressions": 0,
-        "reach": 10,
+        "reach": 14,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -7558,7 +7558,7 @@
     },
     "fmt": null,
     "layout": null,
-    "at": "2026-12-13T01:08:44.759223+00:00"
+    "at": "2026-12-14T01:08:54.625520+00:00"
   },
   "race__autoparts__2012": {
     "kind": "race",
@@ -7576,7 +7576,7 @@
     "raw": {
       "total": {
         "impressions": 284,
-        "reach": 264,
+        "reach": 265,
         "likes": 0,
         "comments": 2,
         "shares": 0,
@@ -7638,7 +7638,7 @@
       },
       "tiktok": {
         "impressions": 0,
-        "reach": 0,
+        "reach": 1,
         "likes": 0,
         "comments": 0,
         "shares": 0,
@@ -7660,17 +7660,17 @@
     },
     "fmt": null,
     "layout": null,
-    "at": "2026-12-13T01:08:44.759223+00:00"
+    "at": "2026-12-14T01:08:54.625520+00:00"
   },
   "race__travel__2014": {
     "kind": "race",
     "title": "$1,000 in travel stocks since 2014: who won?",
     "posted_at": "2026-12-10T23:12:14+00:00",
     "slot": "waited",
-    "views": 237,
+    "views": 240,
     "per_platform": {
       "youtube": 3,
-      "facebook": 228,
+      "facebook": 231,
       "tiktok": 0,
       "instagram": 6
     },
@@ -7678,14 +7678,14 @@
     "avg_watch_ms": 2322,
     "raw": {
       "total": {
-        "impressions": 234,
-        "reach": 221,
+        "impressions": 237,
+        "reach": 222,
         "likes": 0,
         "comments": 3,
         "shares": 0,
         "saves": 0,
-        "clicks": 0,
-        "views": 237,
+        "clicks": 1,
+        "views": 240,
         "follows": 0,
         "reposts": 0,
         "igReelsVideoViewTotalTime": 519479,
@@ -7694,7 +7694,7 @@
         "completionRate": 0,
         "profileViews": 0,
         "websiteClicks": 0,
-        "replays": 12,
+        "replays": 14,
         "videoDurationSeconds": 33,
         "engagementRate": 1.29
       },
@@ -7720,14 +7720,14 @@
         "engagementRate": 50
       },
       "facebook": {
-        "impressions": 228,
-        "reach": 216,
+        "impressions": 231,
+        "reach": 217,
         "likes": 0,
         "comments": 1,
         "shares": 0,
         "saves": 0,
-        "clicks": 0,
-        "views": 228,
+        "clicks": 1,
+        "views": 231,
         "follows": 0,
         "igReelsAvgWatchTime": 2323,
         "igReelsVideoViewTotalTime": 501939,
@@ -7735,7 +7735,7 @@
         "completionRate": 0,
         "profileViews": 0,
         "websiteClicks": 0,
-        "replays": 12,
+        "replays": 14,
         "reposts": 0,
         "engagementRate": 0.44
       },
@@ -7763,7 +7763,7 @@
     },
     "fmt": null,
     "layout": null,
-    "at": "2026-12-13T01:08:44.759223+00:00"
+    "at": "2026-12-14T01:08:54.625520+00:00"
   },
   "bars__life__20261210": {
     "kind": "bars",
@@ -7866,33 +7866,33 @@
     },
     "fmt": null,
     "layout": null,
-    "at": "2026-12-13T01:08:44.759223+00:00"
+    "at": "2026-12-14T01:08:54.625520+00:00"
   },
   "clip__20261210__PleasantPlacidLasagnaSti": {
     "kind": "clip",
     "title": "GTA 6: Streamer Gets Ambushed By A Tiger In A Garage",
     "posted_at": "2026-12-11T01:29:05+00:00",
     "slot": "waited",
-    "views": 259,
+    "views": 260,
     "per_platform": {
-      "facebook": 259,
+      "facebook": 260,
       "tiktok": 0
     },
     "completion": 0,
     "avg_watch_ms": 10877,
     "raw": {
       "total": {
-        "impressions": 259,
-        "reach": 225,
+        "impressions": 260,
+        "reach": 226,
         "likes": 1,
         "comments": 1,
         "shares": 0,
         "saves": 0,
         "clicks": 0,
-        "views": 259,
+        "views": 260,
         "follows": 0,
         "reposts": 0,
-        "igReelsVideoViewTotalTime": 2447346,
+        "igReelsVideoViewTotalTime": 2447707,
         "igReelsAvgWatchTime": 10877,
         "reelsSkipRate": 0,
         "completionRate": 0,
@@ -7902,17 +7902,17 @@
         "engagementRate": 0.78
       },
       "facebook": {
-        "impressions": 259,
-        "reach": 225,
+        "impressions": 260,
+        "reach": 226,
         "likes": 1,
         "comments": 1,
         "shares": 0,
         "saves": 0,
         "clicks": 0,
-        "views": 259,
+        "views": 260,
         "follows": 0,
         "igReelsAvgWatchTime": 10877,
-        "igReelsVideoViewTotalTime": 2447346,
+        "igReelsVideoViewTotalTime": 2447707,
         "reelsSkipRate": 0,
         "completionRate": 0,
         "profileViews": 0,
@@ -7925,7 +7925,7 @@
     },
     "fmt": "news",
     "layout": "zoom",
-    "at": "2026-12-13T01:08:44.759223+00:00"
+    "at": "2026-12-14T01:08:54.625520+00:00"
   },
   "story__20261211__5": {
     "kind": "story",
@@ -8007,6 +8007,88 @@
     },
     "fmt": null,
     "layout": null,
-    "at": "2026-12-13T01:08:44.759223+00:00"
+    "at": "2026-12-14T01:08:54.625520+00:00"
+  },
+  "story__20261212__7": {
+    "kind": "story",
+    "title": "GTA 6: Your PO says you're a changed woman 😇",
+    "posted_at": "2026-12-12T17:21:10+00:00",
+    "slot": "waited",
+    "views": 211,
+    "per_platform": {
+      "youtube": 0,
+      "facebook": 211,
+      "tiktok": 0
+    },
+    "completion": 0,
+    "avg_watch_ms": 6703,
+    "raw": {
+      "total": {
+        "impressions": 211,
+        "reach": 191,
+        "likes": 0,
+        "comments": 2,
+        "shares": 0,
+        "saves": 0,
+        "clicks": 0,
+        "views": 211,
+        "follows": 0,
+        "reposts": 0,
+        "igReelsVideoViewTotalTime": 1280392,
+        "igReelsAvgWatchTime": 6703,
+        "reelsSkipRate": 0,
+        "completionRate": 0,
+        "profileViews": 0,
+        "websiteClicks": 0,
+        "replays": 20,
+        "videoDurationSeconds": 56,
+        "engagementRate": 0.47
+      },
+      "youtube": {
+        "impressions": 0,
+        "reach": 0,
+        "likes": 0,
+        "comments": 1,
+        "shares": 0,
+        "saves": 0,
+        "clicks": 0,
+        "views": 0,
+        "follows": 0,
+        "igReelsAvgWatchTime": 0,
+        "igReelsVideoViewTotalTime": 0,
+        "reelsSkipRate": 0,
+        "completionRate": 0,
+        "profileViews": 0,
+        "websiteClicks": 0,
+        "replays": 0,
+        "reposts": 0,
+        "videoDurationSeconds": 56,
+        "engagementRate": 0
+      },
+      "facebook": {
+        "impressions": 211,
+        "reach": 191,
+        "likes": 0,
+        "comments": 1,
+        "shares": 0,
+        "saves": 0,
+        "clicks": 0,
+        "views": 211,
+        "follows": 0,
+        "igReelsAvgWatchTime": 6703,
+        "igReelsVideoViewTotalTime": 1280392,
+        "reelsSkipRate": 0,
+        "completionRate": 0,
+        "profileViews": 0,
+        "websiteClicks": 0,
+        "replays": 20,
+        "reposts": 0,
+        "engagementRate": 0.47
+      },
+      "tiktok": {}
+    },
+    "fmt": null,
+    "layout": null,
+    "at": "2026-12-14T01:08:54.625520+00:00"
   }
 }

@@ -611,9 +611,13 @@
     "MushyAffluentCrabBigBrother-iO4Zu14RSuERgBwL",
     "TameDistinctLEDMcaT-MItrjkwkQhR5PAQH",
     "TransparentGenerousPistachioPogChamp-imkWrOUd9i8cQyo0",
-    "SecretiveViscousPonyPraiseIt-AANCRPoOcWiprd7Y"
+    "SecretiveViscousPonyPraiseIt-AANCRPoOcWiprd7Y",
+    "InnocentPopularMilkPJSugar-DYfk-eQkiUBta0u0",
+    "ElegantFragileHamburgerAMPTropPunch-KO1A6vdin0NEeK1d",
+    "BlindingStylishGrouseTakeNRG-N5vwGoPzoRA3yQGe",
+    "CulturedHonestElkWOOP-A32D33iWv3HJ3RZ9"
   ],
-  "count": 73,
+  "count": 74,
   "seen": {
     "PeacefulGlutenFreeVultureShazBotstix-KgHnVnwwgZOeO6Xs": {
       "at": "2026-11-18T19:34:57.856938+00:00",
@@ -20827,7 +20831,7 @@
       "name": "vanillamace",
       "url": "https://www.twitch.tv/vanillamace/clip/OilyRespectfulDotterelTheRinger-JH0t9buDu1ZWEmJa",
       "title": "HELLO?? 😭",
-      "views": 613,
+      "views": 820,
       "language": "en",
       "use": true,
       "why": "A deer ambushes Lucia in the grass and knocks her flat, and the streamer's \"ouch did\" reaction and the \"hello??\" line sell it. Funny enough for a Short, with a clear setup and payoff, and the face cam is visible.",
@@ -20933,7 +20937,7 @@
       "name": "DarkViperAU",
       "url": "https://www.twitch.tv/darkviperau/clip/TentativeThirstyDonutPanicVis-RiKug7xrJ_s6ZUOb",
       "title": "we be wedgin",
-      "views": 146,
+      "views": 674,
       "language": "en",
       "use": true,
       "why": "A car goes off a pier into the water, then the streamer is stuck swimming and trying to reset, with a laugh on camera at the payoff. The chaos and his reaction make it readable, though the payoff is modest and the map pause in the middle is dead air.",
@@ -20968,7 +20972,8 @@
           12.0,
           13.8
         ]
-      ]
+      ],
+      "growth": 22.0
     },
     "BoldEnjoyableDillTheTarFu-zWse56oH3wNR4p6m": {
       "at": "2026-12-13T01:12:07.585922+00:00",
@@ -21094,7 +21099,7 @@
       "name": "carmen",
       "url": "https://www.twitch.tv/carmen/clip/TransparentGenerousPistachioPogChamp-imkWrOUd9i8cQyo0",
       "title": "penis amnesia",
-      "views": 464,
+      "views": 982,
       "language": "en",
       "use": true,
       "why": "Funny, relaxed reaction clip: Carmen wanders a red-lit club interior, then blurts about a giant something on a huge pink screen and loses her train of thought. The payoff is mostly a line of dialogue and a mild on-screen visual, not a big action moment. No clear nudity is visible; the billboard shows a figure in a strappy outfit.",
@@ -21124,7 +21129,8 @@
       "face_visible": true,
       "captioned": false,
       "dark": false,
-      "dead": []
+      "dead": [],
+      "growth": 21.7
     },
     "SecretiveViscousPonyPraiseIt-AANCRPoOcWiprd7Y": {
       "at": "2026-12-13T01:18:30.312988+00:00",
@@ -21169,6 +21175,149 @@
         ]
       ],
       "posted": true
+    },
+    "InnocentPopularMilkPJSugar-DYfk-eQkiUBta0u0": {
+      "at": "2026-12-14T01:12:15.170359+00:00",
+      "login": "cohhcarnage",
+      "name": "CohhCarnage",
+      "url": "https://www.twitch.tv/cohhcarnage/clip/InnocentPopularMilkPJSugar-DYfk-eQkiUBta0u0",
+      "title": "absolute cinema sequence",
+      "views": 559,
+      "language": "en",
+      "use": true,
+      "why": "Lucia and Jason start a getaway in a sports car with wanted stars, then a helicopter chase and a big blast. The chaos is clear and the streamer's swearing and reactions carry it, though it is a fairly long build for a Short and the payoff is more of a chase than a single gag.",
+      "score": 6,
+      "star": "reaction",
+      "moment": "getaway chase with helicopter",
+      "action": null,
+      "facecam": null,
+      "gamebox": null,
+      "start": 0.1,
+      "end": 60.1,
+      "peak": 48.0,
+      "story": true,
+      "setup": "Lucia and Jason start a stolen sports car while the cops close in",
+      "cold_open": false,
+      "nudity": null,
+      "face_visible": true,
+      "captioned": null,
+      "dark": null,
+      "dead": null,
+      "posted": true
+    },
+    "ElegantFragileHamburgerAMPTropPunch-KO1A6vdin0NEeK1d": {
+      "at": "2026-12-14T01:13:47.145425+00:00",
+      "login": "loserfruit",
+      "name": "Loserfruit",
+      "url": "https://www.twitch.tv/loserfruit/clip/ElegantFragileHamburgerAMPTropPunch-KO1A6vdin0NEeK1d",
+      "title": "fast exit",
+      "views": 156,
+      "language": "en",
+      "use": true,
+      "why": "Mostly romantic banter on a Ferris wheel gondola, but the streamer cracks up hard at the ride restarting and Lucia's exit. The \"goofy ass laugh\" line is funny, and the setup-to-reaction arc is followable. Modest energy overall.",
+      "score": 5,
+      "star": "reaction",
+      "moment": "Lucia and Jason's Ferris wheel reunion",
+      "action": null,
+      "facecam": {
+        "x": 0.78,
+        "y": 0.1,
+        "w": 0.2,
+        "h": 0.2
+      },
+      "gamebox": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "start": 0.0,
+      "end": 58.5,
+      "peak": 46.5,
+      "story": true,
+      "setup": "Jason and Lucia reunite inside a Leonida Ferris wheel gondola at night",
+      "cold_open": false,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": false,
+      "dark": false,
+      "dead": []
+    },
+    "BlindingStylishGrouseTakeNRG-N5vwGoPzoRA3yQGe": {
+      "at": "2026-12-14T01:14:56.954573+00:00",
+      "login": "acie",
+      "name": "Acie",
+      "url": "https://www.twitch.tv/acie/clip/BlindingStylishGrouseTakeNRG-N5vwGoPzoRA3yQGe",
+      "title": "Chill saturday stream",
+      "views": 897,
+      "language": "en",
+      "use": false,
+      "why": "Rejected: the clip shows multiple nude characters and a sexual scene, with the dialogue describing sex acts. Nudity and sexual content are hard rejects.",
+      "score": 1,
+      "star": "reaction",
+      "moment": "pool shoot with nude cast",
+      "action": null,
+      "facecam": {
+        "x": 0.0,
+        "y": 0.14,
+        "w": 0.24,
+        "h": 0.58
+      },
+      "gamebox": {
+        "x": 0.24,
+        "y": 0.0,
+        "w": 0.76,
+        "h": 0.93
+      },
+      "start": 0.0,
+      "end": 40.0,
+      "peak": 21.75,
+      "story": false,
+      "setup": "A film crew directs nude actors by a backyard pool while the streamer reacts",
+      "cold_open": false,
+      "nudity": true,
+      "face_visible": true,
+      "captioned": true,
+      "dark": false,
+      "dead": []
+    },
+    "CulturedHonestElkWOOP-A32D33iWv3HJ3RZ9": {
+      "at": "2026-12-14T01:15:49.215062+00:00",
+      "login": "loserfruit",
+      "name": "Loserfruit",
+      "url": "https://www.twitch.tv/loserfruit/clip/CulturedHonestElkWOOP-A32D33iWv3HJ3RZ9",
+      "title": "WTF LUCIA!?",
+      "views": 183,
+      "language": "en",
+      "use": true,
+      "why": "Clip has a clear setup and a visible reaction. Loserfruit's shocked face at the bedroom reveal is the payoff, and her \"WTF LUCIA!?\" title fits. Jason and Lucia are only in underwear, with no nudity or sex act. The on-screen lines are game subtitles, not burned-in captions. Score is moderate because the chaos is mild and the reaction is mostly dialogue-driven.",
+      "score": 5,
+      "star": "reaction",
+      "moment": "morning after with Lucia",
+      "action": null,
+      "facecam": {
+        "x": 0.78,
+        "y": 0.05,
+        "w": 0.22,
+        "h": 0.4
+      },
+      "gamebox": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "start": 0.0,
+      "end": 30.1,
+      "peak": 24.0,
+      "story": true,
+      "setup": "Jason wakes up in the bedroom where Lucia is already sitting on the bed",
+      "cold_open": false,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": false,
+      "dark": false,
+      "dead": []
     }
   },
   "posted": [
@@ -21906,9 +22055,21 @@
       "layout": "crop",
       "layout_by": "claude",
       "fmt": "news"
+    },
+    {
+      "topic": "clip__20261213__InnocentPopularMilkPJSug",
+      "logins": [
+        "cohhcarnage"
+      ],
+      "star": "reaction",
+      "moment": "getaway chase with helicopter",
+      "date": "2026-12-13",
+      "layout": "zoom",
+      "layout_by": "claude",
+      "fmt": "plain"
     }
   ],
-  "house": "2026-12-12",
+  "house": "2026-12-13",
   "seen5": {
     "TriumphantArtisticPlumageMrDestructoid-u5Wdapw98-mqa4WN": {
       "at": "2026-11-18T21:16:59.699365+00:00",
