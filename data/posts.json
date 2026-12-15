@@ -2940,6 +2940,7 @@
     "service": "zernio",
     "zernio_id": "6b21c902688fae4be9cb04b7",
     "posted_at": "2026-12-15T23:11:18+00:00",
-    "slot": "waited"
+    "slot": "waited",
+    "failed": "instagram: Instagram couldn't process this post's media (Meta asked for a new upload). Nothing was sent to publish, so the post is not live. Retry the post to upload it again."
   }
 }
