@@ -476,6 +476,22 @@ def finance(topic):
     return topic.startswith(FINANCE)
 
 
+# Dec 15 2026: YouTube cut the channel out of the Shorts feed on Nov 21 (right after a week of 5 reposted stream clips a day).
+# To rebuild its trust, YouTube gets only our 2 strongest formats, at most 2 a day: Vice City Stories and Leonida vs Real Life.
+# Everything else still posts to Facebook, TikTok and Instagram. Re-check Dec 28; widen again once YouTube views come back.
+YT_ONLY, YT_PER_DAY = ("story__", "series__"), 2
+
+
+def yt_ok(topic, when=None):
+    if not topic.startswith(YT_ONLY):
+        return False
+    tz = ZoneInfo(TZ_NAME)
+    t = (when if when.tzinfo else when.replace(tzinfo=tz)).astimezone(tz) if when else datetime.now(tz)
+    n = sum(1 for k, p in load_posts().items() if k != topic and p.get("posted_at") and "youtube" in (p.get("urls") or {})
+            and datetime.fromisoformat(p["posted_at"]).astimezone(tz).date() == t.date())
+    return n < YT_PER_DAY
+
+
 def z_post(topic, when=None, only=None, draft=False):
     out = MEDIA_DIR / topic
     meta = seo(json.loads((out / "upload.json").read_text()))
@@ -484,6 +500,9 @@ def z_post(topic, when=None, only=None, draft=False):
     if record and "instagram" in platforms and len(platforms) > 1 and not ig_ok(topic, when):
         platforms = [x for x in platforms if x != "instagram"]
         print("      Instagram skipped (our own reels only, 2 a day, the evening ones)")
+    if record and "youtube" in platforms and len(platforms) > 1 and not yt_ok(topic, when):
+        platforms = [x for x in platforms if x != "youtube"]
+        print("      YouTube skipped (only Vice City Stories and Leonida, 2 a day, while the channel rebuilds trust)")
     if record and "tiktok" in platforms and len(platforms) > 1 and gambling(topic, meta):
         platforms = [x for x in platforms if x != "tiktok"]
         print("      TikTok skipped (gambling topic: TikTok limits its reach)")
