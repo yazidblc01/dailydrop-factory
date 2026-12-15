@@ -182,8 +182,8 @@ export const EdExplain: React.FC<EdExplainProps> = (p) => {
   const num = card ? parseNum(card.big) : null;
   const counted = num ? `${num.pre}${fmtNum(num.n * outCubic(clamp01((since - 0.5) / 0.7)), num.dec, num.comma)}${num.suf}` : card?.big;
 
-  const PL = {x: 14, y: 590, w: 1052, h: 580};   // ends at 1170: the compact card + caption stack (max ~265 px) sits fully under it     // the map table, on screen: it ends above the caption so nothing ever sits on the map
-  const MZ = isMap ? 0.7 : 1, MY = isMap ? 885 : CY;   // maps: a bit smaller and higher, centred on the table
+  const PL = {x: 14, y: 590, w: 1052, h: 740};   // Dec 15: bigger table (ends 1330); the card + caption now sit lower, under it (overlays ignored)
+  const MZ = isMap ? 0.82 : 1, MY = isMap ? 960 : CY;   // maps: the subject bigger, centred on the taller table   // maps: a bit smaller and higher, centred on the table
   const hlen = head.join('').length;
   const scene = (
     <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={isMap ? {position: 'absolute', left: -PL.x, top: -PL.y} : undefined}>
@@ -241,7 +241,8 @@ export const EdExplain: React.FC<EdExplainProps> = (p) => {
       </div>
 
       {/* the stat card and the subtitle, stacked and anchored above the apps' caption area (SAFE.bottom): never hidden, never overlapping */}
-      <div style={{position: 'absolute', left: 70, right: 70, bottom: 1920 - SAFE.bottom, display: 'flex', flexDirection: 'column', alignItems: 'stretch', gap: 22}}>
+      {isMap && <div style={{position: 'absolute', left: 0, right: 0, top: 1380, bottom: 0, background: 'linear-gradient(transparent, rgba(8,2,22,.88) 18%)', opacity: fade}} />}{/* a dark band: captions never sit on the busy scene */}
+      <div style={{position: 'absolute', left: 70, right: 70, bottom: isMap ? 160 : 1920 - SAFE.bottom, display: 'flex', flexDirection: 'column', alignItems: 'stretch', gap: 22}}>
         {card && ck > 0 && (
           <Glass style={{padding: isMap ? '14px 26px' : '26px 34px', opacity: fade, transform: `scale(${ck})`, transformOrigin: '50% 100%'}}>
             <div style={{display: 'flex', alignItems: 'center', gap: 28}}>

@@ -246,26 +246,26 @@ def canvas_map(d):
     for p in d.get("pins", []):
         x, y = m.pt(p["lon"], p["lat"])
         L.block(x, y, 14)
-        side, z = L.place(x, y, p["name"].upper(), 28, 2, 22)
-        lab = T(f"pinl_{p['id']}", x, y, p["name"].upper(), 28, anchor="end" if side == "left" else "start", fill="#fff", halo="rgba(0,0,0,0.75)",
+        side, z = L.place(x, y, p["name"].upper(), 34, 2, 24)
+        lab = T(f"pinl_{p['id']}", x, y, p["name"].upper(), 34, anchor="end" if side == "left" else "start", fill="#fff", halo="rgba(0,0,0,0.92)",
                 ss=True, dx=-22 if side == "left" else 22, dy=10, track=2, anim="pop", c=[x, y], **({"minz": z} if z and z > 1 else {}))
-        c.add(f"pin:{p['id']}", {"id": f"pin_{p['id']}", "type": "circle", "cx": x, "cy": y, "r": 12, "fill": "#111", "stroke": "#FFD23F", "sw": 4, "anim": "pop"},
+        c.add(f"pin:{p['id']}", {"id": f"pin_{p['id']}", "type": "circle", "cx": x, "cy": y, "r": 16, "fill": "#111", "stroke": "#FFD23F", "sw": 5, "anim": "pop"},
               *([lab] if side else []))
         c.spot(f"pin:{p['id']}", x - 220, y - 170, x + 220, y + 170)
     for f, x, y, r in dots:
         L.block(x, y, r)
     for a, lx, ly in area_labels:
-        side, z = L.place(lx, ly, a["label"].upper(), 26, 2, 0, center=True)
+        side, z = L.place(lx, ly, a["label"].upper(), 30, 2, 0, center=True)
         if side:
-            c.add(f"area:{a['id']}", T(f"areal_{a['id']}", lx, ly, a["label"].upper(), 26, fill="#fff", halo="rgba(11,28,43,0.85)", ss=True, track=2,
+            c.add(f"area:{a['id']}", T(f"areal_{a['id']}", lx, ly, a["label"].upper(), 30, fill="#fff", halo="rgba(0,0,0,0.92)", ss=True, track=2,
                                        **({"minz": z} if z > 1 else {})))
     for i, (f, x, y, r) in enumerate(dots):
         c.add("cities", {"id": f"city{i}", "type": "circle", "cx": x, "cy": y, "r": round(r, 1), "fill": "#FF4F5E", "stroke": "#fff", "sw": 3, "anim": "pop", "ss": True})
         name = f["properties"]["name"].upper()
         if i < d.get("city_labels", 6) and name not in pin_names:          # a pinned city keeps only its pin label
-            side, z = L.place(x, y, name, 22, 2, r + 10)
+            side, z = L.place(x, y, name, 30, 2, r + 10)
             if side:
-                c.add("cities", T(f"cityl{i}", x, y, name, 22, anchor="end" if side == "left" else "start", fill="#fff", halo="rgba(0,0,0,0.7)", ss=True,
+                c.add("cities", T(f"cityl{i}", x, y, name, 30, anchor="end" if side == "left" else "start", fill="#fff", halo="rgba(0,0,0,0.92)", ss=True,
                                   dx=-(r + 10) if side == "left" else r + 10, dy=8, track=2, anim="pop", c=[x, y], **({"minz": z} if z > 1 else {})))
     return c, "navy"
 
