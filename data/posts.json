@@ -2907,5 +2907,23 @@
     "zernio_id": "6b2176a62bf54b34e2e47078",
     "posted_at": "2026-12-15T17:21:11+00:00",
     "slot": "waited"
+  },
+  "bars__tourcash__20261215": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=-dQP4v9EQ-8",
+      "facebook": "https://www.facebook.com/reel/3594647454042329",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7719627475608767765"
+    },
+    "url": "https://www.youtube.com/watch?v=-dQP4v9EQ-8",
+    "title": "Who earns the most from tourists, 1995 to now 🏁",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b21a04ef1cdb5ec91cacc55",
+    "posted_at": "2026-12-15T20:17:45+00:00",
+    "slot": "waited"
   }
 }
