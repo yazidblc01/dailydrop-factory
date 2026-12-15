@@ -388,6 +388,9 @@ def background(out, dur, st):
     for _, topic, cid, v in cands:
         if total >= dur or len(parts) >= 4:
             break
+        if not v.get("gamebox"):                               # the layout was never read (Dec 15: a stream chat filled a whole story):
+            print(f"        skipped {topic}: layout unknown")   # without a known game area we can't crop to the game, skip it
+            continue
         d = out / f"bg{len(parts)}"
         d.mkdir(parents=True, exist_ok=True)
         try:
