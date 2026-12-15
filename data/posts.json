@@ -2889,5 +2889,23 @@
     "zernio_id": "6b208a7af85d1537ca7b3192",
     "posted_at": "2026-12-15T00:32:58+00:00",
     "slot": "waited"
+  },
+  "story__20261215__12": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=M6OM2NT_mdM",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7719581719069740295",
+      "facebook": "https://www.facebook.com/reel/1475599177455426"
+    },
+    "url": "https://www.youtube.com/watch?v=M6OM2NT_mdM",
+    "title": "GTA 6: Someone finally appreciates me 🛍️",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b2176a62bf54b34e2e47078",
+    "posted_at": "2026-12-15T17:21:11+00:00",
+    "slot": "waited"
   }
 }
