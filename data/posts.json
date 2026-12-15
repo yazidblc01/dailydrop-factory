@@ -2869,5 +2869,25 @@
     "zernio_id": "6b20775da18cc626b1d8a861",
     "posted_at": "2026-12-14T23:10:56+00:00",
     "slot": "waited"
+  },
+  "story__20261214__11": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=ZQbMSfIqJl4",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7719321979995688210",
+      "facebook": "https://www.facebook.com/reel/2271987773669949",
+      "instagram": "https://www.instagram.com/reel/Dg8v5tcBvuP/"
+    },
+    "url": "https://www.youtube.com/watch?v=ZQbMSfIqJl4",
+    "title": "GTA 6: Finally a business owner 🍸",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b208a7af85d1537ca7b3192",
+    "posted_at": "2026-12-15T00:32:58+00:00",
+    "slot": "waited"
   }
 }
