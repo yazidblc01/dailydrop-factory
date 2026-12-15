@@ -680,6 +680,26 @@ def write(meter, canvas, done, fix=None, prev=None):
     return parse_json(text_of(r))
 
 
+def numbers(text):
+    """Every number in a text, with million/billion/trillion/k applied: "about 2.7 million" -> [2700000.0]."""
+    out = []
+    for m in re.finditer(r"(\d[\d,]*(?:\.\d+)?)\s*(trillion|billion|million|thousand|[kmbt]\b)?", text, re.I):
+        try:
+            v = float(m.group(1).replace(",", ""))
+        except ValueError:
+            continue
+        mult = {"t": 1e12, "trillion": 1e12, "b": 1e9, "billion": 1e9, "m": 1e6, "million": 1e6, "k": 1e3, "thousand": 1e3}
+        out.append(v * mult.get((m.group(2) or "").lower(), 1))
+    return out
+
+
+def same_number(claim, verdict):
+    """The checker sometimes says WRONG and then gives the claim's own number back. Same within 3% (normal rounding): it's right."""
+    year = lambda v: v == int(v) and 1800 <= v <= 2100                       # noqa: E731  (years never count as the number)
+    right = [r for r in numbers(verdict.split("|")[0]) if r >= 10 and not year(r)]
+    return bool(right) and any(abs(c - r) <= 0.03 * r for c in numbers(claim) if not year(c) for r in right)
+
+
 def factcheck(meter, spec):
     """Haiku checks the facts with web search (at most 4 facts, 2 searches). Plain lines back, parsed loosely."""
     facts = (spec.get("facts") or [])[:3]
@@ -712,6 +732,8 @@ def factcheck(meter, spec):
     bad = []
     for n, f in enumerate(facts, 1):
         v, rest = got.get(n, ("UNVERIFIED", "no answer for it"))
+        if v == "WRONG" and same_number(f["claim"], rest):     # Dec 15: "about 2.7 million" flagged WRONG against "2,701,767"
+            v = "OK"
         if v == "WRONG":
             bad.append(f"Claim {n} is wrong: {f['claim']}. The check says: {rest}")
         elif v == "UNVERIFIED":

@@ -550,7 +550,7 @@ def z_post(topic, when=None, only=None, draft=False):
     # 3. create the post. If one account is restricted (TikTok, Dec 2026), Zernio refuses the whole post: post without that
     # account instead of losing the reel everywhere (it was rendered, and its subject is already marked as used)
     for _ in range(len(platforms)):
-        r = requests.post(f"{ZAPI}/posts", headers=zheaders(), timeout=120,
+        r = requests.post(f"{ZAPI}/posts", headers=zheaders(), timeout=300,    # Dec 15: 120 s timed out once
                           json=zernio_body(topic, meta, pre["publicUrl"], when, platforms, draft, cover_url, cover_ms))
         try:
             created = zjson(r, "post")
@@ -571,7 +571,7 @@ def z_post(topic, when=None, only=None, draft=False):
     if delay_ig:                                   # the Instagram test: its own post, 2 hours later (never blocks the main post)
         try:
             at = (when or datetime.now(ZoneInfo(TZ_NAME)).replace(tzinfo=None)) + timedelta(hours=IG_DELAY_H)
-            r = requests.post(f"{ZAPI}/posts", headers=zheaders(), timeout=120,
+            r = requests.post(f"{ZAPI}/posts", headers=zheaders(), timeout=300,    # Dec 15: 120 s timed out once
                               json=zernio_body(topic, meta, pre["publicUrl"], at, ["instagram"], False, cover_url, cover_ms))
             ig = zjson(r, "Instagram post")
             ig = ig.get("post", ig)
