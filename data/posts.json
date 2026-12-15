@@ -2925,5 +2925,21 @@
     "zernio_id": "6b21a04ef1cdb5ec91cacc55",
     "posted_at": "2026-12-15T20:17:45+00:00",
     "slot": "waited"
+  },
+  "bars__co2__20261215": {
+    "urls": {
+      "facebook": "https://www.facebook.com/reel/1192681650368941",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7719672227989310728"
+    },
+    "title": "The biggest polluters, 1990 to now 🏁",
+    "platforms": [
+      "facebook",
+      "tiktok",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b21c902688fae4be9cb04b7",
+    "posted_at": "2026-12-15T23:11:18+00:00",
+    "slot": "waited"
   }
 }
