@@ -2987,5 +2987,23 @@
     "zernio_id": "6b22c6080fda5b1543a75bb3",
     "posted_at": "2026-12-16T17:10:57+00:00",
     "slot": "waited"
+  },
+  "story__20261216__13s": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=OrTwrhECRVQ",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7720001030607473940",
+      "facebook": "https://www.facebook.com/reel/1663288788829333"
+    },
+    "url": "https://www.youtube.com/watch?v=OrTwrhECRVQ",
+    "title": "GTA 6: He finally trusts technology 🤖",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b22f40bfd458084eb9369c3",
+    "posted_at": "2026-12-16T20:27:53+00:00",
+    "slot": "waited"
   }
 }
