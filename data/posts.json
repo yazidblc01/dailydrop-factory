@@ -2974,5 +2974,18 @@
     "zernio_id": "6b21ecc205cd8fd5a3ab4168",
     "posted_at": "2026-12-16T01:44:52+00:00",
     "slot": "waited"
+  },
+  "race__shopping__2016": {
+    "urls": {
+      "facebook": "https://www.facebook.com/reel/1188168040833126"
+    },
+    "title": "Shopping stocks since 2016: which one grew the most?",
+    "platforms": [
+      "facebook"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b22c6080fda5b1543a75bb3",
+    "posted_at": "2026-12-16T17:10:57+00:00",
+    "slot": "waited"
   }
 }
