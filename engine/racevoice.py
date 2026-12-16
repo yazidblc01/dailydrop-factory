@@ -14,12 +14,12 @@ import os
 
 from engine import narrate
 
-WRITER = "claude-sonnet-5-5"
+WRITER = "claude-opus-5-5"        # Dec 15: the smaller model kept writing flat trivia ("Google runs search")
 WPS = 2.7                     # the voice's speed, words a second (Kokoro Fenrir at 1.1)
 TOOL = {"name": "narration", "description": "The narration.", "input_schema": {"type": "object", "properties": {
     "intro": {"type": "string", "description": "the hook, said over the start"},
-    "story": {"type": "array", "minItems": 3, "maxItems": 4, "items": {"type": "string"},
-              "description": "3 or 4 sentences said over the race, about the TOPIC (not who passes whom)"},
+    "story": {"type": "array", "minItems": 2, "maxItems": 3, "items": {"type": "string"},
+              "description": "2 or 3 sentences said over the race: what really happened to these companies, in time order (not who passes whom)"},
     "winner": {"type": "string", "description": "said over the results: the specifics, ending with the question"}},
     "required": ["intro", "story", "winner"]}}
 
@@ -29,7 +29,9 @@ HISTORY, NEVER A PITCH (platforms flag anything that sounds like an investment p
 "looking back", "would be worth today". Never "you could have", "imagine if you", "your money", "get rich", "easy money",
 "turned into", "invest now", "buy", "next big", "don't miss", or anything about the future of a stock or what to do.
 The voice talks the WHOLE time, so hit the word counts: no silence in the race.
-STORY (over the race): about the topic itself, not the race. What these things are, why the numbers grow or shrink, a surprising
+STORY (over the race): about the topic itself, not the race. Each sentence is a specific, surprising fact or turn that makes
+someone stay ("Back in 2014, Microsoft was the boring one. Then it bet everything on the cloud."), never a flat description
+("Microsoft sells software. Google runs search." is what NOT to write). What these things are, why the numbers grow or shrink, a surprising
 real fact, what drives it. You may follow the decades loosely in order ("in the 90s... then the 2000s..."), but never say who is
 ahead, who passes whom or any number from the race: the viewer is watching that happen.
 WINNER (over the results): now the specifics. Who won and by how much (numbers from the data, said the way a person says them,
@@ -71,14 +73,17 @@ def chunks(t, dur, text, words=5):
     return out
 
 
-def lay(sc, start, pre, race, after):
+def lay(sc, start, pre, race, after, overlap=False):
     """Places the voice: the intro from start, the story from the race's start (one sentence after the other, no gaps),
     the winner right after the finish. Returns (pre, race, after) stretched to fit, and the clips."""
     a, sr = narrate.speak(sc["intro"])
     clips = [(start, a)]
     subs = chunks(start, len(a) / sr, sc["intro"])
-    pre = max(pre, start + len(a) / sr + 0.3)
-    t = pre + 0.2
+    if overlap:                               # Dec 15 (stock cards): nothing waits for the intro, it plays over the race's start
+        t = start + len(a) / sr + 0.25
+    else:
+        pre = max(pre, start + len(a) / sr + 0.3)
+        t = pre + 0.2
     for line in sc["story"]:
         x, s = narrate.speak(line)
         clips.append((t, x))
@@ -101,16 +106,28 @@ def cards(props, finals, d0, d1, name):
         for yr in range(int(years[0]), int(years[-1]) + 1):
             i = min(range(len(years)), key=lambda k: abs(years[k] - yr))
             table.append(f"{years[i]:.1f}: " + ", ".join(f"{l['name']} ${l['values'][i]:,.0f}" for l in lines))
+        moves = []                                       # each one's biggest year up and down: real events happened there, the story uses them
+        for l in lines:
+            yy = {}
+            for k, y in enumerate(years):
+                yy.setdefault(int(y), l["values"][k])
+            ks = sorted(yy)
+            ch = [(ks[j], yy[ks[j + 1]] / yy[ks[j]] - 1) for j in range(len(ks) - 1)]
+            if ch:
+                up, dn = max(ch, key=lambda c: c[1]), min(ch, key=lambda c: c[1])
+                moves.append(f"{l['name']}: best year {up[0]} ({up[1]:+.0%}), worst year {dn[0]} ({dn[1]:+.0%})")
         data = (f"$1,000 in each of these {props['what']}, bought {d0:%b %-d %Y}, to {d1:%b %-d %Y}: " + ", ".join(l["name"] for l in lines)
                 + ".\nFinal: " + ", ".join(f"{l['name']} ${l['final']:,.0f}" for l in finals)
                 + "\n\nValue of each $1,000 over time (for the winner part only):\n" + "\n".join(table)
-                + budget(props["guess"] - 0.3, props["race"]))
+                + "\n\nEach one's biggest year (the STORY tells what really happened to the company that year, in time order, "
+                  "without saying who leads the race):\n" + "\n".join(moves)
+                + budget(2.8, props["race"] - 1.0))
         sc = write("You narrate a 20-second reel: 4 stocks race as trading cards, $1,000 in each, from the start year to today. "
-                   "The intro plays over a 3-2-1 countdown where viewers guess the winner (e.g. 'Four drink stocks, a thousand dollars each, "
+                   "The intro plays over the first seconds of the race and asks viewers to guess the winner (e.g. 'Four drink stocks, a thousand dollars each, "
                    "back in 2013. Guess the winner.'). The story plays over the race: about these companies and their industry. "
                    "The winner part plays over the final results; end it with 'Did you guess right?'", data)
         hold = props["hold"]
-        g, r, after, clips = lay(sc, 0.3, props["guess"], props["race"], hold + props["podium"])
+        g, r, after, clips = lay(sc, 0.3, props["guess"], props["race"], hold + props["podium"], overlap=True)
         props["guess"], props["race"], props["podium"] = round(g, 2), round(r, 2), round(after - hold, 2)
         props["outroAt"] = round(g + r + after, 2)
         props["duration"] = round(props["outroAt"] + 1.6, 2)

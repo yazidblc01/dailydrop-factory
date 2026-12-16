@@ -203,6 +203,10 @@ KEEP IT SIMPLE: the premise fits in one line a 13-year-old gets instantly ("he r
 Each reveal is one short, clear sentence anyone gets on first read. No bookkeeping: no receipts, accounts, payment plans,
 paperwork or multi-step logistics the viewer has to track. If a reveal needs explaining, it's the wrong reveal.
 
+PACING (Dec 15: viewers leave around second 8): something new every 5 or 6 messages, never a stretch of small talk.
+The bombshell is message 1, a half answer by message 4, and the FIRST reveal (a hit) lands by message 8 at the latest.
+The other reveals follow every 6 to 8 messages.
+
 FORMAT: 34 to 42 messages. Texting style: lowercase is fine, CAPS for shock, a few emojis only at big moments. Each message
 2 to 12 words, most 3 to 8. One idea per message: whoever reveals sends 2 to 4 short messages in a row. Mark as "hit" the 3
 reveal messages and the last message (exactly 4 hits). No slurs, no sexual content, no drug details, no real politics, no
@@ -285,7 +289,11 @@ def ask(system, tool, content, model, tokens=6000):
     return json.loads(text[text.find("{"): text.rfind("}") + 1])
 
 
-def brief(cast, st, notes=None, draft=None, plan=None):
+SHORT = ("\nLENGTH FOR THIS ONE (a test, overrides the FORMAT count): 22 to 26 messages. One round of escalation instead of two, "
+         "the same 3 reveals and the same last line, everything tighter.\n")
+
+
+def brief(cast, st, notes=None, draft=None, plan=None, short=False):
     recent = "\n".join(f"- {r}" for r in st["recent"][-30:]) or "- (none yet)"
     s = (f"The two people: {people(cast)}.\nThe phone is {cast['me']}'s: \"me\": true is {cast['me']}, false is {cast['them']}.\n"
          f"Recent stories (don't reuse their premise, scheme or twist):\n{recent}\n")
@@ -294,14 +302,22 @@ def brief(cast, st, notes=None, draft=None, plan=None):
               f"{json.dumps(plan['pitch'], ensure_ascii=False, indent=1)}\nThe editor's notes to make it airtight: {plan['fix']}\n")
     if notes:
         s += f"\nA reviewer read your draft and scored it too low. Rewrite it (same plot), fixing this:\n{notes}\n\nThe draft:\n{draft}\n"
-    return s + "\nWrite the story."
+    return s + (SHORT if short else "") + "\nWrite the story."
 
 
 def plan_story(cast, st):
     """Outline first: 5 pitches, the editor picks the tightest one and says how to close its holes, before any message exists."""
     recent = "\n".join(f"- {r}" for r in st["recent"][-30:]) or "- (none yet)"
-    ps = ask(SYS, PITCH, f"The two people: {people(cast)}.\nRecent stories (don't reuse their premise, scheme or twist):\n{recent}\n\n"
-             "Pitch 5 DIFFERENT stories (different premises, not variations of one). Plot only, no messages yet.", WRITER, 4000)["pitches"]
+    ps = None
+    for _ in range(2):                                   # Dec 15: a cut-off answer once came back without its pitches: try again
+        got = ask(SYS, PITCH, f"The two people: {people(cast)}.\nRecent stories (don't reuse their premise, scheme or twist):\n{recent}\n\n"
+                  "Pitch 5 DIFFERENT stories (different premises, not variations of one). Plot only, no messages yet.", WRITER, 8000)
+        ps = got.get("pitches")
+        if ps:
+            break
+        print(f"        no pitches in the answer ({list(got)[:5]}), asking again")
+    if not ps:
+        raise RuntimeError("the writer gave no pitches twice")
     listing = "\n\n".join(f"PITCH {i}: {p['title']}\nsecret: {p['secret']}\nbombshell: {p['bombshell']}\n"
                            + "\n".join(f"reveal {j + 1}: {r}" for j, r in enumerate(p["reveals"])) + f"\nlast line: {p['last_line']}"
                            for i, p in enumerate(ps))
@@ -323,16 +339,21 @@ def judge(c, cast):
                f"Title: {c['title']}\nThe 3 reveals: {c['reveals']}\n\n{as_text(c, cast)}", CHECKER, 800)
 
 
-def write(cast, st):
+def write(cast, st, short=False):
     """Plan the plot first (5 pitches, the best one picked), then write it; judged, and rewritten up to twice if a score is under 7.
     Keeps the better draft, never a worse rewrite."""
     plan = plan_story(cast, st)
     best, best_v, notes, draft = None, None, None, None
     for n in range(3):
-        c = ask(SYS, TOOL, brief(cast, st, notes, draft, plan), WRITER)
+        c = ask(SYS, TOOL, brief(cast, st, notes, draft, plan, short), WRITER)
         v = judge(c, cast)
         print(f"      draft {n + 1}: hook {v['hook']}, logic {v['logic']}, flips {v['flips']}, funny {v['funny']}")
         score = (min(v["hook"], v["logic"], v["flips"], v["funny"]), v["hook"] + v["logic"] + v["flips"] + v["funny"])
+        first = next((i + 1 for i, m in enumerate(c["msgs"]) if m.get("hit")), 99)
+        if first > 9:                                        # Dec 15: viewers leave around second 8, the first reveal must come before
+            print(f"        first reveal at message {first}: too late")
+            score = (min(score[0], 6), score[1])
+            v["fix"] = f"The first reveal (hit) comes at message {first}: it must land by message 8. Tighten the opening. " + v["fix"]
         if best is None or score > best_v:
             best, best_v = c, score
         if score[0] >= 7:
@@ -382,8 +403,17 @@ def crop_box(v, w, h):
 def background(out, dur, st):
     """A muted 1080x1920 background at least dur seconds long, from 2 or 3 recent clips. Returns (file, credits, clip keys)."""
     from engine import streamclips, vicechat
-    cands = [c for c in vicechat.source(7, reuse=True) if c[1] not in st["used_bg"]] or vicechat.source(7, reuse=True)
-    random.shuffle(cands)
+    # Dec 15: only clips whose game area is known (the others can show a webcam or the stream chat); unused recent ones first,
+    # then the last 30 days, then reused ones, so a story never fails for lack of a background
+    ok = lambda cs: [c for c in cs if c[3].get("gamebox")]                    # noqa: E731
+    week, month = ok(vicechat.source(7, reuse=True)), ok(vicechat.source(30, reuse=True))
+    fresh = [c for c in week if c[1] not in st["used_bg"]]
+    older = [c for c in month if c[1] not in st["used_bg"] and c not in fresh]
+    random.shuffle(fresh)
+    random.shuffle(older)
+    again = [c for c in month if c not in fresh and c not in older]
+    random.shuffle(again)
+    cands = fresh + older + again
     parts, credits, keys, total = [], [], [], 0.0
     for _, topic, cid, v in cands:
         if total >= dur or len(parts) >= 4:
@@ -424,6 +454,17 @@ def background(out, dur, st):
     return bg, credits, keys
 
 
+LENGTH_TEST = ("2026-12-16", "2026-12-29")   # Dec 15: short (22-26 messages, about 35 s) vs normal (34-42, about 55 s) stories
+
+
+def arm(day, count=0):
+    """The length test: "s" (short) or "n" (normal) in pairs of stories (count // 2), so it never lines up with the cast,
+    which alternates every story (Jason & Lucia every other one); "" outside the test dates (normal)."""
+    if not (LENGTH_TEST[0] <= day.isoformat() <= LENGTH_TEST[1]):
+        return ""
+    return "s" if (count // 2) % 2 == 0 else "n"
+
+
 def make(dry=False, today=None, mock=False, story=None, cast=None, name=None):
     """dry: write and print the story only. mock: render for review, but save no state (the pipeline calls make()).
     story/cast/name: render a story already written (tools/poststory.py), no writer call."""
@@ -432,14 +473,15 @@ def make(dry=False, today=None, mock=False, story=None, cast=None, name=None):
     today = today or datetime.now().date()
     st = load_state()
     cast = cast or pick_cast(st)
-    name = name or f"story__{today:%Y%m%d}__{st['count']}"
+    short = arm(today, st["count"]) == "s"
+    name = name or f"story__{today:%Y%m%d}__{st['count']}{arm(today, st['count'])}"
     out = MEDIA_DIR / name
     print(f"      A VICE CITY STORY: {cast['top']}")
     from engine import norepeat
-    c = story or write(cast, st)
+    c = story or write(cast, st, short)
     if not story and (norepeat.seen("vicestory", c["title"]) or norepeat.seen("vicestory", c["secret"])):   # never repeat: one more try, then give up
         st["recent"] = st["recent"] + [f"{cast['top']}: {c['title']} ({c['secret']})"]
-        c = write(cast, st)
+        c = write(cast, st, short)
         if norepeat.seen("vicestory", c["title"]) or norepeat.seen("vicestory", c["secret"]):
             raise RuntimeError("vicestory: the writer repeated a story twice")
     msgs, end = timed(c["msgs"])
@@ -492,7 +534,10 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry", action="store_true", help="write and print the story only")
     ap.add_argument("--cast", type=int, help="force a cast (0 = Jason & Lucia on her phone, 1 = on his, see CASTS)")
+    ap.add_argument("--short", action="store_true", help="the short arm of the length test (22-26 messages)")
     a = ap.parse_args()
+    if a.short:
+        arm = lambda day, count=0: "s"                                  # noqa: E731
     if a.cast is not None:
         _pick = CASTS[a.cast]
         pick_cast = lambda st: _pick                                    # noqa: E731

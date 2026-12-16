@@ -1,7 +1,7 @@
 """Stocks race v3: "$1,000 in car stocks since 2013: who won?". 4 brands from one theme race as running bars, 10 to 15 years.
 
 The reel (video/src/ed/Race.tsx):
-  0 to 3.2 s   guess first: 4 big brand tiles, "Guess the winner before it starts", 3 2 1
+  0 s          Dec 15: straight into the race, no countdown (the headline asks the question; the 3 2 1 lost viewers)
   the race     4 running bars from the start year to today: the leader on top with a crown, overtakes slide, live $ and %, the year top right
   the ending   a podium with the final amounts, then "Did you guess right?" and the logo outro
 Real prices: Yahoo Finance adjusted close (dividends reinvested). A narrator tells the race (engine/racevoice.py, Dec 9 2026).
@@ -182,13 +182,15 @@ def build_props(theme, lines, years, d0, d1):
     """The video's props (EdCards: the trading cards race; EdRace reads the same props)."""
     what, _ = THEMES[theme]
     phrase = f"since {d0.year}"
-    GUESS, RACE, HOLD, POD = 3.2, 9.0, 2.4, 4.0          # HOLD: the race stops and the finish sinks in before the results
+    GUESS, RACE, HOLD, POD = 0.3, 9.0, 2.4, 4.0          # Dec 15: no countdown (viewers left at 2.5 s, before it ended): moving from frame 1          # HOLD: the race stops and the finish sinks in before the results
     return {"hold": HOLD, "lines": lines, "years": years, "theme": LABELS[theme], "pre": f"in {what} ", "em": phrase, "post": "",
             "style": "bars", "months": [str(int(y)) for y in years], "what": what, "since": d0.year,
             "guess": GUESS, "race": RACE, "podium": POD, "outroAt": GUESS + RACE + HOLD + POD, "duration": round(GUESS + RACE + HOLD + POD + 1.6, 2),
             "source": f"Yahoo Finance, adjusted close, {d0:%b %-d %Y} to {d1:%b %-d %Y}. Past results, not a prediction. Not financial advice.",
             "music": f"music/{__import__('engine.music', fromlist=['pick']).pick('hype', phrase)}",
-            "headA": f"$1,000 {phrase}", "pal": "vice"}       # headA/pal: for the cover
+            "headA": f"$1,000 {phrase}", "pal": "vice",       # headA/pal: for the cover
+            # Dec 15: a concrete hook from the data beats a generic question (history wording, never a pitch)
+            "hookline": [f"$1,000 IN EACH IN {d0.year}:\n", f"ONE IS WORTH ${max(l['final'] for l in lines):,.0f}", " TODAY"]}
 
 
 def make(dry=False, today=None):

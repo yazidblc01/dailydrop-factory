@@ -1,7 +1,7 @@
 // ---------- Stock race v3: the trading cards race (Dec 2026 Miami night look, design E) ----------
 // $1,000 in each of 4 stocks, one glass card each: logo, name, rank, value, % change and its own chart drawing in live.
 // The cards stay sorted by rank (#1 top left): on an overtake two cards slide and swap places, with a pop.
-// guess (cards at $1,000, 3 2 1) -> race -> the hold (FINAL, the winner's card in gold with its multiple, the worst greys out)
+// Dec 15: no countdown, the race moves from frame 1 -> race -> the hold (FINAL, the winner's card in gold with its multiple, the worst greys out)
 // -> results (a glass winner card, the others ranked) -> outro. Same props as EdRace (stockrace.py), so the data side doesn't change.
 import React, {useMemo} from 'react';
 import {AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
@@ -47,7 +47,7 @@ export const EdCards: React.FC<EdRaceProps> = (p) => {
   const N = p.years.length, n = Math.min(4, p.lines.length);
   const lines = p.lines.slice(0, n);
   const ease = (x: number) => { const k = clamp01(x); return k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; };
-  const kAt = (tt: number) => 0.15 * clamp01((tt - G) / R) + 0.85 * ease((tt - G) / R);
+  const kAt = (tt: number) => 0.5 * clamp01((tt - G) / R) + 0.5 * ease((tt - G) / R);   // Dec 15: half linear, so the cards move from the first second
   const at = (l: Line, f: number) => { const ff = Math.max(0, Math.min(N - 1, f)); const i = Math.floor(ff), j = Math.min(N - 1, i + 1); return lerp(l.values[i], l.values[j], ff - i); };
   const rankOf = (vals: number[]) => [...vals.keys()].sort((a, b) => vals[b] - vals[a]);
 
@@ -79,12 +79,8 @@ export const EdCards: React.FC<EdRaceProps> = (p) => {
   const hk = outBack(clamp01((t - G - R) / 0.3), 2.2);
   const worst = rankOf(vals)[n - 1];
   const order = [...lines].sort((a, b) => b.final - a.final);
-  const phaseA = 1 - smooth(G - 0.25, G + 0.05, t);
   const raceK = 1 - smooth(E + 0.1, E + 0.45, t);
   const resK = smooth(E + 0.15, E + 0.4, t) * (1 - smooth(p.outroAt - 0.2, p.outroAt, t));
-  const C0 = G - 2.4;                    // the countdown ends with the guess phase (the narrator can make it longer)
-  const count = t < C0 ? null : t < C0 + 0.8 ? 3 : t < C0 + 1.6 ? 2 : t < G ? 1 : null;
-  const cPop = outBack(clamp01(((t - C0) % 0.8) / 0.25), 2.2);
   const what = (p.what ?? '').toUpperCase();
   const yEnd = p.months ? p.months[p.months.length - 1] : String(Math.round(p.years[N - 1]));
   const headK = (a: number, b: number) => smooth(a, a + 0.3, t) * (b < 0 ? 1 : 1 - smooth(b - 0.2, b, t));
@@ -141,7 +137,6 @@ export const EdCards: React.FC<EdRaceProps> = (p) => {
     <AbsoluteFill style={{background: NEO.deep}}>
       {p.voice && <Audio src={staticFile(p.voice)} volume={1} />}
       {p.music && <Audio src={staticFile(p.music)} volume={p.voice ? 0.32 : 0.3} loop />}
-      {[G - 2.4, G - 1.6, G - 0.8].map((s) => <Sequence key={s} from={Math.round(s * fps)} durationInFrames={15}><Audio src={staticFile('sfx/tick.mp3')} volume={0.8} /></Sequence>)}
       <Sequence from={Math.round(G * fps)} durationInFrames={30}><Audio src={staticFile('sfx/whoosh.mp3')} volume={0.6} /></Sequence>
       <Sequence from={Math.round((G + R) * fps)} durationInFrames={30}><Audio src={staticFile('sfx/impact.mp3')} volume={0.8} /></Sequence>
       {swaps.map((c) => <Sequence key={c} from={c} durationInFrames={15}><Audio src={staticFile('sfx/pop.wav')} volume={0.7} /></Sequence>)}
@@ -157,7 +152,7 @@ export const EdCards: React.FC<EdRaceProps> = (p) => {
         <NeoHead parts={['$1,000 IN\n', what, '']} size={what.length > 16 ? 84 : 100} style={{whiteSpace: 'pre-line'}} />
       </div>
       <div style={{position: 'absolute', left: 50, right: 50, top: 322, height: 260, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: headK(E + 0.2, -1)}}>
-        <NeoHead parts={['LOOKING BACK:\n', 'WHO WON THE MOST', '?']} size={86} style={{whiteSpace: 'pre-line'}} />
+        <NeoHead parts={(p as any).hookline ?? ['LOOKING BACK:\n', 'WHO WON THE MOST', '?']} size={(p as any).hookline ? 76 : 86} style={{whiteSpace: 'pre-line'}} />
       </div>
 
       {/* the race */}
@@ -167,13 +162,6 @@ export const EdCards: React.FC<EdRaceProps> = (p) => {
           <div style={{position: 'absolute', left: 120, width: 840, top: 1370, textAlign: 'center', opacity: smooth(G - 0.2, G + 0.2, t)}}>
             <span style={{fontFamily: 'Anton', fontSize: 64, letterSpacing: 4, color: 'transparent', WebkitTextStroke: `3px ${NEO.cyan}`, textShadow: '0 0 26px rgba(79,224,255,.6)'}}>{label}</span>
           </div>
-          {/* the countdown, over dimmed cards */}
-          {phaseA > 0.01 && <div style={{opacity: phaseA, position: 'absolute', inset: 0, zIndex: 20}}>
-            <div style={{position: 'absolute', left: 100, width: 880, top: 620, height: 740, borderRadius: 36, background: 'rgba(10,2,24,.55)'}} />
-            <div style={{position: 'absolute', left: 0, width: 1080, top: 760, textAlign: 'center'}}><Cap text="Guess the winner before it starts 👇" size={46} /></div>
-            {count && <div style={{position: 'absolute', left: 0, width: 1080, top: 830, textAlign: 'center', fontFamily: 'Anton', fontSize: 220, color: '#fff',
-              transform: `scale(${0.6 + 0.4 * cPop})`, textShadow: '0 8px 0 #4a0832, 0 0 50px rgba(255,79,168,.85)'}}>{count}</div>}
-          </div>}
           {fin && <div style={{position: 'absolute', left: 0, width: 1080, top: 940, textAlign: 'center', zIndex: 10}}>
             <span style={{display: 'inline-block', transform: `scale(${hk}) rotate(-4deg)`, fontFamily: 'Anton', fontSize: 80, letterSpacing: 4, color: '#fff', background: NEO.pink,
               padding: '2px 34px', borderRadius: 16, boxShadow: '0 0 40px rgba(255,79,168,.8), 0 10px 30px rgba(0,0,0,.6)'}}>🏁 FINAL</span></div>}
