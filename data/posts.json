@@ -2959,5 +2959,20 @@
     "zernio_id": "6b21db23b5e5b05b1e45466d",
     "posted_at": "2026-12-16T00:28:42+00:00",
     "slot": "waited"
+  },
+  "clip__20261215__PowerfulMildMeerkat4Head": {
+    "urls": {
+      "facebook": "https://www.facebook.com/reel/1560681979305711",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7719711577556929799"
+    },
+    "title": "GTA 6: Loserfruit Waits For A Train To Hit Her Car",
+    "platforms": [
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b21ecc205cd8fd5a3ab4168",
+    "posted_at": "2026-12-16T01:44:52+00:00",
+    "slot": "waited"
   }
 }
