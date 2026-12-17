@@ -50,7 +50,7 @@ def write(sc, v, seg):
     """The broadcast copy, and where the footage freezes for the quiz (None when there is no quiz)."""
     peak = seg["peak"] if seg.get("peak") is not None else seg["dur"] * 0.6
     freeze_at = round(min(peak - 0.6, seg["dur"] - 1.5), 2)
-    can_quiz = freeze_at >= 2.2                         # the build-up needs a couple of seconds before the freeze
+    can_quiz = False                                    # Dec 17: the quiz is dropped (its answers were guessed from a summary, once wrong)
     said = " ".join(w["w"] for w in seg.get("words", []))[:600]
     c = sc.ask([{"type": "text", "text": f"The moment: {v.get('moment')}. Setup: {v.get('setup')}. What the screener saw: {v.get('why')}\n"
                                          f"What is said: {said}\nThe payoff is at {peak:.1f}s of a {seg['dur']:.1f}s clip."

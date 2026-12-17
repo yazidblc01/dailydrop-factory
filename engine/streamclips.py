@@ -553,6 +553,18 @@ def screen(c, src, dur, words, loud, out, system=None):
     if v.get("use") and v.get("dark"):
         v["use"] = False
         v["why"] = f"too dark to see: {v.get('why', '')}"
+    if v.get("use"):                                # Dec 17: a Jerma reel was mostly webcam: skip clips where the game is small or under the cam
+        g, f = v.get("gamebox") or {}, v.get("facecam") or {}
+        try:
+            ga = float(g.get("w", 1)) * float(g.get("h", 1)) if g else 1.0
+            ox = max(0.0, min(g["x"] + g["w"], f["x"] + f["w"]) - max(g["x"], f["x"])) if g and f else 0.0
+            oy = max(0.0, min(g["y"] + g["h"], f["y"] + f["h"]) - max(g["y"], f["y"])) if g and f else 0.0
+            cam = ox * oy / ga if ga else 0.0
+        except (KeyError, TypeError, ValueError):
+            ga, cam = 1.0, 0.0
+        if ga < 0.4 or cam > 0.25:
+            v["use"] = False
+            v["why"] = f"mostly webcam (game {ga:.0%} of the frame, cam over {cam:.0%} of it): {v.get('why', '')}"
     if v.get("use") and v.get("nudity"):            # blurring game nudity was unreliable: we skip those clips
         v["use"] = False
         v["why"] = f"nudity: {v.get('why', '')}"
@@ -603,6 +615,7 @@ So never mark a clip down for swearing or needing context (clips with nudity nev
 or nothing really happening on screen (a small bump or crash with no clear consequence is a 5 at most, however loud the streamer is),
 or a moment we already posted. Name the best clip and score it honestly (7+ = we'd be proud to post it).
 Never pick a moment we already posted recently (the list is given). Then write its words:
+Mark a clip down hard if the streamer's webcam takes up a big part of the frame and the game is hard to see.
 Mark a clip down hard if the sheet shows a pause screen, the map, a menu, photo mode, a black or very dark screen, or nothing moving.
 hook = the EVENT in 2 to 5 words ('HE STOLE GRANDMA'S SCOOTER'), never a mood ('X LOST IT', 'X IS UNIMPRESSED'),
 and never the ending of the moment (tease it: 'HE TRIED TO OUTRUN THE COPS', not 'HE DROVE INTO THE CANAL').
