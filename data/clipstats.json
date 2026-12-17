@@ -1139,38 +1139,54 @@
     "avg_watch_ms": 5462,
     "layout": "zoom",
     "ig_delayed": false,
-    "at": "2026-12-16T01:08:36.926541+00:00"
+    "at": "2026-12-17T01:09:02.532541+00:00"
   },
   "clip__20261209__ShortImpossibleWolverine": {
     "logins": [
       "cohhcarnage"
     ],
     "star": "reaction",
-    "views": 650,
+    "views": 651,
     "per_platform": {
       "facebook": 228,
-      "tiktok": 422
+      "tiktok": 423
     },
     "completion": 0.0022157894736842105,
     "avg_watch_ms": 8778,
     "layout": "zoom",
     "ig_delayed": false,
-    "at": "2026-12-16T01:08:36.926541+00:00"
+    "at": "2026-12-17T01:09:02.532541+00:00"
   },
   "clip__20261210__PleasantPlacidLasagnaSti": {
     "logins": [
       "typicalgamer"
     ],
     "star": "reaction",
-    "views": 264,
+    "views": 265,
     "per_platform": {
-      "facebook": 264,
+      "facebook": 265,
       "tiktok": 0
     },
     "completion": 0,
     "avg_watch_ms": 10928,
     "layout": "zoom",
     "ig_delayed": false,
-    "at": "2026-12-16T01:08:36.926541+00:00"
+    "at": "2026-12-17T01:09:02.532541+00:00"
+  },
+  "clip__20261215__PowerfulMildMeerkat4Head": {
+    "logins": [
+      "loserfruit"
+    ],
+    "star": "reaction",
+    "views": 701,
+    "per_platform": {
+      "facebook": 241,
+      "tiktok": 460
+    },
+    "completion": 0.007021398002853067,
+    "avg_watch_ms": 7915,
+    "layout": "zoom",
+    "ig_delayed": false,
+    "at": "2026-12-17T01:09:02.532541+00:00"
   }
 }
