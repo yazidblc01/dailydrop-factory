@@ -10,6 +10,7 @@ invest and wb (the older finance formats). data/music_used.json remembers when e
 """
 import hashlib
 import json
+import os
 from datetime import datetime, timezone
 
 from config import DATA_DIR
@@ -33,6 +34,8 @@ def pick(mood=None, seed=""):
     # never used first, then the oldest; ties broken by the seed so two runs on the same day don't all take one track
     pool.sort(key=lambda f: (used.get(f, ""), hashlib.md5(f"{seed}{f}".encode()).hexdigest()))
     name = pool[0]
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return name  # tests on the Mac don't touch the rotation (only the posting runs do), so pulls never conflict
     used[name] = datetime.now(timezone.utc).isoformat()
     try:
         USED.write_text(json.dumps(used, indent=2, sort_keys=True))
