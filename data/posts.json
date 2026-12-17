@@ -3052,5 +3052,20 @@
     "zernio_id": "6b2339eb7df4fe275023ddff",
     "posted_at": "2026-12-17T01:26:02+00:00",
     "slot": "waited"
+  },
+  "bars__jobless__20261217": {
+    "urls": {
+      "facebook": "https://www.facebook.com/reel/1178773904547587",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7720321655955787009"
+    },
+    "title": "Where jobs are hardest to find, 1991 to now 🏁",
+    "platforms": [
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b24179d60dd7c14eeb70a61",
+    "posted_at": "2026-12-17T17:11:35+00:00",
+    "slot": "waited"
   }
 }
