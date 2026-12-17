@@ -277,16 +277,28 @@ def people(cast):
 
 
 def ask(system, tool, content, model, tokens=6000):
-    """One call with the tool offered (forcing a tool isn't supported on the writer model); falls back to JSON in the text."""
+    """One call with the tool offered (forcing a tool isn't supported on the writer model); falls back to JSON in the text.
+    Dec 17: an answer with no JSON, or missing a required field (e.g. the judge's 'fix'), is asked again once, instead of
+    failing the whole story slot."""
     import anthropic
     client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
-    msg = client.messages.create(model=model, max_tokens=tokens, system=system + f"\n\nAnswer by calling the {tool['name']} tool.",
-                                 tools=[tool], messages=[{"role": "user", "content": content}])
-    for b in msg.content:
-        if b.type == "tool_use":
-            return dict(b.input)
-    text = "".join(b.text for b in msg.content if b.type == "text")
-    return json.loads(text[text.find("{"): text.rfind("}") + 1])
+    need = tool["input_schema"].get("required", [])
+    got = None
+    for _ in range(2):
+        msg = client.messages.create(model=model, max_tokens=tokens, system=system + f"\n\nAnswer by calling the {tool['name']} tool.",
+                                     tools=[tool], messages=[{"role": "user", "content": content}])
+        got = next((dict(b.input) for b in msg.content if b.type == "tool_use"), None)
+        if got is None:
+            text = "".join(b.text for b in msg.content if b.type == "text")
+            try:
+                got = json.loads(text[text.find("{"): text.rfind("}") + 1])
+            except ValueError:
+                got = {}
+        missing = [k for k in need if k not in got]
+        if not missing:
+            return got
+        print(f"        {tool['name']}: answer missing {missing}, asking again")
+    raise RuntimeError(f"{tool['name']}: no complete answer twice (missing {missing})")
 
 
 SHORT = ("\nLENGTH FOR THIS ONE (a test, overrides the FORMAT count): 22 to 26 messages. One round of escalation instead of two, "
@@ -336,7 +348,7 @@ def as_text(c, cast):
 
 def judge(c, cast):
     return ask("You judge viral texting-story videos (Textify style) harshly and fairly. Most drafts are a 6.", CHECK,
-               f"Title: {c['title']}\nThe 3 reveals: {c['reveals']}\n\n{as_text(c, cast)}", CHECKER, 800)
+               f"Title: {c['title']}\nThe 3 reveals: {c['reveals']}\n\n{as_text(c, cast)}", CHECKER, 1500)
 
 
 def write(cast, st, short=False):

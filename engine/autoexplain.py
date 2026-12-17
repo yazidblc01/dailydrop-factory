@@ -242,6 +242,7 @@ def canvas_map(d):
     big = top[0]["properties"]["pop_max"] if top else 1
     dots = [(f, *m.pt(*f["geometry"]["coordinates"]), 5 + (f["properties"]["pop_max"] / big) ** 0.5 * 20) for f in top]
     # labels by priority: pins (they sit over everything), then area labels, then the biggest cities
+    snap_pins(d.get("pins", []), d["focus"])
     pin_names = {p["name"].upper() for p in d.get("pins", [])}
     for p in d.get("pins", []):
         x, y = m.pt(p["lon"], p["lat"])
@@ -268,6 +269,26 @@ def canvas_map(d):
                 c.add("cities", T(f"cityl{i}", x, y, name, 30, anchor="end" if side == "left" else "start", fill="#fff", halo="rgba(0,0,0,0.92)", ss=True,
                                   dx=-(r + 10) if side == "left" else r + 10, dy=8, track=2, anim="pop", c=[x, y], **({"minz": z} if z > 1 else {})))
     return c, "navy"
+
+
+def snap_pins(pins, focus=None):
+    """Dec 17: the writer's coordinates can be off (Medan landed on Sumatra's far tip). A pin whose name is a real town within
+    400 km of where the writer put it moves to that town's true spot (Natural Earth places, the focus country first)."""
+    import math
+    allp = mapx.ne("ne_10m_populated_places_simple")
+    for p in pins:
+        key = p["name"].strip().lower()
+        hits = [f for f in allp if key in ((f["properties"].get("name") or "").lower(), (f["properties"].get("nameascii") or "").lower())]
+        best = None
+        for f in hits:
+            lon, lat = f["geometry"]["coordinates"][:2]
+            km = 6371 * math.hypot(math.radians(lon - p["lon"]) * math.cos(math.radians((lat + p["lat"]) / 2)), math.radians(lat - p["lat"]))
+            rank = (f["properties"].get("adm0_a3") != focus, km)
+            if km < 400 and (best is None or rank < best[0]):
+                best = (rank, lon, lat)
+        if best and best[0][1] > 5:
+            print(f"      pin {p['name']}: moved {best[0][1]:.0f} km to its real spot")
+            p["lon"], p["lat"] = best[1], best[2]
 
 
 HIST_YEARS = ["bc2000", "bc1500", "bc1000", "bc700", "bc500", "bc400", "bc323", "bc300", "bc200", "bc100", "bc1", "100", "200", "300", "400", "500",
@@ -305,6 +326,7 @@ def canvas_history(d):
     if found < 3:
         raise ValueError(f"only {found} years of borders found for {names}. Names on the maps there: "
                          + "; ".join(f"{y}: {', '.join(v)}" for y, v in missing.items()))
+    snap_pins(d.get("pins", []))
     for p in d.get("pins", []):
         x, y = m.pt(p["lon"], p["lat"])
         c.add(f"pin:{p['id']}", {"id": f"pin_{p['id']}", "type": "circle", "cx": x, "cy": y, "r": 9, "fill": "#111", "stroke": "#fff", "sw": 3, "anim": "pop"},
