@@ -3067,5 +3067,23 @@
     "zernio_id": "6b24179d60dd7c14eeb70a61",
     "posted_at": "2026-12-17T17:11:35+00:00",
     "slot": "waited"
+  },
+  "series__gta_cities": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=Aesl7--AWLg",
+      "facebook": "https://www.facebook.com/reel/1789976582065211",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7720369547764616469"
+    },
+    "title": "GTA 6: Every GTA City Is a Real American City 🗺️",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b244331bce7b633300eccf0",
+    "posted_at": "2026-12-17T20:17:13+00:00",
+    "url": "https://www.youtube.com/watch?v=Aesl7--AWLg",
+    "slot": "waited"
   }
 }
