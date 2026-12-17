@@ -273,7 +273,7 @@ def canvas_map(d):
 
 def snap_pins(pins, focus=None):
     """Dec 17: the writer's coordinates can be off (Medan landed on Sumatra's far tip). A pin whose name is a real town within
-    400 km of where the writer put it moves to that town's true spot (Natural Earth places, the focus country first)."""
+    600 km of where the writer put it moves to that town's true spot (Natural Earth places, the focus country first)."""
     import math
     allp = mapx.ne("ne_10m_populated_places_simple")
     for p in pins:
@@ -284,7 +284,7 @@ def snap_pins(pins, focus=None):
             lon, lat = f["geometry"]["coordinates"][:2]
             km = 6371 * math.hypot(math.radians(lon - p["lon"]) * math.cos(math.radians((lat + p["lat"]) / 2)), math.radians(lat - p["lat"]))
             rank = (f["properties"].get("adm0_a3") != focus, km)
-            if km < 400 and (best is None or rank < best[0]):
+            if km < 600 and (best is None or rank < best[0]):
                 best = (rank, lon, lat)
         if best and best[0][1] > 5:
             print(f"      pin {p['name']}: moved {best[0][1]:.0f} km to its real spot")
