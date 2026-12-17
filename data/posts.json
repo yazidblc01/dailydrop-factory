@@ -3085,5 +3085,25 @@
     "posted_at": "2026-12-17T20:17:13+00:00",
     "url": "https://www.youtube.com/watch?v=Aesl7--AWLg",
     "slot": "waited"
+  },
+  "story__20261217__14n": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=VDTbIeoH-yA",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7720416951322889480",
+      "instagram": "https://www.instagram.com/reel/DhEWOzFSxYC/",
+      "facebook": "https://www.facebook.com/reel/1535395195122944"
+    },
+    "url": "https://www.youtube.com/watch?v=VDTbIeoH-yA",
+    "title": "GTA 6: We're finally rich 💸",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b246e5ce4fdf2fcd807ee2a",
+    "posted_at": "2026-12-17T23:23:10+00:00",
+    "slot": "waited"
   }
 }
