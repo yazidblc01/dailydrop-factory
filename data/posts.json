@@ -3022,5 +3022,20 @@
     "zernio_id": "6b231ae20e7dfc05266b0813",
     "posted_at": "2026-12-16T23:13:06+00:00",
     "slot": "waited"
+  },
+  "race__pharma__2011": {
+    "urls": {
+      "facebook": "https://www.facebook.com/reel/3479243102267379",
+      "instagram": "https://www.instagram.com/reel/DhB8KKUOiK-/"
+    },
+    "title": "Medicine stocks since 2011: which one grew the most?",
+    "platforms": [
+      "facebook",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b233302035c160feb20eb59",
+    "posted_at": "2026-12-17T00:55:53+00:00",
+    "slot": "waited"
   }
 }
