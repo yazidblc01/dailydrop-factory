@@ -3120,5 +3120,20 @@
     "zernio_id": "6b247d8319ec9b4a547ed783",
     "posted_at": "2026-12-18T00:25:56+00:00",
     "slot": "waited"
+  },
+  "clip__20261217__BoldAltruisticHippoParty": {
+    "urls": {
+      "facebook": "https://www.facebook.com/reel/1169157689163529",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7720449486413368584"
+    },
+    "title": "GTA 6: Vegetta's New Car Causes A Multi-Car Pileup",
+    "platforms": [
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b248c0aa787726c85b82c0a",
+    "posted_at": "2026-12-18T01:28:24+00:00",
+    "slot": "waited"
   }
 }

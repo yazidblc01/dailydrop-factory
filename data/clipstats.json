@@ -1155,7 +1155,7 @@
     "avg_watch_ms": 8778,
     "layout": "zoom",
     "ig_delayed": false,
-    "at": "2026-12-17T01:09:02.532541+00:00"
+    "at": "2026-12-18T01:08:29.252725+00:00"
   },
   "clip__20261210__PleasantPlacidLasagnaSti": {
     "logins": [
@@ -1171,22 +1171,38 @@
     "avg_watch_ms": 10928,
     "layout": "zoom",
     "ig_delayed": false,
-    "at": "2026-12-17T01:09:02.532541+00:00"
+    "at": "2026-12-18T01:08:29.252725+00:00"
   },
   "clip__20261215__PowerfulMildMeerkat4Head": {
     "logins": [
       "loserfruit"
     ],
     "star": "reaction",
-    "views": 701,
+    "views": 704,
     "per_platform": {
-      "facebook": 241,
-      "tiktok": 460
+      "facebook": 243,
+      "tiktok": 461
     },
     "completion": 0.007021398002853067,
-    "avg_watch_ms": 7915,
+    "avg_watch_ms": 7988,
     "layout": "zoom",
     "ig_delayed": false,
-    "at": "2026-12-17T01:09:02.532541+00:00"
+    "at": "2026-12-18T01:08:29.252725+00:00"
+  },
+  "clip__20261216__HelpfulPreciousGarageMor": {
+    "logins": [
+      "jerma985"
+    ],
+    "star": "reaction",
+    "views": 619,
+    "per_platform": {
+      "facebook": 230,
+      "tiktok": 389
+    },
+    "completion": 0.0054673667205169625,
+    "avg_watch_ms": 4744,
+    "layout": "crop",
+    "ig_delayed": false,
+    "at": "2026-12-18T01:08:29.252725+00:00"
   }
 }
