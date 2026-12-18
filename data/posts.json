@@ -3153,5 +3153,23 @@
     "zernio_id": "6b256bb49a81490b906dd44a",
     "posted_at": "2026-12-18T17:23:38+00:00",
     "slot": "waited"
+  },
+  "series__gta_waits": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=f-5QQJUeyjE",
+      "facebook": "https://www.facebook.com/reel/1167006679423259",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7720738665265188114"
+    },
+    "title": "GTA 6 Took 13 Years. Here's Every GTA Wait ⏳",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b259315f4481164876834ed",
+    "posted_at": "2026-12-18T20:10:19+00:00",
+    "url": "https://www.youtube.com/watch?v=f-5QQJUeyjE",
+    "slot": "waited"
   }
 }
