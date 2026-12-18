@@ -3105,5 +3105,20 @@
     "zernio_id": "6b246e5ce4fdf2fcd807ee2a",
     "posted_at": "2026-12-17T23:23:10+00:00",
     "slot": "waited"
+  },
+  "mx__stack__LOGI__20261217": {
+    "urls": {
+      "facebook": "https://www.facebook.com/reel/1898851451125477",
+      "instagram": "https://www.instagram.com/reel/DhEdiRTxppE/"
+    },
+    "title": "$100,000 in Logitech in 2015, stacked in $100 bills 💵",
+    "platforms": [
+      "facebook",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b247d8319ec9b4a547ed783",
+    "posted_at": "2026-12-18T00:25:56+00:00",
+    "slot": "waited"
   }
 }
