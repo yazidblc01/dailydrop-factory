@@ -3135,5 +3135,23 @@
     "zernio_id": "6b248c0aa787726c85b82c0a",
     "posted_at": "2026-12-18T01:28:24+00:00",
     "slot": "waited"
+  },
+  "story__20261218__15n": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=DC8v1yzfqfM",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7720695530715729204",
+      "facebook": "https://www.facebook.com/reel/1092759723825508"
+    },
+    "url": "https://www.youtube.com/watch?v=DC8v1yzfqfM",
+    "title": "GTA 6: Auntie found me the one 💘",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b256bb49a81490b906dd44a",
+    "posted_at": "2026-12-18T17:23:38+00:00",
+    "slot": "waited"
   }
 }
