@@ -3171,5 +3171,22 @@
     "posted_at": "2026-12-18T20:10:19+00:00",
     "url": "https://www.youtube.com/watch?v=f-5QQJUeyjE",
     "slot": "waited"
+  },
+  "story__20261218__16s": {
+    "urls": {
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7720786597775527175",
+      "instagram": "https://www.instagram.com/reel/DhG6TytNzL0/",
+      "facebook": "https://www.facebook.com/reel/1678804730415136"
+    },
+    "title": "GTA 6: He's a whole new man 😎",
+    "platforms": [
+      "facebook",
+      "tiktok",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b25be9236943f184c531e30",
+    "posted_at": "2026-12-18T23:16:30+00:00",
+    "slot": "waited"
   }
 }
