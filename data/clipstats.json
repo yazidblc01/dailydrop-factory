@@ -1171,7 +1171,7 @@
     "avg_watch_ms": 10928,
     "layout": "zoom",
     "ig_delayed": false,
-    "at": "2026-12-18T01:08:29.252725+00:00"
+    "at": "2026-12-19T01:08:42.142676+00:00"
   },
   "clip__20261215__PowerfulMildMeerkat4Head": {
     "logins": [
@@ -1187,7 +1187,7 @@
     "avg_watch_ms": 7988,
     "layout": "zoom",
     "ig_delayed": false,
-    "at": "2026-12-18T01:08:29.252725+00:00"
+    "at": "2026-12-19T01:08:42.142676+00:00"
   },
   "clip__20261216__HelpfulPreciousGarageMor": {
     "logins": [
@@ -1203,6 +1203,22 @@
     "avg_watch_ms": 4744,
     "layout": "crop",
     "ig_delayed": false,
-    "at": "2026-12-18T01:08:29.252725+00:00"
+    "at": "2026-12-19T01:08:42.142676+00:00"
+  },
+  "clip__20261217__BoldAltruisticHippoParty": {
+    "logins": [
+      "vegetta777"
+    ],
+    "star": "reaction",
+    "views": 794,
+    "per_platform": {
+      "facebook": 240,
+      "tiktok": 554
+    },
+    "completion": 0.010465994962216625,
+    "avg_watch_ms": 6330,
+    "layout": "zoom",
+    "ig_delayed": false,
+    "at": "2026-12-19T01:08:42.142676+00:00"
   }
 }

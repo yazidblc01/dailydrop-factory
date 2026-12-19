@@ -3205,5 +3205,20 @@
     "zernio_id": "6b25cf89f13e55be448ea9f3",
     "posted_at": "2026-12-19T00:28:31+00:00",
     "slot": "waited"
+  },
+  "clip__20261218__FragileInnocentYakLeeroy": {
+    "urls": {
+      "facebook": "https://www.facebook.com/reel/1641069540572465",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7720824138927033621"
+    },
+    "title": "GTA 6: DougDoug's Straight-Line Driving Challenge Goes Wrong",
+    "platforms": [
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b25e0a9cb00f4a238927973",
+    "posted_at": "2026-12-19T01:41:53+00:00",
+    "slot": "waited"
   }
 }
