@@ -8,5 +8,14 @@
     "explain__cardtap",
     "explain__digestion",
     "explain__prisoners"
+  ],
+  "auto": [
+    {
+      "topic": "nunavut_empty",
+      "canvas": "map",
+      "date": "2026-12-18",
+      "cost": 0.237,
+      "score": 7.0
+    }
   ]
 }
