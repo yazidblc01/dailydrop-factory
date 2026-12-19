@@ -3238,5 +3238,23 @@
     "zernio_id": "6b26bbfd69901aac982850cf",
     "posted_at": "2026-12-19T17:18:11+00:00",
     "slot": "waited"
+  },
+  "series__gta5_vs_all": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=Rz3pko3NgrU",
+      "facebook": "https://www.facebook.com/reel/3409396905898592",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7721110047979277588"
+    },
+    "url": "https://www.youtube.com/watch?v=Rz3pko3NgrU",
+    "title": "GTA 6: GTA V Sold Almost As Much As Every Other GTA Combined 🤯",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b26e4ba31349236e48499d8",
+    "posted_at": "2026-12-19T20:10:52+00:00",
+    "slot": "waited"
   }
 }
