@@ -3220,5 +3220,23 @@
     "zernio_id": "6b25e0a9cb00f4a238927973",
     "posted_at": "2026-12-19T01:41:53+00:00",
     "slot": "waited"
+  },
+  "story__20261219__17s": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=-v99AyjeOj8",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7721065304016555285",
+      "facebook": "https://www.facebook.com/reel/1456733280004573"
+    },
+    "url": "https://www.youtube.com/watch?v=-v99AyjeOj8",
+    "title": "GTA 6: She's finally debt free 🥃",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b26bbfd69901aac982850cf",
+    "posted_at": "2026-12-19T17:18:11+00:00",
+    "slot": "waited"
   }
 }
