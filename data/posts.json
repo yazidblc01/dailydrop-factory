@@ -3318,5 +3318,23 @@
     "zernio_id": "6b280bd5e02e75a58dc4b739",
     "posted_at": "2026-12-20T17:10:09+00:00",
     "slot": "waited"
+  },
+  "story__20261220__19n": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=yaLqqEy7onw",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7721489885722332437",
+      "facebook": "https://www.facebook.com/reel/1023056197531804"
+    },
+    "url": "https://www.youtube.com/watch?v=yaLqqEy7onw",
+    "title": "GTA 6: Your doctor will be so proud 🚶‍♀️",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b283e27a0c0b3415c6bc3f9",
+    "posted_at": "2026-12-20T20:45:50+00:00",
+    "slot": "waited"
   }
 }
