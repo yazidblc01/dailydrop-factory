@@ -30,7 +30,7 @@ const RIB = [['#e83a3a', '#ffffff'], ['#2f6bff', '#ffffff'], ['#2fbf71', '#fffff
 const BASE = 1150;
 const POD = [[420, 240, 220], [170, 240, 160], [670, 240, 110]];
 const RAD = [92, 76, 76];
-const ROW0 = 1190, STEP = 50, RH = 44, SHOW = 5;    // the list: #4 to #8
+const ROW0 = 1285, STEP = 80, RH = 66, SHOW = 2;    // the list: #4 and #5 only (Dec 17: #4 to #8 crowded the screen)
 const COOL = 0.5, FLIP = 0.4, SLIDE = 0.35;
 
 const Block: React.FC<{x: number; w: number; h: number; id: number}> = ({x, w, h, id}) => (
@@ -142,10 +142,10 @@ export const EdPodium: React.FC<EdBarRaceProps> = (p) => {
         background: 'linear-gradient(90deg, rgba(40,12,72,.94), rgba(20,6,40,.92))', border: '1.5px solid rgba(255,255,255,.13)'}}>
         <div style={{position: 'absolute', left: 0, top: 0, bottom: 0, width: `${clamp01(vals[i] / four) * 100}%`, background: `linear-gradient(90deg, ${c.color}00, ${c.color}66)`}} />
         <div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', gap: 14, padding: '0 18px'}}>
-          <span style={{fontFamily: 'Anton', fontSize: 26, color: 'rgba(255,255,255,.5)', width: 26}}>{r + 4}</span>
-          <span style={{fontSize: 28, lineHeight: 1}}>{c.flag}</span>
-          <span style={{fontFamily: MONT, fontWeight: 900, fontSize: 22, color: '#fff', flex: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'}}>{c.name}</span>
-          <span style={{fontFamily: 'Anton', fontSize: 28, color: '#fff', textShadow: '0 2px 0 #12021f'}}>{fmt(vals[i], p.unit)}</span>
+          <span style={{fontFamily: 'Anton', fontSize: 36, color: 'rgba(255,255,255,.5)', width: 32}}>{r + 4}</span>
+          <span style={{fontSize: 40, lineHeight: 1}}>{c.flag}</span>
+          <span style={{fontFamily: MONT, fontWeight: 900, fontSize: 32, color: '#fff', flex: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'}}>{c.name}</span>
+          <span style={{fontFamily: 'Anton', fontSize: 40, color: '#fff', textShadow: '0 2px 0 #12021f'}}>{fmt(vals[i], p.unit)}</span>
         </div>
       </div>
     );
@@ -162,31 +162,27 @@ export const EdPodium: React.FC<EdBarRaceProps> = (p) => {
       {[0, 1, 2, 3].map((q) => <Sequence key={q} from={Math.round((RS + 0.8 + q * 0.25) * fps)} durationInFrames={15}><Audio src={staticFile('sfx/thud.wav')} volume={0.6} /></Sequence>)}
 
       <MiamiBg t={t} dof={1} dur={p.duration} />
+      <div style={{position: 'absolute', inset: 0, background: 'rgba(8,2,22,.5)'}} />{/* Dec 17: the city behind was too busy */}
       <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 600, background: 'linear-gradient(rgba(8,2,22,.85) 45%, transparent)'}} />
       <Masthead P={PAL.night} label="" top={160} />
       {(p.subs ?? []).filter((s) => t >= s.a && t < s.b).map((s) => (
-        <div key={s.a} style={{position: 'absolute', left: 120, width: 840, top: 1500, zIndex: 30}}><Cap text={s.text} size={44} /></div>))}{/* what the narrator says */}
-      <div style={{position: 'absolute', top: 262, left: 0, right: 0, textAlign: 'center'}}><Pill>{p.theme} · {p.years[0]} → {p.years[N - 1]}</Pill></div>
-      <div style={{position: 'absolute', left: 50, right: 50, top: 322, height: 260, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: smooth(0, 0.3, t)}}>
+        <div key={s.a} style={{position: 'absolute', left: 90, width: 900, top: 1475, zIndex: 30}}><Cap text={s.text} size={46} /></div>))}{/* what the narrator says */}
+      {t < p.hook + 0.8 && <div style={{position: 'absolute', left: 60, right: 60, top: 300, height: 260, display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 6,
+        opacity: smooth(0.9, 1.2, t) * (1 - smooth(p.hook + 0.4, p.hook + 0.8, t))}}><Cap text={p.ask} hot size={58} /></div>}{/* the question, in the title's spot (Dec 17: it used to cover the medals) */}
+      <div style={{position: 'absolute', left: 50, right: 50, top: 300, height: 260, display: 'flex', alignItems: 'center', justifyContent: 'center',
+        opacity: smooth(0, 0.3, t) * (t < p.hook + 0.8 ? 1 - smooth(0.9, 1.2, t) + smooth(p.hook + 0.4, p.hook + 0.8, t) : 1)}}>
         <NeoHead parts={[l1 + '\n', l2, '']} size={hlen > 22 ? 76 : hlen > 17 ? 88 : 100} style={{whiteSpace: 'pre-line'}} />
       </div>
 
       {raceK > 0.01 && (
         <AbsoluteFill style={{opacity: raceK}}>
-          <div style={{position: 'absolute', right: 110, top: 596, fontFamily: 'Anton', fontSize: 64, lineHeight: 1, color: 'transparent',
-            WebkitTextStroke: `3px ${done ? NEO.gold : NEO.cyan}`, textShadow: `0 0 26px ${done ? 'rgba(255,211,106,.7)' : 'rgba(79,224,255,.6)'}`}}>{year}</div>
+          <div style={{position: 'absolute', left: 0, right: 0, top: 1172, textAlign: 'center', fontFamily: 'Anton', fontSize: 92, zIndex: 4, lineHeight: 1, color: done ? NEO.gold : '#fff',
+            textShadow: `0 0 26px ${done ? 'rgba(255,211,106,.7)' : 'rgba(79,224,255,.6)'}`}}>{done ? `FINAL · ${year}` : year}</div>
           {[1, 2, 0].map(medal)}
           <div style={{position: 'absolute', left: 110, width: 860, top: BASE, height: 14, borderRadius: 7, background: `linear-gradient(90deg, ${NEO.cyan}, ${NEO.pink})`, boxShadow: `0 0 24px ${NEO.pink}`}} />
           {rows}
-          {/* the question while it starts */}
-          {t < p.hook + 0.8 && <div style={{position: 'absolute', inset: 0, zIndex: 5, opacity: smooth(0.3, 0.6, t) * (1 - smooth(p.hook + 0.4, p.hook + 0.8, t))}}>
-            <div style={{position: 'absolute', left: 100, width: 880, top: 600, height: 570, borderRadius: 36, background: 'rgba(10,2,24,.6)'}} />
-            <div style={{position: 'absolute', left: 0, width: 1080, top: 840, textAlign: 'center'}}><Cap text={p.ask} hot size={52} /></div></div>}
-          {done && <div style={{position: 'absolute', left: 120, top: 604, zIndex: 10}}>
-            <span style={{display: 'inline-block', transform: `scale(${fk}) rotate(-6deg)`, transformOrigin: 'left center', fontFamily: 'Anton', fontSize: 60, letterSpacing: 4, color: '#fff', background: NEO.pink,
-              padding: '2px 34px', borderRadius: 16, boxShadow: '0 0 40px rgba(255,79,168,.8), 0 10px 30px rgba(0,0,0,.6)'}}>🏁 FINAL</span></div>}
           {done && <Confetti a={t - end} x={POD[0][0] + POD[0][1] / 2} y={700} />}
-          <div style={{position: 'absolute', left: 84, right: 84, top: 1452, textAlign: 'center', fontFamily: MONT, fontWeight: 800, fontSize: 18, color: 'rgba(255,255,255,.5)'}}>{p.source}</div>
+          <div style={{position: 'absolute', left: 84, right: 84, top: 1800, textAlign: 'center', fontFamily: MONT, fontWeight: 800, fontSize: 20, color: 'rgba(255,255,255,.45)'}}>{p.source}</div>
         </AbsoluteFill>
       )}
 

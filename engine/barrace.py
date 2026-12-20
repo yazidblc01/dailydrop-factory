@@ -5,6 +5,7 @@
 """
 import argparse
 import json
+import re
 import random
 import subprocess
 from datetime import datetime
@@ -233,7 +234,7 @@ def make(dry=False, today=None):
     (out / "upload.json").write_text(json.dumps({
         "topic": topic, "file": str(final),
         "title": f"{props['titleA']}{props['titleEm']} 🏁",
-        "description": f"{props['titleA']}{props['titleEm']}, {y0} to {y1}. Top 3 now: "
+        "description": re.sub(r",?\s*\d{4} to now$", "", f"{props['titleA']}{props['titleEm']}") + f", {y0} to {y1}. Top 3 now: "
                        + ", ".join(f"{c['name']} {money(c['v'][-1], unit)}" for c in top) + f".\n\nSource: World Bank open data, {y0} to {y1}.",
         "pinned_comment": props["endAsk"]}, indent=2, ensure_ascii=False))
     st["count"] += 1
