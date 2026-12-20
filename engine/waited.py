@@ -613,6 +613,10 @@ def make_next(dry=False, flat_only=False, today=None, kind=None, clip=None):
             got = leonida.next_episode(dry, today)
             if got != (None, None):
                 return got
+        from engine import gtaseries           # Dec 20: the 92-episode GTA series takes both explainer slots (2 a day), our best format
+        got = gtaseries.next_episode(dry, today)
+        if got != (None, None):
+            return got
         got = explain.next_queued(dry, today)  # the next one in the queue, or the automatic writer from Dec 5
         if got == (None, None) and (afternoon or f"{today or date.today()}" >= explain.START):
             return next_original(dry, today)   # nothing ready: an original instead (before Dec 5 the 7:13 PM explainers are hand-scheduled)

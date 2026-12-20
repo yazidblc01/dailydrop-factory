@@ -79,8 +79,14 @@ def make(out):
                 foot = f"TAPE {n}  ·  {ys[0]} TO {ys[-1]}" if ys else f"TAPE {n}"
             elif kind in ("mx__", "auto__"):
                 foot = f"TAPE {n}"
-            elif kind == "series__":
-                foot = f"TAPE {n}  ·  GTA 6 vs real Florida"
+            elif kind == "series__":                                # each show is its own tape series, numbered by episode
+                tag = props.get("series") or ""
+                if " · EP " in tag:
+                    show, ep = tag.split(" · EP ", 1)
+                    cp_series = {"LEONIDA VS REAL LIFE": "Leonida vs Real Life", "GTA THROUGH THE YEARS": "GTA Through the Years",
+                                 "FLORIDA & MIAMI EXPLAINED": "Florida & Miami", "GAMING RECORDS": "Gaming Records"}.get(show, show.title())
+                    series, n = cp_series, ep
+                foot = f"TAPE {n}  ·  GTA 6"
             cp = {"kind": "vhs", "pal": "vice", "a": (a + (" " + b if b else "")).strip(), "series": series, "ink": ink, "foot": foot, "big": big}
             if kind == "clip__":                                   # the moment itself on the label
                 at = round(duration(out / "final.mp4") * 0.4, 2)
