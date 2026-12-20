@@ -43,7 +43,7 @@ from engine import render
 from engine.render import VIDEO_DIR
 from engine.waited import GTA6, follow_card
 FOLLOW = 1.2                     # the logo outro at the end of every clip
-NEWS = True                      # every single-clip reel as a Leonida Live news segment (engine/news.py), Nov 24 2026
+NEWS = False                     # Dec 19: the clean clip (hook, captions, credit) replaces the Leonida Live news wrapper (was True since Nov 24)
 AB_UNTIL = "2026-12-15"          # the A/B test (Dec 1 to 14; one clip a day since Nov 30, so two weeks): single-clip reels take turns, A = news (0.8 s open), B = plain. Spikes too.
                                  # After this date: news only, until the Dec 14 review picks the winner
 
