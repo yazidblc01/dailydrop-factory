@@ -3305,5 +3305,18 @@
     "zernio_id": "6b272f4804a999e13fc0a234",
     "posted_at": "2026-12-20T01:30:01+00:00",
     "slot": "waited"
+  },
+  "race__tech__2014": {
+    "urls": {
+      "facebook": "https://www.facebook.com/reel/1556037539910224"
+    },
+    "title": "Big tech stocks since 2014: which one grew the most?",
+    "platforms": [
+      "facebook"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b280bd5e02e75a58dc4b739",
+    "posted_at": "2026-12-20T17:10:09+00:00",
+    "slot": "waited"
   }
 }
