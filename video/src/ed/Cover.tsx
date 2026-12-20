@@ -17,7 +17,8 @@ const useVhsFonts = () => {
   const [handle] = useState(() => delayRender('vhs fonts'));
   useEffect(() => {
     const faces = [new FontFace('Kaushan Script', `url(${staticFile('fonts/kaushan-script-latin-400-normal.woff2')})`, {weight: '400'}),
-      new FontFace('Inter', `url(${staticFile('fonts/inter-latin-800-normal.woff2')})`, {weight: '800'})];
+      new FontFace('Inter', `url(${staticFile('fonts/inter-latin-800-normal.woff2')})`, {weight: '800'}),
+      new FontFace('JetBrains Mono', `url(${staticFile('fonts/jetbrains-mono-latin-700-normal.woff2')})`, {weight: '700'})];
     Promise.all(faces.map((f) => f.load())).then((l) => { l.forEach((f) => (document.fonts as any).add(f)); continueRender(handle); })
       .catch(() => continueRender(handle));
   }, [handle]);
@@ -29,7 +30,7 @@ const Vhs: React.FC<CoverProps> = ({a, big, series, foot, ink = '#C82878', shot}
   return (
     <AbsoluteFill style={{background: '#140a20'}}>
       <Img src={staticFile('neo/miami_dof.jpg')} style={{position: 'absolute', width: 1080, height: 1920, opacity: 0.4}} />
-      <AbsoluteFill style={{display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 56, padding: '240px 0'}}>
+      <AbsoluteFill style={{display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 44, padding: '240px 0'}}>
         {!shot && <div style={{display: 'flex', alignItems: 'center', gap: 16, fontFamily: 'Inter', fontWeight: 800, fontSize: 64, color: '#FF3C3C'}}>
           <div style={{width: 44, height: 44, borderRadius: 22, background: '#FF3C3C'}} />REC</div>}
         <div style={{width: 920, borderRadius: 48, background: '#F0EADC', overflow: 'hidden', paddingBottom: 56}}>
@@ -42,10 +43,11 @@ const Vhs: React.FC<CoverProps> = ({a, big, series, foot, ink = '#C82878', shot}
             <div style={{fontFamily: 'Inter', fontWeight: 800, fontSize: 54, color: '#12021f', marginTop: 34}}>{foot}</div>
           </div>
         </div>
-        {big && <div style={{fontFamily: 'Anton', fontSize: big.length > 9 ? 170 : 250, lineHeight: 1, color: big.startsWith('$') ? '#FFD36A' : '#fff',
-          WebkitTextStroke: '14px #12021f', paintOrder: 'stroke fill'}}>{big}</div>}
-        <div style={{display: 'flex', alignItems: 'center', gap: 24, fontFamily: 'Anton', fontSize: 160, color: '#fff', lineHeight: 1}}>PLAY
-          <div style={{width: 0, height: 0, borderTop: '60px solid transparent', borderBottom: '60px solid transparent', borderLeft: '90px solid #fff'}} /></div>
+        {big && <div style={{padding: '24px 56px', borderRadius: 32, background: '#050a0e', border: '8px solid #3c4650',
+          fontFamily: 'JetBrains Mono', fontWeight: 700, fontSize: Math.min(170, Math.floor(800 / (big.length * 0.6))), lineHeight: 1.1, color: '#96F0FF', whiteSpace: 'nowrap',
+          textShadow: '0 0 18px rgba(79,224,255,.9), 0 0 40px rgba(79,224,255,.5)'}}>{big}</div>}{/* Dec 20: the VCR counter (M3) */}
+        <div style={{display: 'flex', alignItems: 'center', gap: 24, fontFamily: 'Anton', fontSize: 130, color: '#fff', lineHeight: 1}}>PLAY
+          <div style={{width: 0, height: 0, borderTop: '50px solid transparent', borderBottom: '50px solid transparent', borderLeft: '75px solid #fff'}} /></div>
       </AbsoluteFill>
     </AbsoluteFill>
   );
