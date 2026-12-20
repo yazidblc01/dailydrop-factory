@@ -3290,5 +3290,20 @@
     "zernio_id": "6b2720ef165aa8dd8609b8f6",
     "posted_at": "2026-12-20T00:29:03+00:00",
     "slot": "waited"
+  },
+  "clip__20261219__BlindingAuspiciousYogurt": {
+    "urls": {
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7721192046861618453",
+      "facebook": "https://www.facebook.com/reel/1182829844612330"
+    },
+    "title": "GTA 6: Jerma Sprints After His Runaway Vehicle",
+    "platforms": [
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b272f4804a999e13fc0a234",
+    "posted_at": "2026-12-20T01:30:01+00:00",
+    "slot": "waited"
   }
 }

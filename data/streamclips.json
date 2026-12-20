@@ -649,9 +649,13 @@
     "GorgeousObedientChipmunkKlappa-RkhkPre8VMLcymAp",
     "ShinyOilyWheelPermaSmug-h6VmmG4w2OP5ra--",
     "FragileInnocentYakLeeroyJenkins-hDiloJ4RBL_JgOai",
-    "MotionlessAmazonianSwordFrankerZ-QYzR7MUBQ0tyV39o"
+    "MotionlessAmazonianSwordFrankerZ-QYzR7MUBQ0tyV39o",
+    "WiseCogentCourgetteGOWSkull--3njuIy9fLiVbJuB",
+    "BlindingAuspiciousYogurtMrDestructoid-g4WbOwJeYrcqTMS1",
+    "ImportantHedonisticPigPunchTrees-O6RWMN_1XdLQymKv",
+    "ObedientTameWebRitzMitz-MRTSwMdW2SPgowiU"
   ],
-  "count": 79,
+  "count": 80,
   "seen": {
     "PeacefulGlutenFreeVultureShazBotstix-KgHnVnwwgZOeO6Xs": {
       "at": "2026-11-18T19:34:57.856938+00:00",
@@ -22063,7 +22067,7 @@
       "name": "pokelawls",
       "url": "https://www.twitch.tv/pokelawls/clip/GoodPopularSparrowVoteYea-iN1Gghg-rqwjt1HL",
       "title": "yeet",
-      "views": 632,
+      "views": 2210,
       "language": "en",
       "use": true,
       "why": "Chaotic, funny sequence: the streamer grabs an e-scooter, rides it, and gets launched ragdoll-style into a building, then gets wasted by police. The loud reaction at 19.5s and the streamer's laughing afterward make it land. The face cam is small but real. Only mild lore talk, no spoilers or nudity.",
@@ -22089,7 +22093,7 @@
           30.1
         ]
       ],
-      "growth": 18.0
+      "growth": 33.0
     },
     "EphemeralAmusedSpaghettiDoubleRainbow-EMFJuVH1yr1K6RZf": {
       "at": "2026-12-18T01:19:38.113548+00:00",
@@ -22097,7 +22101,7 @@
       "name": "Jerma985",
       "url": "https://www.twitch.tv/jerma985/clip/EphemeralAmusedSpaghettiDoubleRainbow-EMFJuVH1yr1K6RZf",
       "title": "a comedy of errors",
-      "views": 732,
+      "views": 1071,
       "language": "en",
       "use": true,
       "why": "Chaotic street brawl over a bag of drugs with cops closing in, plus Jerma's loud, exasperated reactions and funny dialogue (\"He punched me in the nose!\", \"Give me this bag of drugs!\"). Clear setup, action and reaction, so it works as a story.",
@@ -22296,7 +22300,7 @@
       "name": "Cinna",
       "url": "https://www.twitch.tv/cinna/clip/ZealousFancyVampireJebaited-eZqp8rV-tPyu26Mq",
       "title": "CAUGHT",
-      "views": 250,
+      "views": 420,
       "language": "en",
       "use": true,
       "why": "A low-scoring clip: a male dancer performs at a GTA 6 \"Ladies Night\" club while chat roasts the streamer. The dancer wears only a thong, with no nudity or sex act, so it passes. Story is thin, since the payoff is mostly chat reacting and the streamer reacting on the facecam. Weak as a standalone reel.",
@@ -22326,7 +22330,8 @@
       "face_visible": true,
       "captioned": false,
       "dark": false,
-      "dead": []
+      "dead": [],
+      "growth": 7.1
     },
     "CalmQuaintSkunkBigBrother-Gzd_wa1Gh2ERgu96": {
       "at": "2026-12-19T01:21:05.627274+00:00",
@@ -22515,7 +22520,7 @@
       "name": "HasanAbi",
       "url": "https://www.twitch.tv/hasanabi/clip/MotionlessAmazonianSwordFrankerZ-QYzR7MUBQ0tyV39o",
       "title": "Cool Dog saves Hasan",
-      "views": 117,
+      "views": 216,
       "language": "en",
       "use": true,
       "why": "Hasan flies a seaplane with nowhere to land, panics, ends up in the ocean with a big fish, then a dog on a jet ski shows up. Clear action and consequence with loud reactions. Captions are burned in, so the reel's own captions will overlap. Not a cold open; the build-up matters.",
@@ -22550,7 +22555,136 @@
           53.5,
           56.0
         ]
-      ]
+      ],
+      "growth": 4.2
+    },
+    "WiseCogentCourgetteGOWSkull--3njuIy9fLiVbJuB": {
+      "at": "2026-12-20T01:10:44.553882+00:00",
+      "login": "jerma985",
+      "name": "Jerma985",
+      "url": "https://www.twitch.tv/jerma985/clip/WiseCogentCourgetteGOWSkull--3njuIy9fLiVbJuB",
+      "title": "SHOTGUN",
+      "views": 1821,
+      "language": "en",
+      "use": true,
+      "why": "A police chase through traffic, a crash at an intersection around 7s, and the streamer's facecam reacting throughout. The spoken line is short and cut off, so the payoff depends on the visuals, but the chase and crash read on their own. No nudity, slurs, or spoilers seen.",
+      "score": 5,
+      "star": "gameplay",
+      "moment": "police chase with a crash",
+      "action": null,
+      "facecam": null,
+      "gamebox": null,
+      "start": 0.0,
+      "end": 19.0,
+      "peak": 10.0,
+      "story": true,
+      "setup": "Jerma drives fast down the highway with cops right behind him",
+      "cold_open": false,
+      "nudity": false,
+      "face_visible": null,
+      "captioned": null,
+      "dark": null,
+      "dead": null
+    },
+    "BlindingAuspiciousYogurtMrDestructoid-g4WbOwJeYrcqTMS1": {
+      "at": "2026-12-20T01:12:08.850746+00:00",
+      "login": "jerma985",
+      "name": "Jerma985",
+      "url": "https://www.twitch.tv/jerma985/clip/BlindingAuspiciousYogurtMrDestructoid-g4WbOwJeYrcqTMS1",
+      "title": "EXECUTION",
+      "views": 823,
+      "language": "en",
+      "use": true,
+      "why": "Clear action and consequence: his vehicle goes wrong and he sprints after it, with a loud, escalating reaction (\"Oh f***, no!\", \"my god\", \"I have nothing\"). Facecam is visible and the reaction carries the clip. Lower than a crash or explosion because the exact mishap is not clearly visible.",
+      "score": 6,
+      "star": "reaction",
+      "moment": "vehicle goes wrong, chasing it on foot",
+      "action": null,
+      "facecam": {
+        "x": 0,
+        "y": 0,
+        "w": 0.85,
+        "h": 0.35
+      },
+      "gamebox": {
+        "x": 0,
+        "y": 0.6,
+        "w": 1,
+        "h": 0.4
+      },
+      "start": 0.0,
+      "end": 30.1,
+      "peak": 3.5,
+      "story": true,
+      "setup": "Jerma's ride goes wrong and he sprints down the street after it",
+      "cold_open": false,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": true,
+      "dark": false,
+      "dead": [],
+      "posted": true
+    },
+    "ImportantHedonisticPigPunchTrees-O6RWMN_1XdLQymKv": {
+      "at": "2026-12-20T01:12:56.611281+00:00",
+      "login": "acie",
+      "name": "Acie",
+      "url": "https://www.twitch.tv/acie/clip/ImportantHedonisticPigPunchTrees-O6RWMN_1XdLQymKv",
+      "title": "LMAO",
+      "views": 1113,
+      "language": "en",
+      "use": false,
+      "why": "Rejected for possible sexual content. The hallway scene shows a man pressed close to a woman in a bikini top, and the streamer's lines (\"it's not what I meant to do... this is really hard\") suggest an intimate scene. I can't confirm it's a sex act, so a human should check before anything is used. Even if cleared, the payoff is a vague streamer line with unclear action, so it scores low.",
+      "score": 3,
+      "star": "reaction",
+      "moment": "hallway scene with streamer commentary",
+      "action": null,
+      "facecam": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.41
+      },
+      "gamebox": null,
+      "start": 0.0,
+      "end": 25.1,
+      "peak": 8.2,
+      "story": false,
+      "setup": "Acie watches a hallway scene in GTA 6 and talks through it",
+      "cold_open": false,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": false,
+      "dark": false,
+      "dead": []
+    },
+    "ObedientTameWebRitzMitz-MRTSwMdW2SPgowiU": {
+      "at": "2026-12-20T01:15:20.400777+00:00",
+      "login": "jerma985",
+      "name": "Jerma985",
+      "url": "https://www.twitch.tv/jerma985/clip/ObedientTameWebRitzMitz-MRTSwMdW2SPgowiU",
+      "title": "cops",
+      "views": 130,
+      "language": "en",
+      "use": true,
+      "why": "Police chase in a van with Jerma reacting and laughing, plus a funny shotgun line. The payoff is a bit soft and the story is mostly chase-and-banter, so a middling score.",
+      "score": 6,
+      "star": "reaction",
+      "moment": "shotgun line during police chase",
+      "action": null,
+      "facecam": null,
+      "gamebox": null,
+      "start": 0.0,
+      "end": 60.0,
+      "peak": 53.7,
+      "story": true,
+      "setup": "Jerma drives a van with police cruisers on his tail and jokes about a shotgun.",
+      "cold_open": false,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": false,
+      "dark": false,
+      "dead": []
     }
   },
   "posted": [
@@ -23360,9 +23494,21 @@
       "layout": "zoom",
       "layout_by": "claude",
       "fmt": "news"
+    },
+    {
+      "topic": "clip__20261219__BlindingAuspiciousYogurt",
+      "logins": [
+        "jerma985"
+      ],
+      "star": "reaction",
+      "moment": "vehicle goes wrong, chasing it on foot",
+      "date": "2026-12-19",
+      "layout": "crop",
+      "layout_by": "claude",
+      "fmt": "news"
     }
   ],
-  "house": "2026-12-18",
+  "house": "2026-12-19",
   "seen5": {
     "TriumphantArtisticPlumageMrDestructoid-u5Wdapw98-mqa4WN": {
       "at": "2026-11-18T21:16:59.699365+00:00",

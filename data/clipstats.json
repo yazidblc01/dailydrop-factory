@@ -1178,47 +1178,63 @@
       "loserfruit"
     ],
     "star": "reaction",
-    "views": 704,
+    "views": 707,
     "per_platform": {
-      "facebook": 243,
-      "tiktok": 461
+      "facebook": 244,
+      "tiktok": 463
     },
     "completion": 0.007021398002853067,
     "avg_watch_ms": 7988,
     "layout": "zoom",
     "ig_delayed": false,
-    "at": "2026-12-19T01:08:42.142676+00:00"
+    "at": "2026-12-20T01:08:55.870259+00:00"
   },
   "clip__20261216__HelpfulPreciousGarageMor": {
     "logins": [
       "jerma985"
     ],
     "star": "reaction",
-    "views": 619,
+    "views": 620,
     "per_platform": {
-      "facebook": 230,
+      "facebook": 231,
       "tiktok": 389
     },
     "completion": 0.0054673667205169625,
-    "avg_watch_ms": 4744,
+    "avg_watch_ms": 4761,
     "layout": "crop",
     "ig_delayed": false,
-    "at": "2026-12-19T01:08:42.142676+00:00"
+    "at": "2026-12-20T01:08:55.870259+00:00"
   },
   "clip__20261217__BoldAltruisticHippoParty": {
     "logins": [
       "vegetta777"
     ],
     "star": "reaction",
-    "views": 794,
+    "views": 815,
     "per_platform": {
-      "facebook": 240,
-      "tiktok": 554
+      "facebook": 241,
+      "tiktok": 574
     },
     "completion": 0.010465994962216625,
     "avg_watch_ms": 6330,
     "layout": "zoom",
     "ig_delayed": false,
-    "at": "2026-12-19T01:08:42.142676+00:00"
+    "at": "2026-12-20T01:08:55.870259+00:00"
+  },
+  "clip__20261218__FragileInnocentYakLeeroy": {
+    "logins": [
+      "dougdoug"
+    ],
+    "star": "reaction",
+    "views": 625,
+    "per_platform": {
+      "facebook": 225,
+      "tiktok": 400
+    },
+    "completion": 0.013248,
+    "avg_watch_ms": 7670,
+    "layout": "zoom",
+    "ig_delayed": false,
+    "at": "2026-12-20T01:08:55.870259+00:00"
   }
 }
