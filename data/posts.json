@@ -3273,5 +3273,22 @@
     "zernio_id": "6b270f32797922ee01bc56d7",
     "posted_at": "2026-12-19T23:12:06+00:00",
     "slot": "waited"
+  },
+  "story__20261219__18n": {
+    "urls": {
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7721176234046033170",
+      "instagram": "https://www.instagram.com/reel/DhJnV3tiyiv/",
+      "facebook": "https://www.facebook.com/reel/1888703169060578"
+    },
+    "title": "GTA 6: Finally won something on the radio 📻",
+    "platforms": [
+      "facebook",
+      "tiktok",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b2720ef165aa8dd8609b8f6",
+    "posted_at": "2026-12-20T00:29:03+00:00",
+    "slot": "waited"
   }
 }
