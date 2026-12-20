@@ -471,12 +471,12 @@ SCREEN = {"name": "screen", "description": "Your verdict on the clip.", "input_s
     "dark": {"type": "boolean", "description": "true if the gameplay is too dark to see what happens"},
     "end": {"type": "number", "description": "seconds: right after the streamer's reaction to the payoff ends; cut any dead time after it"},
     "story": {"type": "boolean", "description": "true only if a viewer with no context can follow it: a setup, a payoff and a reaction"},
-    "setup": {"type": "string", "description": "one line shown for the first seconds, 6 to 14 words, present tense, what is going on BEFORE the payoff, never revealing it. E.g. 'xQc tries to rob a store with cops one block away'"},
+    "setup": {"type": "string", "description": "one line shown for the first seconds, 6 to 14 words, present tense, what is going on BEFORE the payoff, never revealing it. Written from inside the game: the scene, the characters (Jason, Lucia, an NPC, a woman), the cars and places. Never the person playing: no name, no 'he/she/the player/the streamer' meaning them. E.g. 'A stolen Lambo is parked on the train tracks and the train is coming' or 'What happens if you swim through jellyfish?'"},
     "cold_open": {"type": "boolean", "description": "true only if flashing the payoff for 1 second first makes sense on its own (a crash, an explosion); false for anything that needs the setup"},
     "peak": {"type": "number", "description": "seconds: the single best instant (the scream, the crash, the punchline)"},
-    "hook": {"type": "string", "description": "2 to 5 words on screen for the first 3 seconds. Tease the moment, NEVER state its ending ('HE TRIED TO OUTRUN THE COPS', not 'HE DROVE INTO THE CANAL')."},
-    "title": {"type": "string", "description": "starts with 'GTA 6', under 60 characters, no hashtags. Reaction clips name the streamer: 'GTA 6: Lacy Sees Lucia For The First Time'."},
-    "description": {"type": "string", "description": "1 or 2 short sentences"},
+    "hook": {"type": "string", "description": "2 to 5 words on screen for the first 3 seconds. Tease the moment, NEVER state its ending ('GETAWAY GONE WRONG', not 'CAR DROVE INTO THE CANAL'). About the game, never the person playing."},
+    "title": {"type": "string", "description": "starts with 'GTA 6', under 60 characters, no hashtags, about what happens in the game, never the person playing: 'GTA 6: Lambo vs Train'."},
+    "description": {"type": "string", "description": "1 or 2 short sentences about what happens in the game, never the person playing. E.g. 'A stolen Lambo sits on the train tracks above Vice City. Does the train push it off?'"},
     "pinned_comment": {"type": "string", "description": "a question that gets replies"}},
     "required": ["use", "why", "score", "star", "moment", "start", "end", "peak", "story", "setup", "cold_open", "nudity", "face_visible", "dead", "captioned", "dark", "hook", "title", "description", "pinned_comment"]}}
 
@@ -869,7 +869,9 @@ def copy(c, v, words):
                   f"Draft setup line: {v.get('setup')} | draft hook: {v.get('hook')} | draft title: {v.get('title')}\nWhat they say, with times:\n{timed(words)}\n\n"
                   "Write the best scroll-stopping words for this Short."}], COPY,
                 "You write the on-screen hook, title, description and pinned comment for GTA 6 stream-clip Shorts "
-                "(gamers 13 to 25). Follow each field's rules exactly. No spoilers.")
+                "(gamers 13 to 25). Follow each field's rules exactly. No spoilers. Every field is written from inside the game: the scene, the characters (Jason, Lucia, NPCs), the cars "
+                "and places. Never mention the person playing in any field, not by name and not as he, she, the player or the streamer "
+                "(the credit line is added separately).")
         v.update({k: w[k] for k in ("setup", "hook", "title", "description", "pinned_comment") if w.get(k)})
     except Exception as e:
         print(f"        copy kept from the screener ({str(e)[:80]})")
@@ -932,6 +934,21 @@ def render_reel(segs, hook, out, today, setup=None, setup_at=0.0):
              "headA": hook.capitalize(), "pal": "vice"}       # headA/pal: for the cover (engine/cover.py)
     (out / "props.json").write_text(json.dumps(props, indent=2, ensure_ascii=False))
     final = out / "final.mp4"
+    if os.environ.get("DD_STILLS"):              # Dec 20: quick mocks: 3 JPEG frames in seconds instead of a 10-minute render
+        try:
+            lay = segs[0].get("layout", "crop")
+            for i, t in enumerate((1.0, min(6.0, dur / 2), dur * 0.7)):
+                jpg = MEDIA_DIR / "previews" / f"still_{lay}_{i + 1}.jpg"
+                jpg.parent.mkdir(parents=True, exist_ok=True)
+                subprocess.run(["npx", "remotion", "still", "src/index.ts", "EdClip", str(jpg.resolve()), f"--props={out / 'props.json'}",
+                                f"--frame={int(t * 30)}", "--image-format=jpeg", "--scale=0.5"], cwd=VIDEO_DIR, check=True, capture_output=True)
+                print(f"        still: {jpg}")
+        finally:
+            for sg in segs:
+                (render.PUBLIC / sg["src"]).unlink(missing_ok=True)
+                if sg.get("bg"):
+                    (render.PUBLIC / sg["bg"]).unlink(missing_ok=True)
+        raise SystemExit(0)
     try:
         # rendered in 4K (2160x3840): text and edges stay crisp, and YouTube gives 4K uploads a much higher bitrate,
         # so the stream footage survives its re-encode far better even on 1080p phones. Frames as PNG, not JPEG.

@@ -83,7 +83,7 @@ const square = (c: Box, s: Seg): Box => {          // the facecam cut to a squar
 };
 // the zoom layout: the game at 1.15x (only the sides trimmed) in a full-width band from y=640, the facecam 16:9 on top,
 // a blurred copy of the game behind everything. The hook, setup and captions sit in the blur under the band.
-export const ZOOM = 1.15, BAND_Y = 640, BAND_MAX = 820;
+export const ZOOM = 1.3, BAND_Y = 620, BAND_MAX = 860;   // Dec 20: taller band (was 1.15x from y=640)
 export const zoomBand = (s: Seg): {r: Box; h: number} => {
   const gb: Box = s.gamebox && s.gamebox.w > 0.2 && s.gamebox.h > 0.2 ? s.gamebox : {x: 0, y: 0, w: 1, h: 1};
   const gw = gb.w / ZOOM;
@@ -100,13 +100,13 @@ const ZoomShot: React.FC<{s: Seg; t: number; zoom: number}> = ({s, t, zoom}) => 
       {s.bg ? <Win s={{...s, src: s.bg, srcW: 360, srcH: 640, blurs: []}} r={{x: 0, y: 0, w: 1, h: 1}} W={1080} H={1920} top={0} muted />
         : <AbsoluteFill style={{background: 'radial-gradient(circle at 50% 40%, #3a1458, #0d0718 70%)'}} />}
       {cam && (
-        <div style={{position: 'absolute', left: (1080 - FW) / 2, top: 250, width: FW, height: FH, borderRadius: 28, overflow: 'hidden', border: '5px solid #FF4FA0',
+        <div style={{position: 'absolute', left: (1080 - FW) / 2, top: 190, width: FW, height: FH, borderRadius: 28, overflow: 'hidden', border: '5px solid #FF4FA0',
           boxShadow: '0 20px 50px rgba(0,0,0,0.6)'}}>
           <Win s={s} r={cam} W={FW - 10} H={FH - 10} top={0} muted t={t} />
         </div>
       )}
       <div style={{position: 'absolute', left: 0, top: BAND_Y, width: 1080, height: band.h, overflow: 'hidden', boxShadow: '0 0 60px rgba(0,0,0,0.65)'}}>
-        <Win s={s} r={band.r} W={1080} H={band.h} top={0} zoom={zoom} t={t} />
+        <Win s={cam ? {...s, blurs: [...(s.blurs ?? []), {t0: -1, t1: 1e6, ...cam}]} : s} r={band.r} W={1080} H={band.h} top={0} zoom={zoom} t={t} />{/* the stream's own webcam, blurred out of the game (it's shown above) */}
       </div>
       <div style={{position: 'absolute', top: BAND_Y - 52, left: 40}}>
         <Credit text={s.credit} />
@@ -118,7 +118,7 @@ const ZoomShot: React.FC<{s: Seg; t: number; zoom: number}> = ({s, t, zoom}) => 
 export const textSpots = (s?: Seg) => {
   if (s?.layout !== 'zoom') return {hook: 660, setup: 820, cap: 1420};
   const b = BAND_Y + zoomBand(s).h;
-  return {hook: b + 30, setup: b + 170, cap: Math.min(1600, b + 330)};
+  return {hook: b + 40, setup: b + 170, cap: Math.min(1640, b + 60)};
 };
 
 export const Shot: React.FC<{s: Seg; t: number; camY?: number}> = ({s, t, camY = SQY}) => {
@@ -186,7 +186,7 @@ export const Brand: React.FC<{t: number}> = ({t}) => {
   const bob = Math.sin(t * 2.2) * 4;
   const pop = outBack(clamp01(t / 0.5), 2);
   return (
-    <div style={{position: 'absolute', top: 156, right: 40, transformOrigin: '50% 100%',
+    <div style={{position: 'absolute', bottom: 70, left: 0, right: 0, display: 'flex', justifyContent: 'center', transformOrigin: '50% 100%',
       transform: `translateY(${-hop + bob}px) scale(${pop * (1 + squash)}, ${pop * (1 - squash)})`}}>
       <div style={{display: 'flex', alignItems: 'center', gap: 10, padding: '8px 18px 8px 12px', borderRadius: 999, background: 'rgba(13,7,24,0.78)',
         border: '2px solid #FF4FA0', boxShadow: '0 8px 24px rgba(0,0,0,0.45)'}}>
@@ -239,11 +239,20 @@ export const EdClip: React.FC<EdClipProps> = (p) => {
       {parts}
       <Hook text={p.hook} t={frame / fps} top={textSpots(p.segs[0]).hook} />
       {p.setup && <Setup text={p.setup} t={frame / fps - (p.setupAt ?? 0)} top={textSpots(p.segs[p.segs.length - 1]).setup} />}
+      <GtaMark />
       <Brand t={frame / fps} />
       {p.follow && <LogoOutro t={frame / fps} at={p.follow.at} />}
     </AbsoluteFill>
   );
 };
+
+// Dec 19: GRAND THEFT AUTO 6 written on every clip, top center, in the game's sunset colours
+const GtaMark: React.FC = () => (
+  <div style={{position: 'absolute', left: 0, right: 0, top: 46, textAlign: 'center', zIndex: 20}}>
+    <span style={{fontFamily: 'Anton', fontSize: 66, letterSpacing: 3, lineHeight: 1.25, padding: '6px 4px', display: 'inline-block', background: 'linear-gradient(90deg, #ff4fa8, #ff9a5a 55%, #ffd36a)',
+      WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', filter: 'drop-shadow(0 4px 0 #12021f) drop-shadow(0 0 18px rgba(0,0,0,.8))'}}>GRAND THEFT AUTO 6</span>
+  </div>
+);
 
 // ---------- GTA 5 vs GTA 6: the same action in both games, GTA 5 on top, GTA 6 below, playing together ----------
 export type Pair = {top: Seg; bottom: Seg; dur: number; action: string};
