@@ -3336,5 +3336,25 @@
     "zernio_id": "6b283e27a0c0b3415c6bc3f9",
     "posted_at": "2026-12-20T20:45:50+00:00",
     "slot": "waited"
+  },
+  "story__20261220__20s": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=8mu7AeIo9-A",
+      "instagram": "https://www.instagram.com/reel/DhMEVBbpWl8/",
+      "facebook": "https://www.facebook.com/reel/1732226998528826",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7721529765814947073"
+    },
+    "url": "https://www.youtube.com/watch?v=8mu7AeIo9-A",
+    "title": "GTA 6: We finally own a home 🏡",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b28627501cc73bd2b833054",
+    "posted_at": "2026-12-20T23:20:00+00:00",
+    "slot": "waited"
   }
 }
