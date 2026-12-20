@@ -9,6 +9,7 @@ cover is built from (or 1 s in, where every reel's hook is fully on screen). You
     python -m engine.cover <topic>     make the cover of a rendered reel and print its path
 """
 import json
+from config import DATA_DIR
 import re
 import subprocess
 import sys
@@ -16,7 +17,11 @@ import sys
 from config import MEDIA_DIR
 from engine.render import PUBLIC, VIDEO_DIR
 
-STILL = ("gtamath__", "texts__", "clip__")
+STILL = ("gtamath__", "texts__")
+# Dec 20: the VHS tape cover for these formats: (series on the label, ink colour, what goes under the label)
+VHS = {"story__": ("A Vice City Story", "#C82878"), "clip__": ("GTA 6 Moments", "#1E6EC8"), "series__": ("Leonida Explained", "#14827A"),
+       "auto__": ("Explained", "#14827A"), "race__": ("Money Race", "#C87814"), "bars__": ("Country Race", "#BE1E2D"), "mx__": ("Money to Scale", "#6E3CBE")}
+SHORT = {"USA": "USA", "GBR": "UK", "ARE": "UAE", "KOR": "S. KOREA", "RUS": "RUSSIA", "SAU": "SAUDI", "COD": "DR CONGO"}
 EMOJI = re.compile("[\U0001F000-\U0001FAFF☀-➿️‍]")
 
 
@@ -52,7 +57,40 @@ def make(out):
         pal = props.get("pal") if props.get("pal") in ("paper", "green", "night", "vice") else "paper"
         cp = {"kind": "text", "pal": pal, "a": a, "b": b or "", "big": big or ""}   # every key set: the defaults never leak in
         ms = 1000
-        if topic.startswith(STILL):
+        kind = next((k for k in VHS if topic.startswith(k)), None)
+        if kind:
+            series, ink = VHS[kind]
+            try:
+                n = sum(1 for t in json.loads((DATA_DIR / "posts.json").read_text()) if t.startswith(kind)) + 1
+            except Exception:
+                n = 1
+            foot, big = f"TAPE {n}  ·  GTA 6", ""
+            if kind == "race__" and props.get("lines"):
+                a = f"$1,000 since {props.get('since', '')}"
+                big = f"${max(l['final'] for l in props['lines']):,.0f}"
+                foot = f"TAPE {n}  ·  WHICH STOCK WON?"
+            elif kind == "bars__" and len(props.get("countries") or []) >= 2:
+                fin = sorted(props["countries"], key=lambda c: -c["v"][-1])[:2]
+                if sum(map(ord, topic)) % 2:                      # the winner isn't always first: no spoiler
+                    fin = fin[::-1]
+                a = clean(f"{props.get('titleA', '')}{props.get('titleEm', '')}").rstrip("?") + "?"
+                big = " vs ".join(SHORT.get(c["iso3"], c["name"]).upper() for c in fin)
+                ys = props.get("years") or []
+                foot = f"TAPE {n}  ·  {ys[0]} TO {ys[-1]}" if ys else f"TAPE {n}"
+            elif kind in ("mx__", "auto__"):
+                foot = f"TAPE {n}"
+            elif kind == "series__":
+                foot = f"TAPE {n}  ·  GTA 6 vs real Florida"
+            cp = {"kind": "vhs", "pal": "vice", "a": (a + (" " + b if b else "")).strip(), "series": series, "ink": ink, "foot": foot, "big": big}
+            if kind == "clip__":                                   # the moment itself on the label
+                at = round(duration(out / "final.mp4") * 0.4, 2)
+                pub = PUBLIC / "covers"
+                pub.mkdir(parents=True, exist_ok=True)
+                subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(at), "-i", str(out / "final.mp4"), "-frames:v", "1",
+                                "-vf", "crop=iw:ih*0.32:0:ih*0.34", str(pub / f"{topic}.png")], check=True, capture_output=True)
+                cp["shot"] = f"covers/{topic}.png"
+                ms = int(at * 1000)
+        elif topic.startswith(STILL):
             at = round(duration(out / "final.mp4") * 0.4, 2)       # mid-skit: the bubbles and characters are on screen
             pub = PUBLIC / "covers"
             pub.mkdir(parents=True, exist_ok=True)

@@ -2,18 +2,63 @@
 //   still: the title over a frame of the reel (the scene sells it: skits, texts)
 //   text:  the title and one big number on the palette's backdrop (data and money reels)
 // Everything that matters sits inside y 240..1680, the part a 3:4 grid keeps.
-import React from 'react';
-import {AbsoluteFill, Img, staticFile} from 'remotion';
+import React, {useEffect, useState} from 'react';
+import {AbsoluteFill, Img, continueRender, delayRender, staticFile} from 'remotion';
+import {useNeoFonts} from './neo';
 import {Backdrop, PAL, PalName, SANS, useEdFonts} from './kit';
 
-export type CoverProps = {kind: 'still' | 'text'; pal: PalName; a: string; b?: string; big?: string; bg?: string; cropTop?: number};
+export type CoverProps = {kind: 'still' | 'text' | 'vhs'; pal: PalName; a: string; b?: string; big?: string; bg?: string; cropTop?: number;
+  series?: string; foot?: string; ink?: string; shot?: string};
+
+// Dec 20: the VHS tape cover for every format: a tape label (sunset stripes, series in brush script, the title in the series' ink,
+// tape number), REC above, PLAY below, an optional big line under the label (races) and the moment's screenshot on clip labels
+const SUN = ['#FF4FA8', '#FF7A6A', '#FFA650', '#FFD36A'];
+const useVhsFonts = () => {
+  const [handle] = useState(() => delayRender('vhs fonts'));
+  useEffect(() => {
+    const faces = [new FontFace('Kaushan Script', `url(${staticFile('fonts/kaushan-script-latin-400-normal.woff2')})`, {weight: '400'}),
+      new FontFace('Inter', `url(${staticFile('fonts/inter-latin-800-normal.woff2')})`, {weight: '800'})];
+    Promise.all(faces.map((f) => f.load())).then((l) => { l.forEach((f) => (document.fonts as any).add(f)); continueRender(handle); })
+      .catch(() => continueRender(handle));
+  }, [handle]);
+};
+const Vhs: React.FC<CoverProps> = ({a, big, series, foot, ink = '#C82878', shot}) => {
+  useNeoFonts();
+  useVhsFonts();
+  const t = a.length > 26 ? 96 : a.length > 18 ? 120 : 150;
+  return (
+    <AbsoluteFill style={{background: '#140a20'}}>
+      <Img src={staticFile('neo/miami_dof.jpg')} style={{position: 'absolute', width: 1080, height: 1920, opacity: 0.4}} />
+      <AbsoluteFill style={{display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 56, padding: '240px 0'}}>
+        {!shot && <div style={{display: 'flex', alignItems: 'center', gap: 16, fontFamily: 'Inter', fontWeight: 800, fontSize: 64, color: '#FF3C3C'}}>
+          <div style={{width: 44, height: 44, borderRadius: 22, background: '#FF3C3C'}} />REC</div>}
+        <div style={{width: 920, borderRadius: 48, background: '#F0EADC', overflow: 'hidden', paddingBottom: 56}}>
+          <div style={{height: 80}} />
+          {SUN.map((c) => <div key={c} style={{height: 20, background: c, marginBottom: 20}} />)}
+          <div style={{padding: '40px 60px 0'}}>
+            {shot && <Img src={staticFile(shot)} style={{width: 800, height: 450, objectFit: 'cover', border: '6px solid #12021f', marginBottom: 40}} />}
+            <div style={{fontFamily: 'Kaushan Script', fontSize: 88, color: '#12021f', lineHeight: 1.2}}>{series}</div>
+            <div style={{fontFamily: 'Kaushan Script', fontSize: t, color: ink, lineHeight: 1.15, marginTop: 10}}>{a}</div>
+            <div style={{fontFamily: 'Inter', fontWeight: 800, fontSize: 54, color: '#12021f', marginTop: 34}}>{foot}</div>
+          </div>
+        </div>
+        {big && <div style={{fontFamily: 'Anton', fontSize: big.length > 9 ? 170 : 250, lineHeight: 1, color: big.startsWith('$') ? '#FFD36A' : '#fff',
+          WebkitTextStroke: '14px #12021f', paintOrder: 'stroke fill'}}>{big}</div>}
+        <div style={{display: 'flex', alignItems: 'center', gap: 24, fontFamily: 'Anton', fontSize: 160, color: '#fff', lineHeight: 1}}>PLAY
+          <div style={{width: 0, height: 0, borderTop: '60px solid transparent', borderBottom: '60px solid transparent', borderLeft: '90px solid #fff'}} /></div>
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
 
 const size = (n: number, base: number) => (n > 46 ? base * 0.72 : n > 32 ? base * 0.86 : base);
 
-export const Cover: React.FC<CoverProps> = ({kind, pal, a, b = '', big, bg, cropTop = 560}) => {
+export const Cover: React.FC<CoverProps> = (props) => {
+  const {kind, pal, a, b = '', big, bg, cropTop = 560} = props;
   useEdFonts();
   const P = PAL[pal] ?? PAL.paper;
   const len = a.length + b.length;
+  if (kind === 'vhs') return <Vhs {...props} />;
   if (kind === 'still' && bg) {
     return (
       <AbsoluteFill style={{background: '#170828'}}>
