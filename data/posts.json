@@ -3356,5 +3356,22 @@
     "zernio_id": "6b28627501cc73bd2b833054",
     "posted_at": "2026-12-20T23:20:00+00:00",
     "slot": "waited"
+  },
+  "story__20261220__21s": {
+    "urls": {
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7721551272788200725",
+      "facebook": "https://www.facebook.com/reel/1808657050433256",
+      "instagram": "https://www.instagram.com/reel/DhMN52EBgCU/"
+    },
+    "title": "GTA 6: Her gator finally got a real job 🐊",
+    "platforms": [
+      "facebook",
+      "tiktok",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b2876129252489b9e48a786",
+    "posted_at": "2026-12-21T00:43:49+00:00",
+    "slot": "waited"
   }
 }
