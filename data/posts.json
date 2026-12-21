@@ -3421,5 +3421,25 @@
     "posted_at": "2026-12-21T20:11:22+00:00",
     "url": "https://www.youtube.com/watch?v=Te0M0sZU_r8",
     "slot": "waited"
+  },
+  "story__20261221__22n": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=rYYB_5H6Ado",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7721901026571341074",
+      "instagram": "https://www.instagram.com/reel/DhOpMrcozHt/",
+      "facebook": "https://www.facebook.com/reel/1956923961964903"
+    },
+    "url": "https://www.youtube.com/watch?v=rYYB_5H6Ado",
+    "title": "GTA 6: He finally finished something 🏅",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b29b4191b5d9808e94d08bd",
+    "posted_at": "2026-12-21T23:21:51+00:00",
+    "slot": "waited"
   }
 }
