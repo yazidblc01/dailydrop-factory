@@ -3403,5 +3403,23 @@
     "zernio_id": "6b295d7e12b67f7afc95e2d8",
     "posted_at": "2026-12-21T17:10:48+00:00",
     "slot": "waited"
+  },
+  "series__gta_prices": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=Te0M0sZU_r8",
+      "facebook": "https://www.facebook.com/reel/1709305697531389",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7721852344480173330"
+    },
+    "title": "GTA 6: Is GTA 6 Really Expensive? Every GTA Price in Today's Money 💸",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b2987d5cb74a9ffd166a41d",
+    "posted_at": "2026-12-21T20:11:22+00:00",
+    "url": "https://www.youtube.com/watch?v=Te0M0sZU_r8",
+    "slot": "waited"
   }
 }
