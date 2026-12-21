@@ -653,9 +653,20 @@
     "WiseCogentCourgetteGOWSkull--3njuIy9fLiVbJuB",
     "BlindingAuspiciousYogurtMrDestructoid-g4WbOwJeYrcqTMS1",
     "ImportantHedonisticPigPunchTrees-O6RWMN_1XdLQymKv",
-    "ObedientTameWebRitzMitz-MRTSwMdW2SPgowiU"
+    "ObedientTameWebRitzMitz-MRTSwMdW2SPgowiU",
+    "AdorableElatedKangarooDatBoi--AAf4YN7uCLNtOwi",
+    "SneakyCrispyInternOneHand-K-6ekyibHUBt_lWn",
+    "AbnegateCogentLarkKAPOW-HNH6M-Ev1PrvAecq",
+    "SoftThoughtfulClintmullinsDAESuppy-6pfVjxLHc1vHrG8t",
+    "TallBoringVultureChocolateRain-smecMn2Qcp1Fz6Kj",
+    "MistyHungryPangolinMcaT-ve3zbywRAuGcFASl",
+    "RoundFilthyPizzaYouWHY-vLdrYIVGSfBiSUUm",
+    "JoyousFineFishRaccAttack-wzAZyVSDGE8OlFwW",
+    "CoweringScaryBadgerDoritosChip-16C6XRLcTIcvzyfT",
+    "SpikyGorgeousHornetPMSTwin-JltiF-lLVDWJdkDA",
+    "CleverTransparentCrocodileDeIlluminati-zYcT9t8Sm8djkhsQ"
   ],
-  "count": 80,
+  "count": 81,
   "seen": {
     "PeacefulGlutenFreeVultureShazBotstix-KgHnVnwwgZOeO6Xs": {
       "at": "2026-11-18T19:34:57.856938+00:00",
@@ -22300,7 +22311,7 @@
       "name": "Cinna",
       "url": "https://www.twitch.tv/cinna/clip/ZealousFancyVampireJebaited-eZqp8rV-tPyu26Mq",
       "title": "CAUGHT",
-      "views": 420,
+      "views": 544,
       "language": "en",
       "use": true,
       "why": "A low-scoring clip: a male dancer performs at a GTA 6 \"Ladies Night\" club while chat roasts the streamer. The dancer wears only a thong, with no nudity or sex act, so it passes. Story is thin, since the payoff is mostly chat reacting and the streamer reacting on the facecam. Weak as a standalone reel.",
@@ -22520,7 +22531,7 @@
       "name": "HasanAbi",
       "url": "https://www.twitch.tv/hasanabi/clip/MotionlessAmazonianSwordFrankerZ-QYzR7MUBQ0tyV39o",
       "title": "Cool Dog saves Hasan",
-      "views": 216,
+      "views": 243,
       "language": "en",
       "use": true,
       "why": "Hasan flies a seaplane with nowhere to land, panics, ends up in the ocean with a big fish, then a dog on a jet ski shows up. Clear action and consequence with loud reactions. Captions are burned in, so the reel's own captions will overlap. Not a cold open; the build-up matters.",
@@ -22556,7 +22567,8 @@
           56.0
         ]
       ],
-      "growth": 4.2
+      "growth": 4.2,
+      "posted": true
     },
     "WiseCogentCourgetteGOWSkull--3njuIy9fLiVbJuB": {
       "at": "2026-12-20T01:10:44.553882+00:00",
@@ -22564,7 +22576,7 @@
       "name": "Jerma985",
       "url": "https://www.twitch.tv/jerma985/clip/WiseCogentCourgetteGOWSkull--3njuIy9fLiVbJuB",
       "title": "SHOTGUN",
-      "views": 1821,
+      "views": 2521,
       "language": "en",
       "use": true,
       "why": "A police chase through traffic, a crash at an intersection around 7s, and the streamer's facecam reacting throughout. The spoken line is short and cut off, so the payoff depends on the visuals, but the chase and crash read on their own. No nudity, slurs, or spoilers seen.",
@@ -22584,7 +22596,8 @@
       "face_visible": null,
       "captioned": null,
       "dark": null,
-      "dead": null
+      "dead": null,
+      "growth": 0.2
     },
     "BlindingAuspiciousYogurtMrDestructoid-g4WbOwJeYrcqTMS1": {
       "at": "2026-12-20T01:12:08.850746+00:00",
@@ -22664,7 +22677,7 @@
       "name": "Jerma985",
       "url": "https://www.twitch.tv/jerma985/clip/ObedientTameWebRitzMitz-MRTSwMdW2SPgowiU",
       "title": "cops",
-      "views": 130,
+      "views": 187,
       "language": "en",
       "use": true,
       "why": "Police chase in a van with Jerma reacting and laughing, plus a funny shotgun line. The payoff is a bit soft and the story is mostly chase-and-banter, so a middling score.",
@@ -22684,7 +22697,359 @@
       "face_visible": true,
       "captioned": false,
       "dark": false,
+      "dead": [],
+      "growth": 0.0
+    },
+    "AdorableElatedKangarooDatBoi--AAf4YN7uCLNtOwi": {
+      "at": "2026-12-21T01:10:18.500687+00:00",
+      "login": "acie",
+      "name": "Acie",
+      "url": "https://www.twitch.tv/acie/clip/AdorableElatedKangarooDatBoi--AAf4YN7uCLNtOwi",
+      "title": "Acie is... impressed?",
+      "views": 899,
+      "language": "en",
+      "use": false,
+      "why": "Rejected for nudity: several fully nude characters are shown, including visible genitals in the bedroom scene. The chaotic confrontation would otherwise be a decent reaction clip.",
+      "score": 3,
+      "star": "gameplay",
+      "moment": "bedroom confrontation with nude characters",
+      "action": null,
+      "facecam": {
+        "x": 0.0,
+        "y": 0.41,
+        "w": 0.24,
+        "h": 0.3
+      },
+      "gamebox": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "start": 0.0,
+      "end": 31.5,
+      "peak": 7.5,
+      "story": true,
+      "setup": "Two characters walk into a hotel bedroom where a man is standing around nude.",
+      "cold_open": false,
+      "nudity": true,
+      "face_visible": false,
+      "captioned": true,
+      "dark": false,
       "dead": []
+    },
+    "SneakyCrispyInternOneHand-K-6ekyibHUBt_lWn": {
+      "at": "2026-12-21T01:11:34.573412+00:00",
+      "login": "vegetta777",
+      "name": "VEGETTA777",
+      "url": "https://www.twitch.tv/vegetta777/clip/SneakyCrispyInternOneHand-K-6ekyibHUBt_lWn",
+      "title": "susto lucia",
+      "views": 197,
+      "language": "es",
+      "use": false,
+      "why": "Clearly Red Dead Redemption 2, not GTA 6: the HUD shows RDR2 animal and location tags (Caimán Americano Adolescente, Tortuga Caimán), and the character Lucía is an RDR2 character. Rejected as not GTA 6.",
+      "score": 2,
+      "star": "reaction",
+      "moment": "Lucia jump scare while hunting",
+      "action": "none",
+      "facecam": {
+        "x": 0.766,
+        "y": 0.43,
+        "w": 0.234,
+        "h": 0.236
+      },
+      "gamebox": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.9
+      },
+      "start": 0.0,
+      "end": 30.1,
+      "peak": 21.25,
+      "story": false,
+      "setup": "A hunter scopes out ducks and alligators on a swampy river with binoculars.",
+      "cold_open": false,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": true,
+      "dark": false,
+      "dead": []
+    },
+    "AbnegateCogentLarkKAPOW-HNH6M-Ev1PrvAecq": {
+      "at": "2026-12-21T01:13:16.385186+00:00",
+      "login": "illojuan",
+      "name": "IlloJuan",
+      "url": "https://www.twitch.tv/illojuan/clip/AbnegateCogentLarkKAPOW-HNH6M-Ev1PrvAecq",
+      "title": "CINE",
+      "views": 674,
+      "language": "es",
+      "use": true,
+      "why": "Chaotic payoff: a truck's cargo spills money on a Miami street and a woman NPC scrambles after it while the streamer yells. Funny dialogue carries it, and the reaction is clear. Captions are the stream's own burned-in Spanish subtitles, and the streamer's face is visible. Score held back because the setup is loose.",
+      "score": 6,
+      "star": "reaction",
+      "moment": "money box spills on Miami street",
+      "action": null,
+      "facecam": {
+        "x": 0.02,
+        "y": 0.42,
+        "w": 0.16,
+        "h": 0.28
+      },
+      "gamebox": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.9
+      },
+      "start": 0.0,
+      "end": 25.7,
+      "peak": 14.3,
+      "story": true,
+      "setup": "A pickup truck with a crate in its bed cruises through a sunny Miami street.",
+      "cold_open": false,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": true,
+      "dark": false,
+      "dead": [],
+      "final_no": true
+    },
+    "TallBoringVultureChocolateRain-smecMn2Qcp1Fz6Kj": {
+      "at": "2026-12-21T01:16:09.200362+00:00",
+      "login": "dizzykitten",
+      "name": "DizzyKitten",
+      "url": "https://www.twitch.tv/dizzykitten/clip/TallBoringVultureChocolateRain-smecMn2Qcp1Fz6Kj",
+      "title": "How to park a plane",
+      "views": 439,
+      "language": "en",
+      "use": true,
+      "why": "A botched plane landing ends with the plane tangled in trees and on a dirt road, and the streamer laughs hard. The clip has a clear action, a fail and a reaction, plus a funny \"Can I reset it?\" line. No captions, no dark footage, no spoilers, and no dead time to trim.",
+      "score": 6,
+      "star": "reaction",
+      "moment": "botched plane landing in trees",
+      "action": null,
+      "facecam": {
+        "x": 0.01,
+        "y": 0.25,
+        "w": 0.18,
+        "h": 0.5
+      },
+      "gamebox": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "start": 0.0,
+      "end": 30.0,
+      "peak": 12.0,
+      "story": true,
+      "setup": "A small plane is trying to land on a dirt road in the hills above the lake",
+      "cold_open": true,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": false,
+      "dark": false,
+      "dead": [],
+      "final_no": true
+    },
+    "MistyHungryPangolinMcaT-ve3zbywRAuGcFASl": {
+      "at": "2026-12-21T01:17:23.835675+00:00",
+      "login": "darkviperau",
+      "name": "DarkViperAU",
+      "url": "https://www.twitch.tv/darkviperau/clip/MistyHungryPangolinMcaT-ve3zbywRAuGcFASl",
+      "title": "sad matto:(",
+      "views": 323,
+      "language": "en",
+      "use": false,
+      "why": "Almost the whole clip is the streamer talking to camera about being foggy and the intro being a wall. No game action or visible consequence, so there is no story and no visual payoff.",
+      "score": 2,
+      "star": "reaction",
+      "moment": "streamer talks about low energy",
+      "action": "none",
+      "facecam": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "gamebox": null,
+      "start": 0.0,
+      "end": 30.1,
+      "peak": 19.2,
+      "story": false,
+      "setup": "A streamer sits at his desk talking about feeling foggy before starting the intro.",
+      "cold_open": false,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": true,
+      "dark": false,
+      "dead": [
+        [
+          0,
+          30.1
+        ]
+      ]
+    },
+    "JoyousFineFishRaccAttack-wzAZyVSDGE8OlFwW": {
+      "at": "2026-12-21T01:20:32.176040+00:00",
+      "login": "illojuan",
+      "name": "IlloJuan",
+      "url": "https://www.twitch.tv/illojuan/clip/JoyousFineFishRaccAttack-wzAZyVSDGE8OlFwW",
+      "title": "Con razón Willyrex dice",
+      "views": 136,
+      "language": "es",
+      "use": false,
+      "why": "Nothing happens on screen: the character eats at a Subway counter, then walks through a mall while the streamer talks about Willy Rey calling the game woke and about snorting coke. No action, no payoff, no visible reaction. Story is not followable and the score is low.",
+      "score": 2,
+      "star": "reaction",
+      "moment": "mall walk and opinion rant",
+      "action": "none",
+      "facecam": {
+        "x": 0.02,
+        "y": 0.22,
+        "w": 0.2,
+        "h": 0.25
+      },
+      "gamebox": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "start": 0.0,
+      "end": 35.7,
+      "peak": 32.5,
+      "story": false,
+      "setup": "A player walks through a quiet GTA 6 mall while the streamer talks about the game.",
+      "cold_open": false,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": true,
+      "dark": false,
+      "dead": []
+    },
+    "CoweringScaryBadgerDoritosChip-16C6XRLcTIcvzyfT": {
+      "at": "2026-12-21T01:21:45.965729+00:00",
+      "login": "acie",
+      "name": "Acie",
+      "url": "https://www.twitch.tv/acie/clip/CoweringScaryBadgerDoritosChip-16C6XRLcTIcvzyfT",
+      "title": "Chat-Reaktion",
+      "views": 320,
+      "language": "en",
+      "use": true,
+      "why": "Odd, funny scene: a yoga circle turns into gossip drama, with the streamer voicing the NPCs and a cutoff reveal. The laugh-out-loud lines (\"Peach b****!\") and the streamer's reaction make it watchable, but on-screen action is mostly sitting and talking, so the score stays moderate. No nudity or spoilers, and the webcam face is real.",
+      "score": 5,
+      "star": "reaction",
+      "moment": "yoga class gossip spiral",
+      "action": "none",
+      "facecam": {
+        "x": 0.0,
+        "y": 0.4,
+        "w": 0.24,
+        "h": 0.36
+      },
+      "gamebox": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "start": 0.0,
+      "end": 45.0,
+      "peak": 44.25,
+      "story": true,
+      "setup": "A yoga class sits in a circle while the women start gossiping about someone's secret.",
+      "cold_open": false,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": false,
+      "dark": false,
+      "dead": [],
+      "final_no": true
+    },
+    "SpikyGorgeousHornetPMSTwin-JltiF-lLVDWJdkDA": {
+      "at": "2026-12-21T01:23:20.142609+00:00",
+      "login": "acie",
+      "name": "Acie",
+      "url": "https://www.twitch.tv/acie/clip/SpikyGorgeousHornetPMSTwin-JltiF-lLVDWJdkDA",
+      "title": "Chat-Reaktion",
+      "views": 235,
+      "language": "en",
+      "use": false,
+      "why": "Nothing happens in the game. A couple sits on a couch in an apartment while the streamer talks about wanting to move to Florida, saying goodbye and going to play WoW. No action, no payoff, no reaction to anything in the game, so there is no story.",
+      "score": 2,
+      "star": "reaction",
+      "moment": "couple idle on apartment couch",
+      "action": "none",
+      "facecam": {
+        "x": 0.0,
+        "y": 0.405,
+        "w": 0.24,
+        "h": 0.31
+      },
+      "gamebox": {
+        "x": 0.0,
+        "y": 0.0,
+        "w": 1.0,
+        "h": 1.0
+      },
+      "start": 0.0,
+      "end": 45.0,
+      "peak": 24.0,
+      "story": false,
+      "setup": "Two characters sit on a couch in a luxury apartment with a city view.",
+      "cold_open": false,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": false,
+      "dark": false,
+      "dead": [
+        [
+          0,
+          45
+        ]
+      ]
+    },
+    "CleverTransparentCrocodileDeIlluminati-zYcT9t8Sm8djkhsQ": {
+      "at": "2026-12-21T01:24:13.010631+00:00",
+      "login": "acie",
+      "name": "Acie",
+      "url": "https://www.twitch.tv/acie/clip/CleverTransparentCrocodileDeIlluminati-zYcT9t8Sm8djkhsQ",
+      "title": "come hang <3 !balls",
+      "views": 126,
+      "language": "en",
+      "use": true,
+      "why": "Clear setup, payoff and reaction: Lucia is pulled into a manifestation yoga circle, is told the initiation is a haircut, then gets chopped and the streamer reacts loudly. Funny dialogue carries it, though the action is mostly talk rather than chaos.",
+      "score": 6,
+      "star": "reaction",
+      "moment": "yoga cult initiation haircut",
+      "action": "none",
+      "facecam": {
+        "x": 0.016,
+        "y": 0.405,
+        "w": 0.22,
+        "h": 0.31
+      },
+      "gamebox": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.9
+      },
+      "start": 0.0,
+      "end": 30.0,
+      "peak": 24.5,
+      "story": true,
+      "setup": "Lucia joins a manifestation yoga circle and the group has an initiation planned",
+      "cold_open": false,
+      "nudity": false,
+      "face_visible": true,
+      "captioned": false,
+      "dark": false,
+      "dead": [],
+      "final_no": true
     }
   },
   "posted": [
@@ -23506,9 +23871,21 @@
       "layout": "crop",
       "layout_by": "claude",
       "fmt": "news"
+    },
+    {
+      "topic": "clip__20261220__MotionlessAmazonianSword",
+      "logins": [
+        "hasanabi"
+      ],
+      "star": "reaction",
+      "moment": "seaplane water landing gone wrong",
+      "date": "2026-12-20",
+      "layout": "zoom",
+      "layout_by": "claude",
+      "fmt": "plain"
     }
   ],
-  "house": "2026-12-19",
+  "house": "2026-12-20",
   "seen5": {
     "TriumphantArtisticPlumageMrDestructoid-u5Wdapw98-mqa4WN": {
       "at": "2026-11-18T21:16:59.699365+00:00",

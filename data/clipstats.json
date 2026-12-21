@@ -1178,16 +1178,16 @@
       "loserfruit"
     ],
     "star": "reaction",
-    "views": 707,
+    "views": 708,
     "per_platform": {
-      "facebook": 244,
+      "facebook": 245,
       "tiktok": 463
     },
     "completion": 0.007021398002853067,
     "avg_watch_ms": 7988,
     "layout": "zoom",
     "ig_delayed": false,
-    "at": "2026-12-20T01:08:55.870259+00:00"
+    "at": "2026-12-21T01:08:22.007256+00:00"
   },
   "clip__20261216__HelpfulPreciousGarageMor": {
     "logins": [
@@ -1203,38 +1203,54 @@
     "avg_watch_ms": 4761,
     "layout": "crop",
     "ig_delayed": false,
-    "at": "2026-12-20T01:08:55.870259+00:00"
+    "at": "2026-12-21T01:08:22.007256+00:00"
   },
   "clip__20261217__BoldAltruisticHippoParty": {
     "logins": [
       "vegetta777"
     ],
     "star": "reaction",
-    "views": 815,
+    "views": 824,
     "per_platform": {
-      "facebook": 241,
-      "tiktok": 574
+      "facebook": 242,
+      "tiktok": 582
     },
     "completion": 0.010465994962216625,
     "avg_watch_ms": 6330,
     "layout": "zoom",
     "ig_delayed": false,
-    "at": "2026-12-20T01:08:55.870259+00:00"
+    "at": "2026-12-21T01:08:22.007256+00:00"
   },
   "clip__20261218__FragileInnocentYakLeeroy": {
     "logins": [
       "dougdoug"
     ],
     "star": "reaction",
-    "views": 625,
+    "views": 643,
     "per_platform": {
-      "facebook": 225,
-      "tiktok": 400
+      "facebook": 227,
+      "tiktok": 416
     },
     "completion": 0.013248,
     "avg_watch_ms": 7670,
     "layout": "zoom",
     "ig_delayed": false,
-    "at": "2026-12-20T01:08:55.870259+00:00"
+    "at": "2026-12-21T01:08:22.007256+00:00"
+  },
+  "clip__20261219__BlindingAuspiciousYogurt": {
+    "logins": [
+      "jerma985"
+    ],
+    "star": "reaction",
+    "views": 634,
+    "per_platform": {
+      "facebook": 265,
+      "tiktok": 369
+    },
+    "completion": 0.007973659305993691,
+    "avg_watch_ms": 7435,
+    "layout": "crop",
+    "ig_delayed": false,
+    "at": "2026-12-21T01:08:22.007256+00:00"
   }
 }

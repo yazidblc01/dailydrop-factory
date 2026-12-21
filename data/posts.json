@@ -3373,5 +3373,20 @@
     "zernio_id": "6b2876129252489b9e48a786",
     "posted_at": "2026-12-21T00:43:49+00:00",
     "slot": "waited"
+  },
+  "clip__20261220__MotionlessAmazonianSword": {
+    "urls": {
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7721566843005078792",
+      "facebook": "https://www.facebook.com/reel/1850421877093104"
+    },
+    "title": "GTA 6: Seaplane Landing Goes Weird",
+    "platforms": [
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b28842a0bbc1fb51cc30a51",
+    "posted_at": "2026-12-21T01:44:44+00:00",
+    "slot": "waited"
   }
 }
