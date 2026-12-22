@@ -3506,5 +3506,22 @@
     "zernio_id": "6b2adde978fd64b684de52c8",
     "posted_at": "2026-12-22T20:31:31+00:00",
     "slot": "waited"
+  },
+  "bars__hightech__20261222": {
+    "urls": {
+      "facebook": "https://www.facebook.com/reel/4071928063115280",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7722269767385582900",
+      "instagram": "https://www.instagram.com/reel/DhRM8x5BUjA/"
+    },
+    "title": "Who sells the most high-tech, 2007 to now 🏁",
+    "platforms": [
+      "facebook",
+      "tiktok",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b2b0376da7385630235f7b6",
+    "posted_at": "2026-12-22T23:11:11+00:00",
+    "slot": "waited"
   }
 }
