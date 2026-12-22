@@ -3456,5 +3456,20 @@
     "zernio_id": "6b29c4e592e783bfc6c7a191",
     "posted_at": "2026-12-22T00:31:57+00:00",
     "slot": "waited"
+  },
+  "bars__forest__20261221": {
+    "urls": {
+      "facebook": "https://www.facebook.com/reel/1731776665202760",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7721938432360025364"
+    },
+    "title": "The countries with the most forest, 1990 to now 🏁",
+    "platforms": [
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b29d6201c6cb2ebe2a97e6c",
+    "posted_at": "2026-12-22T01:45:25+00:00",
+    "slot": "waited"
   }
 }

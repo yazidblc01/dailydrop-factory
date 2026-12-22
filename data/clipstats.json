@@ -1187,39 +1187,39 @@
     "avg_watch_ms": 7988,
     "layout": "zoom",
     "ig_delayed": false,
-    "at": "2026-12-21T01:08:22.007256+00:00"
+    "at": "2026-12-22T01:08:52.871444+00:00"
   },
   "clip__20261216__HelpfulPreciousGarageMor": {
     "logins": [
       "jerma985"
     ],
     "star": "reaction",
-    "views": 620,
+    "views": 621,
     "per_platform": {
       "facebook": 231,
-      "tiktok": 389
+      "tiktok": 390
     },
     "completion": 0.0054673667205169625,
     "avg_watch_ms": 4761,
     "layout": "crop",
     "ig_delayed": false,
-    "at": "2026-12-21T01:08:22.007256+00:00"
+    "at": "2026-12-22T01:08:52.871444+00:00"
   },
   "clip__20261217__BoldAltruisticHippoParty": {
     "logins": [
       "vegetta777"
     ],
     "star": "reaction",
-    "views": 824,
+    "views": 829,
     "per_platform": {
       "facebook": 242,
-      "tiktok": 582
+      "tiktok": 587
     },
     "completion": 0.010465994962216625,
     "avg_watch_ms": 6330,
     "layout": "zoom",
     "ig_delayed": false,
-    "at": "2026-12-21T01:08:22.007256+00:00"
+    "at": "2026-12-22T01:08:52.871444+00:00"
   },
   "clip__20261218__FragileInnocentYakLeeroy": {
     "logins": [
@@ -1235,22 +1235,38 @@
     "avg_watch_ms": 7670,
     "layout": "zoom",
     "ig_delayed": false,
-    "at": "2026-12-21T01:08:22.007256+00:00"
+    "at": "2026-12-22T01:08:52.871444+00:00"
   },
   "clip__20261219__BlindingAuspiciousYogurt": {
     "logins": [
       "jerma985"
     ],
     "star": "reaction",
-    "views": 634,
+    "views": 661,
     "per_platform": {
-      "facebook": 265,
-      "tiktok": 369
+      "facebook": 266,
+      "tiktok": 395
     },
-    "completion": 0.007973659305993691,
+    "completion": 0.008485627836611194,
     "avg_watch_ms": 7435,
     "layout": "crop",
     "ig_delayed": false,
-    "at": "2026-12-21T01:08:22.007256+00:00"
+    "at": "2026-12-22T01:08:52.871444+00:00"
+  },
+  "clip__20261220__MotionlessAmazonianSword": {
+    "logins": [
+      "hasanabi"
+    ],
+    "star": "reaction",
+    "views": 561,
+    "per_platform": {
+      "facebook": 212,
+      "tiktok": 349
+    },
+    "completion": 0.0021151515151515148,
+    "avg_watch_ms": 6821,
+    "layout": "zoom",
+    "ig_delayed": false,
+    "at": "2026-12-22T01:08:52.871444+00:00"
   }
 }
