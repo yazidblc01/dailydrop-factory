@@ -3471,5 +3471,22 @@
     "zernio_id": "6b29d6201c6cb2ebe2a97e6c",
     "posted_at": "2026-12-22T01:45:25+00:00",
     "slot": "waited"
+  },
+  "story__20261222__23n": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=y6EW8jxQc20",
+      "facebook": "https://www.facebook.com/reel/1214639071114015"
+    },
+    "title": "GTA 6: Finally found a good roommate 🤝",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b2ab1ea637e26c095aafb25",
+    "posted_at": "2026-12-22T17:24:06+00:00",
+    "url": "https://www.youtube.com/watch?v=y6EW8jxQc20",
+    "slot": "waited"
   }
 }
