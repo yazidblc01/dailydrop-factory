@@ -3441,5 +3441,20 @@
     "zernio_id": "6b29b4191b5d9808e94d08bd",
     "posted_at": "2026-12-21T23:21:51+00:00",
     "slot": "waited"
+  },
+  "mx__product__rdr2__20261221": {
+    "urls": {
+      "facebook": "https://www.facebook.com/reel/29829121620040188",
+      "instagram": "https://www.instagram.com/reel/DhOxZC4h-Km/"
+    },
+    "title": "Red dead redemption 2 cost $59.99 in 2018. The same money in Take-Two stock today? 💵",
+    "platforms": [
+      "facebook",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b29c4e592e783bfc6c7a191",
+    "posted_at": "2026-12-22T00:31:57+00:00",
+    "slot": "waited"
   }
 }
