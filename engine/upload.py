@@ -443,13 +443,14 @@ def zernio_body(topic, meta, media_url, when, platforms, draft, cover_url=None, 
     return body
 
 
-IG_PER_DAY, IG_FROM = 2, 17.5   # Instagram: 2 a day, from 5:30 PM (the 6:07 PM original and the 7:13 PM explainer), never clips
+IG_PER_DAY, IG_FROM = 2, 12.0   # Instagram: 2 a day, the first 2 eligible reels from noon (Dec 23: was the evening ones only), never clips
+IG_SKIP = ("clip__", "race__", "mx__")   # Dec 23: money and stock reels got 2 to 11 Instagram views (it holds them back): their slot goes to the next reel
 
 
 def ig_ok(topic, when=None):
     """Instagram flagged the account as an aggregator (Nov 30 2026: "can't be recommended to non-followers"). It comes back
     after 30 days of mostly original posts, so Instagram gets only our own reels: 2 a day, the evening ones, never a clip."""
-    if topic.startswith("clip__"):
+    if topic.startswith(IG_SKIP):
         return False
     tz = ZoneInfo(TZ_NAME)
     t = (when if when.tzinfo else when.replace(tzinfo=tz)).astimezone(tz) if when else datetime.now(tz)
