@@ -30,6 +30,7 @@ QUERIES = ["GTA 6 free roam no commentary 4K", "GTA 6 driving no commentary", "G
            "GTA 6 relaxing drive no commentary", "GTA 6 Leonida free roam 4K no commentary", "GTA 6 night drive Vice City no commentary"]
 SPOILER = re.compile(r"walkthrough|mission|ending|story|part \d|chapter|full game|cutscene|final|boss|raid|robber|shootout|stealth|aggressive|crash|kill|chase", re.I)
 CALM = re.compile(r"no hud|relax|cruis|drive|driving|ambien|scenic|night|road trip", re.I)   # calm footage first
+YT = ["--cookies-from-browser", "chrome", "--js-runtimes", "deno"]
 PER_VIDEO = 30              # at most 30 pieces from one video, so the bank mixes many
 GOOD = re.compile(r"no commentary|free ?roam|driving|drive|explor|relax|ambient|4k", re.I)
 LOOK = ("One frame from a GTA 6 video we want as a muted story background. Answer with one JSON object only: "
@@ -95,8 +96,14 @@ def main():
         src = WORK / f"{v['id']}.mp4"
         if not src.exists():
             print(f"  downloading {v['title'][:60]}")
-            subprocess.run(["yt-dlp", "-f", "bv*[height<=1080][ext=mp4]/bv*[height<=1080]", "-o", str(src), f"https://www.youtube.com/watch?v={v['id']}"], check=True)
-            meta = json.loads(sh("yt-dlp", "-J", "--skip-download", f"https://www.youtube.com/watch?v={v['id']}"))
+            url = f"https://www.youtube.com/watch?v={v['id']}"
+            try:   # YouTube asks home IPs to prove they're not a bot: borrow the signed-in Chrome session
+                subprocess.run(["yt-dlp", *YT, "-f", "bv*[height<=1080][ext=mp4]/bv*[height<=1080]", "-o", str(src), url], check=True)
+                meta = json.loads(sh("yt-dlp", *YT, "-J", "--skip-download", url))
+            except Exception as e:
+                print(f"  skipped (download failed): {e}")
+                src.unlink(missing_ok=True)
+                continue
             v["channel"], v["title"], v["dur"] = meta.get("channel", v["channel"]), meta.get("title", v["title"]), meta.get("duration") or v["dur"]
         dur = float(sh("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(src)).strip())
         budget -= min(dur, PER_VIDEO * EVERY * 1.6)
