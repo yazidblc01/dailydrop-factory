@@ -76,8 +76,6 @@ THEMES = {
                 "Guess who's #2 👇", "Did you guess #2? 👇"),
     "armies": ("🎖️ ARMIES", "The biggest armies, ", "1990 to now", "MS.MIL.TOTL.P1", "people", BIG, 1990,
                "Guess who's #1 👇", "Did you guess #1? 👇"),
-    "ports": ("🚢 PORTS", "The busiest ports, ", "2000 to now", "IS.SHP.GOOD.TU", "people", PORTS, 2000,
-              "Guess who's #2 👇", "Did you guess #2? 👇"),
     # Dec 23 2026 refill: any kind of topic, as long as the order changes during the race (build() rejects races with no top-5 overtake)
     "reserves": ("🏦 SAVINGS", "Who has the most money saved up, ", "1990 to now", "FI.RES.TOTL.CD", "usd_big", BIG + ["CHE", "SGP"], 1990,
                  "Guess who's #1 👇", "Did you guess #1? 👇"),
@@ -105,6 +103,8 @@ COLORS = {"USA": "#3C6DF0", "CHN": "#E8433A", "JPN": "#F06AA0", "DEU": "#F5A623"
           "SAU": "#16A085", "TUR": "#D63A5A", "NGA": "#27AE60", "PAK": "#1E8449", "CHE": "#E74C3C", "NOR": "#5D6DFF", "IRL": "#2ECC71", "SGP": "#FF6B81",
           "QAT": "#9B2A5E", "DNK": "#C0392B", "NLD": "#FF8C1A", "SWE": "#3D8BFF", "ARE": "#1ABC9C", "ISL": "#5DADE2", "LUX": "#48C9B0", "AUT": "#EC7063"}
 PALETTE = ["#FF4FA0", "#2FB6FF", "#FFB13B", "#7C5CFF", "#22C55E", "#FF5E5E", "#00C2A8"]
+END_CAP = {"arrivals": 2019}     # Dec 23: tourist arrivals end in 2020, the COVID year (it scrambled the order): stop at 2019
+MIN_OVERTAKES = 3                # Dec 23: fewer overtakes in the top 5 is a boring race (ports had 1)
 HOOK, RACE, HOLD, POD, OUTRO = 1.8, 11.5, 2.6, 4.2, 1.6   # HOLD: bars stand still at the finish; POD: the results card
 
 
@@ -138,6 +138,7 @@ def build(theme):
         for y in s["v"]:
             counts[y] = counts.get(y, 0) + 1
     end = max(y for y, c in counts.items() if c >= 0.8 * len(series))
+    end = min(end, END_CAP.get(theme, end))
     years = list(range(start, end + 1))
     out = []
     for k, (iso3, s) in enumerate(series.items()):
@@ -174,8 +175,8 @@ def build(theme):
                         last = t
                     break
         prev = order
-    if not toasts:
-        raise ValueError("no overtake in the top 5: a boring race")
+    if len(toasts) < MIN_OVERTAKES:
+        raise ValueError(f"{len(toasts)} overtakes in the top 5: a boring race")
     final = sorted(out, key=lambda c: -c["v"][-1])
     for c in out:
         del c["iso3"]
