@@ -3553,5 +3553,19 @@
     "zernio_id": "6b2b251592321306610c7554",
     "posted_at": "2026-12-23T01:34:32+00:00",
     "slot": "waited"
+  },
+  "bars__factories__20261223": {
+    "urls": {
+      "facebook": "https://www.facebook.com/reel/1066498426487614"
+    },
+    "title": "The world's factories, 1997 to now 🏁",
+    "platforms": [
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b2c019ca3a946feee815f34",
+    "posted_at": "2026-12-23T17:15:31+00:00",
+    "slot": "waited"
   }
 }
