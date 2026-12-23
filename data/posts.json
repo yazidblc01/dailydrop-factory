@@ -3585,5 +3585,25 @@
     "zernio_id": "6b2c313f3e932c8ebf66da86",
     "posted_at": "2026-12-23T20:39:21+00:00",
     "slot": "waited"
+  },
+  "story__20261223__27n": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=5FbGOA3mu2c",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7722642977117719814",
+      "facebook": "https://www.facebook.com/reel/1141184688785948",
+      "instagram": "https://www.instagram.com/reel/DhTytKpox26/"
+    },
+    "url": "https://www.youtube.com/watch?v=5FbGOA3mu2c",
+    "title": "GTA 6: Low miles, just like you wanted 🚗",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b2c56eea51cc96be4218ba5",
+    "posted_at": "2026-12-23T23:20:11+00:00",
+    "slot": "waited"
   }
 }
