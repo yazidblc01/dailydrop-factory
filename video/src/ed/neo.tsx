@@ -28,7 +28,7 @@ const GP_SEG = 17;
 const GameBg: React.FC<{files: string[]; look: string}> = ({files, look}) => {
   const {fps, durationInFrames} = useVideoConfig();
   const seg = GP_SEG * fps, n = Math.ceil(durationInFrames / seg);
-  const filter = look === 'A' ? 'blur(16px) brightness(0.5) saturate(1.15)' : look === 'C' ? 'brightness(0.82)' : 'blur(3px) brightness(0.6)';
+  const filter = look === 'A' ? 'blur(16px) brightness(0.5) saturate(1.15)' : look === 'C' ? 'brightness(0.97)' : 'blur(3px) brightness(0.6)';
   return (
     <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
       {Array.from({length: n}).map((_, i) => (

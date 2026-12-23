@@ -368,7 +368,7 @@ def canvas_breakdown(d):
     return c, "paper"
 
 
-VERSUS_LAYOUT = "squares"      # Dec 23 test: "leaderboard" (V3) or "faceoff" (V4) replace the squares once one is picked
+VERSUS_LAYOUT = "faceoff"      # Dec 23: V4 picked (the answer as one huge number, the others as chips); "leaderboard" and "squares" kept
 PINK, GOLD, GLASS = "#ff4fa8", "#ffd36a", "rgba(24,7,46,0.84)"
 
 

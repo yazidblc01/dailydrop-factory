@@ -162,7 +162,7 @@ export const EdPodium: React.FC<EdBarRaceProps> = (p) => {
       {[0, 1, 2, 3].map((q) => <Sequence key={q} from={Math.round((RS + 0.8 + q * 0.25) * fps)} durationInFrames={15}><Audio src={staticFile('sfx/thud.wav')} volume={0.6} /></Sequence>)}
 
       <MiamiBg t={t} dof={1} dur={p.duration} />
-      <div style={{position: 'absolute', inset: 0, background: 'rgba(8,2,22,.5)'}} />{/* Dec 17: the city behind was too busy */}
+      <div style={{position: 'absolute', inset: 0, background: `rgba(8,2,22,${(p as any).gp ? 0.2 : 0.5})`}} />{/* Dec 17: the city behind was too busy */}
       <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 600, background: 'linear-gradient(rgba(8,2,22,.85) 45%, transparent)'}} />
       <Masthead P={PAL.night} label="" top={160} />
       {(p.subs ?? []).filter((s) => t >= s.a && t < s.b).map((s) => (

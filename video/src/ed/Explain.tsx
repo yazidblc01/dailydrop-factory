@@ -211,7 +211,7 @@ export const EdExplain: React.FC<EdExplainProps> = (p) => {
       {sfx.map(([at, f, v], i) => <Sequence key={i} from={Math.max(0, Math.round(at * fps))} durationInFrames={30}><Audio src={staticFile(f)} volume={v} /></Sequence>)}
 
       <MiamiBg t={t} dof={1} dur={p.duration} />
-      {!isMap && <AbsoluteFill style={{background: 'rgba(10,2,24,0.42)'}} />}{/* charts float on the scene: dim the sun behind them */}
+      {!isMap && <AbsoluteFill style={{background: `rgba(10,2,24,${(p as any).gp ? 0.12 : 0.42})`}} />}{/* charts float on the scene: dim the sun behind them */}
 
       <AbsoluteFill style={{opacity: fade * intro, perspective: 1800, perspectiveOrigin: '50% 40%'}}>
         <AbsoluteFill style={{transform: `rotateX(${tilt}deg)`, transformOrigin: isMap ? '50% 46%' : '50% 60%'}}>
