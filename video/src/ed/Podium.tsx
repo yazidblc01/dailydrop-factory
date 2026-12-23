@@ -20,6 +20,8 @@ const fmt = (v: number, unit: string) => {
   if (unit === 'km2') return v >= 1e6 ? `${(v / 1e6).toFixed(2)}M km²` : `${Math.round(v / 1e3).toLocaleString('en-US')}K km²`;
   if (unit === 'dec') return v.toFixed(1);
   if (unit === 'pct1') return `${v.toFixed(1)}%`;
+  if (unit === 'count') return v >= 1e6 ? `${(v / 1e6).toFixed(1)}M` : `${Math.round(v / 1e3).toLocaleString('en-US')}K`;
+  if (unit === 'tons') return v >= 1e9 ? `${(v / 1e9).toFixed(2)}B t` : `${Math.round(v / 1e6).toLocaleString('en-US')}M t`;
   return v.toLocaleString('en-US');
 };
 

@@ -50,11 +50,12 @@ def write(system, data):
     raise ValueError("no narration")
 
 
-def budget(pre, race):
+def budget(pre, race, win=(22, 30), intro=None):
     """Word counts that fill the reel: the intro fills the countdown/hook, the story fills the race."""
     n = int((race - 0.8) * WPS)
-    return (f"\n\nWORD COUNTS: intro {max(6, int(pre * WPS))} to {max(9, int(pre * WPS) + 4)} words. "
-            f"story {n - 2} to {n + 2} words in all. winner 22 to 30 words.")
+    lo, hi = intro or (max(6, int(pre * WPS)), max(9, int(pre * WPS) + 4))
+    return (f"\n\nWORD COUNTS: intro {lo} to {hi} words. "
+            f"story {n - 2} to {n + 2} words in all. winner {win[0]} to {win[1]} words.")
 
 
 def chunks(t, dur, text, words=5):
@@ -150,7 +151,9 @@ def podium(props, final_rank, y0, y1, unit_fmt, name):
             table.append(f"{years[-1]}: " + ", ".join(f"{c['name']} {unit_fmt(c['v'][-1])}" for c in top(-1)))
         r0, h0 = props["race"], props["hook"]
         data = (f"{props['titleA']}{props['titleEm']} ({y0} to {y1}), World Bank data.\nTop 5 over time (for the winner part only):\n"
-                + "\n".join(table) + f"\n\nThe question at the end: {props['endAsk']}" + budget(h0, r0))
+                + "\n".join(table) + f"\n\nThe question at the end: {props['endAsk']}"
+                + "\n\nDec 23: KEEP IT SHORT (the reel is about 22 seconds; viewers left long ones). The winner part is ONE short sentence: who is #1 "
+                  "and the one reason why, then the question. No #2 or #3 details, no surprise line." + budget(h0, r0, win=(11, 15), intro=(5, 7)))
         sc = write("You narrate a 20-second bar chart race of countries, then a podium of the top 3. The intro plays over the "
                    "title at the start (e.g. 'Who spends the most on their military? It changed a lot since 1990.'). The story plays "
                    "over the race: about the topic itself. The winner part plays over the podium: the top 3, WHY number 1 is number 1, "

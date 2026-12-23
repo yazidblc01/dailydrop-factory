@@ -78,6 +78,24 @@ THEMES = {
                "Guess who's #1 👇", "Did you guess #1? 👇"),
     "ports": ("🚢 PORTS", "The busiest ports, ", "2000 to now", "IS.SHP.GOOD.TU", "people", PORTS, 2000,
               "Guess who's #2 👇", "Did you guess #2? 👇"),
+    # Dec 23 2026 refill: any kind of topic, as long as the order changes during the race (build() rejects races with no top-5 overtake)
+    "reserves": ("🏦 SAVINGS", "Who has the most money saved up, ", "1990 to now", "FI.RES.TOTL.CD", "usd_big", BIG + ["CHE", "SGP"], 1990,
+                 "Guess who's #1 👇", "Did you guess #1? 👇"),
+    "stocks": ("📈 STOCK MARKETS", "The biggest stock markets, ", "2000 to now", "CM.MKT.LCAP.CD", "usd_big", BIG + ["CHE", "NLD", "SWE"], 2000,
+               "Guess who's #2 👇", "Did you guess #2? 👇"),
+    "arrivals": ("🧳 TOURISTS", "The most visited countries, ", "1995 to now", "ST.INT.ARVL", "people", TOUR, 1995,
+                 "Guess who's #1 👇", "Did you guess #1? 👇"),
+    "tourspend": ("✈️ VACATION SPENDING", "Who spends the most on trips abroad, ", "1995 to now", "ST.INT.XPND.CD", "usd_big", BIG, 1995,
+                  "Watch who takes #1 👇", "Did you see that coming? 👇"),
+    "patents": ("💡 INVENTIONS", "Who invents the most, ", "1990 to now", "IP.PAT.RESD", "count", BIG + ["CHE", "SWE", "NLD"], 1990,
+                "Watch who explodes 👇", "Did you see that coming? 👇"),
+    "science": ("🔬 SCIENCE", "Who publishes the most science, ", "2000 to now", "IP.JRN.ARTC.SC", "count", BIG, 2000,
+                "Guess who's #1 👇", "Did you guess #1? 👇"),
+    "cereal": ("🌽 FOOD", "Who grows the most grain, ", "1990 to now", "AG.PRD.CREL.MT", "tons", BIG + ["UKR", "ARG"], 1990,
+               "Guess who's #2 👇", "Did you guess #2? 👇"),
+    "sendhome": ("📤 MONEY SENT ABROAD", "Where workers send the most money home from, ", "1990 to now", "BM.TRF.PWKR.CD.DT", "usd_big",
+                 ["USA", "SAU", "CHE", "DEU", "RUS", "ARE", "KWT", "FRA", "LUX", "NLD", "CHN", "ITA", "QAT", "GBR", "OMN", "MYS", "KOR", "JPN", "ESP", "CAN"], 1990,
+                 "Guess who's #2 👇", "Did you guess #2? 👇"),
 }
 NAMES = {"United States": "USA", "United Kingdom": "UK", "Korea, Rep.": "South Korea", "Russian Federation": "Russia", "Turkiye": "Turkey",
          "United Arab Emirates": "UAE", "Saudi Arabia": "Saudi Arabia", "Iran, Islamic Rep.": "Iran", "Egypt, Arab Rep.": "Egypt", "Hong Kong SAR, China": "Hong Kong",
@@ -87,7 +105,7 @@ COLORS = {"USA": "#3C6DF0", "CHN": "#E8433A", "JPN": "#F06AA0", "DEU": "#F5A623"
           "SAU": "#16A085", "TUR": "#D63A5A", "NGA": "#27AE60", "PAK": "#1E8449", "CHE": "#E74C3C", "NOR": "#5D6DFF", "IRL": "#2ECC71", "SGP": "#FF6B81",
           "QAT": "#9B2A5E", "DNK": "#C0392B", "NLD": "#FF8C1A", "SWE": "#3D8BFF", "ARE": "#1ABC9C", "ISL": "#5DADE2", "LUX": "#48C9B0", "AUT": "#EC7063"}
 PALETTE = ["#FF4FA0", "#2FB6FF", "#FFB13B", "#7C5CFF", "#22C55E", "#FF5E5E", "#00C2A8"]
-HOOK, RACE, HOLD, POD, OUTRO = 1.8, 12.5, 2.6, 4.2, 1.6   # HOLD: bars stand still at the finish; POD: the results card
+HOOK, RACE, HOLD, POD, OUTRO = 1.8, 11.5, 2.6, 4.2, 1.6   # HOLD: bars stand still at the finish; POD: the results card
 
 
 def flag(iso2):
@@ -185,6 +203,10 @@ def money(v, unit):
         return f"{v:.1f}"
     if unit == "pct1":
         return f"{v:.1f}%"
+    if unit == "count":
+        return f"{v / 1e6:.1f}M" if v >= 1e6 else f"{v / 1e3:,.0f}K"
+    if unit == "tons":
+        return f"{v / 1e9:.2f}B tons" if v >= 1e9 else f"{v / 1e6:,.0f}M tons"
     return f"{v:.0f}%"
 
 
