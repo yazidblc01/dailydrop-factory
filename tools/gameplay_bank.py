@@ -13,6 +13,7 @@
 import argparse
 import base64
 import json
+import time
 import re
 import subprocess
 import sys
@@ -58,6 +59,18 @@ def search(n=12):
     return out
 
 
+def upload(piece):
+    """GitHub uploads sometimes drop: try 4 times with a pause, then skip the piece instead of crashing."""
+    for i in range(4):
+        try:
+            sh("gh", "release", "upload", TAG, str(piece), "-R", REPO, "--clobber")
+            return True
+        except subprocess.CalledProcessError as e:
+            print(f"    upload failed ({(e.stderr or '').strip()[:120]}), retry {i + 1}/4", flush=True)
+            time.sleep(15 * (i + 1))
+    return False
+
+
 def look(jpg):
     import anthropic
     from config import CLAUDE_FAST
@@ -98,7 +111,7 @@ def main():
             print(f"  downloading {v['title'][:60]}")
             url = f"https://www.youtube.com/watch?v={v['id']}"
             try:   # YouTube asks home IPs to prove they're not a bot: borrow the signed-in Chrome session
-                subprocess.run(["yt-dlp", *YT, "-f", "bv*[height<=1080][ext=mp4]/bv*[height<=1080]", "-o", str(src), url], check=True)
+                subprocess.run(["yt-dlp", *YT, "-f", "bv*[height<=1080][dynamic_range=SDR][ext=mp4]/bv*[height<=1080][dynamic_range=SDR]/bv*[height<=1080]", "-o", str(src), url], check=True)
                 meta = json.loads(sh("yt-dlp", *YT, "-J", "--skip-download", url))
             except Exception as e:
                 print(f"  skipped (download failed): {e}")
@@ -114,10 +127,14 @@ def main():
             piece, jpg = WORK / name, WORK / "look.jpg"
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t + SEG / 2:.1f}", "-i", str(src), "-frames:v", "1", "-vf", "scale=640:-2", str(jpg)], check=True)
             verdict = look(jpg)
+            print(f"    {int(t) // 60:3d} min  {'kept' if verdict.get('clean') else 'skip'}  {verdict.get('scene', '')[:60]}", flush=True)
             if verdict.get("clean"):
                 subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.1f}", "-i", str(src), "-t", str(SEG), "-an", "-vf", "scale=1920:-2,fps=30",
                                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p", str(piece)], check=True)
-                sh("gh", "release", "upload", TAG, str(piece), "-R", REPO, "--clobber")
+                if not upload(piece):
+                    piece.unlink(missing_ok=True)
+                    t += EVERY
+                    continue
                 bank["pieces"].append({"name": name, "video": v["id"], "channel": v["channel"], "at": int(t), "scene": verdict.get("scene", "")})
                 piece.unlink()
                 kept += 1
