@@ -9,7 +9,7 @@ The reel (video/src/ed/ViceStory.tsx), 1080x1920, about 55 to 60 s:
                           "A VICE CITY STORY" under it on every episode (the series brand)
   the iMessage window     the phone owner's texts in blue, the other person's in gray; pages of 4 to 6 messages that clear
                           like a new screen; about 1.4 s per message, a pause before each reveal
-  the background          2 or 3 recent GTA 6 stream clips, cropped to the game (no facecam), muted, back to back
+  the background          2 to 4 GTA 6 stream clips that pass a clean check (no face, chat or subtitles), full width, muted
   sound                   music under it, a sent / received sound per message, a hit on each reveal
 
 The story follows the Textify structure. Outline first: the writer pitches 5 plots, an editor picks the tightest one, then
@@ -412,58 +412,195 @@ def crop_box(v, w, h):
     return {"x": gx, "y": g["y"], "w": gw, "h": g["h"]}, covered
 
 
-def background(out, dur, st):
-    """A muted 1080x1920 background at least dur seconds long, from 2 or 3 recent clips. Returns (file, credits, clip keys)."""
-    from engine import streamclips, vicechat
-    # Dec 15: only clips whose game area is known (the others can show a webcam or the stream chat); unused recent ones first,
-    # then the last 30 days, then reused ones, so a story never fails for lack of a background
-    ok = lambda cs: [c for c in cs if c[3].get("gamebox")]                    # noqa: E731
-    week, month = ok(vicechat.source(7, reuse=True)), ok(vicechat.source(30, reuse=True))
-    fresh = [c for c in week if c[1] not in st["used_bg"]]
-    older = [c for c in month if c[1] not in st["used_bg"] and c not in fresh]
-    random.shuffle(fresh)
-    random.shuffle(older)
-    again = [c for c in month if c not in fresh and c not in older]
-    random.shuffle(again)
-    cands = fresh + older + again
-    parts, credits, keys, total = [], [], [], 0.0
-    for _, topic, cid, v in cands:
-        if total >= dur or len(parts) >= 4:
+CLEAN_ASK = ("These are 3 frames from a GTA 6 stream clip we want as a muted background. GTA 6 looks photo-real: its characters, "
+             "faces and people in the game world are NOT a webcam. Answer with one JSON object only: "
+             '{"webcam": true ONLY if a real-life camera feed of the streamer or their room is overlaid on the picture (usually a rectangle '
+             'in a corner, a real bedroom or studio, headphones, a microphone), "chat": true if stream chat, alerts or donation pop-ups show, '
+             '"subs": true if subtitles or captions of what people say show (the game\'s own HUD, map and small labels are fine), '
+             '"game": true if it is GTA gameplay, '
+             '"cam": the webcam overlay as [x, y, w, h] fractions of the frame (0 to 1, covering it in all 3 frames), or null, '
+             '"game_box": [x, y, w, h], the biggest rectangle (fractions, same in all 3 frames) that holds ONLY the game picture: no black bars, '
+             'no webcam, no chat, no stream borders or logos}')
+
+
+def clean(frames):
+    """Dec 22: a background clip is used only if a quick look at 3 frames finds no face/webcam, no stream chat and no subtitles."""
+    import base64
+    from engine import autoexplain as ax
+    content = [{"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": base64.b64encode(f.read_bytes()).decode()}}
+               for f in frames]
+    content.append({"type": "text", "text": CLEAN_ASK})
+    txt = ""
+    try:
+        txt = ax.text_of(ax.quick([{"role": "user", "content": content}], None, 800))
+        v = ax.parse_json(txt)
+    except Exception as e:
+        print(f"        clean check failed: {e}: {txt[:200]!r}")
+        return False, "check failed", None, None
+    bad = [k for k in ("webcam", "chat", "subs") if v.get(k)] + ([] if v.get("game", True) else ["not gameplay"])
+    return not bad, ", ".join(bad), v.get("cam"), v.get("game_box")
+
+
+def around(cam):
+    """The biggest part of the frame that leaves the webcam out (left, right, above or below it), if it's big enough to fill the band.
+    Returns a box in frame fractions or None. Dec 22: 19 of 20 clips had a webcam somewhere; most sit in a corner."""
+    try:
+        x, y, w, h = (max(0.0, min(1.0, float(c))) for c in cam)
+    except (TypeError, ValueError):
+        return None
+    pad = 0.02
+    opts = [{"x": 0, "y": 0, "w": max(0, x - pad), "h": 1}, {"x": min(1, x + w + pad), "y": 0, "w": max(0, 1 - x - w - pad), "h": 1},
+            {"x": 0, "y": 0, "w": 1, "h": max(0, y - pad)}, {"x": 0, "y": min(1, y + h + pad), "w": 1, "h": max(0, 1 - y - h - pad)}]
+    opts = [o for o in opts if o["w"] * o["h"] >= 0.55 and (o["w"] * 16) / (o["h"] * 9) >= 1.1]
+    return max(opts, key=lambda o: o["w"] * o["h"]) if opts else None
+
+
+def pool(st):
+    """Every clip the screener ever looked at (Dec 22: not only the mapped ones, the clean check does the filtering),
+    never one a story already used or the clip slot posted. Newest first."""
+    from engine import streamclips
+    sc = streamclips.load_state()
+    used = set(st["used_bg"])
+    out = [(cid, v) for cid, v in sc["seen"].items()
+           if v.get("url") and not v.get("posted") and v.get("nudity") is not True and f"seen__{cid}" not in used and cid not in used]
+    out.sort(key=lambda x: x[1].get("at", ""), reverse=True)
+    return out
+
+
+GAMEPLAY = DATA_DIR / "gameplay.json"
+GP_URL = "https://github.com/yazidblc01/dailydrop-factory/releases/download/gameplay/{}"
+
+
+def from_bank(out, dur, st):
+    """Dec 23: clean no-commentary gameplay from YouTube (tools/gameplay_bank.py), each 18 s piece used once. None when the bank is short."""
+    import requests
+    if not GAMEPLAY.exists():
+        return None
+    bank = json.loads(GAMEPLAY.read_text())
+    used = set(st["used_bg"])                                    # used pieces live in vicestory.json (merges safely), not in the bank file
+    free = [p for p in bank["pieces"] if f"gp:{p['name']}" not in used]
+    need = int(dur // 17) + 1
+    if len(free) < need:
+        return None
+    random.shuffle(free)
+    pick, parts = [], []
+    for p in free:                                               # pieces from different videos, so it doesn't look like one long take
+        if len(pick) >= need:
             break
-        if not v.get("gamebox"):                               # the layout was never read (Dec 15: a stream chat filled a whole story):
-            print(f"        skipped {topic}: layout unknown")   # without a known game area we can't crop to the game, skip it
+        if sum(1 for q in pick if q["video"] == p["video"]) >= 2:
             continue
+        pick.append(p)
+    if len(pick) < need:
+        return None
+    for i, p in enumerate(pick):
+        raw = out / f"gp{i}.mp4"
+        r = requests.get(GP_URL.format(p["name"]), timeout=120)
+        r.raise_for_status()
+        raw.write_bytes(r.content)
+        part = out / f"gpart{i}.mp4"
+        fc = ("[0:v]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:2,eq=brightness=-0.18[bg];"
+              "[b]scale=1080:-2[fg];[bg][fg]overlay=0:(H-h)/2,setsar=1,fps=30[v]")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-filter_complex", fc, "-map", "[v]", "-an",
+                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", str(part)], check=True)
+        parts.append(part)
+    lst = out / "bg.txt"
+    lst.write_text("".join(f"file '{p.resolve()}'\n" for p in parts))
+    raw, bg = out / "bg_raw.mp4", out / "bg.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(raw)], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-i", str(raw), "-t", f"{dur + 0.5:.2f}",
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-an", str(bg)], check=True)
+    print(f"        background: {len(pick)} gameplay pieces from the bank")
+    return bg, [f"{p['channel']} on YouTube" for p in pick], [f"gp:{p['name']}" for p in pick]
+
+
+def background(out, dur, st):
+    """A muted 1080x1920 background at least dur seconds long, from 2 to 4 clean clips. Returns (file, credits, clip keys).
+    Dec 22: the whole game picture sits full width in the middle at its own sharpness (no more 3x zoom into a 9:16 strip),
+    a blurred, darkened copy fills above and below."""
+    got = from_bank(out, dur, st)                                    # Dec 23: clean YouTube gameplay first, stream clips only as a fallback
+    if got:
+        return got
+    from engine import streamclips
+    parts, credits, keys, total, tried = [], [], [], 0.0, 0
+    for cid, v in pool(st):
+        if total >= dur or len(parts) >= 4 or tried >= 15:       # at most 15 clips looked at per story (cost cap)
+            break
+        tried += 1
         d = out / f"bg{len(parts)}"
         d.mkdir(parents=True, exist_ok=True)
         try:
             lvl = streamclips.download(v["url"], d)
         except Exception:
-            print(f"        clip gone: {topic}")
+            print(f"        clip gone: {cid[:24]}")
+            keys.append(cid)                                     # don't try it again
             continue
         w, h, cd = streamclips.probe(lvl)
-        box, covered = crop_box(v, w, h)
-        if covered or v.get("captioned"):                      # a face or the streamer's own subtitles would show: skip this clip
+        g = v.get("gamebox") if v.get("gamebox") and v["gamebox"].get("w", 0) > 0.3 and v["gamebox"].get("h", 0) > 0.3 else {"x": 0, "y": 0, "w": 1, "h": 1}
+        def grab(box, tag):
+            c = f"crop=iw*{box['w']:.4f}:ih*{box['h']:.4f}:iw*{box['x']:.4f}:ih*{box['y']:.4f}"
+            fr = []
+            for i, f in enumerate((0.2, 0.5, 0.8)):
+                jpg = d / f"look{tag}{i}.jpg"
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{cd * f:.2f}", "-i", str(lvl), "-frames:v", "1", "-vf", f"{c},scale=640:-2", str(jpg)],
+                               check=True)
+                fr.append(jpg)
+            return c, fr
+        crop, frames = grab(g, "a")
+        ok, why, cam, gb = clean(frames)
+        # Dec 23: streams put the game inside bars, borders and a webcam (Jerma's showed black bars and a blurred cam band):
+        # always cut to the pure game rectangle the check found, then check that crop again; only a clean crop gets through
+        box = None
+        try:
+            x, y, w2, h2 = (max(0.0, min(1.0, float(c))) for c in gb)
+            if w2 * h2 >= 0.35 and (w2 * 16) / max(h2 * 9, 1e-6) >= 1.1:
+                w2, h2 = min(w2, 1 - x), min(h2, 1 - y)
+                box = {"x": x + w2 * 0.03, "y": y + h2 * 0.03, "w": w2 * 0.94, "h": h2 * 0.94}   # shave 3% a side: the edges of a stream overlay slip in
+        except (TypeError, ValueError):
+            pass
+        if box is None and cam and why == "webcam":
+            box = around(cam)
+        if box is not None:
+            g = {"x": g["x"] + box["x"] * g["w"], "y": g["y"] + box["y"] * g["h"], "w": box["w"] * g["w"], "h": box["h"] * g["h"]}
+            crop, frames = grab(g, "b")
+            ok, why, _, _ = clean(frames)
+        elif ok:
+            ok, why = False, "no clear game area"
+        if not ok:
+            print(f"        skipped {v.get('name') or v.get('login')}: {why}")
+            keys.append(cid)                                     # never again
             continue
         t0 = min(1.0, cd / 4)
         part = d / "part.mp4"
-        vf = (f"crop=iw*{box['w']:.4f}:ih*{box['h']:.4f}:iw*{box['x']:.4f}:ih*{box['y']:.4f},"
-              "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30")
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t0:.2f}", "-i", str(lvl), "-vf", vf, "-an",
+        fc = (f"[0:v]{crop},split[a][b];"
+              "[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:2,eq=brightness=-0.18[bg];"
+              "[b]scale=1080:-2[fg];[bg][fg]overlay=0:(H-h)/2,setsar=1,fps=30[v]")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t0:.2f}", "-i", str(lvl), "-filter_complex", fc, "-map", "[v]", "-an",
                         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", str(part)], check=True)
         parts.append(part)
-        credits.append(v.get("name") or v.get("login"))
-        keys.append(topic)
+        credits.append(f"{v.get('name') or v.get('login')} on Twitch")
+        keys.append(cid)
         total += cd - t0
         print(f"        background: {v.get('name') or v.get('login')}, {cd - t0:.0f} s")
     if not parts:
-        raise RuntimeError("no clip available for the story background")
+        raise RuntimeError("no clean clip available for the story background")
     lst = out / "bg.txt"
-    lst.write_text("".join(f"file '{p}'\n" for p in parts))
+    lst.write_text("".join(f"file '{p.resolve()}'\n" for p in parts))
     raw, bg = out / "bg_raw.mp4", out / "bg.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(raw)], check=True)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-i", str(raw), "-t", f"{dur + 0.5:.2f}",
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-an", str(bg)], check=True)
     return bg, credits, keys
+
+
+def mark_used(keys):
+    """The clip slot never posts a clip a story used as its background (streamclips' never-look-again list)."""
+    from engine import streamclips
+    sc = streamclips.load_state()
+    sc["used"] = sc["used"] + [k for k in keys if k not in sc["used"]]
+    for k in keys:
+        if k in sc["seen"]:
+            sc["seen"][k]["story_bg"] = True
+    streamclips.STATE.write_text(json.dumps(sc, indent=2, ensure_ascii=False))   # written as is: save_state would trim the bank
 
 
 LENGTH_TEST = ("2026-12-16", "2026-12-29")   # Dec 15: short (22-26 messages, about 35 s) vs normal (34-42, about 55 s) stories
@@ -529,13 +666,14 @@ def make(dry=False, today=None, mock=False, story=None, cast=None, name=None):
     who = ", ".join(dict.fromkeys(x for x in credits if x))
     (out / "upload.json").write_text(json.dumps({
         "topic": name, "title": c["title"], "pinned_comment": c["pinned_comment"], "file": str(final),
-        "description": f"{c['description']}\n\nA Vice City Story. The texts are made up.\n🎮 Gameplay: {who} on Twitch\n#GTA6 #ViceCity #textingstory"},
+        "description": f"{c['description']}\n\nA Vice City Story. The texts are made up.\n🎮 Gameplay: {who}\n#GTA6 #ViceCity #textingstory"},
         indent=2, ensure_ascii=False))
     if not mock:
         norepeat.mark("vicestory", c["title"], c["secret"])
         st["count"] += 1
         st["recent"] = (st["recent"] + [f"{cast['top']}: {c['title']} ({c['secret']})"])[-40:]
-        st["used_bg"] = (st["used_bg"] + keys)[-60:]
+        st["used_bg"] = (st["used_bg"] + keys)[-3000:]            # Dec 22: a background clip is never used twice
+        mark_used([k for k in keys if not k.startswith("gp:")])
         STATE.write_text(json.dumps(st, indent=2, ensure_ascii=False))
     return name, final
 

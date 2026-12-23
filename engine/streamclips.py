@@ -1314,7 +1314,7 @@ def make_react(dry=False, today=None):
         print(f"      fresh screening skipped: {e}")
     st = load_state()
     cut = (datetime.now(timezone.utc) - timedelta(hours=48)).isoformat()
-    pool = {k: v for k, v in st["seen"].items() if v.get("use") and not v.get("posted") and v.get("at", "") > cut and v.get("moment")
+    pool = {k: v for k, v in st["seen"].items() if v.get("use") and not v.get("posted") and not v.get("story_bg") and v.get("at", "") > cut and v.get("moment")
             and not v.get("nudity")}
     if len({v["login"] for v in pool.values()}) < 2:
         raise RuntimeError("not enough screened clips from different streamers to match")
