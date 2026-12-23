@@ -443,7 +443,7 @@ def zernio_body(topic, meta, media_url, when, platforms, draft, cover_url=None, 
     return body
 
 
-IG_PER_DAY, IG_FROM = 2, 12.0   # Instagram: 2 a day, the first 2 eligible reels from noon (Dec 23: was the evening ones only), never clips
+IG_PER_DAY, IG_FROM = 3, 12.0   # Instagram: 3 a day, the first 3 eligible reels from noon (Dec 23: account status clean again, was 2 evening ones), never clips
 IG_SKIP = ("clip__", "race__", "mx__")   # Dec 23: money and stock reels got 2 to 11 Instagram views (it holds them back): their slot goes to the next reel
 
 
