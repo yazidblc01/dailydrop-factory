@@ -502,8 +502,7 @@ def from_bank(out, dur, st):
         r.raise_for_status()
         raw.write_bytes(r.content)
         part = out / f"gpart{i}.mp4"
-        fc = ("[0:v]split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=24:2,eq=brightness=-0.18[bg];"
-              "[b]scale=1080:-2[fg];[bg][fg]overlay=0:(H-h)/2,setsar=1,fps=30[v]")
+        fc = "[0:v]scale=-2:1920:flags=lanczos,crop=1080:1920,setsar=1,fps=30[v]"   # Dec 23: clean 1080p YouTube gameplay fills the whole vertical screen (no band)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-filter_complex", fc, "-map", "[v]", "-an",
                         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", str(part)], check=True)
         parts.append(part)
