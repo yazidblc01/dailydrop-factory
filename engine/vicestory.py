@@ -26,6 +26,7 @@ import argparse
 import json
 import os
 import random
+import re
 import subprocess
 from datetime import datetime
 
@@ -471,6 +472,9 @@ GAMEPLAY = DATA_DIR / "gameplay.json"
 GP_URL = "https://github.com/yazidblc01/dailydrop-factory/releases/download/gameplay/{}"
 
 
+VIOLENT = re.compile(r"gun|weapon|rifle|pistol|shoot|fir(e|es|ing) |\brob|loot|heist|masked|blood|\baim|armed|kill|dead|body|fight|brawl|stab|knife|wound|injur|confront|lying on|police chase|arrest", re.I)   # calm backgrounds only: no violence under a texting story
+
+
 def from_bank(out, dur, st):
     """Dec 23: clean no-commentary gameplay from YouTube (tools/gameplay_bank.py), each 18 s piece used once. None when the bank is short."""
     import requests
@@ -478,7 +482,7 @@ def from_bank(out, dur, st):
         return None
     bank = json.loads(GAMEPLAY.read_text())
     used = set(st["used_bg"])                                    # used pieces live in vicestory.json (merges safely), not in the bank file
-    free = [p for p in bank["pieces"] if f"gp:{p['name']}" not in used]
+    free = [p for p in bank["pieces"] if f"gp:{p['name']}" not in used and not VIOLENT.search(p.get("scene", ""))]
     need = int(dur // 17) + 1
     if len(free) < need:
         return None

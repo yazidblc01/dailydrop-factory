@@ -36,7 +36,7 @@ PER_VIDEO = 30              # at most 30 pieces from one video, so the bank mixe
 GOOD = re.compile(r"no commentary|free ?roam|driving|drive|explor|relax|ambient|4k", re.I)
 LOOK = ("One frame from a GTA 6 video we want as a muted story background. Answer with one JSON object only: "
         '{"clean": true only if it is plain gameplay: no subtitles or captions, no menus, no pause/map screen, no webcam or real person, '
-        'no stream overlay, no big text, not a black or loading screen, not a dialogue cutscene; the game\'s small HUD is fine, '
+        'no stream overlay, no big text, not a black or loading screen, not a dialogue cutscene, no guns, weapons, robbery, fighting, blood, injured people or violence; the game\'s small HUD is fine, '
         '"scene": "3-6 words, what it shows"}')
 
 
