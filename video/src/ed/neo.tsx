@@ -4,7 +4,7 @@
 // the series or format name, glass panels with a pink-to-cyan border, and white captions with a pink highlight.
 // The scene is pre-rendered (public/neo/miami.jpg, miami_dof.jpg): thousands of SVG leaves per frame would be slow.
 import React, {useEffect, useState} from 'react';
-import {AbsoluteFill, Img, continueRender, delayRender, staticFile} from 'remotion';
+import {AbsoluteFill, Img, OffthreadVideo, Sequence, continueRender, delayRender, getInputProps, staticFile, useVideoConfig} from 'remotion';
 
 export const NEO = {pink: '#ff4fa8', cyan: '#4fe0ff', gold: '#ffd36a', ink: '#14052a', deep: '#0e0320', glass: 'rgba(30,8,56,0.84)', mute: '#c9a6ff'};
 export const MONT = 'Montserrat';
@@ -21,7 +21,30 @@ export const useNeoFonts = () => {
 };
 
 // the scene; dof 0..1 cross-fades to the blurred, dimmed version (content on top); a slow push-in keeps it alive
+// Dec 23 2026 test: clean GTA 6 gameplay from the bank instead of the Miami scene, when the props carry gp (files under public/)
+// and gpStyle: A = heavy blur, dimmed, violet tint (content reads like today); C = sharp, lightly dimmed (the glass panels and the
+// map plate become cards over live gameplay); D = light blur, darker (gameplay clearly visible, text still reads).
+const GP_SEG = 17;
+const GameBg: React.FC<{files: string[]; look: string}> = ({files, look}) => {
+  const {fps, durationInFrames} = useVideoConfig();
+  const seg = GP_SEG * fps, n = Math.ceil(durationInFrames / seg);
+  const filter = look === 'A' ? 'blur(16px) brightness(0.5) saturate(1.15)' : look === 'C' ? 'brightness(0.82)' : 'blur(3px) brightness(0.6)';
+  return (
+    <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
+      {Array.from({length: n}).map((_, i) => (
+        <Sequence key={i} from={i * seg} durationInFrames={seg} layout="none">
+          <AbsoluteFill><OffthreadVideo src={staticFile(files[i % files.length])} muted
+            style={{width: 1080, height: 1920, objectFit: 'cover', filter, transform: look === 'A' ? 'scale(1.1)' : undefined}} /></AbsoluteFill>
+        </Sequence>
+      ))}
+      {look === 'A' && <AbsoluteFill style={{background: 'rgba(25,0,45,0.32)'}} />}
+    </AbsoluteFill>
+  );
+};
+
 export const MiamiBg: React.FC<{t: number; dof?: number; dur?: number}> = ({t, dof = 1, dur = 40}) => {
+  const ip = getInputProps() as any;
+  if (ip && Array.isArray(ip.gp) && ip.gp.length) return <GameBg files={ip.gp} look={ip.gpStyle || 'D'} />;
   const z = 1 + 0.05 * Math.min(1, t / dur);
   const st: React.CSSProperties = {position: 'absolute', inset: 0, width: 1080, height: 1920, transform: `scale(${z})`, transformOrigin: '50% 62%'};
   return (
