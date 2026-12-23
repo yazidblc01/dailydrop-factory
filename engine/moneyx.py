@@ -347,6 +347,8 @@ def render(props, out):
     if props.get("music") is None:
         m = music.pick("invest", props["head"][0])
         props["music"] = f"music/{m}" if m else None
+    from engine import gameplay
+    gameplay.attach(props, out.name)                     # Dec 23: bank gameplay behind (style C; not the beach stack)
     f = out / "props.json"
     f.write_text(json.dumps(props, indent=2, ensure_ascii=False))
     final = out / "final.mp4"

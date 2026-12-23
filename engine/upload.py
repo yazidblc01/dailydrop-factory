@@ -137,6 +137,12 @@ def looped(out):
 
 def description_of(topic, meta):
     description = meta["description"]
+    try:                                                 # Dec 23: bank gameplay behind the reel: credit the channels
+        gc = json.loads((MEDIA_DIR / topic / "props.json").read_text()).get("gpCredit")
+        if gc and "Gameplay:" not in description:
+            description += "\n\n🎮 Gameplay: " + gc
+    except Exception:
+        pass
     credit = music_credit(topic)
     if credit:
         description += "\n\n🎵 " + credit  # the free music license requires the credit

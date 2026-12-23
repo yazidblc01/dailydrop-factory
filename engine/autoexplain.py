@@ -818,6 +818,8 @@ def render(props, out, name):
     props["music"] = f"music/{track}" if track else None
     if not props["music"]:
         print("      ⚠️ no music found in video/public/music")
+    from engine import gameplay
+    gameplay.attach(props, name)                         # Dec 23: bank gameplay behind (style C)
     (out / "props.json").write_text(json.dumps(props, ensure_ascii=False))
     final = out / "final.mp4"
     gl = "angle" if sys.platform == "darwin" else "swangle"

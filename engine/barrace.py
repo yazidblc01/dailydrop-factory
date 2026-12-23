@@ -226,6 +226,8 @@ def make(dry=False, today=None):
     from engine import racevoice
     racevoice.podium(props, final_rank, y0, y1, lambda v: money(v, unit), topic)
     racevoice.show(props)
+    from engine import gameplay
+    gameplay.attach(props, topic)                        # Dec 23: bank gameplay behind (style C)
     (out / "props.json").write_text(json.dumps(props, indent=2, ensure_ascii=False))
     final = out / "final.mp4"
     subprocess.run(["npx", "remotion", "render", "src/index.ts", "EdPodium", str(final), f"--props={out / 'props.json'}",

@@ -455,6 +455,8 @@ def make(topic, use_voice=True, dry=False):
     from engine import music
     track = music.pick("gta", topic)
     props["music"] = f"music/{track}" if track else None
+    from engine import gameplay
+    gameplay.attach(props, name)                         # Dec 23: bank gameplay behind (style C)
     (out / "props.json").write_text(json.dumps(props, ensure_ascii=False))
     final = out / "final.mp4"
     (out / "upload.json").write_text(json.dumps({"topic": name, **meta, "file": str(final)}, indent=2, ensure_ascii=False))
