@@ -3567,5 +3567,23 @@
     "zernio_id": "6b2c019ca3a946feee815f34",
     "posted_at": "2026-12-23T17:15:31+00:00",
     "slot": "waited"
+  },
+  "story__20261223__26n": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=9Tl0Jb3kMQo",
+      "facebook": "https://www.facebook.com/reel/2645768565846476",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7722601536408358162"
+    },
+    "url": "https://www.youtube.com/watch?v=9Tl0Jb3kMQo",
+    "title": "GTA 6: Finally got a 5-star rating ⭐",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b2c313f3e932c8ebf66da86",
+    "posted_at": "2026-12-23T20:39:21+00:00",
+    "slot": "waited"
   }
 }
