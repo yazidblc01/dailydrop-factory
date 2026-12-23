@@ -368,7 +368,95 @@ def canvas_breakdown(d):
     return c, "paper"
 
 
+VERSUS_LAYOUT = "squares"      # Dec 23 test: "leaderboard" (V3) or "faceoff" (V4) replace the squares once one is picked
+PINK, GOLD, GLASS = "#ff4fa8", "#ffd36a", "rgba(24,7,46,0.84)"
+
+
+def _num(display):
+    """'$5.3B' -> counter parts (prefix, value, decimals, suffix), or None."""
+    m = re.match(r"^([^\d]*)([\d,]*\.?\d+)(.*)$", display or "")
+    if not m:
+        return None
+    raw = m.group(2).replace(",", "")
+    return m.group(1), float(raw), len(raw.split(".")[1]) if "." in raw else 0, m.group(3), "," in m.group(2)
+
+
+def _value(id, x, y, display, size, anchor, fill):
+    n = _num(display)
+    if not n:
+        return T(id, x, y, display, size, font="anton", fill=fill, anchor=anchor, halo="rgba(0,0,0,0.55)")
+    pre, v, dec, suf, comma = n
+    return {"id": id, "type": "counter", "x": round(x, 1), "y": round(y, 1), "from": 0, "to": v, "dec": dec, "comma": comma, "prefix": pre, "suffix": suf,
+            "size": size, "font": "anton", "fill": fill, "anchor": anchor, "halo": "rgba(0,0,0,0.55)", "dur": 0.9}
+
+
+def _split(label):
+    a, _, b = label.partition(",")
+    return a.strip(), b.strip()
+
+
+def versus_leaderboard(d):
+    """V3: ranked rows in a glass panel; a bar fills behind each name to its value, the number counts up on the right."""
+    c = Canvas()
+    items = d["items"][:4]
+    hl = d.get("highlight") or items[-1]["id"]
+    vmax = max(i["value"] for i in items)
+    rh, gap = 150, 30
+    total = len(items) * rh + (len(items) - 1) * gap
+    y = 1010 - total / 2
+    c.add("panel", {"id": "panel", "type": "rect", "x": 60, "y": y - 50, "w": 960, "h": total + 100, "rx": 36, "fill": GLASS, "stroke": PINK, "sw": 3})
+    c.base.append("panel")
+    for it in items:
+        name, sub = _split(it["label"])
+        col = GOLD if it["id"] == hl else PINK
+        fill = "rgba(255,211,106,0.85)" if it["id"] == hl else "rgba(255,79,168,0.72)"
+        w = max(150, 900 * it["value"] / vmax)
+        c.add(f"item:{it['id']}",
+              {"id": f"tr_{it['id']}", "type": "rect", "x": 90, "y": y, "w": 900, "h": rh, "rx": 28, "fill": "rgba(255,255,255,0.08)"},
+              {"id": f"bar_{it['id']}", "type": "rect", "x": 90, "y": y, "w": w, "h": rh, "rx": 28, "fill": fill, "anim": "grow", "dur": 0.9},
+              T(f"nm_{it['id']}", 128, y + (68 if sub else 92), name.upper(), 62, font="anton", fill="#fff", anchor="start", halo="rgba(0,0,0,0.45)"),
+              *([T(f"sb_{it['id']}", 130, y + 118, sub, 28, fill="#fff", anchor="start", halo="rgba(0,0,0,0.45)")] if sub else []),
+              _value(f"vl_{it['id']}", 960, y + 106, it["display"], 96, "end", "#fff" if it["id"] != hl else "#fff"))
+        c.spot(f"item:{it['id']}", 60, y - 30, 1020, y + rh + 30, zmax=1.15)
+        y += rh + gap
+    return c, "paper"
+
+
+def versus_faceoff(d):
+    """V4: the answer as one huge number in a gold-rimmed card; the others as chips under it."""
+    c = Canvas()
+    items = d["items"][:4]
+    hl = d.get("highlight") or items[-1]["id"]
+    hero = next(i for i in items if i["id"] == hl)
+    rest = [i for i in items if i["id"] != hl]
+    name, sub = _split(hero["label"])
+    c.add(f"item:{hero['id']}",
+          {"id": f"card_{hero['id']}", "type": "rect", "x": 140, "y": 600, "w": 800, "h": 440, "rx": 40, "fill": GLASS, "stroke": GOLD, "sw": 4, "anim": "pop", "c": [540, 820]},
+          T(f"nm_{hero['id']}", 540, 690, f"{name.upper()}{' · ' + sub if sub else ''}", 58, font="anton", fill="#fff"),
+          _value(f"vl_{hero['id']}", 540, 930, hero["display"], 250, "middle", GOLD),
+          T(f"tg_{hero['id']}", 540, 1010, "THE ANSWER", 28, fill=GOLD, track=4))
+    c.spot(f"item:{hero['id']}", 140, 590, 940, 1050, zmax=1.15)
+    n = len(rest)
+    if n:
+        gap = 24
+        w = (800 - gap * (n - 1)) / n
+        x = 140
+        for it in rest:
+            nm, sb = _split(it["label"])
+            c.add(f"item:{it['id']}",
+                  {"id": f"chip_{it['id']}", "type": "rect", "x": x, "y": 1070, "w": w, "h": 200, "rx": 30, "fill": GLASS, "stroke": PINK, "sw": 3, "anim": "pop", "c": [x + w / 2, 1170]},
+                  T(f"nm_{it['id']}", x + w / 2, 1122, f"{nm.upper()}{' · ' + sb if sb else ''}", 34 if n < 3 else 28, fill="#fff"),
+                  _value(f"vl_{it['id']}", x + w / 2, 1238, it["display"], 110 if n < 3 else 84, "middle", "#fff"))
+            c.spot(f"item:{it['id']}", x, 1060, x + w, 1280, zmax=1.15)
+            x += w + gap
+    return c, "paper"
+
+
 def canvas_versus(d):
+    if VERSUS_LAYOUT == "leaderboard":
+        return versus_leaderboard(d)
+    if VERSUS_LAYOUT == "faceoff":
+        return versus_faceoff(d)
     c = Canvas()
     items = d["items"][:4]
     vmax = max(i["value"] for i in items)
