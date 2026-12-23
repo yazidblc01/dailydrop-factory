@@ -637,6 +637,14 @@ def make(dry=False, today=None, mock=False, story=None, cast=None, name=None):
         c = write(cast, st, short)
         if norepeat.seen("vicestory", c["title"]) or norepeat.seen("vicestory", c["secret"]):
             raise RuntimeError("vicestory: the writer repeated a story twice")
+    if not story:                                                       # Dec 23: never the same premise, even reworded (one rewrite)
+        from engine import subjects
+        same = subjects.repeat(c["secret"], "story")
+        if same:
+            st["recent"] = st["recent"] + [same, f"{cast['top']}: {c['title']} ({c['secret']})"]
+            c = write(cast, st, short)
+            if subjects.repeat(c["secret"], "story"):
+                raise RuntimeError("vicestory: the writer repeated a premise twice")
     msgs, end = timed(c["msgs"])
     print(f"      {c['title']}  ({len(msgs)} messages, {end:.0f} s)\n      secret: {c['secret']}")
     for m in msgs:
@@ -674,6 +682,8 @@ def make(dry=False, today=None, mock=False, story=None, cast=None, name=None):
         indent=2, ensure_ascii=False))
     if not mock:
         norepeat.mark("vicestory", c["title"], c["secret"])
+        from engine import subjects
+        subjects.add("story", c["secret"])
         st["count"] += 1
         st["recent"] = (st["recent"] + [f"{cast['top']}: {c['title']} ({c['secret']})"])[-40:]
         st["used_bg"] = (st["used_bg"] + keys)[-3000:]            # Dec 22: a background clip is never used twice

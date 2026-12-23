@@ -944,6 +944,13 @@ def make_auto(dry=False, canvas=None):
             spec = write(meter, canvas, done + [spec["topic"], spec["title"]])     # the done list tells the writer what to avoid
             if norepeat.seen("explain", spec["topic"]) or norepeat.seen("explain", spec["title"]) or spec["topic"] in done:
                 raise ValueError(f"the writer repeated a topic twice: {spec['topic']}")
+        from engine import subjects                                 # Dec 23: never the same subject, in any format (one rewrite)
+        same = subjects.repeat(f"{spec['title']}: {spec['description'][:160]}", "explain")
+        if same:
+            spec = write(meter, canvas, done + [spec["topic"], spec["title"], same])
+            same = subjects.repeat(f"{spec['title']}: {spec['description'][:160]}", "explain")
+            if same:
+                raise ValueError(f"the writer repeated a subject twice: {same[:100]}")
         for attempt in range(2):                                    # build errors (unknown piece, too long) get one fix
             try:
                 props = to_props(spec)
@@ -992,6 +999,8 @@ def make_auto(dry=False, canvas=None):
     (out / "spec.json").write_text(json.dumps(spec, indent=2, ensure_ascii=False))
     if not dry:
         norepeat.mark("explain", spec["topic"], spec["title"])
+        from engine import subjects
+        subjects.add("explain", f"{spec['title']}: {spec['description'][:160]}")
         auto.append({"topic": spec["topic"], "canvas": canvas, "date": date.today().isoformat(), "cost": round(meter.spent, 3), "score": verdict.get("score")})
         STATE.write_text(json.dumps(st, indent=2))
         warn(f"🗺️ Explainer made: {spec['title']}\nCanvas: {canvas}, look {verdict.get('score')}/10, cost ${meter.spent:.2f}\n"

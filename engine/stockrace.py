@@ -205,6 +205,10 @@ def make(dry=False, today=None):
         if finals[0]["final"] / max(1.0, finals[-1]["final"]) < SPREAD:
             errors.append(f"{theme}/{back}y: too close")
             continue
+        from engine import subjects                                 # Dec 23: never the same subject, in any format
+        if subjects.repeat(f"stock race: $1,000 in {THEMES[theme][0]} ({', '.join(l['name'] for l in lines)})", "race"):
+            errors.append(f"{theme}: subject already a reel")
+            continue
         break
     else:
         raise RuntimeError("no stock race could be built: " + " | ".join(errors[:4]))
@@ -244,6 +248,8 @@ def make(dry=False, today=None):
     STATE.write_text(json.dumps(st, indent=2))
     from engine import norepeat
     norepeat.mark("stockrace", theme)
+    from engine import subjects
+    subjects.add("race", f"stock race: $1,000 in {what} ({', '.join(l['name'] for l in lines)})")
     return topic, final
 
 

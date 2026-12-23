@@ -321,10 +321,20 @@ def pick(kind=None):
     st = load_state()
     order = [kind] if kind else [KINDS[(st["turn"] + i) % len(KINDS)] for i in range(len(KINDS))]
     for i, k in enumerate(order):
-        try:
-            got = build_next(k)
-        except Exception as e:
-            print(f"      {k}: {str(e)[:80]}")
+        got = None
+        for _ in range(6):                                          # Dec 23: a subject already made (any format) is skipped for good
+            try:
+                got = build_next(k)
+            except Exception as e:
+                print(f"      {k}: {str(e)[:80]}")
+                got = None
+            if not got:
+                break
+            from engine import subjects
+            if not subjects.repeat(f"money: {' '.join(got[1]['head'])} ({got[2].get('title', '')})", "money"):
+                break
+            from engine import norepeat
+            norepeat.mark(nkey(k), got[0])
             got = None
         if got:
             return k, got, i
@@ -372,6 +382,8 @@ def make(dry=False, kind=None):
     (out / "upload.json").write_text(json.dumps({"topic": topic, **meta, "file": str(final)}, indent=2, ensure_ascii=False))
     from engine import norepeat
     norepeat.mark(nkey(k), key)
+    from engine import subjects
+    subjects.add("money", f"money: {' '.join(props['head'])} ({meta.get('title', '')})")
     st = load_state()
     if not kind:
         st["turn"] += skipped + 1          # only grows (the state saver keeps the larger number when runs overlap)

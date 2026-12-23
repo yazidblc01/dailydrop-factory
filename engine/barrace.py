@@ -204,9 +204,16 @@ def make(dry=False, today=None):
         theme = keys[k]
         try:
             props, final_rank, y0, y1 = build(theme)
-            break
         except Exception as e:
             errors.append(f"{theme}: {e}")
+            continue
+        from engine import subjects                                 # Dec 23: never the same subject, in any format
+        if subjects.repeat(f"bar chart race of countries: {props['titleA']}{props['titleEm']}", "bars"):
+            errors.append(f"{theme}: subject already a reel")
+            if not dry:
+                norepeat.mark("barrace", theme)
+            continue
+        break
     else:
         raise RuntimeError("no bar race could be built: " + " | ".join(errors))
     unit = props["unit"]
@@ -242,6 +249,8 @@ def make(dry=False, today=None):
     st["count"] += 1
     STATE.write_text(json.dumps(st, indent=2))
     norepeat.mark("barrace", theme)
+    from engine import subjects
+    subjects.add("bars", f"bar chart race of countries: {props['titleA']}{props['titleEm']}")
     return topic, final
 
 
