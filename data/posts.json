@@ -3540,5 +3540,18 @@
     "zernio_id": "6b2b176e9402ce02d877196f",
     "posted_at": "2026-12-23T00:37:23+00:00",
     "slot": "waited"
+  },
+  "race__insurance__2012": {
+    "urls": {
+      "facebook": "https://www.facebook.com/reel/1693626439128981"
+    },
+    "title": "Car insurance stocks since 2012: which one grew the most?",
+    "platforms": [
+      "facebook"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b2b251592321306610c7554",
+    "posted_at": "2026-12-23T01:34:32+00:00",
+    "slot": "waited"
   }
 }
