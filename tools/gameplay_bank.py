@@ -28,7 +28,9 @@ SEG = 18
 EVERY = 45                    # one piece every 45 s of video: spread out, so pieces don't look alike
 QUERIES = ["GTA 6 free roam no commentary 4K", "GTA 6 driving no commentary", "GTA 6 Vice City exploring no commentary",
            "GTA 6 relaxing drive no commentary", "GTA 6 Leonida free roam 4K no commentary", "GTA 6 night drive Vice City no commentary"]
-SPOILER = re.compile(r"walkthrough|mission|ending|story|part \d|chapter|full game|cutscene|final|boss", re.I)
+SPOILER = re.compile(r"walkthrough|mission|ending|story|part \d|chapter|full game|cutscene|final|boss|raid|robber|shootout|stealth|aggressive|crash|kill|chase", re.I)
+CALM = re.compile(r"no hud|relax|cruis|drive|driving|ambien|scenic|night|road trip", re.I)   # calm footage first
+PER_VIDEO = 30              # at most 30 pieces from one video, so the bank mixes many
 GOOD = re.compile(r"no commentary|free ?roam|driving|drive|explor|relax|ambient|4k", re.I)
 LOOK = ("One frame from a GTA 6 video we want as a muted story background. Answer with one JSON object only: "
         '{"clean": true only if it is plain gameplay: no subtitles or captions, no menus, no pause/map screen, no webcam or real person, '
@@ -51,6 +53,7 @@ def search(n=12):
             d = float(dur)
             if 15 * 60 <= d <= 4 * 3600 and GOOD.search(title) and not SPOILER.search(title):
                 out.append({"id": vid, "dur": d, "channel": ch, "title": title})
+    out.sort(key=lambda v: (not CALM.search(v["title"]), -v["dur"]))
     return out
 
 
@@ -71,7 +74,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", action="append")
     ap.add_argument("--dry", action="store_true")
-    ap.add_argument("--hours", type=float, default=3.0, help="stop after this much source footage")
+    ap.add_argument("--hours", type=float, default=8.0, help="stop after this much source footage")
     a = ap.parse_args()
     bank = json.loads(BANK.read_text()) if BANK.exists() else {"pieces": [], "videos": []}
     vids = [{"id": re.search(r"(?:v=|youtu\.be/)([\w-]{11})", u).group(1), "dur": None, "channel": "", "title": u} for u in (a.url or [])] or search()
@@ -96,10 +99,10 @@ def main():
             meta = json.loads(sh("yt-dlp", "-J", "--skip-download", f"https://www.youtube.com/watch?v={v['id']}"))
             v["channel"], v["title"], v["dur"] = meta.get("channel", v["channel"]), meta.get("title", v["title"]), meta.get("duration") or v["dur"]
         dur = float(sh("ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(src)).strip())
-        budget -= dur
+        budget -= min(dur, PER_VIDEO * EVERY * 1.6)
         kept = 0
         t = 120.0
-        while t + SEG < dur - 120:
+        while t + SEG < dur - 120 and kept < PER_VIDEO:
             name = f"gp_{v['id']}_{int(t):05d}.mp4"
             piece, jpg = WORK / name, WORK / "look.jpg"
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t + SEG / 2:.1f}", "-i", str(src), "-frames:v", "1", "-vf", "scale=640:-2", str(jpg)], check=True)

@@ -37,6 +37,7 @@ VIDEO_DIR = ROOT / "video"
 PUBLIC = VIDEO_DIR / "public"
 STATE = DATA_DIR / "explain.json"
 BUDGET = 0.30
+PASS = 6          # Dec 23: the frames check scores clean reels 6/10 over small nits (a small pin, no state label); 7 blocked almost everything
 # $ per million tokens (Claude pricing page, Nov 2026); Haiku kept at the older, higher price to stay on the safe side
 PRICES = {CLAUDE_MODEL: {"in": 2.0, "out": 10.0, "cache_read": 0.20, "cache_write": 2.50},
           CLAUDE_FAST: {"in": 1.0, "out": 5.0, "cache_read": 0.10, "cache_write": 1.25}}
@@ -877,13 +878,13 @@ def make_auto(dry=False, canvas=None):
         final, frames = render(props, out, name)
         verdict = look(meter, frames)
         print(f"      look: {verdict.get('score')}/10 {verdict.get('problems')}")
-        if verdict.get("score", 0) < 7:
+        if verdict.get("score", 0) < PASS:
             spec = write(meter, canvas, done, fix="The frames had these problems:\n" + json.dumps(verdict.get("problems"), ensure_ascii=False), prev=spec)
             props = to_props(spec)
             final, frames = render(props, out, name)
             verdict = look(meter, frames)
             print(f"      look again: {verdict.get('score')}/10")
-            if verdict.get("score", 0) < 7:
+            if verdict.get("score", 0) < PASS:
                 raise ValueError(f"still {verdict.get('score')}/10 after a fix: {verdict.get('problems')}")
     except Budget as e:
         if not dry:

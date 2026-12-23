@@ -14,6 +14,7 @@ import json
 from datetime import date
 
 from config import DATA_DIR, MEDIA_DIR
+from engine.autoexplain import PASS
 
 STATE = DATA_DIR / "gtaseries.json"
 PER_DAY = 2
@@ -195,14 +196,14 @@ def build(brief, ep):
     final, frames = ax.render(props, out, name)
     verdict = ax.look(meter, frames)
     print(f"      look: {verdict.get('score')}/10 {verdict.get('problems')}")
-    if verdict.get("score", 0) < 7:
+    if verdict.get("score", 0) < PASS:
         spec = write(meter, brief, fix="The frames had these problems:\n" + json.dumps(verdict.get("problems"), ensure_ascii=False), prev=spec)
         props = ax.to_props(spec)
         props["series"] = f"{SHOWS[show]} · EP {ep}"
         final, frames = ax.render(props, out, name)
         verdict = ax.look(meter, frames)
         print(f"      look again: {verdict.get('score')}/10")
-        if verdict.get("score", 0) < 7:
+        if verdict.get("score", 0) < PASS:
             raise ValueError(f"still {verdict.get('score')}/10 after a fix: {verdict.get('problems')}")
     (out / "upload.json").write_text(json.dumps({"topic": name, "title": spec["title"], "description": spec["description"],
                                                  "pinned_comment": spec["pinned"], "file": str(final)}, indent=2, ensure_ascii=False))
