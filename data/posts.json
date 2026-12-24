@@ -3670,5 +3670,25 @@
     "zernio_id": "6b2d7d3ab15c31dc3fb7504c",
     "posted_at": "2026-12-24T20:15:09+00:00",
     "slot": "waited"
+  },
+  "story__20261224__28s": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=TXACnithz4U",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7723013200513355016",
+      "instagram": "https://www.instagram.com/reel/DhWXFuQhD0I/",
+      "facebook": "https://www.facebook.com/reel/1700952807771783"
+    },
+    "url": "https://www.youtube.com/watch?v=TXACnithz4U",
+    "title": "GTA 6: Turns out income can be passive 💸",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b2da798dbae9315d9810595",
+    "posted_at": "2026-12-24T23:16:45+00:00",
+    "slot": "waited"
   }
 }
