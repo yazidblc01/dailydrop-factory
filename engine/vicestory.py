@@ -46,10 +46,13 @@ L = "Lucia Caminos: sharp, sarcastic, the brains, did time in Hamlet Correctiona
 CASTS = [
     {"top": "Jason & Lucia", "me": "Lucia", "them": "Jason", "who": f"{L} (blue, the phone owner). {J} (gray)",
      "bits": ["Jason lives rent-free at Brian's in exchange for collecting debts", "Jason repainted the house to impress Lucia",
-              "Jason can never say what he'd do with a big payday", "they race each other and crash into each other"]},
+              "Jason can never say what he'd do with a big payday", "they race each other and crash into each other",
+              "they briefly hid out at the Starlet Motel near Port Gellhorn, room walls paper-thin",
+              "Lucia's mom Mia sells real estate and doesn't fully trust Jason"]},
     {"top": "Jason & Lucia", "me": "Jason", "them": "Lucia", "who": f"{J} (blue, the phone owner). {L} (gray)",
      "bits": ["Lucia just got out of Hamlet Correctional and won't go back", "Lucia keeps the plans, Jason keeps 'improving' them",
-              "Jason's neighbors Shirley and Mandy keep texting him"]},
+              "Jason's neighbors Shirley and Mandy keep texting him",
+              "Lucia's prison friend Shayna", "Lucia sends Jason money requests on BuckMe for everything"]},
     {"top": "Jason & Brian", "me": "Jason", "them": "Brian",
      "who": "Jason (blue, the phone owner): deadpan, lives rent-free in exchange for shakedowns. Brian Heder (gray): his landlord and "
             "boss, a beach bum who moves like a shark, old-school Keys smuggler on his third marriage, tells long stories about the 80s",
@@ -57,7 +60,8 @@ CASTS = [
     {"top": "Jason & Cal", "me": "Jason", "them": "Cal",
      "who": "Jason (blue, the phone owner): deadpan, practical. Cal Hampton (gray): his buddy, a paranoid homebody who listens to "
             "Coast Guard radio for fun, lives on beer and private browsing, sees conspiracies everywhere, is right more often than he should be",
-     "bits": ["Cal is on dating apps and terrible at them", "Cal never leaves the house"]},
+     "bits": ["Cal is on dating apps and terrible at them", "Cal never leaves the house",
+              "Cal also works for Brian at the marina", "Cal and Jason collect the packages Donnie drops from his seaplane"]},
     {"top": "Cal & Shirley", "me": "Cal", "them": "Shirley",
      "who": "Cal Hampton (blue, the phone owner): paranoid homebody, beer, Coast Guard radio, awkward on dates. Shirley Baker (gray): "
             "Jason's loud old neighbor on Key Lento, loves rum and Mai Tais, calls everyone honey, matched with Cal on a dating app",
@@ -65,12 +69,14 @@ CASTS = [
     {"top": "Lucia & Andy", "me": "Lucia", "them": "Andy",
      "who": "Lucia (blue, the phone owner): sharp, sarcastic, trying to stay out of prison. Andy (gray): her loyal friend who works at "
             "the Manatee's Rest, always ready to help, and the help always makes things worse",
-     "bits": ["Andy works at the Manatee's Rest"]},
+     "bits": ["Andy works at the Manatee's Rest", "Andy sells Cellerica 'wellness' vapes on the side and wants Lucia to join",
+              "Andy wears the same size as Lucia and lent her clothes", "Andy taught Lucia to shoplift"]},
     {"top": "Jason & Mandy", "me": "Jason", "them": "Mandy",
      "who": "Jason (blue, the phone owner): deadpan, polite, a little scared of her. Mandy (gray): Brian's tenant and his neighbor, "
             "way too into him, sends long intense texts nobody asked for, knows things about him she shouldn't, cheerful and "
             "unsettling (never violent, never sexual)",
-     "bits": ["Jason fixed her sink once and she hasn't let it go", "Jason has to collect her rent for Brian", "her neighbor is Bert"]},
+     "bits": ["Jason fixed her sink once and she hasn't let it go", "Jason has to collect her rent for Brian", "her neighbor is Bert",
+              "she rents one of Brian's houses in Key Lento"]},
     {"top": "Lucia & Kat", "me": "Lucia", "them": "Kat",
      "who": "Lucia (blue, the phone owner): sharp, careful. Katterina 'Kat' Roselli (gray): her old cellmate, glamorous, now dating "
             "Mattia, a rich guy, always has an 'opportunity' and a drink at The Rusty Anchor",
@@ -97,9 +103,10 @@ CASTS = [
             "garage sale of cheap clothes, blunt and hilarious, lives with an alligator that hates Jason",
      "bits": ["the alligator hates Jason personally", "her clothes are cheaper than any thrift shop"]},
     {"top": "Jason & Linda", "me": "Jason", "them": "Linda",
-     "who": "Jason (blue, the phone owner): deadpan, always short on cash. Linda (gray): the motel desk clerk, tired, has seen everything, "
-            "sends rent reminders with zero patience",
-     "bits": ["the motel's rent is due every week"]},
+     "who": "Jason (blue, the phone owner): deadpan, always short on cash. Linda Sykes (gray): the manager of the Starlet Motel near "
+            "Port Gellhorn, tired, has seen everything, sends rent reminders with zero patience",
+     "bits": ["the motel's rent is due every week", "Danny is her night manager", "Vicki lives in room 10",
+              "Zach Fletcher, a resident who complains about everything"]},
     {"top": "Lucia & Yolanda", "me": "Lucia", "them": "Yolanda",
      "who": "Lucia (blue, the phone owner): out of Hamlet and staying out. Yolanda (gray): her old Hamlet cellmate, still inside, texts "
             "from a phone she definitely shouldn't have, knows everyone's business, runs schemes from her bunk",
@@ -112,23 +119,24 @@ CASTS = [
      "who": "Jason (blue, the phone owner): deadpan. Wyman (gray): an eccentric mechanic and fixer who runs Wyman's World Auto Salvage "
             "in Port Gellhorn, restores classic cars and keeps texting Jason where to find the next wreck he needs, talks about cars "
             "like they're people",
-     "bits": []},
+     "bits": ["Wyman rides with the Thrillbillies, Billy's dirt bike crew at the Thrillbilly Mud Club"]},
     {"top": "Jason & Kenton", "me": "Jason", "them": "Kenton",
      "who": "Jason (blue, the phone owner): deadpan, doesn't swim for free. Kenton Rees (gray): a treasure hunter who runs dive tours, "
             "sure every wreck holds gold, at war with his rival Sir Todd Bancroft",
-     "bits": ["Kenton's dive tour clients include a bachelor party (Kyle, Jeremy and Dobbs)", "his rival Sir Todd Bancroft"]},
+     "bits": ["Kenton's dive tour clients include a bachelor party (Kyle, Jeremy and Dobbs)", "his rival Sir Todd Bancroft",
+              "Bancroft holds the permits for every wreck around the Keys", "Kenton is from Trinidad, his boat is the Sea Enchantress"]},
     {"top": "Jason & Randy", "me": "Jason", "them": "Randy",
-     "who": "Jason (blue, the phone owner): deadpan. Randy Kozlov (gray): a car dealer who also buys cars with no questions asked, a "
+     "who": "Jason (blue, the phone owner): deadpan. Randy Kozlov (gray): a car fence in Balsero who buys stolen cars with no questions asked, a "
             "salesman who can't stop selling, even to Jason",
-     "bits": []},
+     "bits": ["Randy's lot is in Balsero", "Yago, a Little Cuba cook obsessed with street racing, keeps asking Randy for fast cars"]},
     {"top": "Lucia & Yasmani", "me": "Lucia", "them": "Yasmani",
-     "who": "Lucia (blue, the phone owner): sharp, bargains hard. Yasmani (gray): sells 'found' goods in Little Cuba, charming, "
-            "every item has a story and none of them are true",
-     "bits": []},
+     "who": "Lucia (blue, the phone owner): sharp, bargains hard. Yasmani Cabrera (gray): a fence who owns the Tropik Haze vape and smoke "
+            "shop in Little Cuba, charming, every 'found' item has a story and none of them are true",
+     "bits": ["the back room of Tropik Haze", "Yasmani always knows someone who knows someone"]},
     {"top": "Lucia & Evelyn", "me": "Lucia", "them": "Evelyn",
-     "who": "Lucia (blue, the phone owner): sharp. Evelyn (gray): runs an antiques shop, elegant, snobby, swears every object is priceless "
-            "and asks no questions about where it came from",
-     "bits": []},
+     "who": "Lucia (blue, the phone owner): sharp. Evelyn Andrews (gray): owns Andrews Antiques in Capri, elegant, snobby, swears every "
+            "object is priceless and asks no questions about where it came from",
+     "bits": ["her rival Benedict Halifax, another Capri antiques dealer", "Capri is the rich part of town"]},
     {"top": "Jason & Boobie", "me": "Jason", "them": "Boobie",
      "who": "Jason (blue, the phone owner): deadpan. Boobie Ike (gray): a Vice City businessman who came up from the streets, owns the "
             "Jack of Hearts club and a record label, sees a business deal in everything, very proud of his image",
@@ -144,17 +152,19 @@ CASTS = [
     {"top": "Jason & Raul", "me": "Jason", "them": "Raul",
      "who": "Jason (blue, the phone owner): deadpan, careful compared to Raul. Raul Bautista (gray): a veteran bank robber who loves "
             "the thrill more than the money, reckless, smooth, always has a bigger idea",
-     "bits": []},
+     "bits": ["his crew: Felipe (getaway driver), Karim (tech), Andrea (disguises), Valentina (handles the money)"]},
     # Dec 23: the five cartoon faces not used before (vicemoji): Mia, Nate, Stefanie, Vicki, DWNPLY
     {"top": "Lucia & Mia", "me": "Lucia", "them": "Mia",
-     "who": "Lucia (blue, the phone owner): sharp, sarcastic, hides everything from her mom. Mia Caminos (gray): her mother, dramatic, "
+     "who": "Lucia (blue, the phone owner): sharp, sarcastic, hides everything from her mom. Mia Caminos (gray): her mother, a real estate agent, dramatic, "
             "texts in long paragraphs, worries about everything, hears every rumor first, has opinions about Jason",
-     "bits": ["Mia wants Lucia to bring Jason to Sunday dinner", "Mia thinks Lucia should get a normal job"]},
+     "bits": ["Mia wants Lucia to bring Jason to Sunday dinner", "Mia thinks Lucia should get a normal job",
+              "Mia tries to sell a house to everyone she meets", "Lucia's aunt Lorena"]},
     {"top": "Jason & Nate", "me": "Jason", "them": "Nate",
      "who": "Jason (blue, the phone owner): deadpan, a little jealous. Nate Bozer (gray): a bodybuilder in Kordell Grant's crew of "
             "bodybuilder bank robbers at the Ajax gym, bleached hair, sunglasses, huge grin, not very bright, Lucia's friend, talks "
             "about gains, protein and 'the crew' nonstop",
-     "bits": ["Nate is the one who vouched for Lucia with the crew", "Nate thinks Jason should work on his legs"]},
+     "bits": ["Nate is the one who vouched for Lucia with the crew", "Nate thinks Jason should work on his legs",
+              "the crew: Kordell (the boss), Raina (a Russian bodybuilder), Cisco", "J-Wang works the front desk at Ajax Gym"]},
     {"top": "Lucia & Stefanie", "me": "Lucia", "them": "Stefanie",
      "who": "Lucia (blue, the phone owner): just out of Hamlet Correctional, trying to look like a model citizen. Stefanie Gates (gray): "
             "her prison counselor at the Leonida Department of Corrections, kind, upbeat, uses therapy words, checks in way too often "
@@ -189,6 +199,18 @@ WORLD = [
     "a guy balancing on a bridge railing for views", "the swamp weatherman whose love life is on air",
     "the radio DJs who never stop talking", "the Leonida Keys, Port Gellhorn, Ambrosia, the Grassrivers swamps",
     "a guy who sells the meat of whatever he finds on the road",
+    # Dec 23: real GTA 6 places, brands and side characters (early game, no story spoilers)
+    "Cellerica, a 'wellness' vape company that recruits like a cult", "Megamundo, the huge TV network, and its telenovelas",
+    "Andrés de León, the most famous telenovela star in Vice City", "the Thrillbillies dirt bike crew at the Thrillbilly Mud Club",
+    "Ajax Gym, where bodybuilders lift all day", "BuckMe, the app everyone uses to send and request money",
+    "the Starlet Motel near Port Gellhorn (thin walls, strange neighbors)", "the Rusty Anchor bar in Key Lento",
+    "Manatee's Rest, a bar and grill in Key Lento", "the Salty Squid bar", "Three Sheets Liquor",
+    "Kirk, a hunter searching the Mariana County swamps for the Skunk Ape", "Scarlet Sun, a spirit medium who gives aura readings",
+    "Dodos Rising, an animal-rights group led by Mother Dodo Yvonne", "Mo' Money Music, a rival record label",
+    "Tropik Haze, a vape shop in Little Cuba", "Coastal Auto Care, Joey's garage in Key Lento",
+    "McKittrick Farm in Kelly County, with a crop duster", "Giorgio Gallo, a spoiled shipping heir with a yacht",
+    "the Eris sneaker store", "Little Cuba, Capri, La Perle and Balsero, parts of Vice City", "Sinfrontera National Bank",
+    "Island Dreams dive shop and the sunken treasure off Key Lento",
 ]
 
 EXAMPLE = """J: babe I got arrested today / L: WHAT?! / L: for what?? / J: robbing a bank / L: JASON. you PROMISED / L: you said you got a real job /
