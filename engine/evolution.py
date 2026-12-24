@@ -277,18 +277,19 @@ def upload_asset(f):
 
 
 def make_one(topic):
-    """Builds, uploads and lists one reel. Returns the stock entry, or None when the matches are too weak (under 5/10)."""
+    """Builds, uploads and lists one reel. Returns the stock entry, "weak" when the matches are too weak (under 5/10, never retried),
+    or None when the subject was already used (retried next run)."""
     label, emoji, _, _ = TOPICS[topic]
     from engine import subjects
-    subject = f"GTA 6 vs GTA 5 vs GTA 4 side by side: {label.lower()}"
+    subject = f"what {label.lower()} looks like in GTA IV vs GTA V vs GTA VI"   # the topic first: the checker compares topics, not the format
     if subjects.repeat(subject, "evo"):
-        print(f"      {topic}: subject already used, skipped")
+        print(f"      {topic}: subject already used, skipped (tried again next run)")
         return None
     per_game = [candidates(g, topic) for g, _, _ in GAMES]
     picks, low = pick_slot(per_game)
     if low < 5:
-        print(f"      {topic}: weakest match {low:.0f}/10, skipped")
-        return None
+        print(f"      {topic}: weakest match {low:.0f}/10, skipped for good")
+        return "weak"
     parts = []
     for (g, roman, _), (s, tod, vid, t, ch) in zip(GAMES, picks):
         part = WORK / f"{topic}_{roman}.mp4"
@@ -311,7 +312,8 @@ def make_one(topic):
 def make_many(n, only=None):
     WORK.mkdir(parents=True, exist_ok=True)
     stock = load_stock()
-    done = {r["key"] for r in stock["made"]} | set(stock.get("skipped", []))
+    stock.pop("skipped", None)                   # Dec 24: the first run's false "same subject" skips are retried
+    done = {r["key"] for r in stock["made"]} | set(stock.get("weak", []))
     todo = [k for k in (only or TOPICS) if k not in done]
     made = 0
     for topic in todo:
@@ -325,12 +327,12 @@ def make_many(n, only=None):
             if "no scores" in str(e):
                 raise
             continue
-        if r:
+        if r == "weak":
+            stock.setdefault("weak", []).append(topic)
+        elif r:
             stock["made"].append(r)
             made += 1
             print(f"      -> {r['file']} (weakest panel {r['low']:.0f}/10, {r['tod']})")
-        else:
-            stock.setdefault("skipped", []).append(topic)
         STOCK.write_text(json.dumps(stock, indent=2, ensure_ascii=False) + "\n")
     print(f"\n   {made} new reels, {len(waiting())} waiting to post, {len([k for k in TOPICS if k not in done]) - made} topics left untried")
 
