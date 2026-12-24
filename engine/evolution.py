@@ -12,8 +12,8 @@ Made ahead on the Mac (YouTube blocks downloads from GitHub's servers), posted f
             when the pool runs low it scans one more no-commentary YouTube video (graphics mods filtered out, up to 5 videos per
             game per theme): a 360p copy of its first 20 minutes, the AI scores a frame every 40 s (theme fit, day or night, first
             or third person). A reel takes the best unused third-person moment per game (one time of day for all 3 when possible),
-            downloads 9 s around each, and the AI checks 3 frames of every downloaded clip (start, middle, end): all third person
-            and clearly the theme, or that moment is thrown out and the next one is tried. Then the 3 clips are stacked under the
+            checks 3 frames of a small copy of the 13 s around it, then downloads it and checks again: all clean (no added graphics or
+            logos), third person, clearly the theme and at the reel's time of day (the same for all 3 panels), or that moment is thrown out and the next one is tried. Then the 3 clips are stacked under the
             wordmark with music, uploaded to the repo's "evolution" release and listed in data/evo_stock.json (only the Mac writes
             that file, so it never conflicts with the pipeline). Scores are saved, so later runs mostly just download clips.
   Pipeline: make() posts the oldest waiting reel whose theme hasn't posted in 7 days (data/evolution.json, only the pipeline writes
@@ -47,10 +47,19 @@ YT = ["--cookies-from-browser", "chrome", "--js-runtimes", "deno"]
 FMT = "bv*[height<=1080][dynamic_range=SDR][ext=mp4]/bv*[height<=1080][dynamic_range=SDR]/bv*[height<=1080]"
 GAMES = [("GTA 6", "VI", "2026"), ("GTA 5", "V", "2013"), ("GTA 4", "IV", "2008")]
 ROMAN = {"GTA 6": "GTA VI", "GTA 5": "GTA V", "GTA 4": "GTA IV"}
-OTHER = {"GTA 4": r"\b(5|v|6|vi)\b", "GTA 5": r"\b(4|iv|6|vi)\b", "GTA 6": r"\b(4|iv|5|v)\b"}
+# the title must name its game (Dec 24: San Andreas, Vice City 2002, Assetto Corsa, SimCity... slipped in) and no other game or map
+NAME = {"GTA 6": r"\b(gta ?(6|vi)|grand theft auto (6|vi))\b",
+        "GTA 5": r"\b(gta ?(5|v)|grand theft auto (5|v)|gta online)\b",
+        "GTA 4": r"\b(gta ?(4|iv)|grand theft auto (4|iv))\b"}
+PLACES = {"GTA 6": r"los santos|liberty city|san andreas", "GTA 5": r"liberty city|vice city|leonida",
+          "GTA 4": r"los santos|vice city|leonida|san andreas"}
 BAD = re.compile(r"mod|reshade|ray ?trac|remaster|realistic|enb|naturalvision|graphics|rtx|redux|enhanced|next gen|ps5|xbox series|"
-                 r"trailer|leak|vs|comparison|walkthrough|mission|story|ending|kill|shoot|rampage|gun|war|murder|pov|first person|cockpit", re.I)
-EVERY, SPAN, CLIP = 40, 20 * 60, 9.0
+                 r"trailer|leak|vs|comparison|walkthrough|mission|story|ending|kill|shoot|rampage|gun|war|murder|pov|first person|cockpit|"
+                 r"\bsa\b|san andreas|ps2|definitive|trilogy|\brp\b|roleplay|fivem|lspdfr|assetto|forza|beamng|minecraft|simcity|"
+                 r"skylines|cyberpunk|red dead|rdr|watch ?dogs|mafia|saints row|countdown|top \d|best cars|every car|tested|review|tier|"
+                 r"rank|lap time|speed test|stunt|compilation|challenge|without|can you|explained|essay|lying|forgot|still (fun|worth)|"
+                 r"best way|things|restored|removed|secret|easter egg|chaos|zombie|flood|lore|\bi (solo|finished|beat)", re.I)
+EVERY, SPAN, CLIP, FIRST = 40, 20 * 60, 13.0, 5 * 60     # frame step, minutes scanned, clip length, the quick first look
 W, HB = 1080, 252                             # the frame, the wordmark band
 PH = (1920 - HB) // 3                         # 556: each game's panel
 FONTS = ROOT / "video" / "public" / "fonts"
@@ -144,10 +153,54 @@ def load_state():
 
 def waiting():
     used = set(load_state()["used"])
-    return [r for r in load_stock()["made"] if r["file"] not in used]
+    return [r for r in load_stock()["made"] if r["file"] not in used and not r.get("bad")]
+
+
+# Dec 24 review: a GTA IV panel from an edited car-review video, a GTA V panel with a bird instead of a motorcycle
+BANNED = {"evo_sportscar_1_202612240147.mp4", "evo_motorcycle_1_202612240901.mp4"}
+
+
+def clean_up(st):
+    """Once per run: bans the reels above, then checks every video already used against today's title rules (San Andreas, Vice City
+    2002, mods, car reviews...). Bad videos leave the pools and free their scan slot; a made reel with one is marked bad (never posts)."""
+    titles = st.setdefault("titles", {})
+    vids = {m["vid"] for t in st["pool"].values() for p in t.values() for m in p}
+    vids |= {s["video"] for r in st["made"] for s in r.get("sources", [])}
+    vids |= {v for t in st["scanned"].values() for p in t.values() for v in p if not v.startswith("none")}
+    todo = sorted(v for v in vids if v not in titles)
+    for i in range(0, len(todo), 40):
+        r = subprocess.run(["yt-dlp", *YT, "--ignore-errors", "--skip-download", "--print", "%(id)s\t%(title)s",
+                            *[f"https://www.youtube.com/watch?v={v}" for v in todo[i:i + 40]]], text=True, capture_output=True)
+        for line in r.stdout.splitlines():
+            v, _, t = line.partition("\t")
+            titles[v] = t
+    bad_vids = set()
+    for topic, per in st["pool"].items():
+        for g, pool in per.items():
+            keep = [m for m in pool if ok_title(g, titles.get(m["vid"], m.get("title", "")))]
+            bad_vids |= {m["vid"] for m in pool} - {m["vid"] for m in keep}
+            per[g] = keep
+    for per in st["scanned"].values():
+        for g, seen in per.items():
+            gone = [v for v in seen if not v.startswith("none") and v in titles and not ok_title(g, titles[v])]
+            bad_vids |= set(gone)
+            per[g] = [v for v in seen if v not in gone]
+    n = 0
+    for r in st["made"]:
+        if not r.get("bad") and (r["file"] in BANNED or any(not ok_title(s["game"], titles.get(s["video"], "")) for s in r.get("sources", []))):
+            r["bad"] = True
+            n += 1
+    print(f"   clean-up: {len(bad_vids)} wrong videos dropped, {n} reels marked bad (never post)")
 
 
 # ---------- the Mac side: finding and scoring moments ----------
+def ok_title(game, title):
+    """Names its game, no other game, map, mod or edited format."""
+    others = [NAME[g] for g in NAME if g != game]
+    return bool(re.search(NAME[game], title, re.I)) and not any(re.search(o, title, re.I) for o in others) \
+        and not re.search(PLACES[game], title, re.I) and not BAD.search(title)
+
+
 def find_video(game, topic, skip=()):
     """The first clean long video over a few searches. (id, duration, title, channel) or None."""
     base = TOPICS[topic][2]
@@ -156,39 +209,51 @@ def find_video(game, topic, skip=()):
         out = sh("yt-dlp", *YT, "--flat-playlist", "--print", "%(id)s\t%(duration)s\t%(channel)s\t%(title)s", f"ytsearch20:{q}")
         for line in out.splitlines():
             vid, dur, ch, title = (line.split("\t") + ["", "", "", ""])[:4]
-            if vid in skip or dur in ("", "NA") or float(dur) < 6 * 60 or BAD.search(title) or re.search(OTHER[game], title, re.I):
+            if vid in skip or dur in ("", "NA") or float(dur) < 6 * 60 or not ok_title(game, title):
                 continue
             return vid, float(dur), title, ch
     return None
 
 
-def frames(vid, dur, tag):
-    """A small 360p copy of the first 20 minutes, then a frame every EVERY seconds from it."""
+LOW_FMT = "bv*[height<=360][ext=mp4]/bv*[height<=360]/wv*"
+
+
+def low_copy(vid, a, b, out):
+    subprocess.run(["yt-dlp", *YT, "-q", "-f", LOW_FMT, "--download-sections", f"*{a}-{b}", "--force-keyframes-at-cuts",
+                    "-o", str(out), f"https://www.youtube.com/watch?v={vid}"], check=True)
+
+
+def frames(vid, a, b, tag):
+    """A small 360p copy of seconds a to b, then a frame every EVERY seconds from it."""
     low = WORK / f"{tag}_low.mp4"
-    end = int(min(dur, SPAN))
-    subprocess.run(["yt-dlp", *YT, "-q", "-f", "bv*[height<=360][ext=mp4]/bv*[height<=360]/wv*", "--download-sections", f"*0-{end}",
-                    "--force-keyframes-at-cuts", "-o", str(low), f"https://www.youtube.com/watch?v={vid}"], check=True)
+    low_copy(vid, a, b, low)
     out = []
-    for t in range(30, end - 15, EVERY):
+    for t in range(0, b - a - 15, EVERY):
         f = WORK / f"{tag}_{t}.jpg"
         r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(t), "-i", str(low), "-frames:v", "1", "-vf", "scale=-2:360", str(f)])
         if r.returncode == 0 and f.exists():
-            out.append((t, f))
+            out.append((a + t, f))
     low.unlink(missing_ok=True)
+    if not out:
+        raise RuntimeError("no frames came down: open youtube.com in Chrome (logged in) and run again")
     return out
 
 
 def ask_scores(images, topic):
-    """[(score 0-10, "day"/"night", "1st"/"3rd")] for jpg paths, one call. Stops at once if the AI gives no scores."""
+    """[(score 0-10, "day"/"night", "1st"/"3rd", "clean"/"edit")] for jpg paths, one call. Stops at once if the AI gives no scores."""
     import anthropic
     content = []
     for k, f in enumerate(images):
         content += [{"type": "text", "text": f"frame {k}"},
                     {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": base64.b64encode(Path(f).read_bytes()).decode()}}]
     content.append({"type": "text", "text": f"For each frame: a score 0 to 10 for how clearly and beautifully it shows: {TOPICS[topic][3]}. "
+                    "Be strict: at most 2 if that is not clearly the main subject of the frame. "
                     "Plain gameplay only: 0 for menus, maps, loading or black screens, cutscene subtitles, big text, webcams, guns, "
-                    "blood or violence. Also day or night, and the camera: 1st (first person or inside the car) or 3rd (behind or "
-                    'around the character or car). Answer with one JSON object only, e.g. {"0": [7, "day", "3rd"], "1": [0, "night", "1st"]}.'})
+                    "blood or violence. Also day or night, the camera: 1st (first person or inside the car) or 3rd (behind or "
+                    "around the character or car), and clean or edit: edit if the video maker added anything on screen (titles, stats, "
+                    "lap times, speed, split screen, picture in picture, borders, a channel logo or watermark in a corner); the game's "
+                    'own minimap and HUD are fine. Answer with one JSON object only, e.g. '
+                    '{"0": [7, "day", "3rd", "clean"], "1": [0, "night", "1st", "edit"]}.'})
     r = anthropic.Anthropic().messages.create(model=CLAUDE_FAST, max_tokens=2000, messages=[{"role": "user", "content": content}])
     txt = "".join(b.text for b in r.content if getattr(b, "type", "") == "text")
     m = re.search(r"\{.*\}", txt, re.S)
@@ -197,16 +262,21 @@ def ask_scores(images, topic):
     got = {re.sub(r"\D", "", str(k)): v for k, v in json.loads(m.group(0)).items()}
     out = []
     for k in range(len(images)):
-        v = got.get(str(k)) or [0, "day", "1st"]
+        v = got.get(str(k)) or [0, "day", "1st", "edit"]
         try:
-            out.append((float(v[0] or 0), str(v[1]).lower(), str(v[2]).lower()))
+            out.append((float(v[0] or 0), str(v[1]).lower(), str(v[2]).lower(), str(v[3]).lower()))
         except (TypeError, ValueError, IndexError):
-            out.append((0.0, "day", "1st"))
+            out.append((0.0, "day", "1st", "edit"))
     return out
 
 
+def good(s, cam, clean):
+    return s >= 5 and "3" in cam and clean.startswith("clean")
+
+
 def scan(st, topic, game):
-    """Scans one more video for this theme and game; adds its good third-person moments (5+) to the pool. False if none left to scan."""
+    """Scans one more video for this theme and game; adds its good, clean, third-person moments (5+) to the pool. A quick look at the
+    first 5 minutes first: nothing close to the theme there (all under 3) and the rest is skipped. False if none left to scan."""
     seen = st["scanned"].setdefault(topic, {}).setdefault(game, [])
     if len(seen) >= MAX_VIDEOS:
         return False
@@ -215,17 +285,26 @@ def scan(st, topic, game):
         seen.append(f"none{len(seen)}")                   # count the empty search so it isn't retried forever
         return False
     vid, dur, title, ch = found
-    seen.append(vid)
-    shots = frames(vid, dur, f"{topic}_{game[-1]}")
-    scores = []
-    for i in range(0, len(shots), 8):
-        scores += ask_scores([f for _, f in shots[i:i + 8]], topic)
-    for _, f in shots:
-        f.unlink(missing_ok=True)
+    end = int(min(dur, SPAN))
+    tag = f"{topic}_{game[-1]}"
+    shots, scores = [], []
+    for a, b in ((0, min(end, FIRST)), (FIRST, end)):
+        if a >= b - 30:
+            continue
+        got = frames(vid, a, b, tag)
+        for i in range(0, len(got), 8):
+            scores += ask_scores([f for _, f in got[i:i + 8]], topic)
+        for _, f in got:
+            f.unlink(missing_ok=True)
+        shots += got
+        if a == 0 and max((s for s, *_ in scores), default=0) < 3:
+            break                                         # nothing close to the theme in the first 5 minutes
+    seen.append(vid)                                      # counted only once it really came down
     pool = st["pool"].setdefault(topic, {}).setdefault(game, [])
-    good = [{"vid": vid, "t": t, "s": s, "tod": tod, "ch": ch} for (t, _), (s, tod, cam) in zip(shots, scores) if s >= 5 and "3" in cam]
-    pool += good
-    print(f"      {game}: scanned \"{title[:50]}\": {len(good)} good moments (best {max([g['s'] for g in good], default=0):.0f}/10)")
+    ok = [{"vid": vid, "t": t, "s": s, "tod": tod, "ch": ch, "title": title}
+          for (t, _), (s, tod, cam, clean) in zip(shots, scores) if good(s, cam, clean)]
+    pool += ok
+    print(f"      {game}: scanned \"{title[:50]}\": {len(ok)} good moments (best {max([g['s'] for g in ok], default=0):.0f}/10)")
     return True
 
 
@@ -241,24 +320,38 @@ def fresh(st, topic, game):
     return sorted((m for m in st["pool"].get(topic, {}).get(game, []) if not is_spent(st, m)), key=lambda m: -m["s"])
 
 
-def pick(st, topic):
-    """One unused moment per game, one time of day for all 3 when each has a 6+ moment at that time. None if a game has nothing."""
-    pools = [fresh(st, topic, g) for g, _, _ in GAMES]
-    if not all(pools):
-        return None
-    best = None
-    for tod in ("day", "night"):
-        picks = [next((m for m in p if tod in m["tod"] and m["s"] >= 6), p[0]) for p in pools]
-        key = (sum(tod in m["tod"] for m in picks), min(m["s"] for m in picks))
-        if not best or key > best[0]:
-            best = (key, picks)
-    return best[1]
+def at(st, topic, game, tod):
+    return [m for m in fresh(st, topic, game) if tod in m["tod"]]
+
+
+def tod_order(st, topic):
+    """Day or night first: the one where the weakest game's best moment is strongest."""
+    def key(tod):
+        return min((at(st, topic, g, tod) or [{"s": 0}])[0]["s"] for g, _, _ in GAMES)
+    return sorted(("day", "night"), key=key, reverse=True)
 
 
 # ---------- the Mac side: making a reel ----------
+def window(m):
+    """The clip is centered on the scored frame."""
+    a = max(0, int(m["t"] - CLIP / 2))
+    return a, a + int(CLIP) + 1
+
+
+def precheck(m, topic, tod):
+    """The 3 check frames from a small 360p copy of the window first: a bad moment costs seconds, not a full-quality download."""
+    a, b = window(m)
+    low = WORK / "pre_low.mp4"
+    low_copy(m["vid"], a, b, low)
+    try:
+        return verify(low, topic, tod)
+    finally:
+        low.unlink(missing_ok=True)
+
+
 def clip(m, out):
     raw = WORK / f"{out.stem}_raw.mp4"
-    a, b = max(0, m["t"] - 2), m["t"] + CLIP + 1
+    a, b = window(m)
     subprocess.run(["yt-dlp", *YT, "-q", "-f", FMT, "--download-sections", f"*{a}-{b}", "--force-keyframes-at-cuts",
                     "-o", str(raw), f"https://www.youtube.com/watch?v={m['vid']}"], check=True)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-t", str(CLIP), "-an", "-vf",
@@ -267,8 +360,8 @@ def clip(m, out):
     raw.unlink(missing_ok=True)
 
 
-def verify(part, topic):
-    """The AI checks 3 frames of the downloaded clip: all third person and clearly the theme (5+)."""
+def verify(part, topic, tod):
+    """The AI checks 3 frames of the clip: all clean, third person and clearly the theme (5+), at least 2 at the reel's time of day."""
     shots = []
     for i, t in enumerate((0.5, CLIP / 2, CLIP - 0.6)):
         f = WORK / f"{part.stem}_v{i}.jpg"
@@ -277,7 +370,8 @@ def verify(part, topic):
     sc = ask_scores(shots, topic)
     for f in shots:
         f.unlink(missing_ok=True)
-    return all(s >= 5 and "3" in cam for s, _, cam in sc), sc
+    ok = all(good(s, cam, clean) for s, _, cam, clean in sc) and sum(tod in t for _, t, _, _ in sc) >= 2
+    return ok, sc
 
 
 def font(name, size):
@@ -349,45 +443,57 @@ def upload_asset(f):
     raise RuntimeError("upload failed 4 times")
 
 
-def make_one(st, topic):
-    """One reel for this theme, or None when a game has no usable moment left (after scanning more videos)."""
-    label, emoji, _, _ = TOPICS[topic]
+def try_tod(st, topic, tod):
+    """A clip per game, all at this time of day. (parts, moments) or None."""
     parts, chosen = [], []
-    for g, _, _ in GAMES:                                    # every game's pool first: the first pick looks at all 3
+    for gi, (g, roman, _) in enumerate(GAMES):
+        part = WORK / f"{topic}_{roman}.mp4"
+        for _ in range(8):                                   # moments to try for this game
+            while not at(st, topic, g, tod) and scan(st, topic, g):
+                save_stock(st)
+            pool = at(st, topic, g, tod)
+            if not pool:
+                print(f"      {topic}: no {tod} {g} moment left")
+                break
+            m = pool[0]
+            spend(st, m)                                     # spent whatever happens: never tried twice
+            try:
+                ok, sc = precheck(m, topic, tod)
+                if ok:
+                    clip(m, part)
+                    ok, sc = verify(part, topic, tod)
+            except subprocess.CalledProcessError:
+                continue
+            if ok:
+                chosen.append(m)
+                parts.append(part)
+                break
+            print(f"      {g}: clip failed the check {[(int(s), t, c, e) for s, t, c, e in sc]}, next moment")
+        if len(chosen) <= gi:                                # this game found nothing at this time of day
+            for p in parts:
+                p.unlink(missing_ok=True)
+            return None
+    return parts, chosen
+
+
+def make_one(st, topic):
+    """One reel for this theme (the same time of day in all 3 panels), or None when no time of day works for all 3 games."""
+    label, emoji, _, _ = TOPICS[topic]
+    for g, _, _ in GAMES:                                    # every game's pool first, so day or night is picked on all 3
         while len(fresh(st, topic, g)) < 2 and scan(st, topic, g):
             save_stock(st)
         if not fresh(st, topic, g):
             print(f"      {topic}: no usable {g} moment left")
             return None
-    for gi, (g, roman, _) in enumerate(GAMES):
-        part = WORK / f"{topic}_{roman}.mp4"
-        for _ in range(8):                                   # moments to try for this game
-            while len(fresh(st, topic, g)) < 2 and scan(st, topic, g):
-                save_stock(st)
-            if gi == 0:                                      # the first game sets the time of day (pick looks at all 3 pools)
-                mine = pick(st, topic)
-                m = mine[0] if mine else None
-            else:                                            # the others match it when they have a 6+ moment at that time
-                pool = fresh(st, topic, g)
-                m = next((x for x in pool if chosen[0]["tod"] in x["tod"] and x["s"] >= 6), pool[0] if pool else None)
-            if not m:
-                print(f"      {topic}: no usable {g} moment left")
-                return None
-            spend(st, m)                                     # spent whatever happens: never tried twice
-            try:
-                clip(m, part)
-            except subprocess.CalledProcessError:
-                continue
-            ok, sc = verify(part, topic)
-            if ok:
-                chosen.append(m)
-                parts.append(part)
-                break
-            print(f"      {g}: clip failed the check {[(int(s), c) for s, _, c in sc]}, next moment")
-        else:
-            return None
+    for tod in tod_order(st, topic):
+        got = try_tod(st, topic, tod)
+        if got:
+            break
+    else:
+        return None
+    parts, chosen = got
     track, start = music()
-    n = sum(1 for r in st["made"] if r["key"] == topic) + 1
+    n = sum(1 for r in st["made"] if r["key"] == topic and not r.get("bad")) + 1
     name = f"evo_{topic}_{n}_{datetime.now():%Y%m%d%H%M}.mp4"
     final = WORK / name
     stack(parts, track, start, final)
@@ -404,10 +510,12 @@ def make_one(st, topic):
 def make_many(n, only=None):
     WORK.mkdir(parents=True, exist_ok=True)
     st = load_stock()
+    clean_up(st)
+    save_stock(st)
     dead = set()                                             # themes with no usable moment left this run
     made = 0
     while made < n:
-        counts = Counter(r["key"] for r in st["made"])
+        counts = Counter(r["key"] for r in st["made"] if not r.get("bad"))
         todo = [k for k in (only or TOPICS) if k not in dead]
         if not todo:
             break
@@ -427,11 +535,11 @@ def make_many(n, only=None):
         if r:
             st["made"].append(r)
             made += 1
-            print(f"      -> {r['file']} (scores {r['scores']}, {r['tod']})  [{made}/{n} this run, {len(st['made'])} in stock]")
+            print(f"      -> {r['file']} (scores {r['scores']}, {r['tod']})  [{made}/{n} this run, {sum(not x.get('bad') for x in st['made'])} in stock]")
         else:
             dead.add(topic)
         save_stock(st)
-    print(f"\n   {made} new reels this run, {len(st['made'])} made in total, {len(waiting())} waiting to post")
+    print(f"\n   {made} new reels this run, {len(waiting())} waiting to post")
 
 
 # ---------- the pipeline side ----------
