@@ -1,0 +1,5740 @@
+{
+ "made": [
+  {
+   "v": 2,
+   "key": "rain",
+   "n": 1,
+   "file": "evo_rain_1_202612240051.mp4",
+   "label": "Rain",
+   "emoji": "🌧️",
+   "music": "dirty-thinkin.mp3",
+   "credits": "ReaL GTA Crash on YouTube, Relaxing Stormwalker on YouTube, aR Mons on YouTube",
+   "tod": [
+    "day",
+    "night",
+    "night"
+   ],
+   "scores": [
+    8.0,
+    6.0,
+    6.0
+   ],
+   "made": "2026-12-24",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "JvWjh4b-dlg",
+     "t": 750
+    },
+    {
+     "game": "GTA 5",
+     "video": "MpiXzPqS2Rc",
+     "t": 190
+    },
+    {
+     "game": "GTA 4",
+     "video": "Ixtxoco1PKg",
+     "t": 430
+    }
+   ],
+   "bad": true
+  },
+  {
+   "v": 2,
+   "key": "trees",
+   "n": 1,
+   "file": "evo_trees_1_202612240113.mp4",
+   "label": "Trees",
+   "emoji": "🌴",
+   "music": "quirky-trap.mp3",
+   "credits": "Solus Gaming on YouTube, Luxury Arts® on YouTube",
+   "tod": [
+    "day",
+    "night",
+    "night"
+   ],
+   "scores": [
+    6.0,
+    6.0,
+    5.0
+   ],
+   "made": "2026-12-24",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "5UFBwRhAMQs",
+     "t": 430
+    },
+    {
+     "game": "GTA 5",
+     "video": "X6kaQpEXJMA",
+     "t": 550
+    },
+    {
+     "game": "GTA 4",
+     "video": "X6kaQpEXJMA",
+     "t": 710
+    }
+   ],
+   "bad": true
+  },
+  {
+   "v": 2,
+   "key": "lighting",
+   "n": 1,
+   "file": "evo_lighting_1_202612240118.mp4",
+   "label": "Lighting",
+   "emoji": "💡",
+   "music": "better-times.mp3",
+   "credits": "Techzamazing on YouTube, PRICEDOWN PRODUCTIONS on YouTube, aR Mons on YouTube",
+   "tod": [
+    "night",
+    "night",
+    "night"
+   ],
+   "scores": [
+    7.0,
+    8.0,
+    7.0
+   ],
+   "made": "2026-12-24",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "BE-pNIoct4Y",
+     "t": 110
+    },
+    {
+     "game": "GTA 5",
+     "video": "X_nImAdPFQw",
+     "t": 590
+    },
+    {
+     "game": "GTA 4",
+     "video": "Ixtxoco1PKg",
+     "t": 190
+    }
+   ]
+  },
+  {
+   "v": 2,
+   "key": "sportscar",
+   "n": 1,
+   "file": "evo_sportscar_1_202612240147.mp4",
+   "label": "Sports Cars",
+   "emoji": "🏎️",
+   "music": "better-times.mp3",
+   "credits": "Rackz on YouTube, hypermaaz on YouTube, Broughy1322 on YouTube",
+   "tod": [
+    "day",
+    "night",
+    "day"
+   ],
+   "scores": [
+    8.0,
+    6.0,
+    6.0
+   ],
+   "made": "2026-12-24",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "9LYGkHoFxg4",
+     "t": 230
+    },
+    {
+     "game": "GTA 5",
+     "video": "8VUM1TNxEnU",
+     "t": 350
+    },
+    {
+     "game": "GTA 4",
+     "video": "srUSsS5i0ag",
+     "t": 70
+    }
+   ],
+   "bad": true
+  },
+  {
+   "v": 2,
+   "key": "plane",
+   "n": 1,
+   "file": "evo_plane_1_202612240225.mp4",
+   "label": "Planes",
+   "emoji": "✈️",
+   "music": "complicated.mp3",
+   "credits": "TheGentlemen HDR on YouTube, ArthurMuneh on YouTube, GTA 4 PC on YouTube",
+   "tod": [
+    "day",
+    "day",
+    "day"
+   ],
+   "scores": [
+    9.0,
+    9.0,
+    8.0
+   ],
+   "made": "2026-12-24",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "WWbmvV5c-h0",
+     "t": 70
+    },
+    {
+     "game": "GTA 5",
+     "video": "IweWCeI1ibE",
+     "t": 630
+    },
+    {
+     "game": "GTA 4",
+     "video": "old5HjdJFNM",
+     "t": 150
+    }
+   ],
+   "bad": true
+  },
+  {
+   "v": 2,
+   "key": "helicopter",
+   "n": 1,
+   "file": "evo_helicopter_1_202612240417.mp4",
+   "label": "Helicopters",
+   "emoji": "🚁",
+   "music": "head-bang.mp3",
+   "credits": "DOMAINGAME on YouTube, Larry CH on YouTube, Chrdwight on YouTube",
+   "tod": [
+    "day",
+    "day",
+    "day"
+   ],
+   "scores": [
+    9.0,
+    8.0,
+    9.0
+   ],
+   "made": "2026-12-24",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "dk_FqHcJwAI",
+     "t": 230
+    },
+    {
+     "game": "GTA 5",
+     "video": "h1FidwuhE_o",
+     "t": 110
+    },
+    {
+     "game": "GTA 4",
+     "video": "4vZPLRPxR0Y",
+     "t": 30
+    }
+   ],
+   "bad": true
+  },
+  {
+   "v": 2,
+   "key": "reflections",
+   "n": 1,
+   "file": "evo_reflections_1_202612240615.mp4",
+   "label": "Reflections",
+   "emoji": "✨",
+   "music": "basketball-training.mp3",
+   "credits": "GAMING HUB on YouTube, ForzaRush on YouTube, GTA Tours on YouTube",
+   "tod": [
+    "day",
+    "night",
+    "night"
+   ],
+   "scores": [
+    5.0,
+    8.0,
+    8.0
+   ],
+   "made": "2026-12-24",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "ILRbpuLeQp4",
+     "t": 670
+    },
+    {
+     "game": "GTA 5",
+     "video": "sofeqXN4JCg",
+     "t": 190
+    },
+    {
+     "game": "GTA 4",
+     "video": "9DQs8ocrTtU",
+     "t": 790
+    }
+   ]
+  },
+  {
+   "v": 2,
+   "key": "water",
+   "n": 1,
+   "file": "evo_water_1_202612240628.mp4",
+   "label": "Water",
+   "emoji": "💧",
+   "music": "cbpd.mp3",
+   "credits": "Cutternation Gaming on YouTube, MyFirstGTA on YouTube, Katzenwagen TV on YouTube",
+   "tod": [
+    "day",
+    "night",
+    "day"
+   ],
+   "scores": [
+    8.0,
+    6.0,
+    7.0
+   ],
+   "made": "2026-12-24",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "aqy9FCn6ckg",
+     "t": 190
+    },
+    {
+     "game": "GTA 5",
+     "video": "X4Ztg2NA1LQ",
+     "t": 270
+    },
+    {
+     "game": "GTA 4",
+     "video": "4zYgbJ6ewRw",
+     "t": 270
+    }
+   ]
+  },
+  {
+   "v": 2,
+   "key": "downtown",
+   "n": 1,
+   "file": "evo_downtown_1_202612240743.mp4",
+   "label": "Downtown",
+   "emoji": "🌆",
+   "music": "gimme-that-groove.mp3",
+   "credits": "Isaac4K Gaming and Isaac Roads & Railways on YouTube, Atmospheric Game Walks on YouTube, Solus Gaming on YouTube",
+   "tod": [
+    "day",
+    "night",
+    "day"
+   ],
+   "scores": [
+    8.0,
+    7.0,
+    7.0
+   ],
+   "made": "2026-12-24",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "SzqxC2w8ock",
+     "t": 510
+    },
+    {
+     "game": "GTA 5",
+     "video": "6EWZuNkqPO0",
+     "t": 30
+    },
+    {
+     "game": "GTA 4",
+     "video": "CN8qE5ricn4",
+     "t": 190
+    }
+   ]
+  },
+  {
+   "v": 2,
+   "key": "waves",
+   "n": 1,
+   "file": "evo_waves_1_202612240759.mp4",
+   "label": "Waves",
+   "emoji": "🌊",
+   "music": "need-for-speed.mp3",
+   "credits": "Fine Pixel on YouTube, Video Game Ambience Asmr on YouTube, ZZZ MOOD on YouTube",
+   "tod": [
+    "day",
+    "day",
+    "day"
+   ],
+   "scores": [
+    6.0,
+    8.0,
+    6.0
+   ],
+   "made": "2026-12-24",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "8VxuwxtJnkg",
+     "t": 510
+    },
+    {
+     "game": "GTA 5",
+     "video": "qulv9xZ4hXc",
+     "t": 70
+    },
+    {
+     "game": "GTA 4",
+     "video": "FWn96-OdmUo",
+     "t": 30
+    }
+   ],
+   "bad": true
+  },
+  {
+   "v": 2,
+   "key": "mountains",
+   "n": 1,
+   "file": "evo_mountains_1_202612240840.mp4",
+   "label": "Mountains",
+   "emoji": "⛰️",
+   "music": "need-for-speed.mp3",
+   "credits": "PARAMAZING🌻 on YouTube, EditGta4k on YouTube, Dr Mod on YouTube",
+   "tod": [
+    "day",
+    "day",
+    "day"
+   ],
+   "scores": [
+    6.0,
+    6.0,
+    7.0
+   ],
+   "made": "2026-12-24",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "N5DEYQXy4aE",
+     "t": 390
+    },
+    {
+     "game": "GTA 5",
+     "video": "NUXLkVtQ9-Q",
+     "t": 430
+    },
+    {
+     "game": "GTA 4",
+     "video": "dXnVZ4rTmjA",
+     "t": 390
+    }
+   ],
+   "bad": true
+  },
+  {
+   "v": 2,
+   "key": "buildings",
+   "n": 1,
+   "file": "evo_buildings_1_202612240855.mp4",
+   "label": "Buildings",
+   "emoji": "🏛️",
+   "music": "basketball-training.mp3",
+   "credits": "Atmospheric Game Walks on YouTube, MAX Quality Gamer on YouTube, Baldy Dom on YouTube",
+   "tod": [
+    "night",
+    "night",
+    "night"
+   ],
+   "scores": [
+    7.0,
+    6.0,
+    6.0
+   ],
+   "made": "2026-12-24",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "x0BPg2eLeGE",
+     "t": 750
+    },
+    {
+     "game": "GTA 5",
+     "video": "Da2X4mhllFQ",
+     "t": 990
+    },
+    {
+     "game": "GTA 4",
+     "video": "ZR_sblHZHeM",
+     "t": 30
+    }
+   ]
+  },
+  {
+   "v": 2,
+   "key": "motorcycle",
+   "n": 1,
+   "file": "evo_motorcycle_1_202612240901.mp4",
+   "label": "Motorcycles",
+   "emoji": "🏍️",
+   "music": "cbpd.mp3",
+   "credits": "Dexelerate Games on YouTube, GameTrax on YouTube, Crrptic on YouTube",
+   "tod": [
+    "day",
+    "day",
+    "day"
+   ],
+   "scores": [
+    8.0,
+    9.0,
+    6.0
+   ],
+   "made": "2026-12-24",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "FqqERF-NMgM",
+     "t": 30
+    },
+    {
+     "game": "GTA 5",
+     "video": "jPk9QuE3wUM",
+     "t": 750
+    },
+    {
+     "game": "GTA 4",
+     "video": "nT2TsGC5rp4",
+     "t": 1030
+    }
+   ],
+   "bad": true
+  },
+  {
+   "v": 2,
+   "key": "headlights",
+   "n": 1,
+   "file": "evo_headlights_1_202612241113.mp4",
+   "label": "Headlights at Night",
+   "emoji": "🔦",
+   "music": "uk-grime.mp3",
+   "credits": "Mr. Majestic on YouTube, ForzaRush on YouTube, GTA Tours on YouTube",
+   "tod": [
+    "night",
+    "night",
+    "night"
+   ],
+   "scores": [
+    5.0,
+    5.0,
+    5.0
+   ],
+   "made": "2026-12-24",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "dEtRIciPVU8",
+     "t": 270
+    },
+    {
+     "game": "GTA 5",
+     "video": "sofeqXN4JCg",
+     "t": 1110
+    },
+    {
+     "game": "GTA 4",
+     "video": "9DQs8ocrTtU",
+     "t": 630
+    }
+   ]
+  },
+  {
+   "v": 2,
+   "key": "shadows",
+   "n": 1,
+   "file": "evo_shadows_1_202612241142.mp4",
+   "label": "Shadows",
+   "emoji": "🌗",
+   "music": "propulsive.mp3",
+   "credits": "GTA VI & GTA VII on YouTube, DayDream Gaming on YouTube, Solus Gaming on YouTube",
+   "tod": [
+    "day",
+    "day",
+    "day"
+   ],
+   "scores": [
+    8.0,
+    7.0,
+    8.0
+   ],
+   "made": "2026-12-24",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "wHyVxq2Ebj8",
+     "t": 110
+    },
+    {
+     "game": "GTA 5",
+     "video": "wwXpkTd1CaQ",
+     "t": 110
+    },
+    {
+     "game": "GTA 4",
+     "video": "CN8qE5ricn4",
+     "t": 950
+    }
+   ]
+  }
+ ],
+ "pool": {
+  "rain": {
+   "GTA 6": [],
+   "GTA 5": [
+    {
+     "vid": "kbKjZoQs1pE",
+     "t": 590,
+     "s": 8.0,
+     "tod": "night",
+     "ch": "RodeoDrive"
+    },
+    {
+     "vid": "kbKjZoQs1pE",
+     "t": 990,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "RodeoDrive"
+    },
+    {
+     "vid": "kbKjZoQs1pE",
+     "t": 1030,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "RodeoDrive"
+    },
+    {
+     "vid": "kbKjZoQs1pE",
+     "t": 1110,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "RodeoDrive"
+    },
+    {
+     "vid": "MpiXzPqS2Rc",
+     "t": 190,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "Relaxing Stormwalker"
+    }
+   ],
+   "GTA 4": [
+    {
+     "vid": "Ixtxoco1PKg",
+     "t": 150,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "aR Mons"
+    },
+    {
+     "vid": "Ixtxoco1PKg",
+     "t": 350,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "aR Mons"
+    },
+    {
+     "vid": "Ixtxoco1PKg",
+     "t": 390,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "aR Mons"
+    },
+    {
+     "vid": "Ixtxoco1PKg",
+     "t": 430,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "aR Mons"
+    },
+    {
+     "vid": "Ixtxoco1PKg",
+     "t": 470,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "aR Mons"
+    },
+    {
+     "vid": "Ixtxoco1PKg",
+     "t": 510,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "aR Mons"
+    },
+    {
+     "vid": "Ixtxoco1PKg",
+     "t": 550,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "aR Mons"
+    },
+    {
+     "vid": "Ixtxoco1PKg",
+     "t": 590,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "aR Mons"
+    },
+    {
+     "vid": "Ixtxoco1PKg",
+     "t": 630,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "aR Mons"
+    },
+    {
+     "vid": "Ixtxoco1PKg",
+     "t": 670,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "aR Mons"
+    },
+    {
+     "vid": "Ixtxoco1PKg",
+     "t": 710,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "aR Mons"
+    }
+   ]
+  },
+  "swimming": {
+   "GTA 6": [
+    {
+     "vid": "is3XXNl5dyM",
+     "t": 110,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "GAMERALISIMUS"
+    },
+    {
+     "vid": "is3XXNl5dyM",
+     "t": 350,
+     "s": 7.0,
+     "tod": "night",
+     "ch": "GAMERALISIMUS"
+    },
+    {
+     "vid": "is3XXNl5dyM",
+     "t": 390,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "GAMERALISIMUS"
+    },
+    {
+     "vid": "is3XXNl5dyM",
+     "t": 550,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "GAMERALISIMUS"
+    },
+    {
+     "vid": "is3XXNl5dyM",
+     "t": 590,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "GAMERALISIMUS"
+    },
+    {
+     "vid": "is3XXNl5dyM",
+     "t": 670,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "GAMERALISIMUS"
+    }
+   ],
+   "GTA 5": []
+  },
+  "trees": {
+   "GTA 6": [
+    {
+     "vid": "dqlByA20ots",
+     "t": 270,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Shmebulock"
+    },
+    {
+     "vid": "dqlByA20ots",
+     "t": 310,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Shmebulock"
+    },
+    {
+     "vid": "dqlByA20ots",
+     "t": 390,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Shmebulock"
+    },
+    {
+     "vid": "5UFBwRhAMQs",
+     "t": 150,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    },
+    {
+     "vid": "5UFBwRhAMQs",
+     "t": 270,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    },
+    {
+     "vid": "5UFBwRhAMQs",
+     "t": 310,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    },
+    {
+     "vid": "5UFBwRhAMQs",
+     "t": 430,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    },
+    {
+     "vid": "5UFBwRhAMQs",
+     "t": 470,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    },
+    {
+     "vid": "5UFBwRhAMQs",
+     "t": 510,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    },
+    {
+     "vid": "5UFBwRhAMQs",
+     "t": 590,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    },
+    {
+     "vid": "5UFBwRhAMQs",
+     "t": 630,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    },
+    {
+     "vid": "5UFBwRhAMQs",
+     "t": 750,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    },
+    {
+     "vid": "5UFBwRhAMQs",
+     "t": 950,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    },
+    {
+     "vid": "5UFBwRhAMQs",
+     "t": 990,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    },
+    {
+     "vid": "5UFBwRhAMQs",
+     "t": 1110,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    }
+   ],
+   "GTA 5": [
+    {
+     "vid": "pKzPpyCWkak",
+     "t": 470,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Any Austin"
+    },
+    {
+     "vid": "pKzPpyCWkak",
+     "t": 790,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Any Austin"
+    }
+   ],
+   "GTA 4": [
+    {
+     "vid": "YKF30GWV--Y",
+     "t": 30,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "DayDream Gaming"
+    },
+    {
+     "vid": "YKF30GWV--Y",
+     "t": 310,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "DayDream Gaming"
+    }
+   ]
+  },
+  "lighting": {
+   "GTA 6": [
+    {
+     "vid": "06BturlchAM",
+     "t": 70,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "MrSaidoo"
+    },
+    {
+     "vid": "06BturlchAM",
+     "t": 790,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "MrSaidoo"
+    },
+    {
+     "vid": "06BturlchAM",
+     "t": 1150,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "MrSaidoo"
+    },
+    {
+     "vid": "BE-pNIoct4Y",
+     "t": 30,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "Techzamazing"
+    },
+    {
+     "vid": "BE-pNIoct4Y",
+     "t": 110,
+     "s": 7.0,
+     "tod": "night",
+     "ch": "Techzamazing"
+    },
+    {
+     "vid": "BE-pNIoct4Y",
+     "t": 150,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "Techzamazing"
+    },
+    {
+     "vid": "BE-pNIoct4Y",
+     "t": 190,
+     "s": 7.0,
+     "tod": "night",
+     "ch": "Techzamazing"
+    },
+    {
+     "vid": "BE-pNIoct4Y",
+     "t": 230,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "Techzamazing"
+    },
+    {
+     "vid": "BE-pNIoct4Y",
+     "t": 270,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Techzamazing"
+    },
+    {
+     "vid": "BE-pNIoct4Y",
+     "t": 310,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "Techzamazing"
+    },
+    {
+     "vid": "BE-pNIoct4Y",
+     "t": 350,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "Techzamazing"
+    },
+    {
+     "vid": "BE-pNIoct4Y",
+     "t": 470,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Techzamazing"
+    },
+    {
+     "vid": "BE-pNIoct4Y",
+     "t": 550,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Techzamazing"
+    },
+    {
+     "vid": "BE-pNIoct4Y",
+     "t": 670,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Techzamazing"
+    },
+    {
+     "vid": "BE-pNIoct4Y",
+     "t": 710,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Techzamazing"
+    },
+    {
+     "vid": "BE-pNIoct4Y",
+     "t": 790,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Techzamazing"
+    },
+    {
+     "vid": "BE-pNIoct4Y",
+     "t": 990,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Techzamazing"
+    },
+    {
+     "vid": "BE-pNIoct4Y",
+     "t": 1030,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Techzamazing"
+    },
+    {
+     "vid": "BE-pNIoct4Y",
+     "t": 1070,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "Techzamazing"
+    },
+    {
+     "vid": "BE-pNIoct4Y",
+     "t": 1110,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Techzamazing"
+    }
+   ],
+   "GTA 5": [
+    {
+     "vid": "X_nImAdPFQw",
+     "t": 270,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "PRICEDOWN PRODUCTIONS"
+    },
+    {
+     "vid": "X_nImAdPFQw",
+     "t": 310,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "PRICEDOWN PRODUCTIONS"
+    },
+    {
+     "vid": "X_nImAdPFQw",
+     "t": 350,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "PRICEDOWN PRODUCTIONS"
+    },
+    {
+     "vid": "X_nImAdPFQw",
+     "t": 390,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "PRICEDOWN PRODUCTIONS"
+    },
+    {
+     "vid": "X_nImAdPFQw",
+     "t": 430,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "PRICEDOWN PRODUCTIONS"
+    },
+    {
+     "vid": "X_nImAdPFQw",
+     "t": 470,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "PRICEDOWN PRODUCTIONS"
+    },
+    {
+     "vid": "X_nImAdPFQw",
+     "t": 510,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "PRICEDOWN PRODUCTIONS"
+    },
+    {
+     "vid": "X_nImAdPFQw",
+     "t": 550,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "PRICEDOWN PRODUCTIONS"
+    },
+    {
+     "vid": "X_nImAdPFQw",
+     "t": 590,
+     "s": 8.0,
+     "tod": "night",
+     "ch": "PRICEDOWN PRODUCTIONS"
+    },
+    {
+     "vid": "X_nImAdPFQw",
+     "t": 630,
+     "s": 7.0,
+     "tod": "night",
+     "ch": "PRICEDOWN PRODUCTIONS"
+    },
+    {
+     "vid": "X_nImAdPFQw",
+     "t": 670,
+     "s": 7.0,
+     "tod": "night",
+     "ch": "PRICEDOWN PRODUCTIONS"
+    },
+    {
+     "vid": "X_nImAdPFQw",
+     "t": 710,
+     "s": 7.0,
+     "tod": "night",
+     "ch": "PRICEDOWN PRODUCTIONS"
+    },
+    {
+     "vid": "X_nImAdPFQw",
+     "t": 750,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "PRICEDOWN PRODUCTIONS"
+    },
+    {
+     "vid": "X_nImAdPFQw",
+     "t": 790,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "PRICEDOWN PRODUCTIONS"
+    },
+    {
+     "vid": "X_nImAdPFQw",
+     "t": 830,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "PRICEDOWN PRODUCTIONS"
+    },
+    {
+     "vid": "X_nImAdPFQw",
+     "t": 870,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "PRICEDOWN PRODUCTIONS"
+    },
+    {
+     "vid": "X_nImAdPFQw",
+     "t": 910,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "PRICEDOWN PRODUCTIONS"
+    },
+    {
+     "vid": "X_nImAdPFQw",
+     "t": 950,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "PRICEDOWN PRODUCTIONS"
+    },
+    {
+     "vid": "X_nImAdPFQw",
+     "t": 990,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "PRICEDOWN PRODUCTIONS"
+    },
+    {
+     "vid": "X_nImAdPFQw",
+     "t": 1030,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "PRICEDOWN PRODUCTIONS"
+    }
+   ],
+   "GTA 4": [
+    {
+     "vid": "Ixtxoco1PKg",
+     "t": 70,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "aR Mons"
+    },
+    {
+     "vid": "Ixtxoco1PKg",
+     "t": 150,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "aR Mons"
+    },
+    {
+     "vid": "Ixtxoco1PKg",
+     "t": 190,
+     "s": 7.0,
+     "tod": "night",
+     "ch": "aR Mons"
+    },
+    {
+     "vid": "Ixtxoco1PKg",
+     "t": 350,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "aR Mons"
+    },
+    {
+     "vid": "Ixtxoco1PKg",
+     "t": 390,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "aR Mons"
+    },
+    {
+     "vid": "Ixtxoco1PKg",
+     "t": 430,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "aR Mons"
+    },
+    {
+     "vid": "Ixtxoco1PKg",
+     "t": 470,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "aR Mons"
+    },
+    {
+     "vid": "Ixtxoco1PKg",
+     "t": 510,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "aR Mons"
+    },
+    {
+     "vid": "Ixtxoco1PKg",
+     "t": 550,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "aR Mons"
+    },
+    {
+     "vid": "Ixtxoco1PKg",
+     "t": 630,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "aR Mons"
+    },
+    {
+     "vid": "Ixtxoco1PKg",
+     "t": 670,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "aR Mons"
+    },
+    {
+     "vid": "Ixtxoco1PKg",
+     "t": 710,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "aR Mons"
+    }
+   ]
+  },
+  "running": {
+   "GTA 6": [
+    {
+     "vid": "8VxuwxtJnkg",
+     "t": 30,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "Fine Pixel"
+    },
+    {
+     "vid": "8VxuwxtJnkg",
+     "t": 70,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Fine Pixel"
+    },
+    {
+     "vid": "8VxuwxtJnkg",
+     "t": 110,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Fine Pixel"
+    },
+    {
+     "vid": "8VxuwxtJnkg",
+     "t": 150,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Fine Pixel"
+    },
+    {
+     "vid": "8VxuwxtJnkg",
+     "t": 190,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Fine Pixel"
+    },
+    {
+     "vid": "8VxuwxtJnkg",
+     "t": 230,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Fine Pixel"
+    },
+    {
+     "vid": "8VxuwxtJnkg",
+     "t": 270,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Fine Pixel"
+    },
+    {
+     "vid": "8VxuwxtJnkg",
+     "t": 310,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Fine Pixel"
+    },
+    {
+     "vid": "8VxuwxtJnkg",
+     "t": 350,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "Fine Pixel"
+    },
+    {
+     "vid": "8VxuwxtJnkg",
+     "t": 390,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Fine Pixel"
+    },
+    {
+     "vid": "8VxuwxtJnkg",
+     "t": 430,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "Fine Pixel"
+    },
+    {
+     "vid": "8VxuwxtJnkg",
+     "t": 470,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "Fine Pixel"
+    },
+    {
+     "vid": "8VxuwxtJnkg",
+     "t": 510,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Fine Pixel"
+    },
+    {
+     "vid": "8VxuwxtJnkg",
+     "t": 550,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Fine Pixel"
+    },
+    {
+     "vid": "8VxuwxtJnkg",
+     "t": 590,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "Fine Pixel"
+    },
+    {
+     "vid": "8VxuwxtJnkg",
+     "t": 630,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "Fine Pixel"
+    },
+    {
+     "vid": "8VxuwxtJnkg",
+     "t": 670,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "Fine Pixel"
+    },
+    {
+     "vid": "8VxuwxtJnkg",
+     "t": 710,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "Fine Pixel"
+    },
+    {
+     "vid": "8VxuwxtJnkg",
+     "t": 750,
+     "s": 9.0,
+     "tod": "day",
+     "ch": "Fine Pixel"
+    },
+    {
+     "vid": "8VxuwxtJnkg",
+     "t": 790,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "Fine Pixel"
+    },
+    {
+     "vid": "8VxuwxtJnkg",
+     "t": 830,
+     "s": 9.0,
+     "tod": "day",
+     "ch": "Fine Pixel"
+    },
+    {
+     "vid": "8VxuwxtJnkg",
+     "t": 870,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "Fine Pixel"
+    },
+    {
+     "vid": "8VxuwxtJnkg",
+     "t": 910,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "Fine Pixel"
+    }
+   ],
+   "GTA 5": [],
+   "GTA 4": []
+  },
+  "sportscar": {
+   "GTA 6": [
+    {
+     "vid": "9LYGkHoFxg4",
+     "t": 150,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Rackz"
+    },
+    {
+     "vid": "9LYGkHoFxg4",
+     "t": 230,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "Rackz"
+    },
+    {
+     "vid": "9LYGkHoFxg4",
+     "t": 270,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "Rackz"
+    },
+    {
+     "vid": "9LYGkHoFxg4",
+     "t": 310,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "Rackz"
+    },
+    {
+     "vid": "9LYGkHoFxg4",
+     "t": 350,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "Rackz"
+    },
+    {
+     "vid": "9LYGkHoFxg4",
+     "t": 390,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "Rackz"
+    },
+    {
+     "vid": "9LYGkHoFxg4",
+     "t": 430,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Rackz"
+    },
+    {
+     "vid": "9LYGkHoFxg4",
+     "t": 470,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Rackz"
+    },
+    {
+     "vid": "9LYGkHoFxg4",
+     "t": 510,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Rackz"
+    },
+    {
+     "vid": "9LYGkHoFxg4",
+     "t": 590,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "Rackz"
+    },
+    {
+     "vid": "9LYGkHoFxg4",
+     "t": 630,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Rackz"
+    }
+   ],
+   "GTA 5": [
+    {
+     "vid": "8VUM1TNxEnU",
+     "t": 30,
+     "s": 8.0,
+     "tod": "night",
+     "ch": "hypermaaz"
+    },
+    {
+     "vid": "8VUM1TNxEnU",
+     "t": 70,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "hypermaaz"
+    },
+    {
+     "vid": "8VUM1TNxEnU",
+     "t": 110,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "hypermaaz"
+    },
+    {
+     "vid": "8VUM1TNxEnU",
+     "t": 150,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "hypermaaz"
+    },
+    {
+     "vid": "8VUM1TNxEnU",
+     "t": 190,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "hypermaaz"
+    },
+    {
+     "vid": "8VUM1TNxEnU",
+     "t": 230,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "hypermaaz"
+    },
+    {
+     "vid": "8VUM1TNxEnU",
+     "t": 270,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "hypermaaz"
+    },
+    {
+     "vid": "8VUM1TNxEnU",
+     "t": 310,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "hypermaaz"
+    },
+    {
+     "vid": "8VUM1TNxEnU",
+     "t": 350,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "hypermaaz"
+    },
+    {
+     "vid": "8VUM1TNxEnU",
+     "t": 390,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "hypermaaz"
+    },
+    {
+     "vid": "8VUM1TNxEnU",
+     "t": 430,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "hypermaaz"
+    },
+    {
+     "vid": "8VUM1TNxEnU",
+     "t": 510,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "hypermaaz"
+    },
+    {
+     "vid": "8VUM1TNxEnU",
+     "t": 550,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "hypermaaz"
+    }
+   ],
+   "GTA 4": []
+  },
+  "plane": {
+   "GTA 6": [
+    {
+     "vid": "WWbmvV5c-h0",
+     "t": 70,
+     "s": 9.0,
+     "tod": "day",
+     "ch": "TheGentlemen HDR"
+    },
+    {
+     "vid": "WWbmvV5c-h0",
+     "t": 150,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "TheGentlemen HDR"
+    },
+    {
+     "vid": "WWbmvV5c-h0",
+     "t": 190,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "TheGentlemen HDR"
+    },
+    {
+     "vid": "WWbmvV5c-h0",
+     "t": 310,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "TheGentlemen HDR"
+    },
+    {
+     "vid": "WWbmvV5c-h0",
+     "t": 350,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "TheGentlemen HDR"
+    },
+    {
+     "vid": "WWbmvV5c-h0",
+     "t": 390,
+     "s": 9.0,
+     "tod": "day",
+     "ch": "TheGentlemen HDR"
+    },
+    {
+     "vid": "WWbmvV5c-h0",
+     "t": 630,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "TheGentlemen HDR"
+    },
+    {
+     "vid": "WWbmvV5c-h0",
+     "t": 670,
+     "s": 9.0,
+     "tod": "day",
+     "ch": "TheGentlemen HDR"
+    },
+    {
+     "vid": "WWbmvV5c-h0",
+     "t": 750,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "TheGentlemen HDR"
+    },
+    {
+     "vid": "WWbmvV5c-h0",
+     "t": 830,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "TheGentlemen HDR"
+    },
+    {
+     "vid": "WWbmvV5c-h0",
+     "t": 910,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "TheGentlemen HDR"
+    },
+    {
+     "vid": "WWbmvV5c-h0",
+     "t": 990,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "TheGentlemen HDR"
+    }
+   ],
+   "GTA 5": [],
+   "GTA 4": [
+    {
+     "vid": "old5HjdJFNM",
+     "t": 70,
+     "s": 9.0,
+     "tod": "day",
+     "ch": "GTA 4 PC"
+    },
+    {
+     "vid": "old5HjdJFNM",
+     "t": 150,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "GTA 4 PC"
+    },
+    {
+     "vid": "old5HjdJFNM",
+     "t": 190,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "GTA 4 PC"
+    }
+   ]
+  },
+  "skyscrapers": {
+   "GTA 6": [
+    {
+     "vid": "tyAGP_T3Qyg",
+     "t": 70,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Leo Kino"
+    },
+    {
+     "vid": "tyAGP_T3Qyg",
+     "t": 150,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Leo Kino"
+    },
+    {
+     "vid": "tyAGP_T3Qyg",
+     "t": 190,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Leo Kino"
+    },
+    {
+     "vid": "tyAGP_T3Qyg",
+     "t": 430,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Leo Kino"
+    },
+    {
+     "vid": "tyAGP_T3Qyg",
+     "t": 470,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Leo Kino"
+    },
+    {
+     "vid": "tyAGP_T3Qyg",
+     "t": 510,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Leo Kino"
+    },
+    {
+     "vid": "tyAGP_T3Qyg",
+     "t": 670,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Leo Kino"
+    }
+   ],
+   "GTA 5": [
+    {
+     "vid": "OxD1_ZYV3jc",
+     "t": 310,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Relaxing Journeys"
+    },
+    {
+     "vid": "e0VoxXXBK20",
+     "t": 30,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Gaming World Ambience"
+    },
+    {
+     "vid": "e0VoxXXBK20",
+     "t": 70,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Gaming World Ambience"
+    },
+    {
+     "vid": "e0VoxXXBK20",
+     "t": 230,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Gaming World Ambience"
+    },
+    {
+     "vid": "e0VoxXXBK20",
+     "t": 270,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Gaming World Ambience"
+    },
+    {
+     "vid": "e0VoxXXBK20",
+     "t": 470,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Gaming World Ambience"
+    },
+    {
+     "vid": "e0VoxXXBK20",
+     "t": 510,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Gaming World Ambience"
+    }
+   ],
+   "GTA 4": [
+    {
+     "vid": "CN8qE5ricn4",
+     "t": 110,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    },
+    {
+     "vid": "CN8qE5ricn4",
+     "t": 430,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    },
+    {
+     "vid": "G6cDLlAIAp8",
+     "t": 70,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Katzenwagen TV"
+    },
+    {
+     "vid": "G6cDLlAIAp8",
+     "t": 190,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Katzenwagen TV"
+    },
+    {
+     "vid": "G6cDLlAIAp8",
+     "t": 510,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Katzenwagen TV"
+    },
+    {
+     "vid": "G6cDLlAIAp8",
+     "t": 710,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Katzenwagen TV"
+    },
+    {
+     "vid": "G6cDLlAIAp8",
+     "t": 790,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Katzenwagen TV"
+    },
+    {
+     "vid": "lxHPGYsHlJI",
+     "t": 1070,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    }
+   ]
+  },
+  "rooftop": {
+   "GTA 6": [
+    {
+     "vid": "TK4cKMWn3Fc",
+     "t": 390,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Welcome to 6"
+    },
+    {
+     "vid": "EApyadB1Los",
+     "t": 150,
+     "s": 9.0,
+     "tod": "night",
+     "ch": "Postmode"
+    },
+    {
+     "vid": "EApyadB1Los",
+     "t": 190,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "Postmode"
+    },
+    {
+     "vid": "EApyadB1Los",
+     "t": 510,
+     "s": 7.0,
+     "tod": "night",
+     "ch": "Postmode"
+    }
+   ],
+   "GTA 5": [
+    {
+     "vid": "60x-BlyEv5g",
+     "t": 110,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "📴off"
+    },
+    {
+     "vid": "60x-BlyEv5g",
+     "t": 270,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "📴off"
+    },
+    {
+     "vid": "60x-BlyEv5g",
+     "t": 350,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "📴off"
+    },
+    {
+     "vid": "60x-BlyEv5g",
+     "t": 430,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "📴off"
+    },
+    {
+     "vid": "60x-BlyEv5g",
+     "t": 470,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "📴off"
+    }
+   ],
+   "GTA 4": []
+  },
+  "tunnel": {
+   "GTA 6": []
+  },
+  "helicopter": {
+   "GTA 6": [],
+   "GTA 5": [
+    {
+     "vid": "h1FidwuhE_o",
+     "t": 30,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Larry CH"
+    },
+    {
+     "vid": "h1FidwuhE_o",
+     "t": 70,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Larry CH"
+    },
+    {
+     "vid": "h1FidwuhE_o",
+     "t": 110,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "Larry CH"
+    },
+    {
+     "vid": "h1FidwuhE_o",
+     "t": 150,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Larry CH"
+    },
+    {
+     "vid": "h1FidwuhE_o",
+     "t": 190,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "Larry CH"
+    },
+    {
+     "vid": "h1FidwuhE_o",
+     "t": 230,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "Larry CH"
+    },
+    {
+     "vid": "h1FidwuhE_o",
+     "t": 270,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "Larry CH"
+    }
+   ],
+   "GTA 4": []
+  },
+  "river": {
+   "GTA 6": [
+    {
+     "vid": "djJS0IeozR4",
+     "t": 70,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "GTA Hub"
+    },
+    {
+     "vid": "djJS0IeozR4",
+     "t": 310,
+     "s": 9.0,
+     "tod": "day",
+     "ch": "GTA Hub"
+    },
+    {
+     "vid": "djJS0IeozR4",
+     "t": 350,
+     "s": 9.0,
+     "tod": "day",
+     "ch": "GTA Hub"
+    },
+    {
+     "vid": "djJS0IeozR4",
+     "t": 390,
+     "s": 9.0,
+     "tod": "day",
+     "ch": "GTA Hub"
+    },
+    {
+     "vid": "djJS0IeozR4",
+     "t": 430,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "GTA Hub"
+    }
+   ],
+   "GTA 5": [
+    {
+     "vid": "mCDH5KnBx9o",
+     "t": 70,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "Any Austin"
+    },
+    {
+     "vid": "mCDH5KnBx9o",
+     "t": 1030,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Any Austin"
+    },
+    {
+     "vid": "mCDH5KnBx9o",
+     "t": 1110,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Any Austin"
+    },
+    {
+     "vid": "_YrxfGi7jB0",
+     "t": 1070,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "HANDS ON SIM"
+    },
+    {
+     "vid": "pKzPpyCWkak",
+     "t": 710,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Any Austin"
+    }
+   ],
+   "GTA 4": [
+    {
+     "vid": "rF3D7ly7I6w",
+     "t": 750,
+     "s": 9.0,
+     "tod": "night",
+     "ch": "PEPE ZEST"
+    }
+   ]
+  },
+  "reflections": {
+   "GTA 6": [
+    {
+     "vid": "ILRbpuLeQp4",
+     "t": 590,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "GAMING HUB"
+    },
+    {
+     "vid": "ILRbpuLeQp4",
+     "t": 670,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "GAMING HUB"
+    },
+    {
+     "vid": "ILRbpuLeQp4",
+     "t": 750,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "GAMING HUB"
+    },
+    {
+     "vid": "ILRbpuLeQp4",
+     "t": 790,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "GAMING HUB"
+    },
+    {
+     "vid": "ILRbpuLeQp4",
+     "t": 830,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "GAMING HUB"
+    }
+   ],
+   "GTA 5": [
+    {
+     "vid": "sofeqXN4JCg",
+     "t": 30,
+     "s": 7.0,
+     "tod": "night",
+     "ch": "ForzaRush"
+    },
+    {
+     "vid": "sofeqXN4JCg",
+     "t": 70,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "ForzaRush"
+    },
+    {
+     "vid": "sofeqXN4JCg",
+     "t": 150,
+     "s": 7.0,
+     "tod": "night",
+     "ch": "ForzaRush"
+    },
+    {
+     "vid": "sofeqXN4JCg",
+     "t": 190,
+     "s": 8.0,
+     "tod": "night",
+     "ch": "ForzaRush"
+    },
+    {
+     "vid": "sofeqXN4JCg",
+     "t": 230,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "ForzaRush"
+    },
+    {
+     "vid": "sofeqXN4JCg",
+     "t": 270,
+     "s": 7.0,
+     "tod": "night",
+     "ch": "ForzaRush"
+    },
+    {
+     "vid": "sofeqXN4JCg",
+     "t": 310,
+     "s": 8.0,
+     "tod": "night",
+     "ch": "ForzaRush"
+    },
+    {
+     "vid": "sofeqXN4JCg",
+     "t": 350,
+     "s": 7.0,
+     "tod": "night",
+     "ch": "ForzaRush"
+    },
+    {
+     "vid": "sofeqXN4JCg",
+     "t": 430,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "ForzaRush"
+    },
+    {
+     "vid": "sofeqXN4JCg",
+     "t": 470,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "ForzaRush"
+    },
+    {
+     "vid": "sofeqXN4JCg",
+     "t": 510,
+     "s": 7.0,
+     "tod": "night",
+     "ch": "ForzaRush"
+    },
+    {
+     "vid": "sofeqXN4JCg",
+     "t": 550,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "ForzaRush"
+    },
+    {
+     "vid": "sofeqXN4JCg",
+     "t": 590,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "ForzaRush"
+    },
+    {
+     "vid": "sofeqXN4JCg",
+     "t": 670,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "ForzaRush"
+    },
+    {
+     "vid": "sofeqXN4JCg",
+     "t": 870,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "ForzaRush"
+    },
+    {
+     "vid": "sofeqXN4JCg",
+     "t": 910,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "ForzaRush"
+    },
+    {
+     "vid": "sofeqXN4JCg",
+     "t": 950,
+     "s": 7.0,
+     "tod": "night",
+     "ch": "ForzaRush"
+    },
+    {
+     "vid": "sofeqXN4JCg",
+     "t": 990,
+     "s": 8.0,
+     "tod": "night",
+     "ch": "ForzaRush"
+    },
+    {
+     "vid": "sofeqXN4JCg",
+     "t": 1030,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "ForzaRush"
+    },
+    {
+     "vid": "sofeqXN4JCg",
+     "t": 1070,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "ForzaRush"
+    },
+    {
+     "vid": "sofeqXN4JCg",
+     "t": 1110,
+     "s": 7.0,
+     "tod": "night",
+     "ch": "ForzaRush"
+    },
+    {
+     "vid": "sofeqXN4JCg",
+     "t": 1150,
+     "s": 7.0,
+     "tod": "night",
+     "ch": "ForzaRush"
+    }
+   ],
+   "GTA 4": [
+    {
+     "vid": "9DQs8ocrTtU",
+     "t": 30,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "GTA Tours"
+    },
+    {
+     "vid": "9DQs8ocrTtU",
+     "t": 70,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "GTA Tours"
+    },
+    {
+     "vid": "9DQs8ocrTtU",
+     "t": 110,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "GTA Tours"
+    },
+    {
+     "vid": "9DQs8ocrTtU",
+     "t": 150,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "GTA Tours"
+    },
+    {
+     "vid": "9DQs8ocrTtU",
+     "t": 190,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "GTA Tours"
+    },
+    {
+     "vid": "9DQs8ocrTtU",
+     "t": 230,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "GTA Tours"
+    },
+    {
+     "vid": "9DQs8ocrTtU",
+     "t": 270,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "GTA Tours"
+    },
+    {
+     "vid": "9DQs8ocrTtU",
+     "t": 310,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "GTA Tours"
+    },
+    {
+     "vid": "9DQs8ocrTtU",
+     "t": 350,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "GTA Tours"
+    },
+    {
+     "vid": "9DQs8ocrTtU",
+     "t": 430,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "GTA Tours"
+    },
+    {
+     "vid": "9DQs8ocrTtU",
+     "t": 470,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "GTA Tours"
+    },
+    {
+     "vid": "9DQs8ocrTtU",
+     "t": 510,
+     "s": 7.0,
+     "tod": "night",
+     "ch": "GTA Tours"
+    },
+    {
+     "vid": "9DQs8ocrTtU",
+     "t": 550,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "GTA Tours"
+    },
+    {
+     "vid": "9DQs8ocrTtU",
+     "t": 670,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "GTA Tours"
+    },
+    {
+     "vid": "9DQs8ocrTtU",
+     "t": 710,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "GTA Tours"
+    },
+    {
+     "vid": "9DQs8ocrTtU",
+     "t": 750,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "GTA Tours"
+    },
+    {
+     "vid": "9DQs8ocrTtU",
+     "t": 790,
+     "s": 8.0,
+     "tod": "night",
+     "ch": "GTA Tours"
+    },
+    {
+     "vid": "9DQs8ocrTtU",
+     "t": 830,
+     "s": 7.0,
+     "tod": "night",
+     "ch": "GTA Tours"
+    },
+    {
+     "vid": "9DQs8ocrTtU",
+     "t": 870,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "GTA Tours"
+    },
+    {
+     "vid": "9DQs8ocrTtU",
+     "t": 910,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "GTA Tours"
+    },
+    {
+     "vid": "9DQs8ocrTtU",
+     "t": 950,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "GTA Tours"
+    },
+    {
+     "vid": "9DQs8ocrTtU",
+     "t": 990,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "GTA Tours"
+    },
+    {
+     "vid": "9DQs8ocrTtU",
+     "t": 1030,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "GTA Tours"
+    },
+    {
+     "vid": "9DQs8ocrTtU",
+     "t": 1070,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "GTA Tours"
+    },
+    {
+     "vid": "9DQs8ocrTtU",
+     "t": 1110,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "GTA Tours"
+    },
+    {
+     "vid": "9DQs8ocrTtU",
+     "t": 1150,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "GTA Tours"
+    }
+   ]
+  },
+  "ocean": {
+   "GTA 6": [
+    {
+     "vid": "1WE6jMkuURw",
+     "t": 150,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "Sleep to GTA 6"
+    },
+    {
+     "vid": "1WE6jMkuURw",
+     "t": 190,
+     "s": 7.0,
+     "tod": "night",
+     "ch": "Sleep to GTA 6"
+    },
+    {
+     "vid": "1WE6jMkuURw",
+     "t": 230,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "Sleep to GTA 6"
+    },
+    {
+     "vid": "1WE6jMkuURw",
+     "t": 310,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Sleep to GTA 6"
+    },
+    {
+     "vid": "1WE6jMkuURw",
+     "t": 350,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "Sleep to GTA 6"
+    },
+    {
+     "vid": "1WE6jMkuURw",
+     "t": 390,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Sleep to GTA 6"
+    },
+    {
+     "vid": "1WE6jMkuURw",
+     "t": 430,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Sleep to GTA 6"
+    },
+    {
+     "vid": "1WE6jMkuURw",
+     "t": 510,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "Sleep to GTA 6"
+    },
+    {
+     "vid": "1WE6jMkuURw",
+     "t": 550,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Sleep to GTA 6"
+    }
+   ],
+   "GTA 5": [
+    {
+     "vid": "IbWBUvnLuzE",
+     "t": 110,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Intensitygamingtech"
+    },
+    {
+     "vid": "IbWBUvnLuzE",
+     "t": 190,
+     "s": 9.0,
+     "tod": "day",
+     "ch": "Intensitygamingtech"
+    },
+    {
+     "vid": "IbWBUvnLuzE",
+     "t": 230,
+     "s": 9.0,
+     "tod": "day",
+     "ch": "Intensitygamingtech"
+    },
+    {
+     "vid": "5MKKsA41qgw",
+     "t": 30,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Relaxing Stormwalker"
+    },
+    {
+     "vid": "5MKKsA41qgw",
+     "t": 190,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Relaxing Stormwalker"
+    },
+    {
+     "vid": "Ol_SREO-r5o",
+     "t": 110,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "SD1ONE"
+    },
+    {
+     "vid": "Ol_SREO-r5o",
+     "t": 190,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "SD1ONE"
+    },
+    {
+     "vid": "Ol_SREO-r5o",
+     "t": 270,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "SD1ONE"
+    },
+    {
+     "vid": "Ol_SREO-r5o",
+     "t": 310,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "SD1ONE"
+    },
+    {
+     "vid": "Ol_SREO-r5o",
+     "t": 350,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "SD1ONE"
+    },
+    {
+     "vid": "Ol_SREO-r5o",
+     "t": 590,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "SD1ONE"
+    }
+   ],
+   "GTA 4": [
+    {
+     "vid": "4zYgbJ6ewRw",
+     "t": 70,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Katzenwagen TV"
+    },
+    {
+     "vid": "4zYgbJ6ewRw",
+     "t": 310,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Katzenwagen TV"
+    },
+    {
+     "vid": "4zYgbJ6ewRw",
+     "t": 350,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Katzenwagen TV"
+    },
+    {
+     "vid": "4zYgbJ6ewRw",
+     "t": 390,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Katzenwagen TV"
+    },
+    {
+     "vid": "4zYgbJ6ewRw",
+     "t": 430,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Katzenwagen TV"
+    },
+    {
+     "vid": "4zYgbJ6ewRw",
+     "t": 470,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Katzenwagen TV"
+    }
+   ]
+  },
+  "water": {
+   "GTA 6": [
+    {
+     "vid": "aqy9FCn6ckg",
+     "t": 30,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Cutternation Gaming"
+    },
+    {
+     "vid": "aqy9FCn6ckg",
+     "t": 70,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Cutternation Gaming"
+    },
+    {
+     "vid": "aqy9FCn6ckg",
+     "t": 110,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Cutternation Gaming"
+    },
+    {
+     "vid": "aqy9FCn6ckg",
+     "t": 150,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Cutternation Gaming"
+    },
+    {
+     "vid": "aqy9FCn6ckg",
+     "t": 190,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "Cutternation Gaming"
+    },
+    {
+     "vid": "aqy9FCn6ckg",
+     "t": 230,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Cutternation Gaming"
+    },
+    {
+     "vid": "aqy9FCn6ckg",
+     "t": 470,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Cutternation Gaming"
+    },
+    {
+     "vid": "aqy9FCn6ckg",
+     "t": 510,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Cutternation Gaming"
+    },
+    {
+     "vid": "aqy9FCn6ckg",
+     "t": 550,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Cutternation Gaming"
+    },
+    {
+     "vid": "aqy9FCn6ckg",
+     "t": 1030,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Cutternation Gaming"
+    },
+    {
+     "vid": "aqy9FCn6ckg",
+     "t": 1070,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Cutternation Gaming"
+    }
+   ],
+   "GTA 5": [
+    {
+     "vid": "Ol_SREO-r5o",
+     "t": 110,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "SD1ONE"
+    },
+    {
+     "vid": "Ol_SREO-r5o",
+     "t": 190,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "SD1ONE"
+    },
+    {
+     "vid": "Ol_SREO-r5o",
+     "t": 270,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "SD1ONE"
+    },
+    {
+     "vid": "Ol_SREO-r5o",
+     "t": 310,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "SD1ONE"
+    },
+    {
+     "vid": "Ol_SREO-r5o",
+     "t": 350,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "SD1ONE"
+    },
+    {
+     "vid": "Ol_SREO-r5o",
+     "t": 590,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "SD1ONE"
+    },
+    {
+     "vid": "5MKKsA41qgw",
+     "t": 30,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "Relaxing Stormwalker"
+    },
+    {
+     "vid": "5MKKsA41qgw",
+     "t": 670,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Relaxing Stormwalker"
+    },
+    {
+     "vid": "X4Ztg2NA1LQ",
+     "t": 270,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "MyFirstGTA"
+    },
+    {
+     "vid": "X4Ztg2NA1LQ",
+     "t": 310,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "MyFirstGTA"
+    },
+    {
+     "vid": "X4Ztg2NA1LQ",
+     "t": 350,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "MyFirstGTA"
+    },
+    {
+     "vid": "X4Ztg2NA1LQ",
+     "t": 390,
+     "s": 7.0,
+     "tod": "night",
+     "ch": "MyFirstGTA"
+    },
+    {
+     "vid": "X4Ztg2NA1LQ",
+     "t": 430,
+     "s": 7.0,
+     "tod": "night",
+     "ch": "MyFirstGTA"
+    },
+    {
+     "vid": "X4Ztg2NA1LQ",
+     "t": 470,
+     "s": 7.0,
+     "tod": "night",
+     "ch": "MyFirstGTA"
+    },
+    {
+     "vid": "X4Ztg2NA1LQ",
+     "t": 510,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "MyFirstGTA"
+    },
+    {
+     "vid": "X4Ztg2NA1LQ",
+     "t": 590,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "MyFirstGTA"
+    }
+   ],
+   "GTA 4": [
+    {
+     "vid": "4zYgbJ6ewRw",
+     "t": 70,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Katzenwagen TV"
+    },
+    {
+     "vid": "4zYgbJ6ewRw",
+     "t": 110,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Katzenwagen TV"
+    },
+    {
+     "vid": "4zYgbJ6ewRw",
+     "t": 190,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Katzenwagen TV"
+    },
+    {
+     "vid": "4zYgbJ6ewRw",
+     "t": 270,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Katzenwagen TV"
+    },
+    {
+     "vid": "4zYgbJ6ewRw",
+     "t": 310,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Katzenwagen TV"
+    },
+    {
+     "vid": "4zYgbJ6ewRw",
+     "t": 350,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Katzenwagen TV"
+    },
+    {
+     "vid": "4zYgbJ6ewRw",
+     "t": 390,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Katzenwagen TV"
+    },
+    {
+     "vid": "4zYgbJ6ewRw",
+     "t": 430,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Katzenwagen TV"
+    },
+    {
+     "vid": "4zYgbJ6ewRw",
+     "t": 470,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Katzenwagen TV"
+    }
+   ]
+  },
+  "sky": {
+   "GTA 6": [
+    {
+     "vid": "QVjhi3Tt_t4",
+     "t": 710,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "That Is Wild!"
+    },
+    {
+     "vid": "QVjhi3Tt_t4",
+     "t": 750,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "That Is Wild!"
+    },
+    {
+     "vid": "QVjhi3Tt_t4",
+     "t": 950,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "That Is Wild!"
+    }
+   ],
+   "GTA 5": [
+    {
+     "vid": "tnXdQyZyXVI",
+     "t": 390,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "whyuhesy"
+    },
+    {
+     "vid": "tnXdQyZyXVI",
+     "t": 430,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "whyuhesy"
+    },
+    {
+     "vid": "tnXdQyZyXVI",
+     "t": 510,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "whyuhesy"
+    },
+    {
+     "vid": "tnXdQyZyXVI",
+     "t": 590,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "whyuhesy"
+    },
+    {
+     "vid": "tnXdQyZyXVI",
+     "t": 710,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "whyuhesy"
+    }
+   ],
+   "GTA 4": [
+    {
+     "vid": "iCvEcY-Suik",
+     "t": 950,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "FocustaGuides"
+    }
+   ]
+  },
+  "downtown": {
+   "GTA 6": [
+    {
+     "vid": "SzqxC2w8ock",
+     "t": 390,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Isaac4K Gaming and Isaac Roads & Railways"
+    },
+    {
+     "vid": "SzqxC2w8ock",
+     "t": 430,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Isaac4K Gaming and Isaac Roads & Railways"
+    },
+    {
+     "vid": "SzqxC2w8ock",
+     "t": 510,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "Isaac4K Gaming and Isaac Roads & Railways"
+    },
+    {
+     "vid": "SzqxC2w8ock",
+     "t": 910,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Isaac4K Gaming and Isaac Roads & Railways"
+    }
+   ],
+   "GTA 5": [
+    {
+     "vid": "6EWZuNkqPO0",
+     "t": 30,
+     "s": 7.0,
+     "tod": "night",
+     "ch": "Atmospheric Game Walks"
+    },
+    {
+     "vid": "6EWZuNkqPO0",
+     "t": 70,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Atmospheric Game Walks"
+    },
+    {
+     "vid": "6EWZuNkqPO0",
+     "t": 150,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "Atmospheric Game Walks"
+    },
+    {
+     "vid": "6EWZuNkqPO0",
+     "t": 190,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Atmospheric Game Walks"
+    },
+    {
+     "vid": "6EWZuNkqPO0",
+     "t": 230,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "Atmospheric Game Walks"
+    },
+    {
+     "vid": "6EWZuNkqPO0",
+     "t": 270,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Atmospheric Game Walks"
+    },
+    {
+     "vid": "6EWZuNkqPO0",
+     "t": 310,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Atmospheric Game Walks"
+    },
+    {
+     "vid": "6EWZuNkqPO0",
+     "t": 390,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "Atmospheric Game Walks"
+    },
+    {
+     "vid": "6EWZuNkqPO0",
+     "t": 430,
+     "s": 7.0,
+     "tod": "night",
+     "ch": "Atmospheric Game Walks"
+    },
+    {
+     "vid": "6EWZuNkqPO0",
+     "t": 470,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "Atmospheric Game Walks"
+    },
+    {
+     "vid": "6EWZuNkqPO0",
+     "t": 550,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "Atmospheric Game Walks"
+    },
+    {
+     "vid": "6EWZuNkqPO0",
+     "t": 590,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Atmospheric Game Walks"
+    },
+    {
+     "vid": "6EWZuNkqPO0",
+     "t": 910,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Atmospheric Game Walks"
+    },
+    {
+     "vid": "6EWZuNkqPO0",
+     "t": 990,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Atmospheric Game Walks"
+    },
+    {
+     "vid": "6EWZuNkqPO0",
+     "t": 1070,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Atmospheric Game Walks"
+    },
+    {
+     "vid": "6EWZuNkqPO0",
+     "t": 1110,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Atmospheric Game Walks"
+    },
+    {
+     "vid": "6EWZuNkqPO0",
+     "t": 1150,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Atmospheric Game Walks"
+    }
+   ],
+   "GTA 4": [
+    {
+     "vid": "CN8qE5ricn4",
+     "t": 30,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    },
+    {
+     "vid": "CN8qE5ricn4",
+     "t": 70,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    },
+    {
+     "vid": "CN8qE5ricn4",
+     "t": 110,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    },
+    {
+     "vid": "CN8qE5ricn4",
+     "t": 190,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    },
+    {
+     "vid": "CN8qE5ricn4",
+     "t": 430,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    },
+    {
+     "vid": "CN8qE5ricn4",
+     "t": 470,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    },
+    {
+     "vid": "CN8qE5ricn4",
+     "t": 510,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    },
+    {
+     "vid": "CN8qE5ricn4",
+     "t": 550,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    },
+    {
+     "vid": "CN8qE5ricn4",
+     "t": 670,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    },
+    {
+     "vid": "CN8qE5ricn4",
+     "t": 710,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    },
+    {
+     "vid": "CN8qE5ricn4",
+     "t": 750,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    },
+    {
+     "vid": "CN8qE5ricn4",
+     "t": 790,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    },
+    {
+     "vid": "CN8qE5ricn4",
+     "t": 830,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    }
+   ]
+  },
+  "waves": {
+   "GTA 6": [
+    {
+     "vid": "8VxuwxtJnkg",
+     "t": 430,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Fine Pixel"
+    },
+    {
+     "vid": "8VxuwxtJnkg",
+     "t": 470,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Fine Pixel"
+    },
+    {
+     "vid": "8VxuwxtJnkg",
+     "t": 510,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Fine Pixel"
+    },
+    {
+     "vid": "8VxuwxtJnkg",
+     "t": 710,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Fine Pixel"
+    },
+    {
+     "vid": "8VxuwxtJnkg",
+     "t": 790,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Fine Pixel"
+    },
+    {
+     "vid": "ToMztQimXZk",
+     "t": 190,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "The Game Tourist"
+    },
+    {
+     "vid": "ToMztQimXZk",
+     "t": 670,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "The Game Tourist"
+    },
+    {
+     "vid": "ToMztQimXZk",
+     "t": 990,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "The Game Tourist"
+    }
+   ],
+   "GTA 5": [
+    {
+     "vid": "qulv9xZ4hXc",
+     "t": 70,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "Video Game Ambience Asmr"
+    },
+    {
+     "vid": "qulv9xZ4hXc",
+     "t": 110,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Video Game Ambience Asmr"
+    },
+    {
+     "vid": "qulv9xZ4hXc",
+     "t": 150,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Video Game Ambience Asmr"
+    },
+    {
+     "vid": "qulv9xZ4hXc",
+     "t": 230,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Video Game Ambience Asmr"
+    },
+    {
+     "vid": "qulv9xZ4hXc",
+     "t": 270,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Video Game Ambience Asmr"
+    },
+    {
+     "vid": "qulv9xZ4hXc",
+     "t": 350,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Video Game Ambience Asmr"
+    },
+    {
+     "vid": "qulv9xZ4hXc",
+     "t": 430,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Video Game Ambience Asmr"
+    },
+    {
+     "vid": "qulv9xZ4hXc",
+     "t": 470,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "Video Game Ambience Asmr"
+    },
+    {
+     "vid": "qulv9xZ4hXc",
+     "t": 550,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Video Game Ambience Asmr"
+    },
+    {
+     "vid": "qulv9xZ4hXc",
+     "t": 630,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Video Game Ambience Asmr"
+    },
+    {
+     "vid": "qulv9xZ4hXc",
+     "t": 670,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Video Game Ambience Asmr"
+    },
+    {
+     "vid": "qulv9xZ4hXc",
+     "t": 710,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Video Game Ambience Asmr"
+    },
+    {
+     "vid": "qulv9xZ4hXc",
+     "t": 790,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Video Game Ambience Asmr"
+    },
+    {
+     "vid": "qulv9xZ4hXc",
+     "t": 870,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Video Game Ambience Asmr"
+    },
+    {
+     "vid": "qulv9xZ4hXc",
+     "t": 910,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "Video Game Ambience Asmr"
+    },
+    {
+     "vid": "qulv9xZ4hXc",
+     "t": 1070,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Video Game Ambience Asmr"
+    }
+   ],
+   "GTA 4": []
+  },
+  "mountains": {
+   "GTA 6": [
+    {
+     "vid": "N5DEYQXy4aE",
+     "t": 70,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "PARAMAZING🌻"
+    },
+    {
+     "vid": "N5DEYQXy4aE",
+     "t": 110,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "PARAMAZING🌻"
+    },
+    {
+     "vid": "N5DEYQXy4aE",
+     "t": 150,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "PARAMAZING🌻"
+    },
+    {
+     "vid": "N5DEYQXy4aE",
+     "t": 310,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "PARAMAZING🌻"
+    },
+    {
+     "vid": "N5DEYQXy4aE",
+     "t": 390,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "PARAMAZING🌻"
+    },
+    {
+     "vid": "N5DEYQXy4aE",
+     "t": 550,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "PARAMAZING🌻"
+    }
+   ],
+   "GTA 5": [
+    {
+     "vid": "NUXLkVtQ9-Q",
+     "t": 190,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "EditGta4k"
+    },
+    {
+     "vid": "NUXLkVtQ9-Q",
+     "t": 230,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "EditGta4k"
+    },
+    {
+     "vid": "NUXLkVtQ9-Q",
+     "t": 310,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "EditGta4k"
+    },
+    {
+     "vid": "NUXLkVtQ9-Q",
+     "t": 430,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "EditGta4k"
+    },
+    {
+     "vid": "NUXLkVtQ9-Q",
+     "t": 750,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "EditGta4k"
+    },
+    {
+     "vid": "NUXLkVtQ9-Q",
+     "t": 1030,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "EditGta4k"
+    },
+    {
+     "vid": "NUXLkVtQ9-Q",
+     "t": 1070,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "EditGta4k"
+    }
+   ],
+   "GTA 4": []
+  },
+  "buildings": {
+   "GTA 6": [
+    {
+     "vid": "x0BPg2eLeGE",
+     "t": 70,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "Atmospheric Game Walks"
+    },
+    {
+     "vid": "x0BPg2eLeGE",
+     "t": 110,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Atmospheric Game Walks"
+    },
+    {
+     "vid": "x0BPg2eLeGE",
+     "t": 150,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "Atmospheric Game Walks"
+    },
+    {
+     "vid": "x0BPg2eLeGE",
+     "t": 190,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Atmospheric Game Walks"
+    },
+    {
+     "vid": "x0BPg2eLeGE",
+     "t": 230,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "Atmospheric Game Walks"
+    },
+    {
+     "vid": "x0BPg2eLeGE",
+     "t": 350,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "Atmospheric Game Walks"
+    },
+    {
+     "vid": "x0BPg2eLeGE",
+     "t": 390,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "Atmospheric Game Walks"
+    },
+    {
+     "vid": "x0BPg2eLeGE",
+     "t": 590,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "Atmospheric Game Walks"
+    },
+    {
+     "vid": "x0BPg2eLeGE",
+     "t": 710,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Atmospheric Game Walks"
+    },
+    {
+     "vid": "x0BPg2eLeGE",
+     "t": 750,
+     "s": 7.0,
+     "tod": "night",
+     "ch": "Atmospheric Game Walks"
+    },
+    {
+     "vid": "x0BPg2eLeGE",
+     "t": 790,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Atmospheric Game Walks"
+    },
+    {
+     "vid": "x0BPg2eLeGE",
+     "t": 830,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "Atmospheric Game Walks"
+    },
+    {
+     "vid": "x0BPg2eLeGE",
+     "t": 870,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Atmospheric Game Walks"
+    },
+    {
+     "vid": "x0BPg2eLeGE",
+     "t": 910,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "Atmospheric Game Walks"
+    },
+    {
+     "vid": "x0BPg2eLeGE",
+     "t": 950,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Atmospheric Game Walks"
+    },
+    {
+     "vid": "x0BPg2eLeGE",
+     "t": 1030,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Atmospheric Game Walks"
+    },
+    {
+     "vid": "x0BPg2eLeGE",
+     "t": 1110,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "Atmospheric Game Walks"
+    },
+    {
+     "vid": "x0BPg2eLeGE",
+     "t": 1150,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Atmospheric Game Walks"
+    }
+   ],
+   "GTA 5": [
+    {
+     "vid": "Da2X4mhllFQ",
+     "t": 30,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "MAX Quality Gamer"
+    },
+    {
+     "vid": "Da2X4mhllFQ",
+     "t": 70,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "MAX Quality Gamer"
+    },
+    {
+     "vid": "Da2X4mhllFQ",
+     "t": 110,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "MAX Quality Gamer"
+    },
+    {
+     "vid": "Da2X4mhllFQ",
+     "t": 150,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "MAX Quality Gamer"
+    },
+    {
+     "vid": "Da2X4mhllFQ",
+     "t": 190,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "MAX Quality Gamer"
+    },
+    {
+     "vid": "Da2X4mhllFQ",
+     "t": 230,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "MAX Quality Gamer"
+    },
+    {
+     "vid": "Da2X4mhllFQ",
+     "t": 270,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "MAX Quality Gamer"
+    },
+    {
+     "vid": "Da2X4mhllFQ",
+     "t": 350,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "MAX Quality Gamer"
+    },
+    {
+     "vid": "Da2X4mhllFQ",
+     "t": 390,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "MAX Quality Gamer"
+    },
+    {
+     "vid": "Da2X4mhllFQ",
+     "t": 430,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "MAX Quality Gamer"
+    },
+    {
+     "vid": "Da2X4mhllFQ",
+     "t": 470,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "MAX Quality Gamer"
+    },
+    {
+     "vid": "Da2X4mhllFQ",
+     "t": 550,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "MAX Quality Gamer"
+    },
+    {
+     "vid": "Da2X4mhllFQ",
+     "t": 630,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "MAX Quality Gamer"
+    },
+    {
+     "vid": "Da2X4mhllFQ",
+     "t": 670,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "MAX Quality Gamer"
+    },
+    {
+     "vid": "Da2X4mhllFQ",
+     "t": 710,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "MAX Quality Gamer"
+    },
+    {
+     "vid": "Da2X4mhllFQ",
+     "t": 750,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "MAX Quality Gamer"
+    },
+    {
+     "vid": "Da2X4mhllFQ",
+     "t": 950,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "MAX Quality Gamer"
+    },
+    {
+     "vid": "Da2X4mhllFQ",
+     "t": 990,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "MAX Quality Gamer"
+    },
+    {
+     "vid": "Da2X4mhllFQ",
+     "t": 1070,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "MAX Quality Gamer"
+    },
+    {
+     "vid": "Da2X4mhllFQ",
+     "t": 1110,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "MAX Quality Gamer"
+    },
+    {
+     "vid": "Da2X4mhllFQ",
+     "t": 1150,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "MAX Quality Gamer"
+    }
+   ],
+   "GTA 4": [
+    {
+     "vid": "ZR_sblHZHeM",
+     "t": 30,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "Baldy Dom"
+    },
+    {
+     "vid": "ZR_sblHZHeM",
+     "t": 110,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "Baldy Dom"
+    },
+    {
+     "vid": "ZR_sblHZHeM",
+     "t": 150,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Baldy Dom"
+    },
+    {
+     "vid": "ZR_sblHZHeM",
+     "t": 190,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Baldy Dom"
+    },
+    {
+     "vid": "ZR_sblHZHeM",
+     "t": 230,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Baldy Dom"
+    },
+    {
+     "vid": "ZR_sblHZHeM",
+     "t": 270,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Baldy Dom"
+    },
+    {
+     "vid": "ZR_sblHZHeM",
+     "t": 310,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Baldy Dom"
+    },
+    {
+     "vid": "ZR_sblHZHeM",
+     "t": 350,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "Baldy Dom"
+    },
+    {
+     "vid": "ZR_sblHZHeM",
+     "t": 390,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Baldy Dom"
+    },
+    {
+     "vid": "ZR_sblHZHeM",
+     "t": 430,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Baldy Dom"
+    },
+    {
+     "vid": "ZR_sblHZHeM",
+     "t": 470,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Baldy Dom"
+    },
+    {
+     "vid": "ZR_sblHZHeM",
+     "t": 510,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "Baldy Dom"
+    },
+    {
+     "vid": "ZR_sblHZHeM",
+     "t": 550,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Baldy Dom"
+    },
+    {
+     "vid": "ZR_sblHZHeM",
+     "t": 590,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Baldy Dom"
+    },
+    {
+     "vid": "ZR_sblHZHeM",
+     "t": 630,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Baldy Dom"
+    },
+    {
+     "vid": "ZR_sblHZHeM",
+     "t": 670,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Baldy Dom"
+    },
+    {
+     "vid": "ZR_sblHZHeM",
+     "t": 710,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Baldy Dom"
+    },
+    {
+     "vid": "ZR_sblHZHeM",
+     "t": 750,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Baldy Dom"
+    },
+    {
+     "vid": "ZR_sblHZHeM",
+     "t": 790,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Baldy Dom"
+    },
+    {
+     "vid": "ZR_sblHZHeM",
+     "t": 910,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Baldy Dom"
+    },
+    {
+     "vid": "ZR_sblHZHeM",
+     "t": 990,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Baldy Dom"
+    }
+   ]
+  },
+  "motorcycle": {
+   "GTA 6": [
+    {
+     "vid": "FqqERF-NMgM",
+     "t": 30,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "Dexelerate Games "
+    },
+    {
+     "vid": "FqqERF-NMgM",
+     "t": 70,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Dexelerate Games "
+    },
+    {
+     "vid": "FqqERF-NMgM",
+     "t": 110,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Dexelerate Games "
+    },
+    {
+     "vid": "FqqERF-NMgM",
+     "t": 150,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Dexelerate Games "
+    },
+    {
+     "vid": "FqqERF-NMgM",
+     "t": 190,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "Dexelerate Games "
+    },
+    {
+     "vid": "FqqERF-NMgM",
+     "t": 230,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Dexelerate Games "
+    },
+    {
+     "vid": "FqqERF-NMgM",
+     "t": 270,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Dexelerate Games "
+    },
+    {
+     "vid": "FqqERF-NMgM",
+     "t": 310,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Dexelerate Games "
+    },
+    {
+     "vid": "FqqERF-NMgM",
+     "t": 350,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "Dexelerate Games "
+    },
+    {
+     "vid": "FqqERF-NMgM",
+     "t": 390,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Dexelerate Games "
+    },
+    {
+     "vid": "FqqERF-NMgM",
+     "t": 430,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Dexelerate Games "
+    }
+   ],
+   "GTA 5": [
+    {
+     "vid": "jPk9QuE3wUM",
+     "t": 30,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "GameTrax"
+    },
+    {
+     "vid": "jPk9QuE3wUM",
+     "t": 70,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "GameTrax"
+    },
+    {
+     "vid": "jPk9QuE3wUM",
+     "t": 150,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "GameTrax"
+    },
+    {
+     "vid": "jPk9QuE3wUM",
+     "t": 190,
+     "s": 7.0,
+     "tod": "night",
+     "ch": "GameTrax"
+    },
+    {
+     "vid": "jPk9QuE3wUM",
+     "t": 230,
+     "s": 7.0,
+     "tod": "night",
+     "ch": "GameTrax"
+    },
+    {
+     "vid": "jPk9QuE3wUM",
+     "t": 270,
+     "s": 7.0,
+     "tod": "night",
+     "ch": "GameTrax"
+    },
+    {
+     "vid": "jPk9QuE3wUM",
+     "t": 310,
+     "s": 8.0,
+     "tod": "night",
+     "ch": "GameTrax"
+    },
+    {
+     "vid": "jPk9QuE3wUM",
+     "t": 350,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "GameTrax"
+    },
+    {
+     "vid": "jPk9QuE3wUM",
+     "t": 430,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "GameTrax"
+    },
+    {
+     "vid": "jPk9QuE3wUM",
+     "t": 470,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "GameTrax"
+    },
+    {
+     "vid": "jPk9QuE3wUM",
+     "t": 510,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "GameTrax"
+    },
+    {
+     "vid": "jPk9QuE3wUM",
+     "t": 550,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "GameTrax"
+    },
+    {
+     "vid": "jPk9QuE3wUM",
+     "t": 590,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "GameTrax"
+    },
+    {
+     "vid": "jPk9QuE3wUM",
+     "t": 630,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "GameTrax"
+    },
+    {
+     "vid": "jPk9QuE3wUM",
+     "t": 670,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "GameTrax"
+    },
+    {
+     "vid": "jPk9QuE3wUM",
+     "t": 710,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "GameTrax"
+    },
+    {
+     "vid": "jPk9QuE3wUM",
+     "t": 750,
+     "s": 9.0,
+     "tod": "day",
+     "ch": "GameTrax"
+    }
+   ],
+   "GTA 4": [
+    {
+     "vid": "nT2TsGC5rp4",
+     "t": 30,
+     "s": 7.0,
+     "tod": "night",
+     "ch": "Crrptic"
+    },
+    {
+     "vid": "nT2TsGC5rp4",
+     "t": 150,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "Crrptic"
+    },
+    {
+     "vid": "nT2TsGC5rp4",
+     "t": 550,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Crrptic"
+    },
+    {
+     "vid": "nT2TsGC5rp4",
+     "t": 590,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Crrptic"
+    },
+    {
+     "vid": "nT2TsGC5rp4",
+     "t": 630,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Crrptic"
+    },
+    {
+     "vid": "nT2TsGC5rp4",
+     "t": 950,
+     "s": 9.0,
+     "tod": "day",
+     "ch": "Crrptic"
+    },
+    {
+     "vid": "nT2TsGC5rp4",
+     "t": 990,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Crrptic"
+    },
+    {
+     "vid": "nT2TsGC5rp4",
+     "t": 1030,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Crrptic"
+    }
+   ]
+  },
+  "fog": {
+   "GTA 6": [
+    {
+     "vid": "VmuXOTNW7Qk",
+     "t": 110,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "WarFuel Gaming"
+    },
+    {
+     "vid": "VmuXOTNW7Qk",
+     "t": 150,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "WarFuel Gaming"
+    },
+    {
+     "vid": "VmuXOTNW7Qk",
+     "t": 190,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "WarFuel Gaming"
+    },
+    {
+     "vid": "VmuXOTNW7Qk",
+     "t": 230,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "WarFuel Gaming"
+    },
+    {
+     "vid": "VmuXOTNW7Qk",
+     "t": 270,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "WarFuel Gaming"
+    },
+    {
+     "vid": "VmuXOTNW7Qk",
+     "t": 510,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "WarFuel Gaming"
+    },
+    {
+     "vid": "VmuXOTNW7Qk",
+     "t": 550,
+     "s": 7.0,
+     "tod": "night",
+     "ch": "WarFuel Gaming"
+    },
+    {
+     "vid": "VmuXOTNW7Qk",
+     "t": 590,
+     "s": 7.0,
+     "tod": "night",
+     "ch": "WarFuel Gaming"
+    }
+   ],
+   "GTA 5": [
+    {
+     "vid": "ixyUZF3R3Pg",
+     "t": 30,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "T.REXZONE ★"
+    },
+    {
+     "vid": "ixyUZF3R3Pg",
+     "t": 70,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "T.REXZONE ★"
+    },
+    {
+     "vid": "ixyUZF3R3Pg",
+     "t": 110,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "T.REXZONE ★"
+    },
+    {
+     "vid": "ixyUZF3R3Pg",
+     "t": 150,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "T.REXZONE ★"
+    },
+    {
+     "vid": "ixyUZF3R3Pg",
+     "t": 230,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "T.REXZONE ★"
+    },
+    {
+     "vid": "ixyUZF3R3Pg",
+     "t": 270,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "T.REXZONE ★"
+    }
+   ],
+   "GTA 4": [
+    {
+     "vid": "Ixtxoco1PKg",
+     "t": 230,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "aR Mons"
+    },
+    {
+     "vid": "Ixtxoco1PKg",
+     "t": 310,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "aR Mons"
+    },
+    {
+     "vid": "Ixtxoco1PKg",
+     "t": 430,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "aR Mons"
+    },
+    {
+     "vid": "Ixtxoco1PKg",
+     "t": 470,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "aR Mons"
+    },
+    {
+     "vid": "Ixtxoco1PKg",
+     "t": 510,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "aR Mons"
+    },
+    {
+     "vid": "Ixtxoco1PKg",
+     "t": 550,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "aR Mons"
+    },
+    {
+     "vid": "Ixtxoco1PKg",
+     "t": 630,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "aR Mons"
+    },
+    {
+     "vid": "4a-Dk3kQ6jk",
+     "t": 1030,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Aggressive Therapy"
+    },
+    {
+     "vid": "4a-Dk3kQ6jk",
+     "t": 1070,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Aggressive Therapy"
+    },
+    {
+     "vid": "4a-Dk3kQ6jk",
+     "t": 1150,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Aggressive Therapy"
+    }
+   ]
+  },
+  "crash": {
+   "GTA 6": [
+    {
+     "vid": "jBxHExiL-AM",
+     "t": 470,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Red Arcade"
+    },
+    {
+     "vid": "jBxHExiL-AM",
+     "t": 630,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Red Arcade"
+    }
+   ],
+   "GTA 5": [
+    {
+     "vid": "mqPsNvvkW4I",
+     "t": 230,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "CrashDestructions"
+    },
+    {
+     "vid": "mqPsNvvkW4I",
+     "t": 430,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "CrashDestructions"
+    },
+    {
+     "vid": "mqPsNvvkW4I",
+     "t": 470,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "CrashDestructions"
+    },
+    {
+     "vid": "mqPsNvvkW4I",
+     "t": 550,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "CrashDestructions"
+    }
+   ],
+   "GTA 4": [
+    {
+     "vid": "iCvEcY-Suik",
+     "t": 670,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "FocustaGuides"
+    },
+    {
+     "vid": "BlEXDKiMaYY",
+     "t": 30,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "GTA Crash"
+    },
+    {
+     "vid": "BlEXDKiMaYY",
+     "t": 110,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "GTA Crash"
+    },
+    {
+     "vid": "BlEXDKiMaYY",
+     "t": 230,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "GTA Crash"
+    },
+    {
+     "vid": "BlEXDKiMaYY",
+     "t": 310,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "GTA Crash"
+    },
+    {
+     "vid": "BlEXDKiMaYY",
+     "t": 350,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "GTA Crash"
+    },
+    {
+     "vid": "BlEXDKiMaYY",
+     "t": 390,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "GTA Crash"
+    },
+    {
+     "vid": "BlEXDKiMaYY",
+     "t": 430,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "GTA Crash"
+    }
+   ]
+  },
+  "headlights": {
+   "GTA 6": [
+    {
+     "vid": "dEtRIciPVU8",
+     "t": 70,
+     "s": 8.0,
+     "tod": "night",
+     "ch": "Mr. Majestic"
+    },
+    {
+     "vid": "dEtRIciPVU8",
+     "t": 270,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Mr. Majestic"
+    },
+    {
+     "vid": "dEtRIciPVU8",
+     "t": 790,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Mr. Majestic"
+    },
+    {
+     "vid": "dEtRIciPVU8",
+     "t": 870,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Mr. Majestic"
+    },
+    {
+     "vid": "dEtRIciPVU8",
+     "t": 950,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Mr. Majestic"
+    }
+   ],
+   "GTA 5": [
+    {
+     "vid": "sofeqXN4JCg",
+     "t": 670,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "ForzaRush"
+    },
+    {
+     "vid": "sofeqXN4JCg",
+     "t": 870,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "ForzaRush"
+    },
+    {
+     "vid": "sofeqXN4JCg",
+     "t": 1110,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "ForzaRush"
+    },
+    {
+     "vid": "PLe-ZZ4kpiw",
+     "t": 70,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Meg Griffin"
+    },
+    {
+     "vid": "PLe-ZZ4kpiw",
+     "t": 110,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Meg Griffin"
+    },
+    {
+     "vid": "PLe-ZZ4kpiw",
+     "t": 190,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Meg Griffin"
+    },
+    {
+     "vid": "PLe-ZZ4kpiw",
+     "t": 230,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Meg Griffin"
+    },
+    {
+     "vid": "PLe-ZZ4kpiw",
+     "t": 310,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Meg Griffin"
+    },
+    {
+     "vid": "PLe-ZZ4kpiw",
+     "t": 870,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "Meg Griffin"
+    }
+   ],
+   "GTA 4": [
+    {
+     "vid": "Ixtxoco1PKg",
+     "t": 110,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "aR Mons"
+    },
+    {
+     "vid": "Ixtxoco1PKg",
+     "t": 470,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "aR Mons"
+    },
+    {
+     "vid": "Ixtxoco1PKg",
+     "t": 750,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "aR Mons"
+    },
+    {
+     "vid": "9DQs8ocrTtU",
+     "t": 630,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "GTA Tours"
+    },
+    {
+     "vid": "9DQs8ocrTtU",
+     "t": 990,
+     "s": 6.0,
+     "tod": "night",
+     "ch": "GTA Tours"
+    },
+    {
+     "vid": "9DQs8ocrTtU",
+     "t": 1070,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "GTA Tours"
+    },
+    {
+     "vid": "9DQs8ocrTtU",
+     "t": 1150,
+     "s": 5.0,
+     "tod": "night",
+     "ch": "GTA Tours"
+    }
+   ]
+  },
+  "shadows": {
+   "GTA 6": [
+    {
+     "vid": "wHyVxq2Ebj8",
+     "t": 30,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "GTA VI & GTA VII"
+    },
+    {
+     "vid": "wHyVxq2Ebj8",
+     "t": 110,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "GTA VI & GTA VII"
+    },
+    {
+     "vid": "wHyVxq2Ebj8",
+     "t": 190,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "GTA VI & GTA VII"
+    },
+    {
+     "vid": "wHyVxq2Ebj8",
+     "t": 230,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "GTA VI & GTA VII"
+    },
+    {
+     "vid": "wHyVxq2Ebj8",
+     "t": 270,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "GTA VI & GTA VII"
+    },
+    {
+     "vid": "wHyVxq2Ebj8",
+     "t": 430,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "GTA VI & GTA VII"
+    }
+   ],
+   "GTA 5": [
+    {
+     "vid": "wwXpkTd1CaQ",
+     "t": 30,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "DayDream Gaming"
+    },
+    {
+     "vid": "wwXpkTd1CaQ",
+     "t": 70,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "DayDream Gaming"
+    },
+    {
+     "vid": "wwXpkTd1CaQ",
+     "t": 110,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "DayDream Gaming"
+    },
+    {
+     "vid": "wwXpkTd1CaQ",
+     "t": 190,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "DayDream Gaming"
+    },
+    {
+     "vid": "wwXpkTd1CaQ",
+     "t": 230,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "DayDream Gaming"
+    },
+    {
+     "vid": "wwXpkTd1CaQ",
+     "t": 310,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "DayDream Gaming"
+    },
+    {
+     "vid": "wwXpkTd1CaQ",
+     "t": 350,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "DayDream Gaming"
+    },
+    {
+     "vid": "wwXpkTd1CaQ",
+     "t": 390,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "DayDream Gaming"
+    },
+    {
+     "vid": "wwXpkTd1CaQ",
+     "t": 430,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "DayDream Gaming"
+    },
+    {
+     "vid": "wwXpkTd1CaQ",
+     "t": 470,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "DayDream Gaming"
+    },
+    {
+     "vid": "wwXpkTd1CaQ",
+     "t": 510,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "DayDream Gaming"
+    },
+    {
+     "vid": "wwXpkTd1CaQ",
+     "t": 590,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "DayDream Gaming"
+    },
+    {
+     "vid": "wwXpkTd1CaQ",
+     "t": 670,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "DayDream Gaming"
+    },
+    {
+     "vid": "wwXpkTd1CaQ",
+     "t": 710,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "DayDream Gaming"
+    },
+    {
+     "vid": "wwXpkTd1CaQ",
+     "t": 750,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "DayDream Gaming"
+    },
+    {
+     "vid": "wwXpkTd1CaQ",
+     "t": 790,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "DayDream Gaming"
+    },
+    {
+     "vid": "wwXpkTd1CaQ",
+     "t": 830,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "DayDream Gaming"
+    },
+    {
+     "vid": "wwXpkTd1CaQ",
+     "t": 870,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "DayDream Gaming"
+    },
+    {
+     "vid": "wwXpkTd1CaQ",
+     "t": 910,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "DayDream Gaming"
+    },
+    {
+     "vid": "wwXpkTd1CaQ",
+     "t": 950,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "DayDream Gaming"
+    },
+    {
+     "vid": "wwXpkTd1CaQ",
+     "t": 1030,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "DayDream Gaming"
+    },
+    {
+     "vid": "wwXpkTd1CaQ",
+     "t": 1110,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "DayDream Gaming"
+    },
+    {
+     "vid": "wwXpkTd1CaQ",
+     "t": 1150,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "DayDream Gaming"
+    }
+   ],
+   "GTA 4": [
+    {
+     "vid": "CN8qE5ricn4",
+     "t": 30,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    },
+    {
+     "vid": "CN8qE5ricn4",
+     "t": 70,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    },
+    {
+     "vid": "CN8qE5ricn4",
+     "t": 190,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    },
+    {
+     "vid": "CN8qE5ricn4",
+     "t": 270,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    },
+    {
+     "vid": "CN8qE5ricn4",
+     "t": 750,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    },
+    {
+     "vid": "CN8qE5ricn4",
+     "t": 790,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    },
+    {
+     "vid": "CN8qE5ricn4",
+     "t": 870,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    },
+    {
+     "vid": "CN8qE5ricn4",
+     "t": 910,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    },
+    {
+     "vid": "CN8qE5ricn4",
+     "t": 950,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    },
+    {
+     "vid": "CN8qE5ricn4",
+     "t": 990,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    },
+    {
+     "vid": "CN8qE5ricn4",
+     "t": 1070,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    },
+    {
+     "vid": "CN8qE5ricn4",
+     "t": 1110,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    },
+    {
+     "vid": "CN8qE5ricn4",
+     "t": 1150,
+     "s": 7.0,
+     "tod": "day",
+     "ch": "Solus Gaming"
+    }
+   ]
+  },
+  "sunrise": {
+   "GTA 6": [
+    {
+     "vid": "Rdj3_mKRcYY",
+     "t": 310,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "GTA 6 Explorer"
+    },
+    {
+     "vid": "Rdj3_mKRcYY",
+     "t": 390,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "GTA 6 Explorer"
+    },
+    {
+     "vid": "Rdj3_mKRcYY",
+     "t": 430,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "GTA 6 Explorer"
+    },
+    {
+     "vid": "Rdj3_mKRcYY",
+     "t": 510,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "GTA 6 Explorer"
+    },
+    {
+     "vid": "Rdj3_mKRcYY",
+     "t": 590,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "GTA 6 Explorer"
+    }
+   ],
+   "GTA 5": [
+    {
+     "vid": "UpfnUaqI70w",
+     "t": 230,
+     "s": 6.0,
+     "tod": "day",
+     "ch": "Open Worlds with Soul"
+    },
+    {
+     "vid": "UpfnUaqI70w",
+     "t": 390,
+     "s": 5.0,
+     "tod": "day",
+     "ch": "Open Worlds with Soul"
+    }
+   ]
+  }
+ },
+ "scanned": {
+  "rain": {
+   "GTA 6": [
+    "0_znpNmJOUU"
+   ],
+   "GTA 5": [
+    "94n6l3BGFzQ",
+    "kbKjZoQs1pE",
+    "MpiXzPqS2Rc"
+   ],
+   "GTA 4": [
+    "Ixtxoco1PKg"
+   ]
+  },
+  "swimming": {
+   "GTA 6": [
+    "is3XXNl5dyM"
+   ],
+   "GTA 5": []
+  },
+  "trees": {
+   "GTA 6": [
+    "dqlByA20ots",
+    "5UFBwRhAMQs"
+   ],
+   "GTA 5": [
+    "pKzPpyCWkak",
+    "vjv1BGXtF0w",
+    "YBVZYDj4b8A",
+    "TyeM9jZ_bX0",
+    "none4"
+   ],
+   "GTA 4": [
+    "lfjD_sKrSLs",
+    "YKF30GWV--Y",
+    "c2eFRmFWuaQ",
+    "EhEiNXf_EKA",
+    "Cbi1sp4HKBc"
+   ]
+  },
+  "lighting": {
+   "GTA 6": [
+    "06BturlchAM",
+    "BE-pNIoct4Y"
+   ],
+   "GTA 5": [
+    "X_nImAdPFQw"
+   ],
+   "GTA 4": [
+    "Ixtxoco1PKg"
+   ]
+  },
+  "running": {
+   "GTA 6": [
+    "JOWgAFCzon0",
+    "8VxuwxtJnkg"
+   ],
+   "GTA 5": [],
+   "GTA 4": []
+  },
+  "sportscar": {
+   "GTA 6": [
+    "9LYGkHoFxg4"
+   ],
+   "GTA 5": [
+    "8VUM1TNxEnU"
+   ],
+   "GTA 4": []
+  },
+  "plane": {
+   "GTA 6": [
+    "WWbmvV5c-h0"
+   ],
+   "GTA 5": [],
+   "GTA 4": [
+    "old5HjdJFNM"
+   ]
+  },
+  "skyscrapers": {
+   "GTA 6": [
+    "tyAGP_T3Qyg"
+   ],
+   "GTA 5": [
+    "OxD1_ZYV3jc",
+    "_QoiKQ2KbsU",
+    "eMWzKedZ0TQ",
+    "e0VoxXXBK20"
+   ],
+   "GTA 4": [
+    "CN8qE5ricn4",
+    "G6cDLlAIAp8",
+    "lxHPGYsHlJI",
+    "j1vrbhAw3qE"
+   ]
+  },
+  "rooftop": {
+   "GTA 6": [
+    "TK4cKMWn3Fc",
+    "EApyadB1Los",
+    "7_VxKAdvg4s",
+    "x0BPg2eLeGE"
+   ],
+   "GTA 5": [
+    "60x-BlyEv5g"
+   ],
+   "GTA 4": [
+    "qQWUtMTRCDQ",
+    "rF3D7ly7I6w",
+    "cDOna7cu1lY"
+   ]
+  },
+  "tunnel": {
+   "GTA 6": [
+    "mwwdso0CeB8",
+    "LGKiTJ1PgEY",
+    "GIsGC9rDupA",
+    "dT5GcxHLSGc"
+   ]
+  },
+  "helicopter": {
+   "GTA 6": [],
+   "GTA 5": [
+    "h1FidwuhE_o"
+   ],
+   "GTA 4": []
+  },
+  "river": {
+   "GTA 6": [
+    "djJS0IeozR4"
+   ],
+   "GTA 5": [
+    "mCDH5KnBx9o",
+    "_YrxfGi7jB0",
+    "pKzPpyCWkak",
+    "c3iqVTDXK1Y"
+   ],
+   "GTA 4": [
+    "OYMHLKFDkV8",
+    "rF3D7ly7I6w",
+    "wG4dHDARaIw"
+   ]
+  },
+  "reflections": {
+   "GTA 6": [
+    "ILRbpuLeQp4"
+   ],
+   "GTA 5": [
+    "IItqhongfSU",
+    "sofeqXN4JCg"
+   ],
+   "GTA 4": [
+    "9DQs8ocrTtU"
+   ]
+  },
+  "ocean": {
+   "GTA 6": [
+    "1WE6jMkuURw"
+   ],
+   "GTA 5": [
+    "IbWBUvnLuzE",
+    "5MKKsA41qgw",
+    "Ol_SREO-r5o"
+   ],
+   "GTA 4": [
+    "OqHJMQnaG_U",
+    "4zYgbJ6ewRw"
+   ]
+  },
+  "water": {
+   "GTA 6": [
+    "aqy9FCn6ckg"
+   ],
+   "GTA 5": [
+    "Ol_SREO-r5o",
+    "5MKKsA41qgw",
+    "X4Ztg2NA1LQ"
+   ],
+   "GTA 4": [
+    "4zYgbJ6ewRw"
+   ]
+  },
+  "sky": {
+   "GTA 6": [
+    "QVjhi3Tt_t4"
+   ],
+   "GTA 5": [
+    "tnXdQyZyXVI"
+   ],
+   "GTA 4": [
+    "iCvEcY-Suik",
+    "-tNzIDa9VJM",
+    "fcq77IWWdqQ",
+    "d1C017M8Ku0"
+   ]
+  },
+  "downtown": {
+   "GTA 6": [
+    "SzqxC2w8ock"
+   ],
+   "GTA 5": [
+    "6EWZuNkqPO0"
+   ],
+   "GTA 4": [
+    "Z68gZo_ZcDE",
+    "CN8qE5ricn4"
+   ]
+  },
+  "waves": {
+   "GTA 6": [
+    "8VxuwxtJnkg",
+    "xBPliCHeq-I",
+    "cK3WMJ50KBM",
+    "ToMztQimXZk"
+   ],
+   "GTA 5": [
+    "qulv9xZ4hXc"
+   ],
+   "GTA 4": []
+  },
+  "mountains": {
+   "GTA 6": [
+    "_3V2vnlnZEY",
+    "N5DEYQXy4aE"
+   ],
+   "GTA 5": [
+    "NUXLkVtQ9-Q"
+   ],
+   "GTA 4": [
+    "Ixtxoco1PKg"
+   ]
+  },
+  "buildings": {
+   "GTA 6": [
+    "x0BPg2eLeGE"
+   ],
+   "GTA 5": [
+    "Da2X4mhllFQ"
+   ],
+   "GTA 4": [
+    "ZR_sblHZHeM"
+   ]
+  },
+  "motorcycle": {
+   "GTA 6": [
+    "FqqERF-NMgM"
+   ],
+   "GTA 5": [
+    "jPk9QuE3wUM"
+   ],
+   "GTA 4": [
+    "CN8qE5ricn4",
+    "nT2TsGC5rp4"
+   ]
+  },
+  "fog": {
+   "GTA 6": [
+    "VmuXOTNW7Qk"
+   ],
+   "GTA 5": [
+    "ixyUZF3R3Pg"
+   ],
+   "GTA 4": [
+    "Ixtxoco1PKg",
+    "4a-Dk3kQ6jk",
+    "1G0L22upuMo"
+   ]
+  },
+  "crash": {
+   "GTA 6": [
+    "Pwc0BafqDPw",
+    "jBxHExiL-AM",
+    "vlq7aUr4Zf0"
+   ],
+   "GTA 5": [
+    "mqPsNvvkW4I"
+   ],
+   "GTA 4": [
+    "iCvEcY-Suik",
+    "BlEXDKiMaYY"
+   ]
+  },
+  "headlights": {
+   "GTA 6": [
+    "dEtRIciPVU8"
+   ],
+   "GTA 5": [
+    "sofeqXN4JCg",
+    "PLe-ZZ4kpiw"
+   ],
+   "GTA 4": [
+    "Ixtxoco1PKg",
+    "9DQs8ocrTtU"
+   ]
+  },
+  "shadows": {
+   "GTA 6": [
+    "C9a62Vcyv4Y",
+    "4aG3WTEFCvQ",
+    "wHyVxq2Ebj8"
+   ],
+   "GTA 5": [
+    "wwXpkTd1CaQ"
+   ],
+   "GTA 4": [
+    "CN8qE5ricn4"
+   ]
+  },
+  "sunrise": {
+   "GTA 6": [
+    "Rdj3_mKRcYY"
+   ],
+   "GTA 5": [
+    "UpfnUaqI70w"
+   ]
+  }
+ },
+ "spent": {
+  "JvWjh4b-dlg": [
+   750
+  ],
+  "kbKjZoQs1pE": [
+   590,
+   990
+  ],
+  "MpiXzPqS2Rc": [
+   190
+  ],
+  "Ixtxoco1PKg": [
+   430,
+   190,
+   310,
+   630,
+   510,
+   750,
+   110
+  ],
+  "dqlByA20ots": [
+   310
+  ],
+  "5UFBwRhAMQs": [
+   430
+  ],
+  "zqh1wB3E1N4": [
+   670,
+   190,
+   510
+  ],
+  "pKzPpyCWkak": [
+   470,
+   710
+  ],
+  "X6kaQpEXJMA": [
+   550,
+   910,
+   710
+  ],
+  "YKF30GWV--Y": [
+   310,
+   30
+  ],
+  "06BturlchAM": [
+   70,
+   790
+  ],
+  "BE-pNIoct4Y": [
+   110
+  ],
+  "X_nImAdPFQw": [
+   590
+  ],
+  "8VxuwxtJnkg": [
+   750,
+   430,
+   510
+  ],
+  "Kd8NjaUy6gU": [
+   830,
+   230,
+   550
+  ],
+  "SffIUejKgtM": [
+   190
+  ],
+  "hM492uITKNU": [
+   510
+  ],
+  "9LYGkHoFxg4": [
+   230
+  ],
+  "8VUM1TNxEnU": [
+   30,
+   350
+  ],
+  "srUSsS5i0ag": [
+   230,
+   150,
+   310,
+   70
+  ],
+  "5lYff5SbBpQ": [
+   70
+  ],
+  "WWbmvV5c-h0": [
+   70
+  ],
+  "IweWCeI1ibE": [
+   630
+  ],
+  "old5HjdJFNM": [
+   70,
+   150
+  ],
+  "tyAGP_T3Qyg": [
+   150,
+   430
+  ],
+  "OxD1_ZYV3jc": [
+   310
+  ],
+  "e0VoxXXBK20": [
+   30,
+   230
+  ],
+  "CN8qE5ricn4": [
+   110,
+   430,
+   190,
+   950
+  ],
+  "G6cDLlAIAp8": [
+   790,
+   70,
+   190,
+   510,
+   710
+  ],
+  "lxHPGYsHlJI": [
+   1070
+  ],
+  "EApyadB1Los": [
+   150,
+   510
+  ],
+  "mTolQeOISoA": [
+   870,
+   150,
+   70
+  ],
+  "TK4cKMWn3Fc": [
+   390
+  ],
+  "dk_FqHcJwAI": [
+   230
+  ],
+  "h1FidwuhE_o": [
+   110
+  ],
+  "4vZPLRPxR0Y": [
+   30
+  ],
+  "djJS0IeozR4": [
+   310
+  ],
+  "mCDH5KnBx9o": [
+   70,
+   1110,
+   1030
+  ],
+  "_YrxfGi7jB0": [
+   1070
+  ],
+  "ILRbpuLeQp4": [
+   590,
+   750,
+   670
+  ],
+  "sofeqXN4JCg": [
+   190,
+   870,
+   670,
+   1110
+  ],
+  "9DQs8ocrTtU": [
+   790,
+   990,
+   630
+  ],
+  "1WE6jMkuURw": [
+   190
+  ],
+  "IbWBUvnLuzE": [
+   190,
+   110
+  ],
+  "5MKKsA41qgw": [
+   30,
+   190
+  ],
+  "Ol_SREO-r5o": [
+   270,
+   350,
+   590,
+   110,
+   190
+  ],
+  "aqy9FCn6ckg": [
+   190
+  ],
+  "X4Ztg2NA1LQ": [
+   390,
+   470,
+   270
+  ],
+  "4zYgbJ6ewRw": [
+   270
+  ],
+  "QVjhi3Tt_t4": [
+   710
+  ],
+  "tnXdQyZyXVI": [
+   590,
+   390
+  ],
+  "CoxIihSqJrM": [
+   630
+  ],
+  "iCvEcY-Suik": [
+   950
+  ],
+  "SzqxC2w8ock": [
+   510
+  ],
+  "6EWZuNkqPO0": [
+   910,
+   990,
+   1070,
+   30
+  ],
+  "qulv9xZ4hXc": [
+   70
+  ],
+  "FWn96-OdmUo": [
+   30
+  ],
+  "N5DEYQXy4aE": [
+   150,
+   390
+  ],
+  "NUXLkVtQ9-Q": [
+   190,
+   310,
+   430
+  ],
+  "peTYOBaAoQg": [
+   310,
+   1150
+  ],
+  "dXnVZ4rTmjA": [
+   390,
+   310
+  ],
+  "x0BPg2eLeGE": [
+   750
+  ],
+  "SQ6m9Phrrdw": [
+   670,
+   310,
+   110
+  ],
+  "Da2X4mhllFQ": [
+   990
+  ],
+  "ZR_sblHZHeM": [
+   30
+  ],
+  "FqqERF-NMgM": [
+   30
+  ],
+  "jPk9QuE3wUM": [
+   750
+  ],
+  "nT2TsGC5rp4": [
+   950,
+   590,
+   1030
+  ],
+  "VmuXOTNW7Qk": [
+   550,
+   150
+  ],
+  "ixyUZF3R3Pg": [
+   70
+  ],
+  "4a-Dk3kQ6jk": [
+   1070,
+   1150
+  ],
+  "jBxHExiL-AM": [
+   470,
+   630
+  ],
+  "dEtRIciPVU8": [
+   70,
+   270
+  ],
+  "wHyVxq2Ebj8": [
+   110
+  ],
+  "wwXpkTd1CaQ": [
+   110
+  ]
+ },
+ "titles": {
+  "-h1anp4Szq8": "GTA 6 - Entering the Devil's Den (Secret Underwater Cave)",
+  "-tNzIDa9VJM": "GTA IV: Fly The Co-op Trophy/Achievement Guide",
+  "06BturlchAM": "GTA 6 Miami City Freeroam Gameplay — (No Commentary, 4K 60 FPS )",
+  "0_znpNmJOUU": "GTA 6 - Night Hurricane Drive: Mount Kalaga to Vice City (No Commentary)",
+  "1G0L22upuMo": "Driving the Subway in GTA IV! 🚇 | City Hall to Easton in the Fog",
+  "1WE6jMkuURw": "GTA 6 Yacht Ride at Night in Vice City | Relaxing Boat Ambience (No Commentary)",
+  "2LB-YgccqdI": "maybe here i'll feel better... (minecraft music w/ heavy rain)",
+  "2MQN_6xOiHA": "Every *250* Metres Causes Random CHAOS Effect, Can I Cross GTA 5?",
+  "4a-Dk3kQ6jk": "GTA IV lookin pretty",
+  "4aG3WTEFCvQ": "Relaxing Walk in GTA 6 Waterfalls & Lake - Sunny Day to the Pier | 4K",
+  "4vZPLRPxR0Y": "GTA IV Flying Helicopter Over Liberty City",
+  "4zYgbJ6ewRw": "Broker & Dukes Boat Tour | GTA IV",
+  "5MKKsA41qgw": "GTA V - A Relaxing Boat Ride In A Heavy Thunderstorm, No Ads.",
+  "5UFBwRhAMQs": "Peacefully Driving a Supercar Through Vice Beach in GTA 6 | 4K",
+  "5lYff5SbBpQ": "I Tested Every Car In GTA 4!",
+  "60x-BlyEv5g": "Panto Rooftop Slippery Parkour – GTA 5 Online 🚗🏙️❄️",
+  "6EWZuNkqPO0": "[4K] GTA 5 Ambience — Rainy Night Walk in Los Santos, No Commentary",
+  "7_VxKAdvg4s": "The CLEANEST Heist in GTA 6 (No Cops or Alarms)",
+  "8VUM1TNxEnU": "🌙 GTA 5 Online - Midnight Supercar Drive in 4K | No Commentary",
+  "8VxuwxtJnkg": "GTA 6 - Morning Run at Vice Beach (No Commentary)",
+  "8x1hEvRMzR0": "I Finished GTA V Without Taking ANY Damage - No Hit Run Success (One Hit KO)",
+  "94n6l3BGFzQ": "GTA 5 - Relaxing Drive in the Rain (Thunder & Lightning) [No Commentary]",
+  "9DQs8ocrTtU": "Late Night Drive In The Rain Across Liberty City With Relaxing Jazz | GTA IV 4K",
+  "9LYGkHoFxg4": "GTA 6 Supercar Gameplay — Drive & Crash (No Commentary, 4K)",
+  "As-aUvLvCoM": "SimCity 4: Developing a Megapolis - Part 2 (No Commentary)",
+  "BE-pNIoct4Y": "GTA 6 - Relaxing Night Ride Through Vice City (Free Roam Night Driving Gameplay)",
+  "BepltTmFgqs": "The Most \"Normal\" GTA Game",
+  "BlEXDKiMaYY": "GTA 4 CRASH TESTING REAL CAR 77",
+  "C9a62Vcyv4Y": "Just living a normal day in GTA 6",
+  "CN8qE5ricn4": "GTA 4 Liberty City Walking Tour & Driving | Relaxing Gameplay",
+  "CoxIihSqJrM": "You Forgot How Incredible GTA IV Actually Is",
+  "Da2X4mhllFQ": "[2020] GTA V - 20 minutes of WALKING IN THE HOOD (REALISM, no HUD, no commentary)",
+  "EApyadB1Los": "GTA 6 Hidden Charges All 3 Cell Towers — East, South & West Rooftop Routes (Chapter 3)",
+  "FWn96-OdmUo": "Quiet Beach Under the Overseas Bridge 🌅 GTA VI Inspired | 3 Hours Ocean Waves for Sleep & Study",
+  "FqqERF-NMgM": "GTA 6 GIORGIO'S CARBON RS - Motorcycle Cruise 🔥 | High-Speed Wheelies & Close Calls (No Commentary)",
+  "G6cDLlAIAp8": "Liberty City Tour by Chopper | GTA IV",
+  "GGhoeoA6eU4": "The Poolrooms: Megastructures (Found Footage | Ambient Playlist | The Backrooms)",
+  "GIsGC9rDupA": "GTA 6 Drive for Sleep 🌙 Relaxing Night Drive Through Vice City to the Keys, No Commentary",
+  "IItqhongfSU": "GTA V Night Drive in the Rain | 60 Minutes Ambient Gameplay (No Commentary)",
+  "ILRbpuLeQp4": "GTA 6: BMW Countryside Drive in Heavy Rain | Relaxing ASMR",
+  "IbWBUvnLuzE": "😰STEALING 🤯 SUBMARINE ⛴ IN GTA V !! 2020(no commentary)🤫",
+  "IweWCeI1ibE": "Liberty City in GTA V: Flying to Liberty City from Los Santos ✈️ [Full Roleplay]",
+  "Ixtxoco1PKg": "GTA IV - Driving Home in a Rainy/Stormy night",
+  "JOWgAFCzon0": "Just driving around Leonida  | GTA 6 [4K HDR]",
+  "JvWjh4b-dlg": "GTA 6 DRIVING IN HURRICANE | Flawless Rain & Flood Driving (No Commentary)",
+  "Kd8NjaUy6gU": "GTA Vice City 100% (WITH MUSIC & NO GLITCH)",
+  "LGKiTJ1PgEY": "GTA 6 – Late-Night Highway Drive Through a Tunnel & Neon Strip | Grand Theft Auto VI (4K Gameplay)",
+  "LHVcjKd_yvQ": "GTA 4 - Stunt Jumps [Dare Devil Achievement / Trophy] (1080p)",
+  "MpiXzPqS2Rc": "GTA V - 8 Hours Driving In Heavy Rain At Night, No Ads",
+  "N5DEYQXy4aE": "GTA 6 – Peaceful Drive to the Peak of Mount Kalaga | No Commentary (Pure Engine & Nature Sounds)",
+  "NUXLkVtQ9-Q": "Driving Around the Entire GTA 5 Map - Full 1 Hour Gameplay 😴",
+  "NVwoMC2gyvA": "Enable Or Disable Fog In A Specific Area | No Fog Inside Buildings - Unreal Engine 4 Tutorial",
+  "OB9hNI-8amY": "Is Free Roaming in GTA 4 Still Fun After 18 Years?",
+  "OYMHLKFDkV8": "GTA 4 Gameplay [1K 60FPS ] - No Commentary",
+  "OjHwrfWhdW4": "GTA Flooded Los Santos ep.5",
+  "Ol_SREO-r5o": "GTA V Fastest Vehicle in water | All Boats & Amphibious vehicles",
+  "OqHJMQnaG_U": "GTA 4 - Tug",
+  "OxD1_ZYV3jc": "Downtown Los Santos: Heavy Rain Walk | 4K 60FPS GTA 5 Relaxing ASMR (No Commentary)",
+  "PLe-ZZ4kpiw": "GTA 5 Online Proper Driving a Supercar (Not crashing) for 1 hour",
+  "Pwc0BafqDPw": "Who Cleans Up Car Accidents in GTA 6? (4K Gameplay)",
+  "QVjhi3Tt_t4": "GTA 6 Playthrough Part 12 - Seaplane Sunset Flight | Full Gameplay, No Commentary (Clean)",
+  "RTrRbPhqpCo": "GTA 6 DRIVING IN HURRICANE | Flawless Rain & Flood Driving (No Commentary)",
+  "Rdj3_mKRcYY": "4K Cruising Around Vice City & Ocean Beach in the Porsche 718 GT4 GTA 6 Sunrise Drive (No Commentary",
+  "SQ6m9Phrrdw": "GTA 5 Buildings You Can Enter (All Online Without Glitching)",
+  "SffIUejKgtM": "Can You Live As A Normal Person In GTA 5?",
+  "SzqxC2w8ock": "Lawful driving around the whole map - GTA 6 Free Roam 4K NO HUD",
+  "TK4cKMWn3Fc": "GTA 6 Bugatti (Truffade Thrax) Sunset Drive Through Vice City – 4K 60 FPS Gameplay (No Commentary)",
+  "ToMztQimXZk": "Night to Sunrise Beach Walk 🌊 Ocean Waves Ambience | GTA 6 4K (No Commentary)",
+  "UpfnUaqI70w": "Driving Around Los Santos at Sunrise | GTA 5 Ambience",
+  "VmuXOTNW7Qk": "GTA 6 – Foggy Night Drive in a Jeep Wrangler | Mount Kalaga National Forest",
+  "WGZg5g7keLk": "Can You Beat GTA 5 With No Water? - Part 1",
+  "WWbmvV5c-h0": "All Planes Showcase in GTA 6",
+  "X4Ztg2NA1LQ": "I Crossed the ENTIRE Ocean in GTA 5… 😱🌊 | GTA 5 Gameplay PC",
+  "X6kaQpEXJMA": "Ø𝐧𝐞𝐡𝐞𝐚𝐫𝐭 & 𝐑𝐞𝐢𝐝𝐞𝐧𝐬𝐡𝐢 - 𝐒𝐧𝐨𝐰𝐟𝐚𝐥𝐥 (𝐬𝐥𝐨𝐰𝐞𝐝) 1 hours | Night Drive W/ Mercedes AMG GT Black Series",
+  "X_nImAdPFQw": "THE SCENIC ROUTE: Episode 11 | GTA V | Free Roam Relaxing Flight NO COMMENTARY",
+  "YKF30GWV--Y": "A Slow Day in Liberty City | GTA IV",
+  "Z68gZo_ZcDE": "Walking in Liberty City | GTA IV ASMR (No Commentary)",
+  "ZR_sblHZHeM": "Walking around Liberty City | 1hr relaxing video | GTA 4",
+  "_3V2vnlnZEY": "GTA 6 – Relaxing Countryside Drive | 4K Gameplay (No Commentary)",
+  "_QoiKQ2KbsU": "GTA V Los Santos Skyline Sleep Ambience – 8 Hours of Night City Glow, Soft Breeze & Distant Traffic",
+  "_YrxfGi7jB0": "GTA 5 - Relaxing Drive to a Riverside Camping Spot | Steering Wheel Gameplay",
+  "aqy9FCn6ckg": "GTA 6 Ocean Session: Boating & Sunken Treasure Dives off Leonida (52 Min, No Commentary)",
+  "c3iqVTDXK1Y": "Do Grand Theft Auto V’s Power Lines Connect To Anything?",
+  "c56vW9tnso4": "The BEST Way to Play GTA 4 in 2026!",
+  "cDOna7cu1lY": "GTA 4 Gameplay [1K 60FPS ] - No Commentary",
+  "cK3WMJ50KBM": "Afternoon at the Beach in Vice City | GTA 6 [4K] Ambient Sounds for Relax & Sleep (No Commentary)",
+  "d1C017M8Ku0": "GTA IV Epic Ragdolls & Funny Moments #1 - (Euphoria Physics)",
+  "dEtRIciPVU8": "GTA VI Night Drive – Exploring Vice City After Dark | 4K Gameplay (No Commentary)",
+  "dT5GcxHLSGc": "GTA 6 (60 FPS): Night Drive in Vice City Downtown in Nissan GTR From GTA+",
+  "dXnVZ4rTmjA": "I Restored 15 REMOVED Things in GTA 4 & Then Tested Them",
+  "djJS0IeozR4": "GTA 6 Relaxing Off-Road | Jeep Wrangler Canyon & River Trails | 4K (No Commentary)",
+  "dk_FqHcJwAI": "GTA 6 – Flying the WATER HELICOPTER Across the Leonida Keys | 4K Gameplay",
+  "dqlByA20ots": "GTA 6 – Peaceful Camper Van Drive Through the Forest 🌲",
+  "e0VoxXXBK20": "GTA Online Los Santos Skyline Background & Ambience | GTA Online Ambience",
+  "eMWzKedZ0TQ": "Grand Theft Auto V GTA 5 Lets Play #13 (No Commentary)",
+  "fcq77IWWdqQ": "GTA IV 100% With MUSIC - Part #1",
+  "h1FidwuhE_o": "GTA 5 Free Roam Helicopter Gameplay | Evening | DLSS 5 | 4K No Commentary",
+  "hM492uITKNU": "Can You Beat GTA 5 Without Ever Leaving the Ground?",
+  "iCvEcY-Suik": "GTA 4 but the traffic is 9999999% FASTER",
+  "is3XXNl5dyM": "Grand Theft Auto VI - Underwater World & Diving Gameplay [GTA 6]",
+  "ixyUZF3R3Pg": "“GTA 5 Winter Drive | Cold Weather Cruise on PS4”",
+  "j1vrbhAw3qE": "How GTA 4 Created one of the Most Immersive Cities Ever Made",
+  "jBxHExiL-AM": "GTA 6 CRASHES But They Get Worse As You Watch..",
+  "jPk9QuE3wUM": "GTA 5 Night Bike Riding in Los Santos | Cinematic Motorcycle Gameplay",
+  "kbKjZoQs1pE": "Relaxing Country Roads | Classic Car Night Thunderstorm Drive | GTA 5 (No Commentary)",
+  "lfjD_sKrSLs": "Relaxing City Night Ambience in GTA IV | Relaxing Video Game Sounds For Sleep & Relaxation - GTA 4",
+  "lxHPGYsHlJI": "Contemplating the Ambience and Aesthetics of Liberty City | GTA 4 | Ultra 60FPS",
+  "mCDH5KnBx9o": "GTA5 Has Rivers You've Never Seen",
+  "mTolQeOISoA": "Was Rockstar Lying About GTA6's Rooftops and Alleys?",
+  "mghhlMi5-vI": "I Solo Robbed 13 BANKS Undetected in GTA6",
+  "mqPsNvvkW4I": "💥 CRAZY WEDGE TRUCK CRASHES!  - 💥 GTA 5 (XMAS SPECIAL) | EP 70",
+  "mwwdso0CeB8": "GTA 6 Tunnel Drive to the Cruise Ship | Security Fight Gameplay",
+  "nT2TsGC5rp4": "GTA IV: The Lost and Damned (FULL GAME) No Commentary",
+  "old5HjdJFNM": "GTA IV - Jet Gameplay",
+  "pKzPpyCWkak": "The Most Boring Place In GTA 5",
+  "peTYOBaAoQg": "Extreme GTA 4 Cliff Drop Crashes Mega Compilation",
+  "qQWUtMTRCDQ": "GTA 4 Gameplay [1K 60FPS ] - No Commentary",
+  "qcN3euQj_9I": "1666HP Nissan GT-R R35 & 1529HP Toyota Supra MK4 Street Racing! - Assetto Corsa | Moza R9",
+  "qulv9xZ4hXc": "Video Game Ambience Asmr - (GTA V) Crashing Waves | Relaxing Ocean Sounds",
+  "rF3D7ly7I6w": "GTA 4 Gameplay [1K 60FPS ] - No Commentary",
+  "sofeqXN4JCg": "When You Go For A Night Drive In GTA 5 (Playlist)",
+  "srUSsS5i0ag": "Fastest Supercars - GTA 4 Best Cars Countdown",
+  "tnXdQyZyXVI": "Minor Turbulence #47 GTA 5 - No Commentary",
+  "tyAGP_T3Qyg": "GTA 6 – Downtown Vice City Looks INSANE From Above! (No Commentary)",
+  "vjv1BGXtF0w": "Exploring the Wild Side of Los Santos | GTA V PS4”",
+  "vlq7aUr4Zf0": "GTA 6 FAILS - #6 (GTA 6 Funny Moments)",
+  "wG4dHDARaIw": "GTA 4 Gameplay [1K 60FPS ] - No Commentary",
+  "wHyVxq2Ebj8": "GTA 6 Day to Night Walk Through the Keys – 30 Min Relaxing Free Roam (4K No Commentary)",
+  "wwXpkTd1CaQ": "Sunny Day Walk in Downtown Los Santos [ GTA V - 4K Ultra - VisualV ]",
+  "x0BPg2eLeGE": "GTA 6 Vice City | Neon-Soaked City Walk | 2 Hours of Ambience, No Commentary",
+  "xBPliCHeq-I": "GTA 6 - Exploring Vice Beach in 4K (No Commentary)",
+  "yq9psf9ufjk": "BMW M340i No Hesi Traffic Cut Up | Assetto Corsa | Steering Wheel Gameplay",
+  "zqh1wB3E1N4": "[GTA SA] Relaxing free roam (no loud noises) for sleeping and relaxation"
+ }
+}
