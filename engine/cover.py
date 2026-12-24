@@ -20,7 +20,8 @@ from engine.render import PUBLIC, VIDEO_DIR
 STILL = ("gtamath__", "texts__")
 # Dec 20: the VHS tape cover for these formats: (series on the label, ink colour, what goes under the label)
 VHS = {"story__": ("A Vice City Story", "#C82878"), "clip__": ("GTA 6 Moments", "#1E6EC8"), "series__": ("Leonida Explained", "#14827A"),
-       "auto__": ("Explained", "#14827A"), "race__": ("Money Race", "#C87814"), "bars__": ("Country Race", "#BE1E2D"), "mx__": ("Money to Scale", "#6E3CBE")}
+       "auto__": ("Explained", "#14827A"), "race__": ("Money Race", "#C87814"), "bars__": ("Country Race", "#BE1E2D"), "mx__": ("Money to Scale", "#6E3CBE"),
+       "evo__": ("GTA Evolution", "#D49A12")}
 SHORT = {"USA": "USA", "GBR": "UK", "ARE": "UAE", "KOR": "S. KOREA", "RUS": "RUSSIA", "SAU": "SAUDI", "COD": "DR CONGO"}
 EMOJI = re.compile("[\U0001F000-\U0001FAFF☀-➿️‍]")
 
@@ -77,7 +78,7 @@ def make(out):
                 big = " vs ".join(SHORT.get(c["iso3"], c["name"]).upper() for c in fin)
                 ys = props.get("years") or []
                 foot = f"TAPE {n}  ·  {ys[0]} TO {ys[-1]}" if ys else f"TAPE {n}"
-            elif kind in ("mx__", "auto__"):
+            elif kind in ("mx__", "auto__", "evo__"):
                 foot = f"TAPE {n}"
             elif kind == "series__":                                # each show is its own tape series, numbered by episode
                 tag = props.get("series") or ""

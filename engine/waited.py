@@ -535,18 +535,26 @@ def make_other(kind, dry=False, today=None):
 # the strongest format. Dec 9 2026: the money series v2 (4 versions, narrated) is back, once every 6 originals.
 # Dec 14 2026: the stock race had the worst watch time (2.5 s) and got the TikTok account flagged: its turn goes to the stories,
 # the race keeps one turn in 12 (it never posts to TikTok, engine/upload.py), and it's the last fallback
-ORIGINALS = ["chat", "chat", "chat", "bars", "chat", "scale", "chat", "chat", "chat", "bars", "chat", "data"]
+# Dec 23 2026: the data formats are killed (country race, stock race, money series): GTA 6 entertainment only.
+# Dec 24 2026: GTA Evolution (engine/evolution.py, GTA VI vs V vs IV side by side, made ahead on the Mac) takes one of the two
+# daily originals; A Vice City Story the other.
+ORIGINALS = ["chat", "evo"]
 
 
 def make_original(kind, dry=False, today=None):
     """One original reel: the Vice City chat, texts from the future, money to scale, coins, or the stocks race.
     Falls through the other originals if one fails, so the slot is never empty."""
     from engine.texts import warn
-    order = [kind] + [k for k in ("chat", "bars", "data") if k != kind]   # the fallbacks: never the formats that repeat
+    order = [kind] + [k for k in ("chat", "evo") if k != kind]   # the fallbacks: our own GTA formats only (the data formats are killed)
     errors = []
     for k in order:
         try:
-            if k == "chat":                          # A Vice City Story (Dec 7): a Textify-style text story over gameplay (was the group chat skit)
+            if k == "evo":                           # GTA Evolution (Dec 24): VI vs V vs IV, from the Mac-made stock
+                from engine import evolution
+                topic, final = evolution.make(dry, today)
+                if dry:
+                    return topic, None
+            elif k == "chat":                          # A Vice City Story (Dec 7): a Textify-style text story over gameplay (was the group chat skit)
                 from engine import vicestory
                 topic, final = vicestory.make(dry, today)
                 if dry:
@@ -621,7 +629,7 @@ def make_next(dry=False, flat_only=False, today=None, kind=None, clip=None):
         if got == (None, None) and (afternoon or f"{today or date.today()}" >= explain.START):
             return next_original(dry, today)   # nothing ready: an original instead (before Dec 5 the 7:13 PM explainers are hand-scheduled)
         return got
-    if kind in ("texts", "scale", "coins", "data", "chat", "hl", "pawn", "flip", "bars") or kind is None:
+    if kind in ("texts", "scale", "coins", "data", "chat", "hl", "pawn", "flip", "bars", "evo") or kind is None:
         if kind is None:                             # the 6:07 PM original: the next one in the rotation
             return next_original(dry, today)
         return make_original(kind, dry, today)
@@ -695,7 +703,7 @@ if __name__ == "__main__":
     ap.add_argument("--dry", action="store_true")
     ap.add_argument("--flat", action="store_true")
     ap.add_argument("--post", action="store_true", help="post right away when done")
-    ap.add_argument("--format", choices=["waited", "board", "receipt", "coins", "consoles", "bestsellers", "gtamath", "streamclip", "streamreact", "streamvs", "texts", "scale", "data", "chat", "hl", "pawn", "flip", "bars", "spike", "vodmine", "explain"], help="force one format")
+    ap.add_argument("--format", choices=["waited", "board", "receipt", "coins", "consoles", "bestsellers", "gtamath", "streamclip", "streamreact", "streamvs", "texts", "scale", "data", "chat", "hl", "pawn", "flip", "bars", "spike", "vodmine", "explain", "evo"], help="force one format")
     ap.add_argument("--clip", help="with --format spike: the Twitch clip id")
     a = ap.parse_args()
     import run
