@@ -16,6 +16,8 @@ Made ahead on the Mac (YouTube blocks downloads from GitHub's servers), posted f
             logos), third person, clearly the theme and at the reel's time of day (the same for all 3 panels), or that moment is thrown out and the next one is tried. Then the 3 clips are stacked under the
             wordmark with music, uploaded to the repo's "evolution" release and listed in data/evo_stock.json (only the Mac writes
             that file, so it never conflicts with the pipeline). Scores are saved, so later runs mostly just download clips.
+            Travel-proof: no internet means it waits and carries on; the stock is pushed to GitHub after every reel; a Telegram
+            message when the run stops.
   Pipeline: make() posts the oldest waiting reel whose theme hasn't posted in 7 days (data/evolution.json, only the pipeline writes
             it). Under 7 reels left: one Telegram warning a day.
 
@@ -28,6 +30,7 @@ import base64
 import json
 import random
 import re
+import socket
 import subprocess
 import time
 from collections import Counter
@@ -43,7 +46,7 @@ WORK = MEDIA_DIR / "evolution"
 REPO, TAG = "yazidblc01/dailydrop-factory", "evolution"
 URL = f"https://github.com/{REPO}/releases/download/{TAG}/{{}}"
 LOW, GAP_DAYS, MAX_VIDEOS, NEAR = 7, 7, 5, 60     # warning level, days between two reels of a theme, videos per game per theme, seconds
-YT = ["--cookies-from-browser", "chrome", "--js-runtimes", "deno"]
+YT = ["--cookies-from-browser", "chrome", "--js-runtimes", "deno", "--no-warnings"]
 FMT = "bv*[height<=1080][dynamic_range=SDR][ext=mp4]/bv*[height<=1080][dynamic_range=SDR]/bv*[height<=1080]"
 GAMES = [("GTA 6", "VI", "2026"), ("GTA 5", "V", "2013"), ("GTA 4", "IV", "2008")]
 ROMAN = {"GTA 6": "GTA VI", "GTA 5": "GTA V", "GTA 4": "GTA IV"}
@@ -57,8 +60,12 @@ BAD = re.compile(r"mod|reshade|ray ?trac|remaster|realistic|enb|naturalvision|gr
                  r"trailer|leak|vs|comparison|walkthrough|mission|story|ending|kill|shoot|rampage|gun|war|murder|pov|first person|cockpit|"
                  r"\bsa\b|san andreas|ps2|definitive|trilogy|\brp\b|roleplay|fivem|lspdfr|assetto|forza|beamng|minecraft|simcity|"
                  r"skylines|cyberpunk|red dead|rdr|watch ?dogs|mafia|saints row|countdown|top \d|best cars|every car|tested|review|tier|"
-                 r"rank|lap time|speed test|stunt|compilation|challenge|without|can you|explained|essay|lying|forgot|still (fun|worth)|"
-                 r"best way|things|restored|removed|secret|easter egg|chaos|zombie|flood|lore|\bi (solo|finished|beat)", re.I)
+                 r"rank|lap time|speed test|stunt|compilation|challenge|without|can you|explained|essay|\blying|forgot|still (fun|worth)|"
+                 r"best way|things|restored|removed|secret|easter egg|chaos|zombie|flood|lore|\bi (solo|finished|beat)|natural ?vision|evolved|"
+                 r"fusion|lemming|simulator|tutorial|guide|how to|\btry\b|lspd|glitch|funny|fails|moments|\bmy\b|\byn\b", re.I)
+# and it must look like a plain gameplay video
+PLAIN = re.compile(r"no commentary|no talking|gameplay|free ?roam|ambien|relax|driv|walk|ride|riding|cruise|4k|60 ?fps|asmr|tour|explor|"
+                   r"showcase|flight|flying|sail", re.I)
 EVERY, SPAN, CLIP, FIRST = 40, 20 * 60, 13.0, 5 * 60     # frame step, minutes scanned, clip length, the quick first look
 W, HB = 1080, 252                             # the frame, the wordmark band
 PH = (1920 - HB) // 3                         # 556: each game's panel
@@ -128,8 +135,56 @@ TOPICS = {
 }
 
 
+# ---------- travel-proof: no internet means wait, never a burnt moment or a dead theme ----------
+def online():
+    for host in ("www.youtube.com", "api.github.com"):
+        try:
+            socket.create_connection((host, 443), timeout=5).close()
+            return True
+        except OSError:
+            continue
+    return False
+
+
+def wait_online():
+    if online():
+        return
+    print("      no internet, waiting (it carries on by itself)...", flush=True)
+    while not online():
+        time.sleep(30)
+    print("      back online", flush=True)
+
+
+def net(cmd, **kw):
+    """Runs a download command; if it fails because the internet is gone, waits for it and runs it again."""
+    while True:
+        wait_online()
+        try:
+            return subprocess.run(cmd, check=True, **kw)
+        except subprocess.CalledProcessError:
+            if online():
+                raise
+            wait_online()
+
+
 def sh(*a):
-    return subprocess.run(list(a), check=True, text=True, capture_output=True).stdout
+    return net(list(a), text=True, capture_output=True).stdout
+
+
+def push_stock():
+    """Saves data/evo_stock.json to GitHub after every reel, so nothing is lost if the laptop closes. Skipped quietly when offline."""
+    if not online():
+        return
+    def git(*a):
+        return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True)
+    git("add", "data/evo_stock.json")
+    if git("diff", "--cached", "--quiet").returncode == 0:
+        return
+    git("commit", "-m", "evolution stock")
+    r = git("pull", "--rebase", "--autostash")
+    r = r if r.returncode else git("push")
+    if r.returncode:
+        print(f"      stock not pushed yet ({(r.stderr or '').strip()[:120]}), next reel tries again")
 
 
 def load_stock():
@@ -169,6 +224,7 @@ def clean_up(st):
     vids |= {v for t in st["scanned"].values() for p in t.values() for v in p if not v.startswith("none")}
     todo = sorted(v for v in vids if v not in titles)
     for i in range(0, len(todo), 40):
+        wait_online()
         r = subprocess.run(["yt-dlp", *YT, "--ignore-errors", "--skip-download", "--print", "%(id)s\t%(title)s",
                             *[f"https://www.youtube.com/watch?v={v}" for v in todo[i:i + 40]]], text=True, capture_output=True)
         for line in r.stdout.splitlines():
@@ -198,7 +254,7 @@ def ok_title(game, title):
     """Names its game, no other game, map, mod or edited format."""
     others = [NAME[g] for g in NAME if g != game]
     return bool(re.search(NAME[game], title, re.I)) and not any(re.search(o, title, re.I) for o in others) \
-        and not re.search(PLACES[game], title, re.I) and not BAD.search(title)
+        and not re.search(PLACES[game], title, re.I) and not BAD.search(title) and bool(PLAIN.search(title))
 
 
 def find_video(game, topic, skip=()):
@@ -219,8 +275,8 @@ LOW_FMT = "bv*[height<=360][ext=mp4]/bv*[height<=360]/wv*"
 
 
 def low_copy(vid, a, b, out):
-    subprocess.run(["yt-dlp", *YT, "-q", "-f", LOW_FMT, "--download-sections", f"*{a}-{b}", "--force-keyframes-at-cuts",
-                    "-o", str(out), f"https://www.youtube.com/watch?v={vid}"], check=True)
+    net(["yt-dlp", *YT, "-q", "-f", LOW_FMT, "--download-sections", f"*{a}-{b}", "--force-keyframes-at-cuts",
+                    "-o", str(out), f"https://www.youtube.com/watch?v={vid}"])
 
 
 def frames(vid, a, b, tag):
@@ -254,7 +310,15 @@ def ask_scores(images, topic):
                     "lap times, speed, split screen, picture in picture, borders, a channel logo or watermark in a corner); the game's "
                     'own minimap and HUD are fine. Answer with one JSON object only, e.g. '
                     '{"0": [7, "day", "3rd", "clean"], "1": [0, "night", "1st", "edit"]}.'})
-    r = anthropic.Anthropic().messages.create(model=CLAUDE_FAST, max_tokens=2000, messages=[{"role": "user", "content": content}])
+    while True:
+        wait_online()
+        try:
+            r = anthropic.Anthropic().messages.create(model=CLAUDE_FAST, max_tokens=2000, messages=[{"role": "user", "content": content}])
+            break
+        except (anthropic.APIConnectionError, anthropic.APITimeoutError):
+            if online():
+                raise
+            wait_online()
     txt = "".join(b.text for b in r.content if getattr(b, "type", "") == "text")
     m = re.search(r"\{.*\}", txt, re.S)
     if not m:
@@ -352,8 +416,8 @@ def precheck(m, topic, tod):
 def clip(m, out):
     raw = WORK / f"{out.stem}_raw.mp4"
     a, b = window(m)
-    subprocess.run(["yt-dlp", *YT, "-q", "-f", FMT, "--download-sections", f"*{a}-{b}", "--force-keyframes-at-cuts",
-                    "-o", str(raw), f"https://www.youtube.com/watch?v={m['vid']}"], check=True)
+    net(["yt-dlp", *YT, "-q", "-f", FMT, "--download-sections", f"*{a}-{b}", "--force-keyframes-at-cuts",
+         "-o", str(raw), f"https://www.youtube.com/watch?v={m['vid']}"])
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-t", str(CLIP), "-an", "-vf",
                     f"scale={W}:{PH}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{PH},setsar=1,fps=30",
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", str(out)], check=True)
@@ -510,36 +574,53 @@ def make_one(st, topic):
 def make_many(n, only=None):
     WORK.mkdir(parents=True, exist_ok=True)
     st = load_stock()
-    clean_up(st)
-    save_stock(st)
-    dead = set()                                             # themes with no usable moment left this run
-    made = 0
-    while made < n:
-        counts = Counter(r["key"] for r in st["made"] if not r.get("bad"))
-        todo = [k for k in (only or TOPICS) if k not in dead]
-        if not todo:
-            break
-        topic = min(todo, key=lambda k: (counts[k], random.random()))       # the theme with the fewest reels goes next
-        print(f"\n   {topic.upper()} #{counts[topic] + 1}")
-        try:
-            r = make_one(st, topic)
-        except RuntimeError as e:
-            if "no scores" in str(e):
-                save_stock(st)
-                raise
-            print(f"      {topic} failed: {str(e)[:300]}")
-            r = None
-        except Exception as e:
-            print(f"      {topic} failed: {str(e)[:300]}")
-            r = None
-        if r:
-            st["made"].append(r)
-            made += 1
-            print(f"      -> {r['file']} (scores {r['scores']}, {r['tod']})  [{made}/{n} this run, {sum(not x.get('bad') for x in st['made'])} in stock]")
-        else:
-            dead.add(topic)
+    made, why = 0, "every theme is used up for now"
+    try:
+        clean_up(st)
         save_stock(st)
-    print(f"\n   {made} new reels this run, {len(waiting())} waiting to post")
+        dead = set()                                         # themes with no usable moment left this run
+        while made < n:
+            counts = Counter(r["key"] for r in st["made"] if not r.get("bad"))
+            todo = [k for k in (only or TOPICS) if k not in dead]
+            if not todo:
+                break
+            topic = min(todo, key=lambda k: (counts[k], random.random()))      # the theme with the fewest reels goes next
+            print(f"\n   {topic.upper()} #{counts[topic] + 1}")
+            try:
+                r = make_one(st, topic)
+            except RuntimeError as e:
+                if "no scores" in str(e) or "no frames" in str(e):
+                    raise
+                print(f"      {topic} failed: {str(e)[:300]}")
+                r = None
+            except (KeyboardInterrupt, SystemExit):
+                raise
+            except Exception as e:
+                print(f"      {topic} failed: {str(e)[:300]}")
+                r = None
+            if r:
+                st["made"].append(r)
+                made += 1
+                print(f"      -> {r['file']} (scores {r['scores']}, {r['tod']})  [{made}/{n} this run]")
+            else:
+                dead.add(topic)
+            save_stock(st)
+            if r:
+                push_stock()
+        if made >= n:
+            why = f"it made the {n} asked for"
+    except KeyboardInterrupt:
+        why = "you stopped it"
+    except Exception as e:
+        why = f"it crashed: {str(e)[:200]}"
+    finally:
+        save_stock(st)
+        push_stock()
+        left = len(waiting())
+        msg = f"GTA Evolution run stopped ({why}): {made} new reels, {left} waiting to post."
+        print(f"\n   {msg}")
+        from engine.texts import warn
+        warn(("🎬 " if made else "⚠️ ") + msg)
 
 
 # ---------- the pipeline side ----------
