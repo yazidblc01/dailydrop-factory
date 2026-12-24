@@ -854,38 +854,8 @@
      "ch": "Solus Gaming"
     }
    ],
-   "GTA 5": [
-    {
-     "vid": "pKzPpyCWkak",
-     "t": 470,
-     "s": 5.0,
-     "tod": "day",
-     "ch": "Any Austin"
-    },
-    {
-     "vid": "pKzPpyCWkak",
-     "t": 790,
-     "s": 5.0,
-     "tod": "day",
-     "ch": "Any Austin"
-    }
-   ],
-   "GTA 4": [
-    {
-     "vid": "YKF30GWV--Y",
-     "t": 30,
-     "s": 5.0,
-     "tod": "day",
-     "ch": "DayDream Gaming"
-    },
-    {
-     "vid": "YKF30GWV--Y",
-     "t": 310,
-     "s": 6.0,
-     "tod": "day",
-     "ch": "DayDream Gaming"
-    }
-   ]
+   "GTA 5": [],
+   "GTA 4": []
   },
   "lighting": {
    "GTA 6": [
@@ -1883,66 +1853,9 @@
      "s": 5.0,
      "tod": "day",
      "ch": "Welcome to 6"
-    },
-    {
-     "vid": "EApyadB1Los",
-     "t": 150,
-     "s": 9.0,
-     "tod": "night",
-     "ch": "Postmode"
-    },
-    {
-     "vid": "EApyadB1Los",
-     "t": 190,
-     "s": 6.0,
-     "tod": "night",
-     "ch": "Postmode"
-    },
-    {
-     "vid": "EApyadB1Los",
-     "t": 510,
-     "s": 7.0,
-     "tod": "night",
-     "ch": "Postmode"
     }
    ],
-   "GTA 5": [
-    {
-     "vid": "60x-BlyEv5g",
-     "t": 110,
-     "s": 6.0,
-     "tod": "day",
-     "ch": "📴off"
-    },
-    {
-     "vid": "60x-BlyEv5g",
-     "t": 270,
-     "s": 6.0,
-     "tod": "day",
-     "ch": "📴off"
-    },
-    {
-     "vid": "60x-BlyEv5g",
-     "t": 350,
-     "s": 5.0,
-     "tod": "day",
-     "ch": "📴off"
-    },
-    {
-     "vid": "60x-BlyEv5g",
-     "t": 430,
-     "s": 8.0,
-     "tod": "day",
-     "ch": "📴off"
-    },
-    {
-     "vid": "60x-BlyEv5g",
-     "t": 470,
-     "s": 6.0,
-     "tod": "day",
-     "ch": "📴off"
-    }
-   ],
+   "GTA 5": [],
    "GTA 4": []
   },
   "tunnel": {
@@ -2043,27 +1956,6 @@
    ],
    "GTA 5": [
     {
-     "vid": "mCDH5KnBx9o",
-     "t": 70,
-     "s": 8.0,
-     "tod": "day",
-     "ch": "Any Austin"
-    },
-    {
-     "vid": "mCDH5KnBx9o",
-     "t": 1030,
-     "s": 5.0,
-     "tod": "day",
-     "ch": "Any Austin"
-    },
-    {
-     "vid": "mCDH5KnBx9o",
-     "t": 1110,
-     "s": 6.0,
-     "tod": "day",
-     "ch": "Any Austin"
-    },
-    {
      "vid": "_YrxfGi7jB0",
      "t": 1070,
      "s": 5.0,
@@ -2071,11 +1963,20 @@
      "ch": "HANDS ON SIM"
     },
     {
-     "vid": "pKzPpyCWkak",
-     "t": 710,
-     "s": 7.0,
+     "vid": "yx0dsmnsTDY",
+     "t": 40,
+     "s": 8.0,
      "tod": "day",
-     "ch": "Any Austin"
+     "ch": "Katzenwagen TV",
+     "title": "Los Santos River Tour | GTA V"
+    },
+    {
+     "vid": "yx0dsmnsTDY",
+     "t": 80,
+     "s": 8.0,
+     "tod": "day",
+     "ch": "Katzenwagen TV",
+     "title": "Los Santos River Tour | GTA V"
     }
    ],
    "GTA 4": [
@@ -2568,48 +2469,6 @@
      "s": 5.0,
      "tod": "night",
      "ch": "Relaxing Stormwalker"
-    },
-    {
-     "vid": "Ol_SREO-r5o",
-     "t": 110,
-     "s": 5.0,
-     "tod": "day",
-     "ch": "SD1ONE"
-    },
-    {
-     "vid": "Ol_SREO-r5o",
-     "t": 190,
-     "s": 5.0,
-     "tod": "day",
-     "ch": "SD1ONE"
-    },
-    {
-     "vid": "Ol_SREO-r5o",
-     "t": 270,
-     "s": 7.0,
-     "tod": "day",
-     "ch": "SD1ONE"
-    },
-    {
-     "vid": "Ol_SREO-r5o",
-     "t": 310,
-     "s": 7.0,
-     "tod": "day",
-     "ch": "SD1ONE"
-    },
-    {
-     "vid": "Ol_SREO-r5o",
-     "t": 350,
-     "s": 7.0,
-     "tod": "day",
-     "ch": "SD1ONE"
-    },
-    {
-     "vid": "Ol_SREO-r5o",
-     "t": 590,
-     "s": 6.0,
-     "tod": "day",
-     "ch": "SD1ONE"
     }
    ],
    "GTA 4": [
@@ -2738,48 +2597,6 @@
     }
    ],
    "GTA 5": [
-    {
-     "vid": "Ol_SREO-r5o",
-     "t": 110,
-     "s": 7.0,
-     "tod": "day",
-     "ch": "SD1ONE"
-    },
-    {
-     "vid": "Ol_SREO-r5o",
-     "t": 190,
-     "s": 7.0,
-     "tod": "day",
-     "ch": "SD1ONE"
-    },
-    {
-     "vid": "Ol_SREO-r5o",
-     "t": 270,
-     "s": 7.0,
-     "tod": "day",
-     "ch": "SD1ONE"
-    },
-    {
-     "vid": "Ol_SREO-r5o",
-     "t": 310,
-     "s": 6.0,
-     "tod": "day",
-     "ch": "SD1ONE"
-    },
-    {
-     "vid": "Ol_SREO-r5o",
-     "t": 350,
-     "s": 6.0,
-     "tod": "day",
-     "ch": "SD1ONE"
-    },
-    {
-     "vid": "Ol_SREO-r5o",
-     "t": 590,
-     "s": 6.0,
-     "tod": "day",
-     "ch": "SD1ONE"
-    },
     {
      "vid": "5MKKsA41qgw",
      "t": 30,
@@ -2978,15 +2795,7 @@
      "ch": "whyuhesy"
     }
    ],
-   "GTA 4": [
-    {
-     "vid": "iCvEcY-Suik",
-     "t": 950,
-     "s": 5.0,
-     "tod": "day",
-     "ch": "FocustaGuides"
-    }
-   ]
+   "GTA 4": []
   },
   "downtown": {
    "GTA 6": [
@@ -4347,135 +4156,13 @@
      "s": 6.0,
      "tod": "night",
      "ch": "aR Mons"
-    },
-    {
-     "vid": "4a-Dk3kQ6jk",
-     "t": 1030,
-     "s": 6.0,
-     "tod": "day",
-     "ch": "Aggressive Therapy"
-    },
-    {
-     "vid": "4a-Dk3kQ6jk",
-     "t": 1070,
-     "s": 7.0,
-     "tod": "day",
-     "ch": "Aggressive Therapy"
-    },
-    {
-     "vid": "4a-Dk3kQ6jk",
-     "t": 1150,
-     "s": 5.0,
-     "tod": "day",
-     "ch": "Aggressive Therapy"
     }
    ]
   },
   "crash": {
-   "GTA 6": [
-    {
-     "vid": "jBxHExiL-AM",
-     "t": 470,
-     "s": 5.0,
-     "tod": "night",
-     "ch": "Red Arcade"
-    },
-    {
-     "vid": "jBxHExiL-AM",
-     "t": 630,
-     "s": 5.0,
-     "tod": "day",
-     "ch": "Red Arcade"
-    }
-   ],
-   "GTA 5": [
-    {
-     "vid": "mqPsNvvkW4I",
-     "t": 230,
-     "s": 7.0,
-     "tod": "day",
-     "ch": "CrashDestructions"
-    },
-    {
-     "vid": "mqPsNvvkW4I",
-     "t": 430,
-     "s": 8.0,
-     "tod": "day",
-     "ch": "CrashDestructions"
-    },
-    {
-     "vid": "mqPsNvvkW4I",
-     "t": 470,
-     "s": 7.0,
-     "tod": "day",
-     "ch": "CrashDestructions"
-    },
-    {
-     "vid": "mqPsNvvkW4I",
-     "t": 550,
-     "s": 6.0,
-     "tod": "day",
-     "ch": "CrashDestructions"
-    }
-   ],
-   "GTA 4": [
-    {
-     "vid": "iCvEcY-Suik",
-     "t": 670,
-     "s": 7.0,
-     "tod": "day",
-     "ch": "FocustaGuides"
-    },
-    {
-     "vid": "BlEXDKiMaYY",
-     "t": 30,
-     "s": 7.0,
-     "tod": "day",
-     "ch": "GTA Crash"
-    },
-    {
-     "vid": "BlEXDKiMaYY",
-     "t": 110,
-     "s": 5.0,
-     "tod": "day",
-     "ch": "GTA Crash"
-    },
-    {
-     "vid": "BlEXDKiMaYY",
-     "t": 230,
-     "s": 6.0,
-     "tod": "day",
-     "ch": "GTA Crash"
-    },
-    {
-     "vid": "BlEXDKiMaYY",
-     "t": 310,
-     "s": 5.0,
-     "tod": "day",
-     "ch": "GTA Crash"
-    },
-    {
-     "vid": "BlEXDKiMaYY",
-     "t": 350,
-     "s": 5.0,
-     "tod": "day",
-     "ch": "GTA Crash"
-    },
-    {
-     "vid": "BlEXDKiMaYY",
-     "t": 390,
-     "s": 7.0,
-     "tod": "day",
-     "ch": "GTA Crash"
-    },
-    {
-     "vid": "BlEXDKiMaYY",
-     "t": 430,
-     "s": 7.0,
-     "tod": "day",
-     "ch": "GTA Crash"
-    }
-   ]
+   "GTA 6": [],
+   "GTA 5": [],
+   "GTA 4": []
   },
   "headlights": {
    "GTA 6": [
@@ -5016,18 +4703,12 @@
     "5UFBwRhAMQs"
    ],
    "GTA 5": [
-    "pKzPpyCWkak",
     "vjv1BGXtF0w",
-    "YBVZYDj4b8A",
-    "TyeM9jZ_bX0",
     "none4"
    ],
    "GTA 4": [
     "lfjD_sKrSLs",
-    "YKF30GWV--Y",
-    "c2eFRmFWuaQ",
-    "EhEiNXf_EKA",
-    "Cbi1sp4HKBc"
+    "c2eFRmFWuaQ"
    ]
   },
   "lighting": {
@@ -5081,20 +4762,15 @@
    "GTA 4": [
     "CN8qE5ricn4",
     "G6cDLlAIAp8",
-    "lxHPGYsHlJI",
-    "j1vrbhAw3qE"
+    "lxHPGYsHlJI"
    ]
   },
   "rooftop": {
    "GTA 6": [
     "TK4cKMWn3Fc",
-    "EApyadB1Los",
-    "7_VxKAdvg4s",
     "x0BPg2eLeGE"
    ],
-   "GTA 5": [
-    "60x-BlyEv5g"
-   ],
+   "GTA 5": [],
    "GTA 4": [
     "qQWUtMTRCDQ",
     "rF3D7ly7I6w",
@@ -5121,10 +4797,8 @@
     "djJS0IeozR4"
    ],
    "GTA 5": [
-    "mCDH5KnBx9o",
     "_YrxfGi7jB0",
-    "pKzPpyCWkak",
-    "c3iqVTDXK1Y"
+    "yx0dsmnsTDY"
    ],
    "GTA 4": [
     "OYMHLKFDkV8",
@@ -5150,11 +4824,9 @@
    ],
    "GTA 5": [
     "IbWBUvnLuzE",
-    "5MKKsA41qgw",
-    "Ol_SREO-r5o"
+    "5MKKsA41qgw"
    ],
    "GTA 4": [
-    "OqHJMQnaG_U",
     "4zYgbJ6ewRw"
    ]
   },
@@ -5163,7 +4835,6 @@
     "aqy9FCn6ckg"
    ],
    "GTA 5": [
-    "Ol_SREO-r5o",
     "5MKKsA41qgw",
     "X4Ztg2NA1LQ"
    ],
@@ -5178,12 +4849,7 @@
    "GTA 5": [
     "tnXdQyZyXVI"
    ],
-   "GTA 4": [
-    "iCvEcY-Suik",
-    "-tNzIDa9VJM",
-    "fcq77IWWdqQ",
-    "d1C017M8Ku0"
-   ]
+   "GTA 4": []
   },
   "downtown": {
    "GTA 6": [
@@ -5253,23 +4919,15 @@
    ],
    "GTA 4": [
     "Ixtxoco1PKg",
-    "4a-Dk3kQ6jk",
     "1G0L22upuMo"
    ]
   },
   "crash": {
    "GTA 6": [
-    "Pwc0BafqDPw",
-    "jBxHExiL-AM",
-    "vlq7aUr4Zf0"
+    "Pwc0BafqDPw"
    ],
-   "GTA 5": [
-    "mqPsNvvkW4I"
-   ],
-   "GTA 4": [
-    "iCvEcY-Suik",
-    "BlEXDKiMaYY"
-   ]
+   "GTA 5": [],
+   "GTA 4": []
   },
   "headlights": {
    "GTA 6": [
@@ -5286,7 +4944,6 @@
   },
   "shadows": {
    "GTA 6": [
-    "C9a62Vcyv4Y",
     "4aG3WTEFCvQ",
     "wHyVxq2Ebj8"
    ],
@@ -5304,6 +4961,9 @@
    "GTA 5": [
     "UpfnUaqI70w"
    ]
+  },
+  "grass": {
+   "GTA 6": []
   }
  },
  "spent": {
@@ -5735,6 +5395,11 @@
   "x0BPg2eLeGE": "GTA 6 Vice City | Neon-Soaked City Walk | 2 Hours of Ambience, No Commentary",
   "xBPliCHeq-I": "GTA 6 - Exploring Vice Beach in 4K (No Commentary)",
   "yq9psf9ufjk": "BMW M340i No Hesi Traffic Cut Up | Assetto Corsa | Steering Wheel Gameplay",
-  "zqh1wB3E1N4": "[GTA SA] Relaxing free roam (no loud noises) for sleeping and relaxation"
+  "zqh1wB3E1N4": "[GTA SA] Relaxing free roam (no loud noises) for sleeping and relaxation",
+  "Cbi1sp4HKBc": "GTA 4 YN SIMULATOR TUTORIAL",
+  "EhEiNXf_EKA": "You need to try GTA IV on PC in 2025... (Fusion Fix)",
+  "TyeM9jZ_bX0": "GTA 5 Lemmings: Driving off the Overpass",
+  "YBVZYDj4b8A": "GTA 5 Natural Vision Evolved  + LA REVO 2.0 4K 60 FPS Gameplay",
+  "c2eFRmFWuaQ": "Busy Star Junction Night Ambience in GTA IV - The Ballad of Gay Tony | Relaxing Video Game Sounds"
  }
 }
