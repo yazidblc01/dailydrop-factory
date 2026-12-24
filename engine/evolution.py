@@ -355,7 +355,12 @@ def scan(st, topic, game):
     for a, b in ((0, min(end, FIRST)), (FIRST, end)):
         if a >= b - 30:
             continue
-        got = frames(vid, a, b, tag)
+        try:
+            got = frames(vid, a, b, tag)
+        except subprocess.CalledProcessError:          # age-restricted, private, removed...: skip this video, next one
+            print(f"      {game}: can't download \"{title[:50]}\", skipped")
+            seen.append(vid)
+            return True
         for i in range(0, len(got), 8):
             scores += ask_scores([f for _, f in got[i:i + 8]], topic)
         for _, f in got:
