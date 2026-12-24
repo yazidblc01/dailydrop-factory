@@ -192,21 +192,23 @@ def candidates(game, topic):
     return cands
 
 
-def pick_slot(per_game):
-    """One time of day for all 3 panels: the one whose weakest game is best. Each game falls back to its best if it lacks it."""
+def pick_slot(per_game, good=5):
+    """One time of day for all 3 panels when possible: for each of day and night, each game takes its best frame at that time if
+    it scores 5+, else its best frame at any time. The time whose weakest panel is best wins."""
     def best(c, tod=None):
-        pool = [x for x in c if tod is None or tod in x[1]]
-        return max(pool, default=None)
-    slots = {}
+        return max([x for x in c if tod is None or tod in x[1]], default=None)
+    options = []
     for tod in ("day", "night"):
-        picks = [best(c, tod) for c in per_game]
+        picks = []
+        for c in per_game:
+            p = best(c, tod)
+            picks.append(p if p and p[0] >= good else best(c))
         if all(picks):
-            slots[tod] = (min(p[0] for p in picks), picks)
-    if slots:
-        tod, (low, picks) = max(slots.items(), key=lambda kv: kv[1][0])
-        return picks, low
-    picks = [best(c) for c in per_game]
-    return picks, min(p[0] for p in picks if p) if all(picks) else 0
+            options.append((min(p[0] for p in picks), sum(p[1] == picks[0][1] for p in picks), picks))
+    if not options:
+        return [None] * len(per_game), 0
+    low, _, picks = max(options, key=lambda o: (o[0], o[1]))
+    return picks, low
 
 
 def clip(vid, t, out):
@@ -288,7 +290,7 @@ def make_one(topic):
     per_game = [candidates(g, topic) for g, _, _ in GAMES]
     picks, low = pick_slot(per_game)
     if low < 5:
-        print(f"      {topic}: weakest match {low:.0f}/10, skipped for good")
+        print(f"      {topic}: weakest match {low:.0f}/10, skipped")
         return "weak"
     parts = []
     for (g, roman, _), (s, tod, vid, t, ch) in zip(GAMES, picks):
@@ -313,7 +315,8 @@ def make_many(n, only=None):
     WORK.mkdir(parents=True, exist_ok=True)
     stock = load_stock()
     stock.pop("skipped", None)                   # Dec 24: the first run's false "same subject" skips are retried
-    done = {r["key"] for r in stock["made"]} | set(stock.get("weak", []))
+    stock.pop("weak", None)                      # Dec 24: weak topics are retried (the first slot logic skipped good ones)
+    done = {r["key"] for r in stock["made"]}
     todo = [k for k in (only or TOPICS) if k not in done]
     made = 0
     for topic in todo:
