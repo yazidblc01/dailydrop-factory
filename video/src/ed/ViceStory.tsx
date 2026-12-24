@@ -7,6 +7,8 @@
 //   the wordmark   the cast in a brush script on sunset stripes (center ~355), "A VICE CITY STORY" under it (~505)
 //   the bubbles    x 90 to 990 (centered), between y 600 (fade line) and 1400 (bottom line)
 //   background     the gameplay, full screen, muted
+// Dec 23 2026: a round cartoon contact face (the faces the game's phone uses, video/public/avatars) beside every bubble, theirs on the
+// left, yours on the right, sitting on the bubble's bottom line like a real chat. The bubbles move in to make room.
 // Sound: music under it, a sent / received sound per message, a hit on each reveal.
 import React, {useEffect, useMemo, useState} from 'react';
 import {AbsoluteFill, Audio, OffthreadVideo, Sequence, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
@@ -14,11 +16,12 @@ import {LogoOutro, clamp01, lerp, outBack, outCubic} from './kit';
 
 export type StoryMsg = {me: boolean; text: string; hit: boolean; at: number};
 export type EdViceStoryProps = {top: string; sub: string; contact: string; msgs: StoryMsg[]; bg: string; music?: string | null;
-  duration: number; outroAt: number};
+  duration: number; outroAt: number; avMe?: string; avThem?: string};
 
 const TXT = 'ViceStory Text', BRUSH = 'ViceStory Brush', CAPS = 'ViceStory Caps';
-const XL = 90, XR = 990, TOP = 610, FADE = 600, MAXY = 1400;
-const FS = 44, LH = 56, BW = 760, BPX = 30, BPY = 15, GAP_SAME = 12, GAP_SWAP = 22, NAME = 40;
+const AV = 92, AVG = 16, AX = 52;  // the avatar: size, gap to its bubble, distance from the screen edge
+const XL = AX + AV + AVG, XR = 1080 - XL, TOP = 610, FADE = 600, MAXY = 1400;
+const FS = 44, LH = 56, BW = 680, BPX = 30, BPY = 15, GAP_SAME = 12, GAP_SWAP = 22, NAME = 40;
 const BLUE = '#0A84FF';
 const TYPE = 0.55;               // the typing dots show up to this long before an incoming message
 
@@ -88,6 +91,12 @@ const Wordmark: React.FC<{top: string; sub: string; t: number}> = ({top, sub, t}
   );
 };
 
+const Avatar: React.FC<{src: string; me: boolean; y: number; o: number; k: number}> = ({src, me, y, o, k}) => (!src ? null :
+  <img src={staticFile(src)} style={{position: 'absolute', left: me ? 1080 - AX - AV : AX, top: y - AV, width: AV, height: AV, borderRadius: AV / 2,
+    objectFit: 'cover', border: '4px solid #fff', boxSizing: 'border-box', boxShadow: '0 10px 26px rgba(0,0,0,.6)', opacity: o,
+    transform: `scale(${0.5 + 0.5 * outBack(k, 1.7)})`, transformOrigin: '50% 100%'}} />
+);
+
 export const EdViceStory: React.FC<EdViceStoryProps> = (p) => {
   const ready = useFonts();
   const frame = useCurrentFrame();
@@ -113,6 +122,7 @@ export const EdViceStory: React.FC<EdViceStoryProps> = (p) => {
   const shake = t - lastHit < 0.25 ? Math.sin(t * 90) * 7 * (1 - (t - lastHit) / 0.25) : 0;
   const shown = rows.filter((r) => t >= M[r.i].at);
   const fadeOf = (y: number) => clamp01((y - (FADE - 70)) / 90);
+  const avMe = p.avMe || '', avThem = p.avThem || '';
   const bubble = (r: Row, k: number, hit: boolean) => {
     const y = r.y - scroll;
     const pop = hit ? 1 + 0.18 * Math.max(0, 1 - Math.abs(k - 0.6) / 0.4) : 1;
@@ -126,6 +136,7 @@ export const EdViceStory: React.FC<EdViceStoryProps> = (p) => {
           opacity: clamp01(k * 2) * fadeOf(y), transform: `scale(${(0.6 + 0.4 * outBack(k, 1.7)) * pop})`, transformOrigin: r.me ? '100% 100%' : '0% 100%'}}>
           {r.lines.map((l, j) => <div key={j}>{l}</div>)}
         </div>
+        <Avatar src={r.me ? avMe : avThem} me={r.me} y={y + r.h} o={clamp01(k * 2) * fadeOf(y + r.h - AV)} k={k} />
       </React.Fragment>
     );
   };
@@ -148,6 +159,7 @@ export const EdViceStory: React.FC<EdViceStoryProps> = (p) => {
                 {[0, 1, 2].map((d) => <div key={d} style={{width: 16, height: 16, borderRadius: 8, background: '#8e8e93',
                   opacity: 0.35 + 0.65 * Math.max(0, Math.sin((t * 7) - d * 0.9))}} />)}
               </div>
+              <Avatar src={avThem} me={false} y={y + LH + 2 * BPY} o={k} k={k} />
             </React.Fragment>
           );
         })()}

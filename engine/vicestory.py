@@ -109,8 +109,9 @@ CASTS = [
             "always wants one very specific car (a Bandito, a Vamos), picky, never happy with what Jason brings",
      "bits": ["Mo's garage is in Port Gellhorn"]},
     {"top": "Jason & Wyman", "me": "Jason", "them": "Wyman",
-     "who": "Jason (blue, the phone owner): deadpan. Wyman (gray): runs a scrapyard and pays a fortune for rare cars, a collector "
-            "who talks about cars like they're people",
+     "who": "Jason (blue, the phone owner): deadpan. Wyman (gray): an eccentric mechanic and fixer who runs Wyman's World Auto Salvage "
+            "in Port Gellhorn, restores classic cars and keeps texting Jason where to find the next wreck he needs, talks about cars "
+            "like they're people",
      "bits": []},
     {"top": "Jason & Kenton", "me": "Jason", "them": "Kenton",
      "who": "Jason (blue, the phone owner): deadpan, doesn't swim for free. Kenton Rees (gray): a treasure hunter who runs dive tours, "
@@ -144,10 +145,36 @@ CASTS = [
      "who": "Jason (blue, the phone owner): deadpan, careful compared to Raul. Raul Bautista (gray): a veteran bank robber who loves "
             "the thrill more than the money, reckless, smooth, always has a bigger idea",
      "bits": []},
+    # Dec 23: the five cartoon faces not used before (vicemoji): Mia, Nate, Stefanie, Vicki, DWNPLY
+    {"top": "Lucia & Mia", "me": "Lucia", "them": "Mia",
+     "who": "Lucia (blue, the phone owner): sharp, sarcastic, hides everything from her mom. Mia Caminos (gray): her mother, dramatic, "
+            "texts in long paragraphs, worries about everything, hears every rumor first, has opinions about Jason",
+     "bits": ["Mia wants Lucia to bring Jason to Sunday dinner", "Mia thinks Lucia should get a normal job"]},
+    {"top": "Jason & Nate", "me": "Jason", "them": "Nate",
+     "who": "Jason (blue, the phone owner): deadpan, a little jealous. Nate Bozer (gray): a bodybuilder in Kordell Grant's crew of "
+            "bodybuilder bank robbers at the Ajax gym, bleached hair, sunglasses, huge grin, not very bright, Lucia's friend, talks "
+            "about gains, protein and 'the crew' nonstop",
+     "bits": ["Nate is the one who vouched for Lucia with the crew", "Nate thinks Jason should work on his legs"]},
+    {"top": "Lucia & Stefanie", "me": "Lucia", "them": "Stefanie",
+     "who": "Lucia (blue, the phone owner): just out of Hamlet Correctional, trying to look like a model citizen. Stefanie Gates (gray): "
+            "her prison counselor at the Leonida Department of Corrections, kind, upbeat, uses therapy words, checks in way too often "
+            "and notices every lie",
+     "bits": ["Stefanie wants Lucia to keep a feelings journal", "Lucia has to show up to every check-in"]},
+    {"top": "Lucia & Vicki", "me": "Lucia", "them": "Vicki",
+     "who": "Lucia (blue, the phone owner): sharp, her neighbor at the Starlet Motel. Vicki (gray): lives in room 10 of the Starlet "
+            "Motel in Port Gellhorn and works at the Delights club, goth look, tough, funny, knows how to get anything quietly, saving "
+            "up to move her daughter Jordy somewhere better (never sexual)",
+     "bits": ["Danny is the Starlet Motel's night manager", "Vicki's boss is Frankie Delight"]},
+    {"top": "Roxy & DWNPLY", "me": "Roxy", "them": "DWNPLY",
+     "who": "Roxy (blue, the phone owner): the calm half of the rap duo Real Dimez, all business. DWNPLY (gray): a famous Leonida "
+            "rapper and the Dimez's rival, orange-tipped locs, dark shades, his own sneaker line, way too confident, never lets them "
+            "forget their first hit was a song with him",
+     "bits": ["DWNPLY travels with a bodyguard named Bush", "DWNPLY's sneakers are sold at the Eris store"]},
     {"top": "Brian & Donnie", "me": "Brian", "them": "Donnie",
-     "who": "Brian Heder (blue, the phone owner): old-school smuggler and boss, suspicious. Donnie (gray): one of his guys, a bad liar "
-            "who keeps skimming a little off every run and has an excuse for everything",
-     "bits": []},
+     "who": "Brian Heder (blue, the phone owner): old-school smuggler and boss, suspicious. Donnie (gray): his pilot, flies the drug "
+            "runs in a seaplane over the Keys and drops the packages for Jason and Cal to collect, cocky, flirts with everyone, "
+            "always has an excuse when a drop goes wrong",
+     "bits": ["Donnie's trailer is a mess", "Donnie flirted with Lucia at the bar"]},
 ]
 
 # real things from GTA 6's world, always as real life, never as a game mechanic; each story gets a few at random, uses one at most
@@ -263,12 +290,24 @@ def load_state():
     return json.loads(STATE.read_text()) if STATE.exists() else {"count": 0, "recent": [], "used_bg": []}
 
 
+def avatar(name):
+    """Dec 23: the character's contact face: the cartoon one (video/public/avatars/<name>.png, the faces the game's phone
+    uses), else the game's contact photo (<name>.jpg); None if there's neither."""
+    slug = re.sub(r"[^a-z]", "", name.lower())
+    for ext in ("png", "jpg"):
+        if (PUBLIC / "avatars" / f"{slug}.{ext}").exists():
+            return f"avatars/{slug}.{ext}"
+    return None
+
+
 def pick_cast(st):
-    """Jason & Lucia every other episode; the others take turns in between."""
+    """Jason & Lucia every other episode; the others take turns in between. Dec 23: every text has a face, so only casts where
+    both people have a face (cartoon or photo) are picked."""
     n = st["count"]
     if n % 2 == 0:
         return CASTS[(n // 2) % 2]                                     # Jason & Lucia, both phones in turn
-    return CASTS[2 + (n // 2) % (len(CASTS) - 2)]
+    rest = [c for c in CASTS[2:] if avatar(c["me"]) and avatar(c["them"])]
+    return rest[(n // 2) % len(rest)]
 
 
 def people(cast):
@@ -661,7 +700,7 @@ def make(dry=False, today=None, mock=False, story=None, cast=None, name=None):
     music = _music.pick("fun", name)
     props = {"top": cast["top"], "sub": "A VICE CITY STORY", "contact": cast["them"], "msgs": msgs, "bg": rel,
              "music": f"music/{music}" if music else None, "duration": dur, "outroAt": end,
-             "headA": c["title"], "pal": "vice"}                       # headA/pal: for the cover (engine/cover.py)
+             "headA": c["title"], "pal": "vice", "avMe": avatar(cast["me"]), "avThem": avatar(cast["them"])}                       # headA/pal: for the cover (engine/cover.py)
     (out / "props.json").write_text(json.dumps(props, indent=2, ensure_ascii=False))
     final = out / "final.mp4"
     try:

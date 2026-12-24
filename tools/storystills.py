@@ -28,7 +28,7 @@ def bg_video(dur):
     except Exception as e:
         print(f"      no clip ({str(e)[:60]}): the Miami scene instead")
         f = OUT / "bg.mp4"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", str(ROOT / "video/public/neo/miami.jpg"), "-t", f"{dur:.1f}", "-r", "30",
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", str(ROOT / "video/public/neo/miami.png"), "-t", f"{dur:.1f}", "-r", "30",
                         "-vf", "scale=1080:1920", "-pix_fmt", "yuv420p", str(f)], check=True)
         return f
 
@@ -41,7 +41,8 @@ if __name__ == "__main__":
     rel = "clips/_storystills_bg.mp4"
     (PUBLIC / "clips").mkdir(parents=True, exist_ok=True)
     subprocess.run(["cp", str(bg), str(PUBLIC / rel)], check=True)
-    props = {"top": "Jason & Lucia", "sub": "A VICE CITY STORY", "contact": "Lucia", "msgs": msgs, "bg": rel, "music": None, "duration": end, "outroAt": end}
+    props = {"top": "Jason & Lucia", "sub": "A VICE CITY STORY", "contact": "Lucia", "msgs": msgs, "bg": rel, "music": None, "duration": end, "outroAt": end,
+             "avMe": vicestory.avatar("Jason"), "avThem": vicestory.avatar("Lucia")}
     f = OUT / "props.json"
     f.write_text(json.dumps(props, ensure_ascii=False))
     typing = next(m["at"] for i, m in enumerate(msgs) if i and not m["me"] and msgs[i - 1]["at"] + 0.9 < m["at"]) - 0.25
