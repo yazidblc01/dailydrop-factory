@@ -3637,5 +3637,21 @@
     "zernio_id": "6b2c7909f9504e86b03cd8f8",
     "posted_at": "2026-12-24T01:45:53+00:00",
     "slot": "waited"
+  },
+  "evo__lighting_1": {
+    "urls": {
+      "facebook": "https://www.facebook.com/reel/1172509138845405",
+      "instagram": "https://www.instagram.com/reel/DhVtrxTBBmr/"
+    },
+    "title": "GTA 6 vs GTA 5 vs GTA 4: Lighting 💡",
+    "platforms": [
+      "facebook",
+      "tiktok",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b2d52cf43a3b87e7b55c669",
+    "posted_at": "2026-12-24T17:14:04+00:00",
+    "slot": "waited"
   }
 }
