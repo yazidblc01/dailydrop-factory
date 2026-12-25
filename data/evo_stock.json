@@ -1011,6 +1011,50 @@
      "t": 113
     }
    ]
+  },
+  {
+   "v": 2,
+   "sec": 13.0,
+   "key": "shootout",
+   "n": 1,
+   "file": "evo_shootout_1_20261225122932.mp4",
+   "label": "Shootouts",
+   "emoji": "🔫",
+   "music": "better-times.mp3",
+   "games": [
+    "GTA 6",
+    "GTA 4",
+    "GTA 3"
+   ],
+   "credits": "AshesWolf on YouTube, 6gamemaster9 on YouTube, AngelofLove57 on YouTube",
+   "tod": [
+    "day",
+    "day",
+    "day"
+   ],
+   "scores": [
+    7.0,
+    8.0,
+    7.0
+   ],
+   "made": "2026-12-25",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "y7hDXHWonDY",
+     "t": 1349
+    },
+    {
+     "game": "GTA 4",
+     "video": "ieVJkSiFJug",
+     "t": 192
+    },
+    {
+     "game": "GTA 3",
+     "video": "R2Ea3z7W_6A",
+     "t": 266
+    }
+   ]
   }
  ],
  "spent": {
@@ -1488,7 +1532,8 @@
    234
   ],
   "ieVJkSiFJug": [
-   113
+   113,
+   192
   ],
   "0yfjLEyq1Yg": [
    20
@@ -1498,6 +1543,12 @@
   ],
   "cyZger0A6JU": [
    94
+  ],
+  "y7hDXHWonDY": [
+   1349
+  ],
+  "R2Ea3z7W_6A": [
+   266
   ]
  }
 }
