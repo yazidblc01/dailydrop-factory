@@ -3708,5 +3708,20 @@
     "zernio_id": "6b2db678118bd1218f5ab5b9",
     "posted_at": "2026-12-25T00:20:01+00:00",
     "slot": "waited"
+  },
+  "clip__20261224__MildFrozenStarMingLee_KT": {
+    "urls": {
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7723049896395197716",
+      "facebook": "https://www.facebook.com/reel/1164026749954569"
+    },
+    "title": "GTA 6: Carjacking Goes Wrong on the Bridge",
+    "platforms": [
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b2dc8ee3908b66f4fd0915d",
+    "posted_at": "2026-12-25T01:39:40+00:00",
+    "slot": "waited"
   }
 }
