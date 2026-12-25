@@ -58,7 +58,6 @@ URL = f"https://github.com/{REPO}/releases/download/{TAG}/{{}}"
 LOW, GAP_DAYS, NEAR, SPARE = 4, 7, 60, 15     # warning level, days between two reels of a theme, seconds, driving reels in stock at most
 YT = ["--js-runtimes", "deno", "--no-warnings"]
 LEAST = {"GTA 6": 720, "GTA 5": 720}            # lowest quality allowed (older games: 480), the sharpest one goes first
-COOKIES = ["--cookies-from-browser", "chrome"]    # only when YouTube asks "are you a bot?"
 FMT = "bv*[height<=1080][dynamic_range=SDR][ext=mp4]/bv*[height<=1080][dynamic_range=SDR]/bv*[height<=1080]"
 # key (also the search words), the other way people write it, short name in titles, name on the panel, year
 GAMES = {"GTA 6": ("GTA VI", "GTA 6", "VI", "2026"), "GTA 5": ("GTA V", "GTA 5", "V", "2013"), "GTA 4": ("GTA IV", "GTA 4", "IV", "2008"),
@@ -282,30 +281,33 @@ def run(cmd, timeout):
 BLOCKED = re.compile(r"not a bot|HTTP Error 429|too many requests|rate.?limit", re.I)
 
 
-PACE = {"next": 0.0}
+PACE = {"next": 0.0, "slow": 1.0}
 
 
 def ytdl(*args, timeout=120):
-    """yt-dlp's output. No internet: waits and tries again. Blocked by YouTube: rests, then tries with the Chrome login."""
+    """yt-dlp's output. No internet: waits and tries again. Told to slow down: rests, then carries on slower.
+    Never signed in: the Chrome login is the channel's own account, and it could get blocked (Dec 25)."""
     blocks = 0
     while True:
         wait_online()
-        with LOCK:                                        # Dec 25: YouTube asked to slow down after 25 min: at least 3 s between two requests
+        with LOCK:                                        # Dec 25: YouTube allows about 300 videos an hour without a login, so a video every 11 to 16 s
             now = time.time()
-            turn = PACE["next"] = max(now, PACE["next"] + 3)
+            turn = max(now, PACE["next"])
+            PACE["next"] = turn + PACE["slow"] * (random.uniform(3, 5) if "--flat-playlist" in args else random.uniform(11, 16))
         if turn > now and STOPPING.wait(turn - now):
             raise KeyboardInterrupt
-        code, out, err = run(["yt-dlp", *YT, *(COOKIES if blocks else []), *args], timeout)
+        code, out, err = run(["yt-dlp", *YT, *args], timeout)
         if code == 0:
             return out
         if BLOCKED.search(err):
             blocks += 1
             if blocks > 3:
                 raise Stop("YouTube is blocking downloads for now, run it again in a few hours")
-            print(f"      YouTube asks to slow down, resting {10 * blocks} min...", flush=True)
+            print(f"      YouTube asks to slow down, resting {20 * blocks} min...", flush=True)
             with LOCK:                                    # everyone rests, not just this search
-                PACE["next"] = max(PACE["next"], time.time() + 600 * blocks - 3)
-            if STOPPING.wait(600 * blocks):
+                PACE["next"] = max(PACE["next"], time.time() + 1200 * blocks)
+                PACE["slow"] = min(2.0, PACE["slow"] + 0.25)
+            if STOPPING.wait(1200 * blocks):
                 raise KeyboardInterrupt
             continue
         if not online():
@@ -429,7 +431,8 @@ def ok_title(game, title, rough=True):
         and (rough or not ROUGH.search(title))
 
 
-SEARCHES = {}
+SEARCHES = {}                                     # kept on this Mac for 7 days: a search done once is not asked again
+SAVED = WORK / "searches.json"
 
 
 def find_video(game, topic, skip=()):
@@ -442,7 +445,18 @@ def find_video(game, topic, skip=()):
 
     def search(q):
         if q not in SEARCHES:
+            old = json.loads(SAVED.read_text()) if SAVED.exists() else {}
+            if q in old and time.time() - old[q][0] < 7 * 86400:
+                SEARCHES[q] = old[q][1]
+                return SEARCHES[q].splitlines()
             SEARCHES[q] = ytdl("--flat-playlist", "--print", "%(id)s\t%(duration)s\t%(channel)s\t%(title)s", f"ytsearch25:{q}")
+            with LOCK:
+                old = json.loads(SAVED.read_text()) if SAVED.exists() else {}
+                old = {k: v for k, v in old.items() if time.time() - v[0] < 7 * 86400}
+                old[q] = [time.time(), SEARCHES[q]]
+                tmp = SAVED.with_suffix(".tmp")
+                tmp.write_text(json.dumps(old, ensure_ascii=False))
+                tmp.replace(SAVED)
         return SEARCHES[q].splitlines()
     with ThreadPoolExecutor(2) as ex:
         lists = list(ex.map(search, qs))
