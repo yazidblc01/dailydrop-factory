@@ -3757,5 +3757,21 @@
     "zernio_id": "6b2ecefacefc88e3d4b3e088",
     "posted_at": "2026-12-25T20:16:56+00:00",
     "slot": "waited"
+  },
+  "story__20261225__29": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=eLqRk6MxbHE",
+      "facebook": "https://www.facebook.com/reel/1176139811496098"
+    },
+    "url": "https://www.youtube.com/watch?v=eLqRk6MxbHE",
+    "title": "GTA 6: Lucia caught Jason texting a girl 💔",
+    "platforms": [
+      "youtube",
+      "facebook"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b2ef84f21e13f9f6dbfdbb1",
+    "posted_at": "2026-12-25T23:12:59+00:00",
+    "slot": "waited"
   }
 }
