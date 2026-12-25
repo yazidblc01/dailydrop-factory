@@ -617,6 +617,45 @@
      "t": 1872
     }
    ]
+  },
+  {
+   "v": 2,
+   "sec": 13.0,
+   "key": "sand",
+   "n": 1,
+   "file": "evo_sand_1_202612251156.mp4",
+   "label": "Sand",
+   "emoji": "🏜️",
+   "music": "cbpd.mp3",
+   "credits": "Fine Pixel on YouTube, Katzenwagen TV on YouTube, Solus Gaming on YouTube",
+   "tod": [
+    "day",
+    "day",
+    "day"
+   ],
+   "scores": [
+    6.0,
+    6.0,
+    6.0
+   ],
+   "made": "2026-12-25",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "8VxuwxtJnkg",
+     "t": 907
+    },
+    {
+     "game": "GTA 5",
+     "video": "VMHJopOerwo",
+     "t": 568
+    },
+    {
+     "game": "GTA 4",
+     "video": "tIzmzk8F-i0",
+     "t": 2768
+    }
+   ]
   }
  ],
  "spent": {
@@ -676,7 +715,8 @@
   "8VxuwxtJnkg": [
    750,
    430,
-   510
+   510,
+   907
   ],
   "Kd8NjaUy6gU": [
    830,
@@ -931,7 +971,8 @@
   "tIzmzk8F-i0": [
    2420,
    1972,
-   1872
+   1872,
+   2768
   ],
   "vXzgDVGdfl4": [
    19821,
@@ -974,6 +1015,22 @@
   ],
   "tKKFkHoI224": [
    139
+  ],
+  "0Siv0P-4V0Q": [
+   212
+  ],
+  "2qOqk9Pu51M": [
+   569,
+   235
+  ],
+  "Q98QlOGaGQw": [
+   249,
+   170,
+   71
+  ],
+  "yu7FPCcCZ9g": [],
+  "VMHJopOerwo": [
+   568
   ]
  }
 }
