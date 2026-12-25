@@ -1,9 +1,11 @@
-"""GTA Evolution (Dec 24 2026): GTA VI vs GTA V vs GTA IV, the same kind of scene stacked in 3 panels (VI 2026 on top) under the
-brand wordmark ("GTA Evolution" in brush script on the sunset stripes, like A Vice City Story). The most viewed GTA Shorts format
-on YouTube right now (28M, 18M, 5M, 4M views for side-by-side comparisons).
+"""GTA Evolution: GTA VI (2026) on top, and under it 2 older games (or 1), newest first, showing the same kind of thing, under the brand
+wordmark ("GTA Evolution" in brush script on the sunset stripes, like A Vice City Story). The most viewed GTA Shorts format on
+YouTube right now (28M, 18M, 5M, 4M views for side-by-side comparisons).
 
-v2 (Dec 24): many reels per theme. Watching the graphics jump never gets old, so a theme comes back with new moments, never the
-same clip moment twice and never the same theme within 7 days.
+v4 (Dec 25): the older games take turns: V (2013), IV (2008), San Andreas (2004), Vice City (2002), III (2001), originals only, never
+the 2021 remasters. A game without a good clip is replaced by another one. If only one works it's a 2 game reel. The clips share a
+theme but don't have to match; the same time of day is preferred, not required. A theme that finds nothing becomes a plain driving
+reel. A theme comes back with new moments, never the same moment twice and never the same theme within 7 days.
 
 Made ahead on the Mac (YouTube blocks downloads from GitHub's servers), posted from the stock by the pipeline:
 
@@ -11,10 +13,10 @@ Made ahead on the Mac (YouTube blocks downloads from GitHub's servers), posted f
             v3 (Dec 25), the fast way. To find moments it no longer downloads videos: it reads YouTube's own preview pictures (the
             tiny images on the seek bar, one small file for the whole video), and the AI tags up to 60 of them with ALL the themes
             they show, so one video feeds many themes. Themes take turns (the one with the fewest reels goes next). A reel takes the
-            best unused moment per game, all 3 at the same time of day, the 3 games searched at the same time. Each 13 s clip is
-            downloaded once, and 3 of its frames are checked (no added graphics or logos, third person, clearly the theme, right
-            time of day), or the next moment is tried. Then the clips are stacked under the wordmark with music, uploaded to the
-            repo's "evolution" release and listed in data/evo_stock.json (only the Mac writes that file).
+            best unused moment per game, the games searched at the same time. 3 frames of each moment are checked before anything is
+            downloaded (HD, no added graphics or logos, third person, the theme there), or the next moment is tried. Black bars are
+            cropped off. Then the clips are stacked under the wordmark with music, uploaded to the repo's "evolution" release and
+            listed in data/evo_stock.json (only the Mac writes that file).
             Nothing can hang: every download has a time limit. No internet means it waits and carries on. The stock is pushed to
             GitHub after every reel, and Telegram says when the run stops.
   Pipeline: make() posts a waiting reel whose theme hasn't posted in 7 days (matching day or night first, then the 13 s ones) (data/evolution.json, only the pipeline writes
@@ -49,33 +51,42 @@ STATE = DATA_DIR / "evolution.json"          # written by the pipeline only: {"u
 WORK = MEDIA_DIR / "evolution"
 REPO, TAG = "yazidblc01/dailydrop-factory", "evolution"
 URL = f"https://github.com/{REPO}/releases/download/{TAG}/{{}}"
-LOW, GAP_DAYS, MAX_VIDEOS, NEAR = 4, 7, 5, 60     # warning level, days between two reels of a theme, searches per game per theme, seconds
+LOW, GAP_DAYS, NEAR, SPARE = 4, 7, 60, 15     # warning level, days between two reels of a theme, seconds, driving reels in stock at most
 YT = ["--js-runtimes", "deno", "--no-warnings"]
 COOKIES = ["--cookies-from-browser", "chrome"]    # only when YouTube asks "are you a bot?"
 FMT = "bv*[height<=1080][dynamic_range=SDR][ext=mp4]/bv*[height<=1080][dynamic_range=SDR]/bv*[height<=1080]"
-GAMES = [("GTA 6", "VI", "2026"), ("GTA 5", "V", "2013"), ("GTA 4", "IV", "2008")]
-ROMAN = {"GTA 6": "GTA VI", "GTA 5": "GTA V", "GTA 4": "GTA IV"}
-# the title must name its game (Dec 24: San Andreas, Vice City 2002, Assetto Corsa, SimCity... slipped in) and no other game or map
-NAME = {"GTA 6": r"\b(gta ?(6|vi)|grand theft auto (6|vi))\b",
-        "GTA 5": r"\b(gta ?(5|v)|grand theft auto (5|v)|gta online)\b",
-        "GTA 4": r"\b(gta ?(4|iv)|grand theft auto (4|iv))\b"}
+# key (also the search words), the other way people write it, short name in titles, name on the panel, year
+GAMES = {"GTA 6": ("GTA VI", "GTA 6", "VI", "2026"), "GTA 5": ("GTA V", "GTA 5", "V", "2013"), "GTA 4": ("GTA IV", "GTA 4", "IV", "2008"),
+         "GTA San Andreas": ("GTA SA", "San Andreas", "San Andreas", "2004"), "GTA Vice City": ("GTA VC", "Vice City", "Vice City", "2002"),
+         "GTA 3": ("GTA III", "GTA 3", "III", "2001")}
+TOP, OLD = "GTA 6", [g for g in GAMES if g != "GTA 6"]
+RETRO = ("GTA San Andreas", "GTA Vice City", "GTA 3")
+# the title must name its game (Dec 24: Assetto Corsa, SimCity... slipped in) and no other game or map
+NAME = {"GTA 6": r"\b(gta ?(6|vi)|grand theft auto:? (6|vi))\b",
+        "GTA 5": r"\b(gta ?(5|v)|grand theft auto:? (5|v)|gta online)\b",
+        "GTA 4": r"\b(gta ?(4|iv)|grand theft auto:? (4|iv))\b",
+        "GTA San Andreas": r"\b(gta:? ?-? ?(sa|san ?andreas)|grand theft auto:? ?-? ?san andreas)\b",
+        "GTA Vice City": r"\b(gta:? ?-? ?(vc|vice ?city)|grand theft auto:? ?-? ?vice city)\b",
+        "GTA 3": r"\b(gta ?(3|iii)|grand theft auto:? (3|iii))\b"}
 PLACES = {"GTA 6": r"los santos|liberty city|san andreas", "GTA 5": r"liberty city|vice city|leonida",
-          "GTA 4": r"los santos|vice city|leonida|san andreas"}
+          "GTA 4": r"los santos|vice city|leonida|san andreas", "GTA San Andreas": r"vice city|liberty city|leonida|online",
+          "GTA Vice City": r"los santos|san andreas|liberty city|leonida|lucia|jason|2026|gta ?6", "GTA 3": r"los santos|vice city|leonida|san andreas"}
 # whole words only (Dec 25: "rank" was blocking FRANKfort Avenue Bus Route, "lore" explore, "war" towards, "mod" modern...)
-BAD = re.compile(r"\b(mod|mods|modded|modding|reshade|ray ?trac\w*|remaster\w*|realistic|realism|enb|natural ?vision|graphics?|rtx|redux|enhanced|"
-                 r"evolved|next.?gen|ps5|ps2|xbox series|trailers?|leak\w*|vs|versus|comparison|compared|walkt\w*|missions?|story|endings?|"
-                 r"kill\w*|shoot\w*|shot|rampage|guns?|gunfight|war|wars|murder\w*|pov|first.?person|cockpit|sa|san andreas|definitive|trilogy|"
-                 r"rp|roleplay\w*|fivem|lspd\w*|assetto|forza|beamng|minecraft|simcity|skylines|cyberpunk|red dead|rdr\d?|watch ?dogs|mafia|"
+BAD = re.compile(r"\b(mod|mods|modded|modding|reshade|ray ?trac\w*|remaster\w*|remake|realistic|realism|enb|natural ?vision|graphics?|rtx|redux|enhanced|"
+                 r"evolved|mountains v|map expansion|next.?gen|ps5|xbox series|switch|mobile|android|ios|ipad|netflix|unreal|ue[45]|anniversary|definitive|trilogy|de|"
+                 r"trailers?|leak\w*|vs|versus|comparison|compared|walkt\w*|missions?|story|stories|endings?|"
+                 r"kill\w*|shoot\w*|shot|rampage|guns?|gunfight|war|wars|murder\w*|pov|first.?person|cockpit|deathmatch|"
+                 r"rp|roleplay\w*|fivem|samp|mta|multiplayer|l[cs]pd\w*|assetto|forza|beamng|minecraft|simcity|skylines|cyberpunk|red dead|rdr\d?|watch ?dogs|mafia|"
                  r"saints row|countdown|top \d+|best cars|every car|tested|reviews?|tier|rank|ranks|ranked|ranking|lap times?|speed test|stunts?|"
                  r"compilation|challenge|without|can you|explained|essay|lying|forgot|still fun|still worth|best way|things|restored|removed|"
-                 r"secrets?|easter eggs?|chaos|zombies?|flood\w*|lore|i solo|i finished|i beat|fusion|lemmings?|simulator|tutorial|guide|"
-                 r"how to|try|heists?|livestream|live stream|glitch\w*|funny|fails?|yn|reaction|news|rumou?rs?|podcast|theory)\b", re.I)
+                 r"secrets?|easter eggs?|chaos|zombies?|flood\w*|lore|i solo|i finished|i beat|i robbed|fusion|lemmings?|simulator|tutorial|guide|"
+                 r"how to|try|heists?|livestream|live stream|glitch\w*|speedruns?|cheats?|beta|cut content|funny|fails?|yn|reaction|news|rumou?rs?|podcast|theory)\b", re.I)
 # these words mean a plain gameplay video: such titles go first (the AI looks at the pictures anyway, so it is not a must)
 PLAIN = re.compile(r"no commentary|no talking|gameplay|free ?roam|ambien|relax|driv|walk|ride|riding|cruise|4k|60 ?fps|asmr|tour|explor|"
                    r"showcase|flight|flying|sail", re.I)
 CLIP, STEP, PICS, BATCH = 13.0, 20, 60, 15     # clip length, seconds between two preview pictures, pictures per video, pictures per AI call
 W, HB = 1080, 252                             # the frame, the wordmark band
-PH = (1920 - HB) // 3                         # 556: each game's panel
+TALL = (1920 - HB) // 2                       # 834: a panel with 2 games (3 games: 556)
 FONTS = ROOT / "video" / "public" / "fonts"
 STRIPES = [(255, 200, 60), (255, 120, 70), (240, 60, 120)]
 PURPLE, BAND = (60, 10, 70), (20, 8, 30)
@@ -138,12 +149,13 @@ TOPICS = {
     "crowd": ("Crowds", "🚶", "busy street walk no commentary", "many pedestrians walking on a sidewalk"),
     "walking": ("Walking", "👟", "walking around city no commentary", "the character walking on a sidewalk, seen from behind"),
     "running": ("Running", "🏃", "running around city no commentary", "the character running, seen from behind"),
+    "driving": ("Just Driving", "🚗", "driving around no commentary", "driving a car around the city or countryside, the car seen from behind"),
     "swimming": ("Swimming", "🏊", "swimming no commentary", "the character swimming in water"),
 }
 
 
 # what a title says when the video really is about the theme (default: the theme's own name). The first one is also searched on its own.
-WORDS = {"night": "night", "sky": "sky|flying", "lighting": "sunny|lighting", "shadows": "sunny|day", "reflections": "rain|wet", "thunder": "thunder|storm|lightning",
+WORDS = {"driving": "driving|drive|cruise|cruising", "night": "night", "sky": "sky|flying", "lighting": "sunny|lighting", "shadows": "sunny|day", "reflections": "rain|wet", "thunder": "thunder|storm|lightning",
          "skyscrapers": "skyscraper|downtown", "buildings": "city|building", "streets": "street", "trees": "nature|tree", "grass": "nature|grass|field",
          "docks": "docks|port|harbor|harbour", "industrial": "industrial|factory", "headlights": "night driv|night", "alley": "alley",
          "rooftop": "rooftop|roof", "sand": "beach|desert|sand", "mountains": "mountain|chiliad|kalaga|hill", "police": "police|cop",
@@ -273,7 +285,7 @@ def push_stock():
 
 # what stays on this Mac (moments found, videos looked at): big, and only useful here, so it never goes to GitHub
 POOL = WORK / "pool.json"
-LOCAL = ("pool", "scanned", "looked", "tries", "titles", "branded")
+LOCAL = ("pool", "scanned", "looked", "tries", "titles", "branded", "crop")
 
 
 def load_stock():
@@ -358,10 +370,10 @@ SEARCHES = {}
 
 def find_video(game, topic, skip=()):
     """The best video for this theme over a few searches: titles that name the theme first ("Bus Route | GTA IV"), then plain
-    gameplay ones. (id, duration, title, channel) or None."""
+    gameplay ones. (id, duration, title, channel, names the theme) or None."""
     base = TOPICS[topic][2]
     short, word = base.split(" no ")[0], words(topic)[0]
-    qs = list(dict.fromkeys((f"{game} {word}", f"{ROMAN[game]} {word}", f"{ROMAN[game]} {word} gameplay", f"{game} {short}", f"{game} {base}", f"{ROMAN[game]} {base}")))
+    qs = list(dict.fromkeys((f"{game} {word}", f"{GAMES[game][0]} {word}", f"{GAMES[game][0]} {word} gameplay", f"{game} {short}", f"{game} {base}", f"{GAMES[game][0]} {base}")))
 
     def search(q):
         if q not in SEARCHES:
@@ -378,7 +390,7 @@ def find_video(game, topic, skip=()):
                 continue
             key = (bool(names.search(title)), bool(PLAIN.search(title)), -place)
             if not best or key > best[0]:
-                best = (key, (vid, float(dur), title, ch))
+                best = (key, (vid, float(dur), title, ch, key[0]))
     return best[1] if best else None
 
 
@@ -397,12 +409,35 @@ def info(vid):
     def pick(top, fast):
         ok = [f for f in vs if f["height"] <= top] or vs
         return max(ok, key=lambda f: (f["height"], str(f["protocol"]).startswith("http"), str(f["vcodec"]).startswith("avc"), f.get("tbr") or 0)) if ok else None
-    small = {k: (f or {}).get(k) for f in [pick(480, True)] for k in ("url", "http_headers", "height")}
-    sharp = {k: (f or {}).get(k) for f in [pick(1080, False)] for k in ("url", "http_headers", "height")}
+    small = {k: (f or {}).get(k) for f in [pick(480, True)] for k in ("url", "http_headers", "height", "width")}
+    sharp = {k: (f or {}).get(k) for f in [pick(1080, False)] for k in ("url", "http_headers", "height", "width")}
     sb = next((f for f in j.get("formats", []) if f.get("format_id") == "sb0"), None)
     got = {"at": time.time(), "dur": float(j.get("duration") or 0), "small": small, "sharp": sharp, "sb": sb}
     INFO[vid] = got
     return got
+
+
+CROP = {}                                         # black bars: {video: [left, right, top, bottom]}, shares of the picture
+
+
+def bars(shots):
+    """The black bars around the picture (old games are square), the same on all frames: shares of the width and height, or None."""
+    import numpy as np
+    from PIL import Image
+    a = np.max([np.asarray(Image.open(f).convert("L").resize((640, 360))) for f in shots], axis=0)
+    out = []
+    for lines in (np.percentile(a, 97, axis=0), np.percentile(a, 97, axis=1)):
+        lit = np.where(lines > 24)[0]
+        n = len(lines)
+        if not len(lit):
+            return None
+        out += [x if x > 0.015 else 0.0 for x in (lit[0] / n, (n - 1 - lit[-1]) / n)]
+    return [round(x + 0.004, 4) if x else 0.0 for x in out] if any(out) else None
+
+
+def crop_of(vid):
+    c = CROP.get(vid)
+    return f"crop=iw*{1 - c[0] - c[1]:.4f}:ih*{1 - c[2] - c[3]:.4f}:iw*{c[0]:.4f}:ih*{c[2]:.4f}," if c else ""
 
 
 DIRECT = {"ok": 0, "bad": 0}                      # reading the streams directly: given up for the run if it only ever fails
@@ -415,7 +450,7 @@ def source(stream, t):
 
 def still(vid, t, out):
     """One frame of a video, read straight from YouTube's small stream (a couple of seconds, no download)."""
-    ffmpeg(*source(info(vid)["small"], t), "-frames:v", "1", "-vf", "scale=-2:360", out, timeout=30)
+    ffmpeg(*source(info(vid)["small"], t), "-frames:v", "1", "-vf", crop_of(vid) + "scale=-2:360", out, timeout=30)
     if not out.exists():
         raise Skip("no frame")
     return out
@@ -577,20 +612,39 @@ def ask_scores(images, topic):
     return out
 
 
-def branded(vid, game):
-    """True when the video maker's logo, text or frame sits on the video (checked on 3 frames before anything else)."""
-    dur = info(vid)["dur"]
-    shots = stills(vid, [dur * x for x in (0.3, 0.5, 0.7)], f"b{game[-1]}")
+def unusable(vid, game):
+    """Why a video can't be used (""): not HD, the video maker's logo on it, too much black, or not really the original game.
+    Checked on 3 frames before anything else."""
+    i = info(vid)
+    if (i["sharp"].get("height") or 0) < 1080:
+        return "not HD"
+    if (i["sharp"].get("width") or 1920) < i["sharp"]["height"]:
+        return "a vertical video"
+    shots = stills(vid, [i["dur"] * x for x in (0.3, 0.5, 0.7)], f"b{GAMES[game][3]}")
     if not shots:
-        return False
+        return ""
+    c = bars(shots)
+    if c:
+        if c[0] + c[1] > 0.36 or c[2] + c[3] > 0.3:
+            return "too much black around it"
+        from PIL import Image
+        CROP[vid] = c
+        for f in shots:
+            im = Image.open(f).convert("RGB")
+            im.crop((round(im.width * c[0]), round(im.height * c[2]), round(im.width * (1 - c[1])), round(im.height * (1 - c[3])))).save(f)
     content = []
     for k, f in enumerate(shots):
         content += [{"type": "text", "text": f"frame {k}"}, picture(f.read_bytes())]
         f.unlink(missing_ok=True)
-    content.append({"type": "text", "text": "3 frames of one GTA gameplay video. Did the video maker add something that stays on screen: a channel logo or "
-                    "watermark, a title, a webcam, borders, stats? The game's own HUD, minimap, money, wanted stars, subtitles and button hints do NOT "
-                    'count. Answer with one JSON object only: {"added": true} or {"added": false}.'})
-    return bool((ai(content, 100) or {}).get("added"))
+    year = GAMES[game][3]
+    which = (f"the original {game} from {year} (simple low-detail models and textures; false if it looks like the smooth, glossy 2021 remaster, a "
+             "graphics mod or a different game)") if game in RETRO else f"{game} ({year}), not a different game"
+    content.append({"type": "text", "text": "3 frames of one GTA gameplay video. added: did the video maker add something that stays on screen (a channel "
+                    "logo or watermark, a title, a webcam, borders, a blurred frame, stats)? The game's own HUD, minimap, money, wanted stars, subtitles "
+                    f"and button hints do NOT count. right: does it look like {which}? Answer with one JSON object only, e.g. "
+                    '{"added": false, "right": true}.'})
+    got = ai(content, 100) or {}
+    return "the video maker's logo or text is on it" if got.get("added") else "not the original game" if got.get("right") is False else ""
 
 
 def look(st, topic, game):
@@ -599,7 +653,7 @@ def look(st, topic, game):
     with LOCK:
         looked = st["looked"].setdefault(game, [])
         tries = st["tries"].setdefault(topic, {})
-        if tries.get(game, 0) >= MAX_VIDEOS:
+        if tries.get(game, 0) >= (3 if game == TOP else 2):   # another old game can take over, so no long search
             return False
         tries[game] = tries.get(game, 0) + 1
     try:
@@ -608,16 +662,19 @@ def look(st, topic, game):
         print(f"      {game}: search failed ({e})")
         return True
     if not found:
-        tries[game] = MAX_VIDEOS
+        tries[game] = 9
         return False
-    vid, _, title, ch = found
+    vid, _, title, ch, _ = found
     t0 = time.time()
     try:
-        if branded(vid, game):
-            raise Skip("the video maker's logo or text is on it")
+        why = unusable(vid, game)
+        if why:
+            raise Skip(why)
         tagged = tag(previews(vid))
     except Skip as e:
         looked.append(vid)
+        with LOCK:
+            tries[game] = round(tries[game] - 0.6, 1)     # an unusable video barely counts: the next one gets its chance
         print(f"      {game}: skipped \"{title[:45]}\" ({e})")
         return True
     with LOCK:
@@ -646,17 +703,6 @@ def fresh(st, topic, game):
     return sorted((m for m in st["pool"].get(topic, {}).get(game, []) if not is_spent(st, m)), key=lambda m: -m["s"])
 
 
-def at(st, topic, game, tod):
-    return [m for m in fresh(st, topic, game) if tod in m["tod"]]
-
-
-def tod_order(st, topic):
-    """Day or night first: the one where the weakest game's best moment is strongest."""
-    def key(tod):
-        return min((at(st, topic, g, tod) or [{"s": 0}])[0]["s"] for g, _, _ in GAMES)
-    return sorted(("day", "night"), key=key, reverse=True)
-
-
 # ---------- the Mac side: making a reel ----------
 def window(m):
     """The clip is centered on the scored frame."""
@@ -664,8 +710,12 @@ def window(m):
     return a, a + int(CLIP) + 1
 
 
-PANEL = ("-an", "-vf", f"scale={W}:{PH}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{PH},setsar=1,fps=30",
-         "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p")
+# kept a bit bigger than its panel: the same clip fits a 2 or a 3 game reel
+KEEP = ("-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p")
+
+
+def framed(vid):
+    return ("-an", "-vf", f"{crop_of(vid)}scale={W}:{TALL}:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,setsar=1,fps=30", *KEEP)
 
 
 def clip(m, out):
@@ -673,7 +723,7 @@ def clip(m, out):
     a, b = window(m)
     if DIRECT["ok"]:
         try:
-            ffmpeg(*source(info(m["vid"])["sharp"], a), "-t", CLIP, *PANEL, out, timeout=90)
+            ffmpeg(*source(info(m["vid"])["sharp"], a), "-t", CLIP, *framed(m["vid"]), out, timeout=90)
             if length(out) > CLIP - 0.5:
                 return
         except Skip:
@@ -683,7 +733,7 @@ def clip(m, out):
     try:
         ytdl("-q", "-f", FMT, "--download-sections", f"*{a}-{b}", "--force-keyframes-at-cuts", "--force-overwrites",
              "-o", str(raw), f"https://www.youtube.com/watch?v={m['vid']}", timeout=150)
-        ffmpeg("-i", raw, "-t", CLIP, *PANEL, out)
+        ffmpeg("-i", raw, "-t", CLIP, *framed(m["vid"]), out)
     finally:
         for f in WORK.glob(f"{raw.stem}*"):
             f.unlink(missing_ok=True)
@@ -697,7 +747,7 @@ def length(f):
         return 0.0
 
 
-def judge(shots, topic, tod):
+def judge(shots, topic):
     """(verdict, scores) for 3 frames of a clip: "ok", "no", or "branded" (added graphics on at least 2 of the 3)."""
     sc = ask_scores(shots, topic)
     for f in shots:
@@ -705,19 +755,19 @@ def judge(shots, topic, tod):
     s = [x[0] for x in sc]
     if sum(x[3].startswith("edit") for x in sc) >= 2:
         return "branded", sc
-    ok = (sum(s) / 3 >= 5 and min(s) >= 3 and sum(x >= 5 for x in s) >= 2      # the theme is there the whole time, clearly in most of it
-          and all("3" in x[2] for x in sc) and sum(tod in x[1] for x in sc) >= 2)
+    ok = (sum(s) / 3 >= 4 and sum(x >= 4 for x in s) >= 2                      # the theme is there most of the time
+          and sum("3" in x[2] for x in sc) >= 2)
     return "ok" if ok else "no", sc
 
 
-def check_first(m, topic, tod, name):
+def check_first(m, topic, name):
     """The 3 frames read straight from YouTube, before any clip is downloaded. (verdict, scores), or None if that doesn't work here."""
     a, _ = window(m)
     shots = stills(m["vid"], [a + 0.5, a + CLIP / 2, a + CLIP - 0.6], name)
-    return judge(shots, topic, tod) if shots else None
+    return judge(shots, topic) if shots else None
 
 
-def verify(part, topic, tod):
+def verify(part, topic):
     """The same check on a downloaded clip."""
     shots = []
     for i, t in enumerate((0.5, CLIP / 2, CLIP - 0.6)):
@@ -726,7 +776,7 @@ def verify(part, topic, tod):
         if not f.exists():
             raise Skip("the clip came out too short")
         shots.append(f)
-    return judge(shots, topic, tod)
+    return judge(shots, topic)
 
 
 def font(name, size):
@@ -739,8 +789,8 @@ def font(name, size):
     return ImageFont.load_default()
 
 
-def overlay(out):
-    """Design 1 (approved Dec 24): the brand wordmark band on top, brush numerals and Bebas years, sunset stripes between panels."""
+def overlay(games, out):
+    """Design 1 (approved Dec 24, 2 games and the old names Dec 25): the wordmark band, brush names and Bebas years, stripes between panels."""
     from PIL import Image, ImageDraw
     im = Image.new("RGBA", (W, 1920), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
@@ -753,15 +803,17 @@ def overlay(out):
     x, y = cx - d.textlength(t, font=brush) / 2, cy - size * 0.72
     d.text((x + 8, y + 8), t, font=brush, fill=PURPLE + (255,), stroke_width=2, stroke_fill=PURPLE + (255,))
     d.text((x, y), t, font=brush, fill=(255, 255, 255, 255), stroke_width=2, stroke_fill=(255, 255, 255, 255))
-    num, year = font("kaushan-script-latin-400-normal.ttf", 120), font("bebas-neue-latin-400-normal.ttf", 58)
-    for i, (_, roman, yr) in enumerate(GAMES):
-        top = HB + i * PH
+    year, ph = font("bebas-neue-latin-400-normal.ttf", 58), (1920 - HB) // len(games)
+    for i, g in enumerate(games):
+        _, _, name, yr = GAMES[g]
+        top, size = HB + i * ph, 120 if len(name) < 4 else 92
+        num = font("kaushan-script-latin-400-normal.ttf", size)
         if i:
             for k, c in enumerate(STRIPES):
                 d.rectangle((0, top - 6 + k * 4, W, top - 2 + k * 4), fill=c + (255,))
-        d.text((42 + 6, top + 16 + 6), roman, font=num, fill=PURPLE + (255,))
-        d.text((42, top + 16), roman, font=num, fill=(255, 255, 255, 255))
-        d.text((50, top + 170), yr, font=year, fill=(255, 255, 255, 255), stroke_width=4, stroke_fill=(0, 0, 0, 255))
+        d.text((48, top + 22), name, font=num, fill=PURPLE + (255,), stroke_width=2, stroke_fill=PURPLE + (255,))
+        d.text((42, top + 16), name, font=num, fill=(255, 255, 255, 255))
+        d.text((50, top + 16 + int(size * 1.3)), yr, font=year, fill=(255, 255, 255, 255), stroke_width=4, stroke_fill=(0, 0, 0, 255))
     im.save(out)
 
 
@@ -774,15 +826,18 @@ def music():
     return name, float(lib[name].get("start", 0))
 
 
-def stack(parts, track, start, out):
+def stack(parts, games, track, start, out):
     lab = WORK / "overlay.png"
-    overlay(lab)
-    fc = (f"color=c=0x14081E:s={W}x1920:r=30:d={CLIP}[bg];[0:v][1:v][2:v]vstack=inputs=3[s];[bg][s]overlay=0:{HB}[b];"
-          f"[b][3:v]overlay=0:0[v];[4:a]volume=0.5,afade=t=out:st={CLIP - 1:.1f}:d=1[a]")
-    ffmpeg(*sum([["-i", str(p)] for p in parts], []), "-i", str(lab),
-                    "-ss", str(start), "-i", str(ROOT / "video" / "public" / "music" / track),
-                    "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-t", str(CLIP), "-c:v", "libx264", "-preset", "veryfast",
-                    "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-movflags", "+faststart", str(out), timeout=300)
+    overlay(games, lab)
+    n, ph = len(parts), (1920 - HB) // len(parts)
+    fc = "".join(f"[{i}:v]crop={W}:{ph},setsar=1[p{i}];" for i in range(n)) if n == 2 else "".join(
+        f"[{i}:v]scale={W}:{ph}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{ph},setsar=1[p{i}];" for i in range(n))
+    fc += "".join(f"[p{i}]" for i in range(n)) + (
+        f"vstack=inputs={n}[s];color=c=0x14081E:s={W}x1920:r=30:d={CLIP}[bg];[bg][s]overlay=0:{HB}[b];"
+        f"[b][{n}:v]overlay=0:0[v];[{n + 1}:a]volume=0.5,afade=t=out:st={CLIP - 1:.1f}:d=1[a]")
+    ffmpeg(*sum([["-i", str(p)] for p in parts], []), "-i", str(lab), "-ss", str(start), "-i", str(ROOT / "video" / "public" / "music" / track),
+           "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-t", str(CLIP), "-c:v", "libx264", "-preset", "veryfast",
+           "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-movflags", "+faststart", str(out), timeout=300)
 
 
 def upload_asset(f):
@@ -800,18 +855,6 @@ def upload_asset(f):
     raise Stop(f"upload to GitHub failed 5 times: {err.strip()[:120]}")
 
 
-def games_at_once(fn):
-    """fn(game index) for the 3 games at the same time; the 3 results."""
-    with ThreadPoolExecutor(3) as ex:
-        jobs = [ex.submit(fn, i) for i in range(3)]
-        try:
-            return [j.result() for j in jobs]
-        except BaseException as e:
-            if isinstance(e, (KeyboardInterrupt, Stop)):
-                stop_all()
-            raise
-
-
 def stop_all():
     STOPPING.set()
     with LOCK:
@@ -819,24 +862,29 @@ def stop_all():
             kill(p)
 
 
-def get_clip(st, topic, tod, gi):
-    """The best unused moment of one game that passes the check: (file, moment) or None."""
-    g, roman, _ = GAMES[gi]
-    part = WORK / f"{topic}_{roman}.mp4"
-    for _ in range(12):                                      # moments to try for this game
-        while not at(st, topic, g, tod):
+def get_clip(st, topic, g):
+    """The best unused moment of one game that passes the check: (file, moment) or None. GTA 6's usual time of day goes first."""
+    part = WORK / f"{topic}_{GAMES[g][3]}.mp4"
+    for _ in range(8 if g == TOP else 6):                    # moments to try for this game
+        while not fresh(st, topic, g):
             if not look(st, topic, g):
-                print(f"      {topic}: no {tod} {g} moment left")
+                print(f"      {g}: nothing for {topic}", flush=True)
                 return None
         with LOCK:
-            m = at(st, topic, g, tod)[0]
+            six = fresh(st, topic, TOP)
+            tod = six[0]["tod"] if six and g != TOP else ""
+            m = max(fresh(st, topic, g), key=lambda m: (m["tod"] == tod, m["s"]))
             spend(st, m)                                     # spent whatever happens: never tried twice
         t0 = time.time()
         try:
-            got = check_first(m, topic, tod, part.stem)
+            if (info(m["vid"])["sharp"].get("height") or 0) < 1080:
+                with LOCK:
+                    st["branded"][m["vid"]] = True
+                raise Skip("not HD, video dropped")
+            got = check_first(m, topic, part.stem)
             if not got or got[0] == "ok":
                 clip(m, part)
-                got = got or verify(part, topic, tod)
+                got = got or verify(part, topic)
         except Skip as e:
             print(f"      {g}: moment skipped ({e}, {time.time() - t0:.0f} s)")
             continue
@@ -852,55 +900,66 @@ def get_clip(st, topic, tod, gi):
     return None
 
 
-def fill(st, topic):
-    """Looks for videos until every game has 2 moments at the same time of day. False when some game has none at either."""
-    def short(tod, need):
-        return [i for i, (g, _, _) in enumerate(GAMES) if len(at(st, topic, g, tod)) < need]
-    out = set()
-    while True:
-        tod = min(("day", "night"), key=lambda t: (len(short(t, 2)), -sum(len(at(st, topic, g, t)) for g, _, _ in GAMES)))
-        todo = [i for i in short(tod, 2) if i not in out]
-        if not todo:
-            break
-        got = games_at_once(lambda i: look(st, topic, GAMES[i][0]) if i in todo else True)
-        out |= {i for i in todo if not got[i]}
-    return any(not short(t, 1) for t in ("day", "night"))
+def turns(st):
+    """The older games, the least shown so far first."""
+    n = Counter(s["game"] for r in st["made"] if r.get("games") and not r.get("bad") for s in r["sources"])
+    return sorted(OLD, key=lambda g: (n[g], random.random()))
+
+
+def gather(st, topic):
+    """{game: (file, moment)} with GTA 6 and 2 older games (1 if no other one works out), all searched at the same time. {} if it can't."""
+    queue, got = turns(st), {}
+
+    def old():
+        while True:
+            with LOCK:
+                if not queue or got.get(TOP) is False:
+                    return
+                g = queue.pop(0)
+            r = get_clip(st, topic, g)
+            if r:
+                got[g] = r
+                return
+
+    def top():
+        got[TOP] = get_clip(st, topic, TOP) or False
+    with ThreadPoolExecutor(3) as ex:
+        jobs = [ex.submit(f) for f in (top, old, old)]
+        try:
+            for j in jobs:
+                j.result()
+        except (KeyboardInterrupt, Stop):
+            stop_all()
+            raise
+    if got[TOP] and len(got) > 1:
+        return {g: got[g] for g in GAMES if g in got}        # newest first
+    for r in got.values():                                   # no reel: the good clips go back in the pool
+        if r:
+            r[0].unlink(missing_ok=True)
+            st["spent"][r[1]["vid"]].remove(r[1]["t"])
+    return {}
 
 
 def make_one(st, topic):
-    """One reel for this theme (the same time of day in all 3 panels), or None when no time of day works for all 3 games."""
+    """One reel for this theme, or None when GTA 6 or every older game has nothing for it."""
     label, emoji, _, _ = TOPICS[topic]
-    if not fill(st, topic):
-        print(f"      {topic}: no time of day where all 3 games have a moment")
-        return None
-    got = None
-    for tod in tod_order(st, topic):
-        if not all(at(st, topic, g, tod) for g, _, _ in GAMES):
-            continue
-        res = games_at_once(lambda i: get_clip(st, topic, tod, i))
-        if all(res):
-            got = [r[0] for r in res], [r[1] for r in res]
-            break
-        for r in res:                                        # the good clips of the other games go back in the pool
-            if r:
-                r[0].unlink(missing_ok=True)
-                st["spent"][r[1]["vid"]].remove(r[1]["t"])
+    got = gather(st, topic)
     if not got:
         return None
-    parts, chosen = got
+    games, parts, chosen = list(got), [r[0] for r in got.values()], [r[1] for r in got.values()]
     track, start = music()
     n = sum(1 for r in st["made"] if r["key"] == topic and not r.get("bad")) + 1
-    name = f"evo_{topic}_{n}_{datetime.now():%Y%m%d%H%M}.mp4"
+    name = f"evo_{topic}_{n}_{datetime.now():%Y%m%d%H%M%S}.mp4"
     final = WORK / name
-    stack(parts, track, start, final)
+    stack(parts, games, track, start, final)
     for p in parts:
         p.unlink(missing_ok=True)
     upload_asset(final)
     final.unlink(missing_ok=True)
-    return {"v": 2, "sec": CLIP, "key": topic, "n": n, "file": name, "label": label, "emoji": emoji, "music": track,
+    return {"v": 2, "sec": CLIP, "key": topic, "n": n, "file": name, "label": label, "emoji": emoji, "music": track, "games": games,
             "credits": ", ".join(dict.fromkeys(f"{m['ch'].strip()} on YouTube" for m in chosen if m.get("ch"))),
             "tod": [m["tod"] for m in chosen], "scores": [m["s"] for m in chosen], "made": date.today().isoformat(),
-            "sources": [{"game": g, "video": m["vid"], "t": m["t"]} for (g, _, _), m in zip(GAMES, chosen)]}
+            "sources": [{"game": g, "video": m["vid"], "t": m["t"]} for g, m in zip(games, chosen)]}
 
 
 def make_many(n, only=None):
@@ -908,13 +967,15 @@ def make_many(n, only=None):
     st = load_stock()
     made, why = 0, "every theme is used up for now"
     try:
+        CROP.update(st["crop"])
+        st["crop"] = CROP
         clean_up(st)
         st["tries"] = {}                                     # a theme that found nothing last time gets new searches
         save_stock(st)
         dead = set()                                         # themes with no usable moment left this run
         while made < n:
             counts = Counter(r["key"] for r in st["made"] if not r.get("bad"))
-            todo = [k for k in (only or TOPICS) if k not in dead]
+            todo = [k for k in (only or TOPICS) if k not in dead and (k != "driving" or only)]
             if not todo:
                 break
             topic = min(todo, key=lambda k: (counts[k], random.random()))      # the theme with the fewest reels goes next
@@ -922,13 +983,20 @@ def make_many(n, only=None):
             t0 = time.time()
             try:
                 r = make_one(st, topic)
+                if not r:
+                    dead.add(topic)
+                    spare = sum(r["key"] == "driving" for r in waiting())
+                    if not only and "driving" not in dead and spare < SPARE:
+                        print(f"      nothing for {topic}, a driving reel instead", flush=True)
+                        topic = "driving"
+                        r = make_one(st, topic)
             except (Skip, OSError, ValueError, KeyError) as e:
                 print(f"      {topic} failed: {type(e).__name__} {str(e)[:300]}")
                 r = None
             if r:
                 st["made"].append(r)
                 made += 1
-                print(f"      -> {r['file']} (scores {r['scores']}, {r['tod']})  [{made}/{n} this run, {(time.time() - t0) / 60:.1f} min]", flush=True)
+                print(f"      -> {r['file']} ({' + '.join(GAMES[g][1] for g in r['games'])})  [{made}/{n} this run, {(time.time() - t0) / 60:.1f} min]", flush=True)
             else:
                 dead.add(topic)
             save_stock(st)
@@ -970,7 +1038,8 @@ def make(dry=False, today=None):
         raise RuntimeError(f"every waiting GTA Evolution reel's theme posted in the last {GAP_DAYS} days")
     r = min(ready, key=lambda r: (len(set(r.get("tod") or [])) != 1, r.get("sec", 9) < CLIP))   # matching day or night, then the 13 s ones; oldest first
     topic = f"evo__{r['key']}_{r['n']}"
-    title = f"GTA 6 vs GTA 5 vs GTA 4: {r['label']} {r['emoji']}" + (f" Pt. {r['n']}" if r["n"] > 1 else "")
+    games = r.get("games") or ["GTA 6", "GTA 5", "GTA 4"]
+    title = f"{' vs '.join(GAMES[g][1] for g in games)}: {r['label']} {r['emoji']}" + (f" Pt. {r['n']}" if r["n"] > 1 else "")
     print(f"      GTA EVOLUTION: {title} ({len(left) - 1} more in stock)")
     if dry:
         return topic, None
@@ -980,14 +1049,15 @@ def make(dry=False, today=None):
     got = requests.get(URL.format(r["file"]), timeout=180)
     got.raise_for_status()
     final.write_bytes(got.content)
-    (out / "props.json").write_text(json.dumps({"headA": f"{r['label']}: 2008 vs 2013 vs 2026", "pal": "vice", "gpCredit": r["credits"]},
+    (out / "props.json").write_text(json.dumps({"headA": f"{r['label']}: {' vs '.join(GAMES[g][3] for g in reversed(games))}", "pal": "vice", "gpCredit": r["credits"]},
                                                indent=2, ensure_ascii=False))
     (out / "render.json").write_text(json.dumps({"music": r["music"]}))
     (out / "upload.json").write_text(json.dumps({
         "topic": topic, "title": title, "file": str(final),
         "platforms": ["youtube", "tiktok", "instagram"],          # Dec 25: not on Facebook (stitched clips count as unoriginal there)
         "pinned_comment": "Which one looks the best to you? 👀",
-        "description": f"{r['label']} in GTA IV (2008), GTA V (2013) and GTA VI (2026), side by side.\n#GTA6 #GTAVI #GTA5 #GTA4 #gaming"},
+        "description": f"{r['label']} in {' and '.join(f'{GAMES[g][1]} ({GAMES[g][3]})' for g in games)}, side by side.\n#GTA6 #GTAVI "
+                       + " ".join("#" + GAMES[g][1].replace(" ", "") for g in games[1:]) + " #gaming"},
         indent=2, ensure_ascii=False))
     st["used"] = st["used"] + [r["file"]]
     st["last"][r["key"]] = today.isoformat()
@@ -997,7 +1067,7 @@ def make(dry=False, today=None):
         st["warned"] = today.isoformat()
     STATE.write_text(json.dumps(st, indent=2) + "\n")
     from engine import subjects
-    subjects.add("evo", f"what {r['label'].lower()} looks like in GTA IV vs GTA V vs GTA VI")
+    subjects.add("evo", f"what {r['label'].lower()} looks like across the GTA games")
     return topic, final
 
 
