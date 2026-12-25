@@ -1,4 +1,4 @@
-// ---------- Stream clips: streamers' GTA 6 Twitch moments as Daily Drop verticals ----------
+// ---------- Stream clips: streamers' GTA 6 Twitch moments as Vice Stories verticals ----------
 // A reel is a list of segments played back to back:
 //   single clip:      [cold open: 1 s of the peak] + [the trimmed moment]
 //   streamers react:  [the same moment from 2 or 3 streamers], each labelled with the streamer's name
@@ -7,7 +7,7 @@
 // the streamer's credit, then the follow card.
 import React from 'react';
 import {AbsoluteFill, Audio, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {Drop, Follow, LogoOutro, SANS, MONO, clamp01, outBack, useEdFonts} from './kit';
+import {Follow, VICE, LogoOutro, SANS, MONO, clamp01, outBack, useEdFonts} from './kit';
 import {MONT, NEO, NeoHead, useNeoFonts} from './neo';
 
 // the streamer's credit: a glass pill with a Twitch-purple dot (Dec 2026 look)
@@ -188,10 +188,9 @@ export const Brand: React.FC<{t: number}> = ({t}) => {
   return (
     <div style={{position: 'absolute', bottom: 70, left: 0, right: 0, display: 'flex', justifyContent: 'center', transformOrigin: '50% 100%',
       transform: `translateY(${-hop + bob}px) scale(${pop * (1 + squash)}, ${pop * (1 - squash)})`}}>
-      <div style={{display: 'flex', alignItems: 'center', gap: 10, padding: '8px 18px 8px 12px', borderRadius: 999, background: 'rgba(13,7,24,0.78)',
+      <div style={{display: 'flex', alignItems: 'center', gap: 10, padding: '6px 24px', borderRadius: 999, background: 'rgba(13,7,24,0.78)',
         border: '2px solid #FF4FA0', boxShadow: '0 8px 24px rgba(0,0,0,0.45)'}}>
-        <div style={{transform: `rotate(${Math.sin(t * 3) * 8}deg)`}}><Drop size={34} fill="#FF4FA0" bars="#0d0718" /></div>
-        <span style={{fontFamily: 'Instrument Serif', fontSize: 36, color: '#FFF3EA', lineHeight: 1, whiteSpace: 'nowrap'}}>The Daily <i style={{color: '#FF4FA0'}}>Drop</i></span>
+        <span style={{fontFamily: VICE.brush, fontSize: 40, color: '#FFF3EA', lineHeight: 1.1, whiteSpace: 'nowrap'}}>Vice <span style={{color: '#FFC83C'}}>Stories</span></span>
       </div>
     </div>
   );

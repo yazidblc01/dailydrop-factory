@@ -272,7 +272,7 @@ def receipt(n, today):
     ta, tb = sum(i["a"] for i in items), sum(i["b"] for i in items)
     pct = round((tb / ta - 1) * 100)
     props = {"pal": "vice", "duration": 21 + FOLLOW, "follow": follow_card(today, 21), "label": "THE RECEIPT · GTA", "hookA": "Same grocery run.", "hookB": "GTA V day vs GTA 6 day.",
-             "endA": "Same cart.", "endB": f"+{pct}% since GTA V.", "store": "DAILY DROP MARKET", "sub": "GTA V DAY VS GTA 6 DAY",
+             "endA": "Same cart.", "endB": f"+{pct}% since GTA V.", "store": "VICE STORIES MARKET", "sub": "GTA V DAY VS GTA 6 DAY",
              "colA": "2013", "colB": k_end[:4], "items": items, "printStart": 2.6, "printEnd": 12.5}
     lines = "\n".join(f"• {i['name'].title()}: ${i['a']:.2f} (Sep 2013) vs ${i['b']:.2f} ({k_end})" for i in items)
     meta = {"title": "The same grocery cart, GTA V day vs GTA 6 day 🧾",

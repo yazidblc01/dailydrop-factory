@@ -57,6 +57,7 @@ export const useEdFonts = () => {
       f('Fraunces', 'fraunces-latin-500-normal.woff2', '500'), f('Fraunces', 'fraunces-latin-500-italic.woff2', '500', 'italic'), f('Fraunces', 'fraunces-latin-700-normal.woff2', '700'),
       f('Bricolage Grotesque', 'bricolage-grotesque-latin-800-normal.woff2', '800'), f('Bricolage Grotesque', 'bricolage-grotesque-latin-500-normal.woff2', '500'),
       f('JetBrains Mono', 'jetbrains-mono-latin-500-normal.woff2', '500'), f('JetBrains Mono', 'jetbrains-mono-latin-700-normal.woff2', '700'),
+      f(VICE.brush, 'kaushan-script-latin-400-normal.woff2', '400'),
       f('Inter', 'inter-latin-600-normal.woff2', '600'), f('Inter', 'inter-latin-800-normal.woff2', '800'),
     ];
     const css = Promise.all(faces.map((x) => x.load())).then((l) => l.forEach((x) => (document.fonts as any).add(x)));
@@ -238,13 +239,10 @@ export const Drop: React.FC<{size: number; fill: string; bars: string}> = ({size
     <rect x="23" y="63" width="9" height="16" rx="2.5" fill={bars} /><rect x="36.5" y="52" width="9" height="27" rx="2.5" fill={bars} /><rect x="50" y="41" width="9" height="38" rx="2.5" fill={bars} />
   </svg>
 );
+// Dec 25: the channel is now Vice Stories: brush letters, the three sunset stripes under them (same as the profile picture)
+export const VICE = {brush: 'Kaushan Script', stripes: ['#FFC83C', '#FF7846', '#F03C78'], shade: '#3c0a46'};
 export const Logo: React.FC<{P: Pal; size?: number}> = ({P, size = 44}) => (
-  <div style={{display: 'flex', alignItems: 'center', gap: size * 0.26}}>
-    <Drop size={size} fill={P.accent} bars={P.bg} />
-    <div style={{fontFamily: P.display, fontWeight: P.dWeight, fontSize: size * (P.dItalic ? 1.02 : 0.86), letterSpacing: P.dTrack + 'em', color: P.ink, lineHeight: 1, whiteSpace: 'nowrap'}}>
-      {P.dItalic ? <>The Daily <i>Drop</i></> : 'daily drop'}
-    </div>
-  </div>
+  <div style={{fontFamily: VICE.brush, fontSize: size * 1.25, color: P.ink, lineHeight: 1, whiteSpace: 'nowrap'}}>Vice Stories</div>
 );
 export const Masthead: React.FC<{P: Pal; label: string; opacity?: number; top?: number}> = ({P, label, opacity = 1, top = 276}) => (
   <div style={{position: 'absolute', top, left: 84, width: 912, opacity}}>
@@ -273,19 +271,34 @@ export const ProgressRule: React.FC<{P: Pal; k: number}> = ({P, k}) => (
 export type Follow = {at: number; kicker: string; big: string; line: string; em: string};
 export const FollowCard: React.FC<{P: Pal; t: number; f: Follow}> = ({t, f}) => <LogoOutro t={t} at={f.at} />;   // every reel ends on the logo
 
-// ---------- the outro on every reel: the drop logo pops in on the Miami night, the wordmark, a Follow button ----------
+// ---------- the outro on every reel: "Vice" and "Stories" pop in, the stripes draw under them, a Follow button ----------
+const useBrandFonts = () => {           // stories load only their own fonts, so the ending brings its own
+  const [handle] = useState(() => delayRender('brand fonts'));
+  useEffect(() => {
+    Promise.all([new FontFace(VICE.brush, `url(${staticFile('fonts/kaushan-script-latin-400-normal.woff2')})`, {weight: '400'}),
+      new FontFace('Inter', `url(${staticFile('fonts/inter-latin-900-normal.woff2')})`, {weight: '900'})].map((x) => x.load()))
+      .then((l) => { l.forEach((x) => (document.fonts as any).add(x)); continueRender(handle); });
+  }, [handle]);
+};
 export const LogoOutro: React.FC<{t: number; at: number}> = ({t, at}) => {
+  useBrandFonts();
   const k = clamp01((t - at) / 0.25);
   if (k <= 0) return null;
-  const pop = outBack(clamp01((t - at - 0.05) / 0.4), 2.2);
-  const rise = outBack(clamp01((t - at - 0.25) / 0.4), 1.6);
+  const pop = outBack(clamp01((t - at - 0.05) / 0.4), 1.8);
+  const pop2 = outBack(clamp01((t - at - 0.15) / 0.4), 1.8);
+  const rise = outBack(clamp01((t - at - 0.4) / 0.4), 1.6);
+  const word = (size: number, top: number, p: number): React.CSSProperties => ({position: 'absolute', left: 0, width: 1080, top, textAlign: 'center', fontFamily: VICE.brush, fontSize: size,
+    lineHeight: 1, color: '#fff', whiteSpace: 'nowrap', textShadow: `${size * 0.05}px ${size * 0.05}px 0 ${VICE.shade}`, transform: `rotate(-5deg) scale(${p})`});
   return (
-    <AbsoluteFill style={{opacity: k, background: 'radial-gradient(circle at 50% 38%, #FF4FA0 0%, #7b2b8f 35%, #1a0b2e 75%)'}}>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 620, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-        <div style={{transform: `scale(${pop})`, filter: 'drop-shadow(0 30px 60px rgba(0,0,0,0.45))'}}><Drop size={260} fill="#FFF3EA" bars="#FF4FA0" /></div>
-        <div style={{fontFamily: 'Instrument Serif', fontSize: 132, color: '#FFF3EA', marginTop: 40, lineHeight: 1, opacity: clamp01((t - at - 0.15) / 0.25),
-          transform: `translateY(${(1 - rise) * 30}px)`}}>The Daily <i style={{color: '#FFE07A'}}>Drop</i></div>
-        <div style={{marginTop: 64, padding: '22px 64px', borderRadius: 999, background: '#FFF3EA', color: '#14081f', fontFamily: SANS, fontWeight: 900, fontSize: 52,
+    <AbsoluteFill style={{opacity: k, background: 'linear-gradient(180deg, #12061f 0%, #3c0a46 45%, #a3246c 80%, #FF7846 100%)'}}>
+      {VICE.stripes.map((c, i) => (
+        <div key={c} style={{position: 'absolute', left: 190, top: 1030 + i * 40, width: 700, height: 26, borderRadius: 13, background: c,
+          transform: `scaleX(${outCubic(clamp01((t - at - 0.25 - i * 0.06) / 0.3))})`, transformOrigin: 'left'}} />
+      ))}
+      <div style={word(400, 435, pop)}>Vice</div>
+      <div style={word(262, 790, pop2)}>Stories</div>
+      <div style={{position: 'absolute', left: 0, width: 1080, top: 1240, display: 'flex', justifyContent: 'center'}}>
+        <div style={{padding: '22px 64px', borderRadius: 999, background: '#fff', color: '#14081f', fontFamily: SANS, fontWeight: 900, fontSize: 52,
           boxShadow: '0 16px 40px rgba(0,0,0,0.4)', transform: `scale(${rise})`}}>＋ Follow</div>
       </div>
     </AbsoluteFill>

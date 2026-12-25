@@ -689,7 +689,7 @@ def to_props(spec):
 # ======================================================================
 # Claude: write, fact-check, look
 # ======================================================================
-GUIDE = """You write one short explainer reel (vertical video, 25-40 seconds, a narrator reads each beat's "say" aloud over captions and music, so write it to be spoken) for The Daily Drop.
+GUIDE = """You write one short explainer reel (vertical video, 25-40 seconds, a narrator reads each beat's "say" aloud over captions and music, so write it to be spoken) for Vice Stories.
 Its look is fixed and polished; you choose ONE canvas, fill its data, and tell the story in beats. Reply with ONE JSON object only.
 
 STYLE: Vox-style. A hook question, a build-up, one or two big numbers on stat cards, a twist, a closing question. Simple words a 13-year-old gets.

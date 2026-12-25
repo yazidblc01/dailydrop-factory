@@ -238,7 +238,7 @@ def build_fields(topic, meta, user, when, platforms):
             fields.append(("facebook_is_ai_generated", "true"))
     if "instagram" in platforms:
         fields += [("media_type", "REELS"), ("share_to_feed", "true"),
-                   ("instagram_title", caption[:2200]), ("audio_name", "The Daily Drop")]
+                   ("instagram_title", caption[:2200]), ("audio_name", "Vice Stories")]
     if "tiktok" in platforms:
         fields += [("tiktok_title", caption[:2200]), ("privacy_level", "PUBLIC_TO_EVERYONE"),
                    ("post_mode", "DIRECT_POST"), ("cover_timestamp", "1000")]  # 1 s in: the hook is fully on screen

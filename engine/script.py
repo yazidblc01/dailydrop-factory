@@ -30,7 +30,7 @@ COMMON_RULES = """
 - At most 3 hashtags, at the end of the description.
 """
 
-SYSTEM_STORY = """You write scripts for faceless YouTube Shorts on a data channel called The Daily Drop.
+SYSTEM_STORY = """You write scripts for faceless YouTube Shorts on a data channel called Vice Stories.
 Format: an animated line race runs from the very first second. One contender, the MYSTERY, is hidden on screen
 as "???" and only named at the reveal. Key MOMENTS of the race are shown on screen while the voice talks about them.
 MODE "top": the mystery is the one that ends up #1, so the hook asks who ends up on top.
@@ -68,7 +68,7 @@ How it must SOUND (it is read in one take by one voice):
 - Read it out loud in your head before answering: if any line sounds like a label or a log entry, rewrite it.
 """ + COMMON_RULES
 
-SYSTEM_CLASSIC = """You write scripts for faceless YouTube Shorts on a data channel called The Daily Drop.
+SYSTEM_CLASSIC = """You write scripts for faceless YouTube Shorts on a data channel called Vice Stories.
 The payoff of every video is a NUMBER or RANKING revealed near the end.
 
 Return ONLY valid JSON, no prose, in exactly this shape:

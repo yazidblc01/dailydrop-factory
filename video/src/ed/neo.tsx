@@ -1,4 +1,4 @@
-// ---------- The Daily Drop design system (Dec 2026): Miami night ----------
+// ---------- The Vice Stories design system (Dec 2026): Miami night ----------
 // One look for every format: the Miami night scene (sky, sliced sun, Art Deco skyline, neon, palms, water) as a backdrop,
 // blurred and dimmed behind content (depth of field), 3D extruded Anton headlines (white, the key word pink), a pill for
 // the series or format name, glass panels with a pink-to-cyan border, and white captions with a pink highlight.

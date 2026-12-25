@@ -1,4 +1,4 @@
-"""Stream clips: streamers' GTA 6 Twitch moments, made into Daily Drop verticals, 5 a day during the hype.
+"""Stream clips: streamers' GTA 6 Twitch moments, made into Vice Stories verticals, 5 a day during the hype.
 
 Slots (the Clock starts them through the GTA wave workflow, engine/waited.py):
     9:07, 12:07, 15:07, 20:07   one clip           make()
@@ -480,7 +480,7 @@ SCREEN = {"name": "screen", "description": "Your verdict on the clip.", "input_s
     "pinned_comment": {"type": "string", "description": "a question that gets replies"}},
     "required": ["use", "why", "score", "star", "moment", "start", "end", "peak", "story", "setup", "cold_open", "nudity", "face_visible", "dead", "captioned", "dark", "hook", "title", "description", "pinned_comment"]}}
 
-SCREEN_SYS = """You are the first filter for GTA 6 stream clips for The Daily Drop, a Shorts channel for gamers 13 to 25.
+SCREEN_SYS = """You are the first filter for GTA 6 stream clips for Vice Stories, a Shorts channel for gamers 13 to 25.
 What wins (our hit: a streamer knocks a grandma off her mobility scooter and steals it, his face cracking up on camera):
 an absurd, chaotic or funny thing happening, plus a visible reaction. Our reels carry big captions of everything said, so a
 funny line of dialogue counts too: it doesn't have to work on mute.
@@ -605,7 +605,7 @@ FINAL = {"name": "pick", "description": "Pick the clip to post, or none.", "inpu
                               "either = not clear"},
     **{k: SCREEN["input_schema"]["properties"][k] for k in ("setup", "hook", "title", "description", "pinned_comment")}},
     "required": ["pick", "score", "why", "layout", "setup", "hook", "title", "description", "pinned_comment"]}}
-FINAL_SYS = """You make the final call on which GTA 6 stream clip The Daily Drop posts (Shorts, gamers 13 to 25).
+FINAL_SYS = """You make the final call on which GTA 6 stream clip Vice Stories posts (Shorts, gamers 13 to 25).
 What wins: an absurd, chaotic or funny thing happening, with the streamer's face reacting. Our reels caption every word said,
 so a funny line of dialogue works too. Chaos is a story: an action and its consequence, or a fail and the reaction.
 Our hit: a streamer knocks a grandma off her mobility scooter and steals it. A flop: a streamer says the game is too easy as a truck drives by.

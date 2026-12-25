@@ -399,7 +399,7 @@ const Plate: React.FC<{top: number; f: number}> = ({top, f}) => {
           <Drop size={76} fill={PINK} bars={INK} />
         </div>
         <div style={{position: 'relative', overflow: 'hidden', padding: '0 6px'}}>
-          <div style={{fontFamily: 'Instrument Serif', fontStyle: 'italic', fontSize: 78, color: CREAM, lineHeight: 1.05}}>The Daily <span style={{color: PINK}}>Drop</span></div>
+          <div style={{fontFamily: 'Kaushan Script', fontSize: 78, color: CREAM, lineHeight: 1.05}}>Vice <span style={{color: PINK}}>Stories</span></div>
           <div style={{position: 'absolute', top: 0, bottom: 0, left: `${sweep * 100}%`, width: 90, transform: 'skewX(-20deg)',
             background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent)'}} />
         </div>
@@ -489,7 +489,7 @@ const SignOff: React.FC<{copy: NewsCopy; t: number}> = ({copy, t}) => {
       </div>
       <div style={{fontFamily: DISPLAY, fontWeight: 800, fontSize: 70, color: CREAM, textAlign: 'center', width: 900, lineHeight: 1.05, letterSpacing: '-0.03em',
         transform: `translateY(${(1 - k) * 50}px)`}}>“{copy.signoff}”</div>
-      <div style={{marginTop: 36, fontFamily: MONO, fontWeight: 700, fontSize: 26, color: GOLD, letterSpacing: '0.12em'}}>THE DAILY DROP · NEWS FROM LEONIDA</div>
+      <div style={{marginTop: 36, fontFamily: MONO, fontWeight: 700, fontSize: 26, color: GOLD, letterSpacing: '0.12em'}}>VICE STORIES · NEWS FROM LEONIDA</div>
     </AbsoluteFill>
   );
 };

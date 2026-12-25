@@ -10,7 +10,7 @@ CLAUDE_FAST = "claude-haiku-5-5"   # cheap model for the clip screening and chec
 # AI voiceover (ElevenLabs). False: no voice, the reels run on captions, music and effects.
 VOICE = False
 
-CHANNEL_NAME = "The Daily Drop"
+CHANNEL_NAME = "Vice Stories"
 
 # Where every video gets posted (through Upload-Post). Each one must be connected to the
 # Upload-Post profile first. Add "tiktok" and "instagram" here once they're connected.
