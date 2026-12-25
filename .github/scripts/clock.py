@@ -8,19 +8,19 @@ from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 TZ = ZoneInfo("America/Toronto")
-# (Toronto time, workflow, inputs)
-# The day (Nov 25): 3 clips, 1 original, 1 explainer. Texts from the future joined the 6:07 PM original rotation.
-# Nov 30 2026: 4 of 5 reels are our own (Instagram flagged the account as an aggregator, YouTube buried it): 1 clip a day
-SLOTS = [("12:07", "gta_waited.yml", {}),                                    # original: the rotation (chat, data race, coins, money to scale)
-         ("15:07", "gta_waited.yml", {"format": "explain"}),                 # explainer (an original until the explainers start on Dec 5)
-         ("18:07", "gta_waited.yml", {}),                                    # original: the rotation
-         ("18:47", "daily.yml", {"mode": "check"}),
-         ("19:13", "gta_waited.yml", {"format": "explain"}),                 # explainer (maps, history, money, casino, science...)
-         ("20:07", "gta_waited.yml", {"format": "streamclip"})]              # stream clip
+# (Toronto time, workflow, inputs, weekdays Mon=0; None = every day)
+# Dec 25 2026: 2 reels a day max on every platform (was 5): a 2-week test of fewer, better reels, judged Jan 9.
+#   3:07 PM: the GTA series; Tuesday and Thursday GTA Evolution (engine/waited.py "afternoon"). 6:07 PM: A Vice City Story.
+#   Saturday 4:07 PM: one stream clip, TikTok only (that day's GTA series skips TikTok).
+SLOTS = [("15:07", "gta_waited.yml", {"format": "afternoon"}, None),
+         ("16:07", "gta_waited.yml", {"format": "streamclip"}, {5}),
+         ("18:07", "gta_waited.yml", {"format": "chat"}, None),
+         ("18:47", "daily.yml", {"mode": "check"}, None)]
 # the old 6:13 AM morning reel and the catch-up job are retired (nothing schedules them any more)
 PAUSE_UNTIL = datetime(2000, 1, 1, tzinfo=TZ)
 PAUSED = set()
 LATE_OK = timedelta(minutes=90)
+SPIKES = False                             # Dec 25: off, an extra clip would break the 2 a day limit
 SPIKE_EVERY = timedelta(minutes=20)        # the spike watch (.github/scripts/spike.py), 9 AM to 11:30 PM Toronto
 SPIKE_FROM, SPIKE_TO = 9, 23.5
 LIFE = timedelta(hours=5, minutes=30)
@@ -46,7 +46,9 @@ def runs_since(workflow, since):
 def due(now):
     """Slots whose time passed less than LATE_OK ago (today or yesterday, for slots just after midnight)."""
     for day in (now.date() - timedelta(days=1), now.date()):
-        for hm, wf, inputs in SLOTS:
+        for hm, wf, inputs, days in SLOTS:
+            if days and day.weekday() not in days:
+                continue
             h, m = map(int, hm.split(":"))
             at = datetime(day.year, day.month, day.day, h, m, tzinfo=TZ)
             if hm in PAUSED and at < PAUSE_UNTIL:
@@ -79,7 +81,7 @@ def fire(at, wf, inputs):
 
 def spike_watch(now):
     """A clip blowing up right now gets its own run (format=spike) instead of waiting for the next clip slot."""
-    if not SPIKE_FROM <= now.hour + now.minute / 60 <= SPIKE_TO:
+    if not SPIKES or not SPIKE_FROM <= now.hour + now.minute / 60 <= SPIKE_TO:
         return
     try:
         import spike

@@ -602,6 +602,42 @@ def next_original(dry=False, today=None):
     return make_original(kind, dry, today)
 
 
+def only_on(topic, platforms):
+    """Limits a finished reel to these platforms (read by engine/upload.py)."""
+    f = MEDIA_DIR / topic / "upload.json"
+    meta = json.loads(f.read_text())
+    f.write_text(json.dumps({**meta, "platforms": platforms}, indent=2, ensure_ascii=False))
+
+
+def make_afternoon(dry=False, today=None):
+    """The 3:07 PM reel (Dec 25: 2 a day). GTA Evolution on Tuesday and Thursday, the GTA series the other days; each one steps in
+    for the other, then A Vice City Story. On Saturday it skips TikTok, which gets the stream clip instead."""
+    from engine import evolution, gtaseries, leonida
+    today = today or datetime.now(ZoneInfo("America/Toronto")).date()
+
+    def series():
+        for step in (leonida.next_episode, gtaseries.next_episode, gtaseries.next_episode):   # a failed episode: the next one gets a try
+            topic, final = step(dry, today)
+            if topic:
+                return topic, final
+        raise RuntimeError("no GTA series episode today")
+
+    evo = ("evolution", lambda: evolution.make(dry, today))
+    order = [evo, ("series", series)] if today.weekday() in (1, 3) else [("series", series), evo]
+    for name, go in [*order, ("story", lambda: make_original("chat", dry, today))]:
+        try:
+            topic, final = go()
+            break
+        except Exception as e:
+            print(f"      {name} failed ({e}), trying the next format")
+    else:
+        raise RuntimeError("every afternoon format failed")
+    if final and today.weekday() == 5:
+        meta = json.loads((MEDIA_DIR / topic / "upload.json").read_text())
+        only_on(topic, [p for p in meta.get("platforms") or ["youtube", "facebook", "instagram"] if p != "tiktok"])
+    return topic, final
+
+
 def make_next(dry=False, flat_only=False, today=None, kind=None, clip=None):
     """The next video in the rotation. Anything other than the waited reel falls back to it if it fails."""
     if kind == "vodmine":                      # mine stream recordings for big moments (fills the clip bank, posts nothing)
@@ -614,6 +650,8 @@ def make_next(dry=False, flat_only=False, today=None, kind=None, clip=None):
         except Exception as e:
             print(f"      spike skipped: {e}")
             return None, None
+    if kind == "afternoon":                    # the 3:07 PM reel (Dec 25)
+        return make_afternoon(dry, today)
     if kind == "explain":                      # the explainer slots (3:07 and 7:13 PM)
         from engine import explain, leonida
         afternoon = datetime.now(ZoneInfo("America/Toronto")).hour < 17
@@ -640,9 +678,12 @@ def make_next(dry=False, flat_only=False, today=None, kind=None, clip=None):
         try:
             return streamclips.make(dry, today)
         except Exception as e:                     # nothing usable: a regular GTA wave reel, so the slot is never empty
-            print(f"      stream clip failed ({e}), making the next original instead")
-            warn(f"ℹ️ No 7/10 stream clip this slot ({e}), posted the next original instead.")
-            return next_original(dry, today)
+            print(f"      stream clip failed ({e}), making a Vice City Story for TikTok instead")
+            warn(f"ℹ️ No good stream clip this week ({e}), TikTok gets a Vice City Story instead.")
+            topic, final = make_original("chat", dry, today)
+            if final:
+                only_on(topic, ["tiktok"])
+            return topic, final
     if kind == "gtamath":   # the voiced comedy countdown (3:07 and 9:07 PM slots); a waited reel if it fails
         try:
             from engine import gtamath
@@ -703,7 +744,7 @@ if __name__ == "__main__":
     ap.add_argument("--dry", action="store_true")
     ap.add_argument("--flat", action="store_true")
     ap.add_argument("--post", action="store_true", help="post right away when done")
-    ap.add_argument("--format", choices=["waited", "board", "receipt", "coins", "consoles", "bestsellers", "gtamath", "streamclip", "streamreact", "streamvs", "texts", "scale", "data", "chat", "hl", "pawn", "flip", "bars", "spike", "vodmine", "explain", "evo"], help="force one format")
+    ap.add_argument("--format", choices=["waited", "board", "receipt", "coins", "consoles", "bestsellers", "gtamath", "streamclip", "streamreact", "streamvs", "texts", "scale", "data", "chat", "hl", "pawn", "flip", "bars", "spike", "vodmine", "explain", "evo", "afternoon"], help="force one format")
     ap.add_argument("--clip", help="with --format spike: the Twitch clip id")
     a = ap.parse_args()
     import run

@@ -443,7 +443,7 @@ def zernio_body(topic, meta, media_url, when, platforms, draft, cover_url=None, 
     return body
 
 
-IG_PER_DAY, IG_FROM = 3, 12.0   # Instagram: 3 a day, the first 3 eligible reels from noon (Dec 23: account status clean again, was 2 evening ones), never clips
+IG_PER_DAY, IG_FROM = 2, 12.0   # Instagram: 2 a day (Dec 25, was 3), the first eligible reels from noon, never clips
 IG_SKIP = ("clip__", "race__", "mx__")   # Dec 23: money and stock reels got 2 to 11 Instagram views (it holds them back): their slot goes to the next reel
 
 
@@ -486,7 +486,8 @@ def finance(topic):
 # Dec 15 2026: YouTube cut the channel out of the Shorts feed on Nov 21 (right after a week of 5 reposted stream clips a day).
 # To rebuild its trust, YouTube gets only our 2 strongest formats, at most 2 a day: Vice City Stories and Leonida vs Real Life.
 # Everything else still posts to Facebook, TikTok and Instagram. Re-check Dec 28; widen again once YouTube views come back.
-YT_ONLY, YT_PER_DAY = ("story__", "series__"), 2
+# Dec 25: GTA Evolution joins (Tuesday and Thursday), still 2 a day at most.
+YT_ONLY, YT_PER_DAY = ("story__", "series__", "evo__"), 2
 
 
 def yt_ok(topic, when=None):
@@ -497,6 +498,23 @@ def yt_ok(topic, when=None):
     n = sum(1 for k, p in load_posts().items() if k != topic and p.get("posted_at") and "youtube" in (p.get("urls") or {})
             and datetime.fromisoformat(p["posted_at"]).astimezone(tz).date() == t.date())
     return n < YT_PER_DAY
+
+
+DAY_CAP = 2      # Dec 25 2026: at most 2 reels a day on each platform, whatever starts the run (the 2-week test, judged Jan 9)
+
+
+def day_full(platform, topic, when=None):
+    """True when this platform already has DAY_CAP reels today (Toronto)."""
+    tz = ZoneInfo(TZ_NAME)
+    t = (when if when.tzinfo else when.replace(tzinfo=tz)).astimezone(tz) if when else datetime.now(tz)
+    n = 0
+    for k, p in load_posts().items():
+        stamp = p.get("when") or p.get("posted_at")
+        if k == topic or not stamp or p.get("failed") or platform not in (p.get("platforms") or []):
+            continue
+        d = datetime.fromisoformat(stamp)
+        n += (d if d.tzinfo else d.replace(tzinfo=tz)).astimezone(tz).date() == t.date()
+    return n >= DAY_CAP
 
 
 def z_post(topic, when=None, only=None, draft=False):
@@ -516,6 +534,13 @@ def z_post(topic, when=None, only=None, draft=False):
     if record and "tiktok" in platforms and len(platforms) > 1 and finance(topic):
         platforms = [x for x in platforms if x != "tiktok"]
         print("      TikTok skipped (stock and money reels: TikTok flagged one as investment promotion)")
+    if record and not load_posts().get(topic, {}).get("zernio_id"):
+        full = [x for x in platforms if day_full(x, topic, when)]
+        platforms = [x for x in platforms if x not in full]
+        if full:
+            print(f"      skipped, already {DAY_CAP} reels today: {', '.join(full)}")
+        if not platforms:
+            raise RuntimeError(f"not posted: every platform already has {DAY_CAP} reels today")
     delay_ig = (record and topic.startswith("clip__") and "instagram" in platforms and len(platforms) > 1
                 and datetime.now(timezone.utc).date().isoformat() < IG_DELAY_UNTIL)
     if delay_ig:

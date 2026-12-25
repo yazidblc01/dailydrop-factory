@@ -658,6 +658,7 @@ def make(dry=False, today=None):
     (out / "render.json").write_text(json.dumps({"music": r["music"]}))
     (out / "upload.json").write_text(json.dumps({
         "topic": topic, "title": title, "file": str(final),
+        "platforms": ["youtube", "tiktok", "instagram"],          # Dec 25: not on Facebook (stitched clips count as unoriginal there)
         "pinned_comment": "Which one looks the best to you? 👀",
         "description": f"{r['label']} in GTA IV (2008), GTA V (2013) and GTA VI (2026), side by side.\n#GTA6 #GTAVI #GTA5 #GTA4 #gaming"},
         indent=2, ensure_ascii=False))
