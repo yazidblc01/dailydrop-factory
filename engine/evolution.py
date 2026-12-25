@@ -7,33 +7,37 @@ same clip moment twice and never the same theme within 7 days.
 
 Made ahead on the Mac (YouTube blocks downloads from GitHub's servers), posted from the stock by the pipeline:
 
-  Mac:      python -m engine.evolution --make 300      (runs until it has made 300 reels or every theme is used up)
-            Themes take turns (the one with the fewest reels goes next). For each theme and game it keeps a pool of scored moments:
-            when the pool runs low it scans one more no-commentary YouTube video (graphics mods filtered out, up to 5 videos per
-            game per theme): a 360p copy of its first 20 minutes, the AI scores a frame every 40 s (theme fit, day or night, first
-            or third person). A reel takes the best unused third-person moment per game (one time of day for all 3 when possible),
-            checks 3 frames of a small copy of the 13 s around it, then downloads it and checks again: all clean (no added graphics or
-            logos), third person, clearly the theme and at the reel's time of day (the same for all 3 panels), or that moment is thrown out and the next one is tried. Then the 3 clips are stacked under the
-            wordmark with music, uploaded to the repo's "evolution" release and listed in data/evo_stock.json (only the Mac writes
-            that file, so it never conflicts with the pipeline). Scores are saved, so later runs mostly just download clips.
-            Travel-proof: no internet means it waits and carries on; the stock is pushed to GitHub after every reel; a Telegram
-            message when the run stops.
-  Pipeline: make() posts the oldest waiting reel whose theme hasn't posted in 7 days (data/evolution.json, only the pipeline writes
-            it). Under 7 reels left: one Telegram warning a day.
+  Mac:      python -m engine.evolution --make 120      (runs until it has made 120 reels or every theme is used up)
+            v3 (Dec 25), the fast way. To find moments it no longer downloads videos: it reads YouTube's own preview pictures (the
+            tiny images on the seek bar, one small file for the whole video), and the AI tags up to 60 of them with ALL the themes
+            they show, so one video feeds many themes. Themes take turns (the one with the fewest reels goes next). A reel takes the
+            best unused moment per game, all 3 at the same time of day, the 3 games searched at the same time. Each 13 s clip is
+            downloaded once, and 3 of its frames are checked (no added graphics or logos, third person, clearly the theme, right
+            time of day), or the next moment is tried. Then the clips are stacked under the wordmark with music, uploaded to the
+            repo's "evolution" release and listed in data/evo_stock.json (only the Mac writes that file).
+            Nothing can hang: every download has a time limit. No internet means it waits and carries on. The stock is pushed to
+            GitHub after every reel, and Telegram says when the run stops.
+  Pipeline: make() posts a waiting reel whose theme hasn't posted in 7 days (matching day or night first, then the 13 s ones) (data/evolution.json, only the pipeline writes
+            it). Under 4 reels left: one Telegram warning a day.
 
-    python -m engine.evolution --make 300                 make up to 300 reels (about 3 cents each)
+    python -m engine.evolution --make 120                 make up to 120 reels
     python -m engine.evolution --make 2 --only rain       just that theme
     python -m engine.evolution --left                     how many reels are waiting
 """
 import argparse
 import base64
+import io
 import json
+import os
 import random
 import re
+import signal
 import socket
 import subprocess
+import threading
 import time
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -45,8 +49,9 @@ STATE = DATA_DIR / "evolution.json"          # written by the pipeline only: {"u
 WORK = MEDIA_DIR / "evolution"
 REPO, TAG = "yazidblc01/dailydrop-factory", "evolution"
 URL = f"https://github.com/{REPO}/releases/download/{TAG}/{{}}"
-LOW, GAP_DAYS, MAX_VIDEOS, NEAR = 7, 7, 5, 60     # warning level, days between two reels of a theme, videos per game per theme, seconds
-YT = ["--cookies-from-browser", "chrome", "--js-runtimes", "deno", "--no-warnings"]
+LOW, GAP_DAYS, MAX_VIDEOS, NEAR = 4, 7, 5, 60     # warning level, days between two reels of a theme, searches per game per theme, seconds
+YT = ["--js-runtimes", "deno", "--no-warnings"]
+COOKIES = ["--cookies-from-browser", "chrome"]    # only when YouTube asks "are you a bot?"
 FMT = "bv*[height<=1080][dynamic_range=SDR][ext=mp4]/bv*[height<=1080][dynamic_range=SDR]/bv*[height<=1080]"
 GAMES = [("GTA 6", "VI", "2026"), ("GTA 5", "V", "2013"), ("GTA 4", "IV", "2008")]
 ROMAN = {"GTA 6": "GTA VI", "GTA 5": "GTA V", "GTA 4": "GTA IV"}
@@ -66,7 +71,7 @@ BAD = re.compile(r"mod|reshade|ray ?trac|remaster|realistic|enb|naturalvision|gr
 # and it must look like a plain gameplay video
 PLAIN = re.compile(r"no commentary|no talking|gameplay|free ?roam|ambien|relax|driv|walk|ride|riding|cruise|4k|60 ?fps|asmr|tour|explor|"
                    r"showcase|flight|flying|sail", re.I)
-EVERY, SPAN, CLIP, FIRST = 40, 20 * 60, 13.0, 5 * 60     # frame step, minutes scanned, clip length, the quick first look
+CLIP, STEP, PICS, BATCH = 13.0, 20, 60, 15     # clip length, seconds between two preview pictures, pictures per video, pictures per AI call
 W, HB = 1080, 252                             # the frame, the wordmark band
 PH = (1920 - HB) // 3                         # 556: each game's panel
 FONTS = ROOT / "video" / "public" / "fonts"
@@ -155,20 +160,78 @@ def wait_online():
     print("      back online", flush=True)
 
 
-def net(cmd, **kw):
-    """Runs a download command; if it fails because the internet is gone, waits for it and runs it again."""
+class Skip(Exception):
+    """This video or moment can't be used: go on with the next one."""
+
+
+class Stop(Exception):
+    """Nothing will work until someone looks at it: end the run cleanly."""
+
+
+STOPPING = threading.Event()
+PROCS, LOCK = set(), threading.RLock()
+
+
+def kill(p):
+    try:
+        os.killpg(p.pid, signal.SIGKILL)              # the whole family: yt-dlp leaves its ffmpeg running otherwise
+    except (ProcessLookupError, PermissionError):
+        pass
+
+
+def run(cmd, timeout):
+    """Runs a command with a hard time limit. (code, stdout, stderr); code None = too slow, killed."""
+    if STOPPING.is_set():
+        raise KeyboardInterrupt
+    p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, stdin=subprocess.DEVNULL, text=True, errors="replace",
+                         start_new_session=True)
+    with LOCK:
+        PROCS.add(p)
+    try:
+        out, err = p.communicate(timeout=timeout)
+        if STOPPING.is_set():
+            raise KeyboardInterrupt
+        return p.returncode, out, err
+    except subprocess.TimeoutExpired:
+        kill(p)
+        p.communicate()
+        return None, "", "too slow"
+    except BaseException:
+        kill(p)
+        raise
+    finally:
+        with LOCK:
+            PROCS.discard(p)
+
+
+BLOCKED = re.compile(r"not a bot|HTTP Error 429|too many requests|rate.?limit", re.I)
+
+
+def ytdl(*args, timeout=120):
+    """yt-dlp's output. No internet: waits and tries again. Blocked by YouTube: rests, then tries with the Chrome login."""
+    blocks = 0
     while True:
         wait_online()
-        try:
-            return subprocess.run(cmd, check=True, **kw)
-        except subprocess.CalledProcessError:
-            if online():
-                raise
-            wait_online()
+        code, out, err = run(["yt-dlp", *YT, *(COOKIES if blocks else []), *args], timeout)
+        if code == 0:
+            return out
+        if BLOCKED.search(err):
+            blocks += 1
+            if blocks > 3:
+                raise Stop("YouTube is blocking downloads for now, run it again in a few hours")
+            print(f"      YouTube asks to slow down, resting {10 * blocks} min...", flush=True)
+            if STOPPING.wait(600 * blocks):
+                raise KeyboardInterrupt
+            continue
+        if not online():
+            continue
+        raise Skip(err.strip().splitlines()[-1][:120] if err.strip() else "download failed")
 
 
-def sh(*a):
-    return net(list(a), text=True, capture_output=True).stdout
+def ffmpeg(*args, timeout=180):
+    code, _, err = run(["ffmpeg", "-v", "error", "-y", *map(str, args)], timeout)
+    if code != 0:
+        raise Skip(f"ffmpeg: {err.strip()[-160:]}")
 
 
 def push_stock():
@@ -176,7 +239,10 @@ def push_stock():
     if not online():
         return
     def git(*a):
-        return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True)
+        try:
+            return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, timeout=90)
+        except subprocess.TimeoutExpired:
+            return subprocess.CompletedProcess(a, 1, "", "git was too slow")
     git("add", "data/evo_stock.json")
     if git("diff", "--cached", "--quiet").returncode == 0:
         return
@@ -187,16 +253,28 @@ def push_stock():
         print(f"      stock not pushed yet ({(r.stderr or '').strip()[:120]}), next reel tries again")
 
 
+# what stays on this Mac (moments found, videos looked at): big, and only useful here, so it never goes to GitHub
+POOL = WORK / "pool.json"
+LOCAL = ("pool", "scanned", "looked", "tries", "titles")
+
+
 def load_stock():
     st = json.loads(STOCK.read_text()) if STOCK.exists() else {}
+    if POOL.exists():
+        st.update(json.loads(POOL.read_text()))
     st["made"] = [r for r in st.get("made", []) if r.get("v") == 2]      # v1 reels (old design) never post
-    for k in ("pool", "scanned", "spent"):
+    for k in ("spent", *LOCAL):
         st.setdefault(k, {})
     return st
 
 
 def save_stock(st):
-    STOCK.write_text(json.dumps(st, indent=1, ensure_ascii=False) + "\n")
+    with LOCK:                                            # written aside then swapped in, so a kill never leaves half a file
+        WORK.mkdir(parents=True, exist_ok=True)
+        for f, d in ((POOL, {k: st[k] for k in LOCAL}), (STOCK, {k: v for k, v in st.items() if k not in LOCAL})):
+            tmp = f.with_suffix(".tmp")
+            tmp.write_text(json.dumps(d, indent=1, ensure_ascii=False) + "\n")
+            tmp.replace(f)
 
 
 def load_state():
@@ -225,9 +303,9 @@ def clean_up(st):
     todo = sorted(v for v in vids if v not in titles)
     for i in range(0, len(todo), 40):
         wait_online()
-        r = subprocess.run(["yt-dlp", *YT, "--ignore-errors", "--skip-download", "--print", "%(id)s\t%(title)s",
-                            *[f"https://www.youtube.com/watch?v={v}" for v in todo[i:i + 40]]], text=True, capture_output=True)
-        for line in r.stdout.splitlines():
+        _, out, _ = run(["yt-dlp", *YT, "--ignore-errors", "--skip-download", "--print", "%(id)s\t%(title)s",
+                         *[f"https://www.youtube.com/watch?v={v}" for v in todo[i:i + 40]]], 400)
+        for line in out.splitlines():
             v, _, t = line.partition("\t")
             titles[v] = t
     bad_vids = set()
@@ -243,7 +321,7 @@ def clean_up(st):
             per[g] = [v for v in seen if v not in gone]
     n = 0
     for r in st["made"]:
-        if not r.get("bad") and (r["file"] in BANNED or any(not ok_title(s["game"], titles.get(s["video"], "")) for s in r.get("sources", []))):
+        if not r.get("bad") and (r["file"] in BANNED or any(titles.get(s["video"]) and not ok_title(s["game"], titles[s["video"]]) for s in r.get("sources", []))):
             r["bad"] = True
             n += 1
     print(f"   clean-up: {len(bad_vids)} wrong videos dropped, {n} reels marked bad (never post)")
@@ -257,13 +335,17 @@ def ok_title(game, title):
         and not re.search(PLACES[game], title, re.I) and not BAD.search(title) and bool(PLAIN.search(title))
 
 
+SEARCHES = {}
+
+
 def find_video(game, topic, skip=()):
     """The first clean long video over a few searches. (id, duration, title, channel) or None."""
     base = TOPICS[topic][2]
     short = base.split(" no ")[0]
     for q in (f"{game} {base}", f"{ROMAN[game]} {base}", f"{game} {short} no commentary", f"{game} {short}"):
-        out = sh("yt-dlp", *YT, "--flat-playlist", "--print", "%(id)s\t%(duration)s\t%(channel)s\t%(title)s", f"ytsearch20:{q}")
-        for line in out.splitlines():
+        if q not in SEARCHES:
+            SEARCHES[q] = ytdl("--flat-playlist", "--print", "%(id)s\t%(duration)s\t%(channel)s\t%(title)s", f"ytsearch20:{q}")
+        for line in SEARCHES[q].splitlines():
             vid, dur, ch, title = (line.split("\t") + ["", "", "", ""])[:4]
             if vid in skip or dur in ("", "NA") or float(dur) < 6 * 60 or not ok_title(game, title):
                 continue
@@ -271,37 +353,122 @@ def find_video(game, topic, skip=()):
     return None
 
 
-LOW_FMT = "bv*[height<=360][ext=mp4]/bv*[height<=360]/wv*"
+def previews(vid):
+    """YouTube's seek bar pictures for the whole video: [(seconds, jpeg bytes)], at least STEP s apart, at most PICS of them."""
+    import requests
+    from PIL import Image
+    j = json.loads(ytdl("-j", "-f", "sb0", f"https://www.youtube.com/watch?v={vid}", timeout=60))
+    cols, rows, dur = j["columns"], j["rows"], float(j["duration"])
+    each = 1 / j["fps"] if j.get("fps") else j["fragments"][0]["duration"] / (cols * rows)
+    total = min(int(dur / each), len(j["fragments"]) * cols * rows)
+    want = [k for k in range(total) if 20 <= k * each <= dur - 25]
+    gap = max(1, round(STEP / each), -(-len(want) // PICS))
+    want = want[::gap]
+    sheets = {}
 
-
-def low_copy(vid, a, b, out):
-    net(["yt-dlp", *YT, "-q", "-f", LOW_FMT, "--download-sections", f"*{a}-{b}", "--force-keyframes-at-cuts",
-                    "-o", str(out), f"https://www.youtube.com/watch?v={vid}"])
-
-
-def frames(vid, a, b, tag):
-    """A small 360p copy of seconds a to b, then a frame every EVERY seconds from it."""
-    low = WORK / f"{tag}_low.mp4"
-    low_copy(vid, a, b, low)
+    def get(n):
+        for i in range(3):
+            try:
+                r = requests.get(j["fragments"][n]["url"], timeout=20)
+                r.raise_for_status()
+                return n, Image.open(io.BytesIO(r.content)).convert("RGB")
+            except Exception:
+                wait_online()
+                time.sleep(1 + i)
+        return n, None
+    with ThreadPoolExecutor(6) as ex:
+        sheets = dict(ex.map(get, sorted({k // (cols * rows) for k in want})))
     out = []
-    for t in range(0, b - a - 15, EVERY):
-        f = WORK / f"{tag}_{t}.jpg"
-        r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(t), "-i", str(low), "-frames:v", "1", "-vf", "scale=-2:360", str(f)])
-        if r.returncode == 0 and f.exists():
-            out.append((a + t, f))
-    low.unlink(missing_ok=True)
+    w, h = j["width"], j["height"]
+    for k in want:
+        im = sheets.get(k // (cols * rows))
+        x, y = (k % (cols * rows)) % cols * w, (k % (cols * rows)) // cols * h
+        if im is None or x + w > im.width or y + h > im.height:
+            continue
+        b = io.BytesIO()
+        im.crop((x, y, x + w, y + h)).save(b, "JPEG", quality=88)
+        out.append((round(k * each), b.getvalue()))
     if not out:
-        raise RuntimeError("no frames came down: open youtube.com in Chrome (logged in) and run again")
+        raise Skip("no preview pictures")
     return out
 
 
-def ask_scores(images, topic):
-    """[(score 0-10, "day"/"night", "1st"/"3rd", "clean"/"edit")] for jpg paths, one call. Stops at once if the AI gives no scores."""
+def ai(content, max_tokens):
+    """The AI's answer as one JSON object (None if it isn't one). Waits when offline; a refused key or no credit ends the run."""
     import anthropic
+    while True:
+        if STOPPING.is_set():
+            raise KeyboardInterrupt
+        wait_online()
+        try:
+            r = anthropic.Anthropic(timeout=90, max_retries=4).messages.create(model=CLAUDE_FAST, max_tokens=max_tokens,
+                                                                              messages=[{"role": "user", "content": content}])
+            break
+        except anthropic.APIConnectionError:
+            if online():
+                raise Skip("the AI did not answer")
+        except anthropic.APIStatusError as e:
+            if e.status_code in (400, 401, 403, 404):
+                raise Stop(f"the AI refused the request: {str(e)[:160]}")
+            raise Skip(f"the AI is busy ({e.status_code})")
+    txt = "".join(b.text for b in r.content if getattr(b, "type", "") == "text")
+    m = re.search(r"\{.*\}", txt, re.S)
+    try:
+        return json.loads(m.group(0)) if m else None
+    except ValueError:
+        return None
+
+
+def picture(data):
+    return {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": base64.b64encode(data).decode()}}
+
+
+def tag(pics):
+    """Every theme each preview picture shows: [(seconds, "day"/"night", {theme: score})], only clean third-person gameplay."""
+    themes = "\n".join(f"{k}: {v[3]}" for k, v in TOPICS.items())
+
+    def one(part):
+        content = []
+        for k, (_, data) in enumerate(part):
+            content += [{"type": "text", "text": f"frame {k}"}, picture(data)]
+        content.append({"type": "text", "text": "These are small frames from a GTA gameplay video. Themes (key: what the frame must show):\n"
+                        f"{themes}\n\nFor each frame, list the themes that are clearly a main subject of it, with a score 5 to 10 for how "
+                        "clearly and beautifully it shows (at most 6 themes, be strict, only what you really see). "
+                        "Leave a frame out completely if it is a menu, map, loading or black screen, cutscene with subtitles, first person or "
+                        "inside a car, has a webcam, guns, blood or violence, or anything the video maker added (titles, stats, split screen, "
+                        "borders, a logo). The game's own minimap and HUD are fine. d = day (sunrise and sunset too), n = night. "
+                        'Answer with one JSON object only, e.g. {"0": ["d", {"beach": 8, "waves": 6}], "3": ["n", {"traffic": 7}]}. '
+                        "{} if no frame is usable."})
+        try:
+            got = ai(content, 3000)
+        except Skip:
+            got = None
+        if got is None:
+            return None
+        out = []
+        for k, v in got.items():
+            try:
+                t = part[int(re.sub(r"\D", "", str(k)))][0]
+                sc = {a: float(b) for a, b in v[1].items() if a in TOPICS and float(b) >= 5}
+                if sc:
+                    out.append((t, "night" if str(v[0]).lower().startswith("n") else "day", sc))
+            except (ValueError, IndexError, TypeError, AttributeError, KeyError):
+                continue
+        return out
+    parts = [pics[i:i + BATCH] for i in range(0, len(pics), BATCH)]
+    with ThreadPoolExecutor(4) as ex:
+        res = list(ex.map(one, parts))
+    if all(r is None for r in res):
+        raise Skip("the AI gave no answer")
+    return [x for r in res if r for x in r]
+
+
+def ask_scores(images, topic):
+    """[(score 0-10, "day"/"night", "1st"/"3rd", "clean"/"edit")] for jpg paths, one call."""
     content = []
     for k, f in enumerate(images):
         content += [{"type": "text", "text": f"frame {k}"},
-                    {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": base64.b64encode(Path(f).read_bytes()).decode()}}]
+                    picture(Path(f).read_bytes())]
     content.append({"type": "text", "text": f"For each frame: a score 0 to 10 for how clearly and beautifully it shows: {TOPICS[topic][3]}. "
                     "Be strict: at most 2 if that is not clearly the main subject of the frame. "
                     "Plain gameplay only: 0 for menus, maps, loading or black screens, cutscene subtitles, big text, webcams, guns, "
@@ -310,20 +477,10 @@ def ask_scores(images, topic):
                     "lap times, speed, split screen, picture in picture, borders, a channel logo or watermark in a corner); the game's "
                     'own minimap and HUD are fine. Answer with one JSON object only, e.g. '
                     '{"0": [7, "day", "3rd", "clean"], "1": [0, "night", "1st", "edit"]}.'})
-    while True:
-        wait_online()
-        try:
-            r = anthropic.Anthropic().messages.create(model=CLAUDE_FAST, max_tokens=2000, messages=[{"role": "user", "content": content}])
-            break
-        except (anthropic.APIConnectionError, anthropic.APITimeoutError):
-            if online():
-                raise
-            wait_online()
-    txt = "".join(b.text for b in r.content if getattr(b, "type", "") == "text")
-    m = re.search(r"\{.*\}", txt, re.S)
-    if not m:
-        raise RuntimeError(f"the AI gave no scores (stop: {r.stop_reason}, text: {txt[:200]!r})")
-    got = {re.sub(r"\D", "", str(k)): v for k, v in json.loads(m.group(0)).items()}
+    raw = ai(content, 2000)
+    if raw is None:
+        raise Skip("the AI gave no scores")
+    got = {re.sub(r"\D", "", str(k)): v for k, v in raw.items()}
     out = []
     for k in range(len(images)):
         v = got.get(str(k)) or [0, "day", "1st", "edit"]
@@ -338,42 +495,42 @@ def good(s, cam, clean):
     return s >= 5 and "3" in cam and clean.startswith("clean")
 
 
-def scan(st, topic, game):
-    """Scans one more video for this theme and game; adds its good, clean, third-person moments (5+) to the pool. A quick look at the
-    first 5 minutes first: nothing close to the theme there (all under 3) and the rest is skipped. False if none left to scan."""
-    seen = st["scanned"].setdefault(topic, {}).setdefault(game, [])
-    if len(seen) >= MAX_VIDEOS:
-        return False
-    found = find_video(game, topic, seen)
+def look(st, topic, game):
+    """Looks through one more video (searched for this theme) and adds its moments to the pools of EVERY theme it shows.
+    False when this theme and game are out of searches."""
+    with LOCK:
+        looked = st["looked"].setdefault(game, [])
+        tries = st["tries"].setdefault(topic, {})
+        if tries.get(game, 0) >= MAX_VIDEOS:
+            return False
+        tries[game] = tries.get(game, 0) + 1
+    try:
+        found = find_video(game, topic, looked)
+    except Skip as e:
+        print(f"      {game}: search failed ({e})")
+        return True
     if not found:
-        seen.append(f"none{len(seen)}")                   # count the empty search so it isn't retried forever
+        tries[game] = MAX_VIDEOS
         return False
-    vid, dur, title, ch = found
-    end = int(min(dur, SPAN))
-    tag = f"{topic}_{game[-1]}"
-    shots, scores = [], []
-    for a, b in ((0, min(end, FIRST)), (FIRST, end)):
-        if a >= b - 30:
-            continue
-        try:
-            got = frames(vid, a, b, tag)
-        except subprocess.CalledProcessError:          # age-restricted, private, removed...: skip this video, next one
-            print(f"      {game}: can't download \"{title[:50]}\", skipped")
-            seen.append(vid)
-            return True
-        for i in range(0, len(got), 8):
-            scores += ask_scores([f for _, f in got[i:i + 8]], topic)
-        for _, f in got:
-            f.unlink(missing_ok=True)
-        shots += got
-        if a == 0 and max((s for s, *_ in scores), default=0) < 3:
-            break                                         # nothing close to the theme in the first 5 minutes
-    seen.append(vid)                                      # counted only once it really came down
-    pool = st["pool"].setdefault(topic, {}).setdefault(game, [])
-    ok = [{"vid": vid, "t": t, "s": s, "tod": tod, "ch": ch, "title": title}
-          for (t, _), (s, tod, cam, clean) in zip(shots, scores) if good(s, cam, clean)]
-    pool += ok
-    print(f"      {game}: scanned \"{title[:50]}\": {len(ok)} good moments (best {max([g['s'] for g in ok], default=0):.0f}/10)")
+    vid, _, title, ch = found
+    t0 = time.time()
+    try:
+        tagged = tag(previews(vid))
+    except Skip as e:
+        looked.append(vid)
+        print(f"      {game}: skipped \"{title[:45]}\" ({e})")
+        return True
+    with LOCK:
+        looked.append(vid)
+        st.setdefault("titles", {})[vid] = title
+        n = Counter()
+        for key in TOPICS:                                   # the 12 best of this video per theme are plenty
+            best = sorted(((sc[key], t, tod) for t, tod, sc in tagged if key in sc), reverse=True)[:12]
+            if best:
+                st["pool"].setdefault(key, {}).setdefault(game, []).extend({"vid": vid, "t": t, "s": s, "tod": tod, "ch": ch} for s, t, tod in best)
+                n[key] = len(best)
+        save_stock(st)
+    print(f"      {game}: \"{title[:45]}\": {sum(n.values())} moments for {len(n)} themes, {n[topic]} for {topic} ({time.time() - t0:.0f} s)", flush=True)
     return True
 
 
@@ -407,26 +564,19 @@ def window(m):
     return a, a + int(CLIP) + 1
 
 
-def precheck(m, topic, tod):
-    """The 3 check frames from a small 360p copy of the window first: a bad moment costs seconds, not a full-quality download."""
-    a, b = window(m)
-    low = WORK / "pre_low.mp4"
-    low_copy(m["vid"], a, b, low)
-    try:
-        return verify(low, topic, tod)
-    finally:
-        low.unlink(missing_ok=True)
-
-
 def clip(m, out):
     raw = WORK / f"{out.stem}_raw.mp4"
-    a, b = window(m)
-    net(["yt-dlp", *YT, "-q", "-f", FMT, "--download-sections", f"*{a}-{b}", "--force-keyframes-at-cuts",
-         "-o", str(raw), f"https://www.youtube.com/watch?v={m['vid']}"])
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-t", str(CLIP), "-an", "-vf",
-                    f"scale={W}:{PH}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{PH},setsar=1,fps=30",
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", str(out)], check=True)
     raw.unlink(missing_ok=True)
+    a, b = window(m)
+    try:
+        ytdl("-q", "-f", FMT, "--download-sections", f"*{a}-{b}", "--force-keyframes-at-cuts", "--force-overwrites",
+             "-o", str(raw), f"https://www.youtube.com/watch?v={m['vid']}", timeout=150)
+        ffmpeg("-i", raw, "-t", CLIP, "-an", "-vf",
+               f"scale={W}:{PH}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{PH},setsar=1,fps=30",
+               "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", out)
+    finally:
+        for f in WORK.glob(f"{raw.stem}*"):
+            f.unlink(missing_ok=True)
 
 
 def verify(part, topic, tod):
@@ -434,7 +584,9 @@ def verify(part, topic, tod):
     shots = []
     for i, t in enumerate((0.5, CLIP / 2, CLIP - 0.6)):
         f = WORK / f"{part.stem}_v{i}.jpg"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(t), "-i", str(part), "-frames:v", "1", "-vf", "scale=-2:360", str(f)], check=True)
+        ffmpeg("-ss", t, "-i", part, "-frames:v", "1", "-vf", "scale=-2:360", f)
+        if not f.exists():
+            raise Skip("the clip came out too short")
         shots.append(f)
     sc = ask_scores(shots, topic)
     for f in shots:
@@ -493,72 +645,104 @@ def stack(parts, track, start, out):
     overlay(lab)
     fc = (f"color=c=0x14081E:s={W}x1920:r=30:d={CLIP}[bg];[0:v][1:v][2:v]vstack=inputs=3[s];[bg][s]overlay=0:{HB}[b];"
           f"[b][3:v]overlay=0:0[v];[4:a]volume=0.5,afade=t=out:st={CLIP - 1:.1f}:d=1[a]")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", *sum([["-i", str(p)] for p in parts], []), "-i", str(lab),
+    ffmpeg(*sum([["-i", str(p)] for p in parts], []), "-i", str(lab),
                     "-ss", str(start), "-i", str(ROOT / "video" / "public" / "music" / track),
                     "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-t", str(CLIP), "-c:v", "libx264", "-preset", "veryfast",
-                    "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-movflags", "+faststart", str(out)], check=True)
+                    "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-movflags", "+faststart", str(out), timeout=300)
 
 
 def upload_asset(f):
-    if subprocess.run(["gh", "release", "view", TAG, "-R", REPO], capture_output=True).returncode:
-        sh("gh", "release", "create", TAG, "-R", REPO, "--title", "GTA Evolution reels", "--notes", "Made by engine/evolution.py on the Mac.")
-    for i in range(4):
-        try:
-            sh("gh", "release", "upload", TAG, str(f), "-R", REPO, "--clobber")
+    err = ""
+    for i in range(5):
+        wait_online()
+        if run(["gh", "release", "view", TAG, "-R", REPO], 60)[0]:
+            run(["gh", "release", "create", TAG, "-R", REPO, "--title", "GTA Evolution reels", "--notes", "Made by engine/evolution.py on the Mac."], 60)
+        code, _, err = run(["gh", "release", "upload", TAG, str(f), "-R", REPO, "--clobber"], 300)
+        if code == 0:
             return
-        except subprocess.CalledProcessError as e:
-            print(f"      upload failed ({(e.stderr or '').strip()[:120]}), retry {i + 1}/4")
-            time.sleep(15 * (i + 1))
-    raise RuntimeError("upload failed 4 times")
+        print(f"      upload failed ({err.strip()[:120]}), retry {i + 1}/5")
+        if STOPPING.wait(15 * (i + 1)):
+            raise KeyboardInterrupt
+    raise Stop(f"upload to GitHub failed 5 times: {err.strip()[:120]}")
 
 
-def try_tod(st, topic, tod):
-    """A clip per game, all at this time of day. (parts, moments) or None."""
-    parts, chosen = [], []
-    for gi, (g, roman, _) in enumerate(GAMES):
-        part = WORK / f"{topic}_{roman}.mp4"
-        for _ in range(8):                                   # moments to try for this game
-            while not at(st, topic, g, tod) and scan(st, topic, g):
-                save_stock(st)
-            pool = at(st, topic, g, tod)
-            if not pool:
+def games_at_once(fn):
+    """fn(game index) for the 3 games at the same time; the 3 results."""
+    with ThreadPoolExecutor(3) as ex:
+        jobs = [ex.submit(fn, i) for i in range(3)]
+        try:
+            return [j.result() for j in jobs]
+        except BaseException as e:
+            if isinstance(e, (KeyboardInterrupt, Stop)):
+                stop_all()
+            raise
+
+
+def stop_all():
+    STOPPING.set()
+    with LOCK:
+        for p in list(PROCS):
+            kill(p)
+
+
+def get_clip(st, topic, tod, gi):
+    """The best unused moment of one game that passes the check: (file, moment) or None."""
+    g, roman, _ = GAMES[gi]
+    part = WORK / f"{topic}_{roman}.mp4"
+    for _ in range(8):                                       # moments to try for this game
+        while not at(st, topic, g, tod):
+            if not look(st, topic, g):
                 print(f"      {topic}: no {tod} {g} moment left")
-                break
-            m = pool[0]
+                return None
+        with LOCK:
+            m = at(st, topic, g, tod)[0]
             spend(st, m)                                     # spent whatever happens: never tried twice
-            try:
-                ok, sc = precheck(m, topic, tod)
-                if ok:
-                    clip(m, part)
-                    ok, sc = verify(part, topic, tod)
-            except subprocess.CalledProcessError:
-                continue
-            if ok:
-                chosen.append(m)
-                parts.append(part)
-                break
-            print(f"      {g}: clip failed the check {[(int(s), t, c, e) for s, t, c, e in sc]}, next moment")
-        if len(chosen) <= gi:                                # this game found nothing at this time of day
-            for p in parts:
-                p.unlink(missing_ok=True)
-            return None
-    return parts, chosen
+        try:
+            clip(m, part)
+            ok, sc = verify(part, topic, tod)
+        except Skip as e:
+            print(f"      {g}: moment skipped ({e})")
+            continue
+        if ok:
+            return part, m
+        print(f"      {g}: clip failed the check {[(int(s), t, c, e) for s, t, c, e in sc]}, next moment")
+    return None
+
+
+def fill(st, topic):
+    """Looks for videos until every game has 2 moments at the same time of day. False when some game has none at either."""
+    def short(tod, need):
+        return [i for i, (g, _, _) in enumerate(GAMES) if len(at(st, topic, g, tod)) < need]
+    out = set()
+    while True:
+        tod = min(("day", "night"), key=lambda t: (len(short(t, 2)), -sum(len(at(st, topic, g, t)) for g, _, _ in GAMES)))
+        todo = [i for i in short(tod, 2) if i not in out]
+        if not todo:
+            break
+        got = games_at_once(lambda i: look(st, topic, GAMES[i][0]) if i in todo else True)
+        out |= {i for i in todo if not got[i]}
+    return any(not short(t, 1) for t in ("day", "night"))
 
 
 def make_one(st, topic):
     """One reel for this theme (the same time of day in all 3 panels), or None when no time of day works for all 3 games."""
     label, emoji, _, _ = TOPICS[topic]
-    for g, _, _ in GAMES:                                    # every game's pool first, so day or night is picked on all 3
-        while len(fresh(st, topic, g)) < 2 and scan(st, topic, g):
-            save_stock(st)
-        if not fresh(st, topic, g):
-            print(f"      {topic}: no usable {g} moment left")
-            return None
+    if not fill(st, topic):
+        print(f"      {topic}: no time of day where all 3 games have a moment")
+        return None
+    got = None
     for tod in tod_order(st, topic):
-        got = try_tod(st, topic, tod)
-        if got:
+        if not all(at(st, topic, g, tod) for g, _, _ in GAMES):
+            continue
+        res = games_at_once(lambda i: get_clip(st, topic, tod, i))
+        if all(res):
+            got = [r[0] for r in res], [r[1] for r in res]
             break
-    else:
+        for r in res:                                        # the good clips of the other games go back in the pool
+            if r:
+                r[0].unlink(missing_ok=True)
+                st["spent"][r[1]["vid"]].remove(r[1]["t"])
+    if not got:
         return None
     parts, chosen = got
     track, start = music()
@@ -570,7 +754,7 @@ def make_one(st, topic):
         p.unlink(missing_ok=True)
     upload_asset(final)
     final.unlink(missing_ok=True)
-    return {"v": 2, "key": topic, "n": n, "file": name, "label": label, "emoji": emoji, "music": track,
+    return {"v": 2, "sec": CLIP, "key": topic, "n": n, "file": name, "label": label, "emoji": emoji, "music": track,
             "credits": ", ".join(dict.fromkeys(f"{m['ch'].strip()} on YouTube" for m in chosen if m.get("ch"))),
             "tod": [m["tod"] for m in chosen], "scores": [m["s"] for m in chosen], "made": date.today().isoformat(),
             "sources": [{"game": g, "video": m["vid"], "t": m["t"]} for (g, _, _), m in zip(GAMES, chosen)]}
@@ -591,22 +775,16 @@ def make_many(n, only=None):
                 break
             topic = min(todo, key=lambda k: (counts[k], random.random()))      # the theme with the fewest reels goes next
             print(f"\n   {topic.upper()} #{counts[topic] + 1}")
+            t0 = time.time()
             try:
                 r = make_one(st, topic)
-            except RuntimeError as e:
-                if "no scores" in str(e) or "no frames" in str(e):
-                    raise
-                print(f"      {topic} failed: {str(e)[:300]}")
-                r = None
-            except (KeyboardInterrupt, SystemExit):
-                raise
-            except Exception as e:
-                print(f"      {topic} failed: {str(e)[:300]}")
+            except (Skip, OSError, ValueError, KeyError) as e:
+                print(f"      {topic} failed: {type(e).__name__} {str(e)[:300]}")
                 r = None
             if r:
                 st["made"].append(r)
                 made += 1
-                print(f"      -> {r['file']} (scores {r['scores']}, {r['tod']})  [{made}/{n} this run]")
+                print(f"      -> {r['file']} (scores {r['scores']}, {r['tod']})  [{made}/{n} this run, {(time.time() - t0) / 60:.1f} min]", flush=True)
             else:
                 dead.add(topic)
             save_stock(st)
@@ -616,9 +794,14 @@ def make_many(n, only=None):
             why = f"it made the {n} asked for"
     except KeyboardInterrupt:
         why = "you stopped it"
+    except Stop as e:
+        why = str(e)
     except Exception as e:
-        why = f"it crashed: {str(e)[:200]}"
+        why = f"it crashed: {type(e).__name__} {str(e)[:200]}"
     finally:
+        stop_all()
+        print("\n   saving, don't press anything...", flush=True)
+        signal.signal(signal.SIGINT, signal.SIG_IGN)
         save_stock(st)
         push_stock()
         left = len(waiting())
@@ -636,12 +819,12 @@ def make(dry=False, today=None):
     st = load_state()
     left = waiting()
     if not left:
-        raise RuntimeError("no GTA Evolution reels in stock (run python -m engine.evolution --make 300 on the Mac)")
+        raise RuntimeError("no GTA Evolution reels in stock (run python -m engine.evolution --make 120 on the Mac)")
     cutoff = (today - timedelta(days=GAP_DAYS)).isoformat()
     ready = [r for r in left if st["last"].get(r["key"], "0000") <= cutoff]
     if not ready:
         raise RuntimeError(f"every waiting GTA Evolution reel's theme posted in the last {GAP_DAYS} days")
-    r = ready[0]
+    r = min(ready, key=lambda r: (len(set(r.get("tod") or [])) != 1, r.get("sec", 9) < CLIP))   # matching day or night, then the 13 s ones; oldest first
     topic = f"evo__{r['key']}_{r['n']}"
     title = f"GTA 6 vs GTA 5 vs GTA 4: {r['label']} {r['emoji']}" + (f" Pt. {r['n']}" if r["n"] > 1 else "")
     print(f"      GTA EVOLUTION: {title} ({len(left) - 1} more in stock)")
@@ -666,7 +849,7 @@ def make(dry=False, today=None):
     st["last"][r["key"]] = today.isoformat()
     if len(left) - 1 < LOW and st.get("warned") != today.isoformat():
         from engine.texts import warn
-        warn(f"⚠️ Only {len(left) - 1} GTA Evolution reels left. On the Mac: python -m engine.evolution --make 300")
+        warn(f"⚠️ Only {len(left) - 1} GTA Evolution reels left. On the Mac: python -m engine.evolution --make 120")
         st["warned"] = today.isoformat()
     STATE.write_text(json.dumps(st, indent=2) + "\n")
     from engine import subjects
