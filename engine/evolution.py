@@ -7,6 +7,9 @@ the 2021 remasters. A game without a good clip is replaced by another one. If on
 theme but don't have to match; the same time of day is preferred, not required. A theme that finds nothing becomes a plain driving
 reel. A theme comes back with new moments, never the same moment twice and never the same theme within 7 days.
 
+v5 (Dec 25): action themes (chases, explosions, shootouts, rampages, blood...) are made and posted first; the bloodiest ones (HEAVY)
+post at most once every 7 days. Lowest quality: 720p for GTA 6 and 5, 480p for the older games, sharper videos first.
+
 Made ahead on the Mac (YouTube blocks downloads from GitHub's servers), posted from the stock by the pipeline:
 
   Mac:      python -m engine.evolution --make 120      (runs until it has made 120 reels or every theme is used up)
@@ -14,12 +17,12 @@ Made ahead on the Mac (YouTube blocks downloads from GitHub's servers), posted f
             tiny images on the seek bar, one small file for the whole video), and the AI tags up to 60 of them with ALL the themes
             they show, so one video feeds many themes. Themes take turns (the one with the fewest reels goes next). A reel takes the
             best unused moment per game, the games searched at the same time. 3 frames of each moment are checked before anything is
-            downloaded (HD, no added graphics or logos, third person, the theme there), or the next moment is tried. Black bars are
+            downloaded (quality, no added graphics or logos, third person, the theme there), or the next moment is tried. Black bars are
             cropped off. Then the clips are stacked under the wordmark with music, uploaded to the repo's "evolution" release and
             listed in data/evo_stock.json (only the Mac writes that file).
             Nothing can hang: every download has a time limit. No internet means it waits and carries on. The stock is pushed to
             GitHub after every reel, and Telegram says when the run stops.
-  Pipeline: make() posts a waiting reel whose theme hasn't posted in 7 days (matching day or night first, then the 13 s ones) (data/evolution.json, only the pipeline writes
+  Pipeline: make() posts a waiting reel whose theme hasn't posted in 7 days (action first, then matching day or night, then the 13 s ones) (data/evolution.json, only the pipeline writes
             it). Under 4 reels left: one Telegram warning a day.
 
     python -m engine.evolution --make 120                 make up to 120 reels
@@ -53,6 +56,7 @@ REPO, TAG = "yazidblc01/dailydrop-factory", "evolution"
 URL = f"https://github.com/{REPO}/releases/download/{TAG}/{{}}"
 LOW, GAP_DAYS, NEAR, SPARE = 4, 7, 60, 15     # warning level, days between two reels of a theme, seconds, driving reels in stock at most
 YT = ["--js-runtimes", "deno", "--no-warnings"]
+LEAST = {"GTA 6": 720, "GTA 5": 720}            # lowest quality allowed (older games: 480), the sharpest one goes first
 COOKIES = ["--cookies-from-browser", "chrome"]    # only when YouTube asks "are you a bot?"
 FMT = "bv*[height<=1080][dynamic_range=SDR][ext=mp4]/bv*[height<=1080][dynamic_range=SDR]/bv*[height<=1080]"
 # key (also the search words), the other way people write it, short name in titles, name on the panel, year
@@ -71,16 +75,18 @@ NAME = {"GTA 6": r"\b(gta ?(6|vi)|grand theft auto:? (6|vi))\b",
 PLACES = {"GTA 6": r"los santos|liberty city|san andreas", "GTA 5": r"liberty city|vice city|leonida",
           "GTA 4": r"los santos|vice city|leonida|san andreas", "GTA San Andreas": r"vice city|liberty city|leonida|online",
           "GTA Vice City": r"los santos|san andreas|liberty city|leonida|lucia|jason|2026|gta ?6", "GTA 3": r"los santos|vice city|leonida|san andreas"}
+# violence in a title: only allowed when looking for an action theme (a calm theme wants a calm video)
+ROUGH = re.compile(r"\b(kill\w*|shoot\w*|shot|rampage|guns?|gunfight|war|wars|murder\w*|stunts?|chaos|heists?|cheats?|funny|fails?|compilation)\b", re.I)
 # whole words only (Dec 25: "rank" was blocking FRANKfort Avenue Bus Route, "lore" explore, "war" towards, "mod" modern...)
 BAD = re.compile(r"\b(mod|mods|modded|modding|reshade|ray ?trac\w*|remaster\w*|remake|realistic|realism|enb|natural ?vision|graphics?|rtx|redux|enhanced|"
                  r"evolved|mountains v|map expansion|next.?gen|ps5|xbox series|switch|mobile|android|ios|ipad|netflix|unreal|ue[45]|anniversary|definitive|trilogy|de|"
                  r"trailers?|leak\w*|vs|versus|comparison|compared|walkt\w*|missions?|story|stories|endings?|"
-                 r"kill\w*|shoot\w*|shot|rampage|guns?|gunfight|war|wars|murder\w*|pov|first.?person|cockpit|deathmatch|"
+                 r"pov|first.?person|cockpit|deathmatch|"
                  r"rp|roleplay\w*|fivem|samp|mta|multiplayer|l[cs]pd\w*|assetto|forza|beamng|minecraft|simcity|skylines|cyberpunk|red dead|rdr\d?|watch ?dogs|mafia|"
-                 r"saints row|countdown|top \d+|best cars|every car|tested|reviews?|tier|rank|ranks|ranked|ranking|lap times?|speed test|stunts?|"
-                 r"compilation|challenge|without|can you|explained|essay|lying|forgot|still fun|still worth|best way|things|restored|removed|"
-                 r"secrets?|easter eggs?|chaos|zombies?|flood\w*|lore|i solo|i finished|i beat|i robbed|fusion|lemmings?|simulator|tutorial|guide|"
-                 r"how to|try|heists?|livestream|live stream|glitch\w*|speedruns?|cheats?|beta|cut content|funny|fails?|yn|reaction|news|rumou?rs?|podcast|theory)\b", re.I)
+                 r"saints row|countdown|top \d+|best cars|every car|tested|reviews?|tier|rank|ranks|ranked|ranking|lap times?|speed test|"
+                 r"challenge|without|can you|explained|essay|lying|forgot|still fun|still worth|best way|things|restored|removed|"
+                 r"secrets?|easter eggs?|zombies?|flood\w*|lore|i solo|i finished|i beat|i robbed|fusion|lemmings?|simulator|tutorial|guide|"
+                 r"how to|try|livestream|live stream|glitch\w*|speedruns?|beta|cut content|yn|reaction|news|rumou?rs?|podcast|theory)\b", re.I)
 # these words mean a plain gameplay video: such titles go first (the AI looks at the pictures anyway, so it is not a must)
 PLAIN = re.compile(r"no commentary|no talking|gameplay|free ?roam|ambien|relax|driv|walk|ride|riding|cruise|4k|60 ?fps|asmr|tour|explor|"
                    r"showcase|flight|flying|sail", re.I)
@@ -91,9 +97,30 @@ FONTS = ROOT / "video" / "public" / "fonts"
 STRIPES = [(255, 200, 60), (255, 120, 70), (240, 60, 120)]
 PURPLE, BAND = (60, 10, 70), (20, 8, 30)
 
+# the action themes (Dec 25, asked for): first in line, both made and posted. Same shape as TOPICS below.
+ACTION = {
+    "chase": ("Police Chases", "🚔", "police chase escape", "a police chase: cop cars right behind or around the player's car, lights on"),
+    "explosion": ("Explosions", "💥", "explosions gameplay", "an explosion: a fireball, or cars blowing up or burning"),
+    "shootout": ("Shootouts", "🔫", "police shootout gameplay", "a gunfight: the character shooting or being shot at, muzzle flashes, enemies or cops"),
+    "fivestar": ("Max Wanted Level", "⭐", "5 star wanted level gameplay", "a big police response: several cop cars, SWAT, army or a police helicopter after the player"),
+    "rocket": ("Rocket Launchers", "🚀", "rocket launcher gameplay", "the character aiming or firing a rocket launcher, or its rocket blowing something up"),
+    "tank": ("Tanks", "🛡️", "tank rampage gameplay", "a tank driving, crushing cars or firing"),
+    "stunt": ("Stunt Jumps", "🪂", "stunt jumps", "a car or motorcycle high in the air during a jump or a flip"),
+    "fistfight": ("Fist Fights", "👊", "fist fight", "a hand to hand fight: the character punching or kicking someone"),
+    "pileup": ("Pile Ups", "🚙", "car crash pile up chaos", "a big car crash: several wrecked cars, smoke, parts flying"),
+    "carjack": ("Stealing Cars", "🔑", "stealing cars gameplay", "the character pulling a driver out of a car or breaking into one"),
+    "minigun": ("Miniguns", "🔥", "minigun rampage", "the character firing a minigun or a big machine gun"),
+    "molotov": ("Fire", "🔥", "molotov flamethrower gameplay", "fire spreading: a molotov, a flamethrower, burning cars or people"),
+    "rampage": ("Rampage", "😈", "rampage gameplay", "the character attacking people in the street, crowds running away, bodies on the ground"),
+    "roadkill": ("Running People Over", "🚗", "running over pedestrians", "a car hitting or running over pedestrians"),
+    "massacre": ("Total Chaos", "☠️", "killing spree gameplay", "a massacre: many bodies on the ground, shooting or explosions around"),
+    "blood": ("Blood Physics", "🩸", "blood gore kills", "blood: blood on the ground, on a body or spraying from a hit"),
+}
+HEAVY = ("rampage", "roadkill", "massacre", "blood")        # adults-only risk on the platforms: at most one of these posts every 7 days
 # key: (label for the title, emoji, search words, what the frame must show). Scenes all 3 games can show, no violence.
 # GTA IV is all city (no forest, desert or mountains): themes it can't match get skipped by the scores, nothing breaks.
 TOPICS = {
+    **ACTION,
     "rain": ("Rain", "🌧️", "rain storm drive no commentary", "it is raining: wet roads, rain drops or puddles clearly visible"),
     "night": ("Night City", "🌃", "night city drive no commentary", "the city at night: lit streets, neon, headlights, skyline lights"),
     "ocean": ("Ocean", "🌊", "boat ocean no commentary", "open water or ocean fills a big part of the frame, waves visible"),
@@ -155,7 +182,12 @@ TOPICS = {
 
 
 # what a title says when the video really is about the theme (default: the theme's own name). The first one is also searched on its own.
-WORDS = {"driving": "driving|drive|cruise|cruising", "night": "night", "sky": "sky|flying", "lighting": "sunny|lighting", "shadows": "sunny|day", "reflections": "rain|wet", "thunder": "thunder|storm|lightning",
+WORDS = {"chase": "police chase|chase|cops|escape|pursuit", "explosion": "explosion|explosive|blow", "shootout": "shootout|gunfight|shooting|cops",
+         "fivestar": "5 star|five star|6 star|six star|wanted level|wanted", "rocket": "rocket launcher|rocket|rpg|bazooka", "tank": "tank|rhino",
+         "stunt": "stunt|jump", "fistfight": "fist fight|street fight|fight|brawl|punch", "pileup": "car crash|pile up|crash|chaos", "carjack": "stealing car|steal|carjack",
+         "minigun": "minigun|machine gun", "molotov": "molotov|flamethrower|fire", "rampage": "rampage|chaos|killing", "roadkill": "running over|run over|pedestrian",
+         "massacre": "killing spree|massacre|rampage|chaos", "blood": "blood|gore|brutal",
+         "driving": "driving|drive|cruise|cruising", "night": "night", "sky": "sky|flying", "lighting": "sunny|lighting", "shadows": "sunny|day", "reflections": "rain|wet", "thunder": "thunder|storm|lightning",
          "skyscrapers": "skyscraper|downtown", "buildings": "city|building", "streets": "street", "trees": "nature|tree", "grass": "nature|grass|field",
          "docks": "docks|port|harbor|harbour", "industrial": "industrial|factory", "headlights": "night driv|night", "alley": "alley",
          "rooftop": "rooftop|roof", "sand": "beach|desert|sand", "mountains": "mountain|chiliad|kalaga|hill", "police": "police|cop",
@@ -285,7 +317,7 @@ def push_stock():
 
 # what stays on this Mac (moments found, videos looked at): big, and only useful here, so it never goes to GitHub
 POOL = WORK / "pool.json"
-LOCAL = ("pool", "scanned", "looked", "tries", "titles", "branded", "crop")
+LOCAL = ("pool", "scanned", "looked", "tries", "titles", "branded", "crop", "redo")
 
 
 def load_stock():
@@ -349,6 +381,14 @@ def clean_up(st):
             gone = [v for v in seen if not v.startswith("none") and v in titles and not ok_title(g, titles[v])]
             bad_vids |= set(gone)
             per[g] = [v for v in seen if v not in gone]
+    if "quality" not in st["redo"]:                          # once: videos skipped under the old 1080p only rule are looked at again
+        st["redo"]["quality"] = 1
+        back = 0
+        for g, seen in st["looked"].items():
+            keep = [v for v in seen if v in titles]
+            back += len(seen) - len(keep)
+            st["looked"][g] = keep
+        print(f"   {back} videos skipped before get a second chance (720p for GTA 6 and 5, 480p for the older ones)")
     n = 0
     for r in st["made"]:
         if not r.get("bad") and (r["file"] in BANNED or any(titles.get(s["video"]) and not ok_title(s["game"], titles[s["video"]]) for s in r.get("sources", []))):
@@ -358,11 +398,12 @@ def clean_up(st):
 
 
 # ---------- the Mac side: finding and scoring moments ----------
-def ok_title(game, title):
-    """Names its game, no other game, map, mod or edited format."""
+def ok_title(game, title, rough=True):
+    """Names its game, no other game, map, mod or edited format. rough=False: no violence in the title either."""
     others = [NAME[g] for g in NAME if g != game]
     return bool(re.search(NAME[game], title, re.I)) and not any(re.search(o, title, re.I) for o in others) \
-        and not re.search(PLACES[game], title, re.I) and not BAD.search(title)
+        and not re.search(PLACES[game], title, re.I) and not BAD.search(title) \
+        and (rough or not ROUGH.search(title))
 
 
 SEARCHES = {}
@@ -373,7 +414,8 @@ def find_video(game, topic, skip=()):
     gameplay ones. (id, duration, title, channel, names the theme) or None."""
     base = TOPICS[topic][2]
     short, word = base.split(" no ")[0], words(topic)[0]
-    qs = list(dict.fromkeys((f"{game} {word}", f"{GAMES[game][0]} {word}", f"{GAMES[game][0]} {word} gameplay", f"{game} {short}", f"{game} {base}", f"{GAMES[game][0]} {base}")))
+    qs = list(dict.fromkeys((f"{game} {word}", f"{GAMES[game][0]} {word}", f"{game} {short}", f"{GAMES[game][0]} {short}", f"{game} {word} no commentary",
+                             f"{game} {words(topic)[-1]} gameplay") if topic in ACTION else (f"{game} {word}", f"{GAMES[game][0]} {word}", f"{GAMES[game][0]} {word} gameplay", f"{game} {short}", f"{game} {base}", f"{GAMES[game][0]} {base}")))
 
     def search(q):
         if q not in SEARCHES:
@@ -386,7 +428,7 @@ def find_video(game, topic, skip=()):
     for lines in lists:
         for place, line in enumerate(lines):
             vid, dur, ch, title = (line.split("\t") + ["", "", "", ""])[:4]
-            if vid in skip or dur in ("", "NA") or not 120 <= float(dur) <= 6 * 3600 or not ok_title(game, title):
+            if vid in skip or dur in ("", "NA") or not 120 <= float(dur) <= 6 * 3600 or not ok_title(game, title, topic in ACTION):
                 continue
             key = (bool(names.search(title)), bool(PLAIN.search(title)), -place)
             if not best or key > best[0]:
@@ -472,8 +514,9 @@ def stills(vid, times, tag_):
             return None
 
 
-def previews(vid):
-    """YouTube's seek bar pictures for the whole video: [(seconds, jpeg bytes)], at least STEP s apart, at most PICS of them."""
+def previews(vid, action=False):
+    """YouTube's seek bar pictures for the whole video: [(seconds, jpeg bytes)], at least STEP s apart, at most PICS of them
+    (action: twice as many, it goes by fast)."""
     import requests
     from PIL import Image
     j, dur = info(vid)["sb"], info(vid)["dur"]
@@ -483,7 +526,8 @@ def previews(vid):
     each = 1 / j["fps"] if j.get("fps") else j["fragments"][0]["duration"] / (cols * rows)
     total = min(int(dur / each), len(j["fragments"]) * cols * rows)
     want = [k for k in range(total) if 10 <= k * each <= dur - 15]
-    gap = max(1, round(STEP / each), -(-len(want) // PICS))
+    k = 2 if action else 1
+    gap = max(1, round(STEP / k / each), -(-len(want) // (PICS * k)))
     want = want[::gap]
     sheets = {}
 
@@ -555,8 +599,9 @@ def tag(pics):
         content.append({"type": "text", "text": "These are small frames from a GTA gameplay video. Themes (key: what the frame must show):\n"
                         f"{themes}\n\nFor each frame, list the themes that are clearly a main subject of it, with a score 5 to 10 for how "
                         "clearly and beautifully it shows (at most 6 themes, be strict, only what you really see). "
+                        f"If a frame shows shooting, blood or people hurt, list only these themes for it: {', '.join(ACTION)}. "
                         "Leave a frame out completely if it is a menu, map, loading or black screen, cutscene with subtitles, first person or "
-                        "inside a car, has a webcam, guns, blood or violence, or anything the video maker added (titles, stats, split screen, "
+                        "inside a car, has a webcam, or anything the video maker added (titles, stats, split screen, "
                         "borders, a logo). The game's own minimap and HUD are fine. d = day (sunrise and sunset too), n = night. "
                         'Answer with one JSON object only, e.g. {"0": ["d", {"beach": 8, "waves": 6}], "3": ["n", {"traffic": 7}]}. '
                         "{} if no frame is usable."})
@@ -590,10 +635,11 @@ def ask_scores(images, topic):
     for k, f in enumerate(images):
         content += [{"type": "text", "text": f"frame {k}"},
                     picture(Path(f).read_bytes())]
+    rough = topic in ACTION
     content.append({"type": "text", "text": f"For each frame: a score 0 to 10 for how clearly and beautifully it shows: {TOPICS[topic][3]}. "
                     "0 to 2 if you can't see it, 5 or 6 if it is clearly there, 8 to 10 if it is the main subject and looks great. "
-                    "Plain gameplay only: 0 for menus, maps, loading or black screens, cutscene subtitles, big text, webcams, guns, "
-                    "blood or violence. Also day or night, the camera: 1st (first person or inside the car) or 3rd (behind or "
+                    "Plain gameplay only: 0 for menus, maps, loading or black screens, cutscene subtitles, big text, webcams"
+                    + (". This is a video game, its violence is fine here. " if rough else ", guns, blood or violence. ") + "Also day or night, the camera: 1st (first person or inside the car) or 3rd (behind or "
                     "around the character or car), and clean or edit: edit if the video maker added anything on screen (titles, stats, "
                     "lap times, speed, split screen, picture in picture, borders, a channel logo or watermark in a corner); the game's "
                     'own minimap and HUD are fine. Answer with one JSON object only, e.g. '
@@ -612,14 +658,25 @@ def ask_scores(images, topic):
     return out
 
 
+def quality(vid):
+    """The sharpest version up to 1080p, in the usual sense: a wide 1280x544 video counts as 720p."""
+    s = info(vid)["sharp"]
+    return max(s.get("height") or 0, round((s.get("width") or 0) * 9 / 16))
+
+
+def too_blurry(vid, game):
+    q, least = quality(vid), LEAST.get(game, 480)
+    return f"only {q}p, {game} needs {least}p" if q < least - 12 else ""
+
+
 def unusable(vid, game):
-    """Why a video can't be used (""): not HD, the video maker's logo on it, too much black, or not really the original game.
+    """Why a video can't be used (""): too blurry, the video maker's logo on it, too much black, or not really the original game.
     Checked on 3 frames before anything else."""
     i = info(vid)
-    if (i["sharp"].get("height") or 0) < 1080:
-        return "not HD"
-    if (i["sharp"].get("width") or 1920) < i["sharp"]["height"]:
+    if (i["sharp"].get("width") or 1920) < (i["sharp"].get("height") or 0):
         return "a vertical video"
+    if too_blurry(vid, game):
+        return too_blurry(vid, game)
     shots = stills(vid, [i["dur"] * x for x in (0.3, 0.5, 0.7)], f"b{GAMES[game][3]}")
     if not shots:
         return ""
@@ -670,7 +727,8 @@ def look(st, topic, game):
         why = unusable(vid, game)
         if why:
             raise Skip(why)
-        tagged = tag(previews(vid))
+        q = quality(vid)
+        tagged = tag(previews(vid, topic in ACTION))
     except Skip as e:
         looked.append(vid)
         with LOCK:
@@ -684,7 +742,7 @@ def look(st, topic, game):
         for key in TOPICS:                                   # the 12 best of this video per theme are plenty
             best = sorted(((sc[key], t, tod) for t, tod, sc in tagged if key in sc), reverse=True)[:12]
             if best:
-                st["pool"].setdefault(key, {}).setdefault(game, []).extend({"vid": vid, "t": t, "s": s, "tod": tod, "ch": ch} for s, t, tod in best)
+                st["pool"].setdefault(key, {}).setdefault(game, []).extend({"vid": vid, "t": t, "s": s, "tod": tod, "ch": ch, "q": q} for s, t, tod in best)
                 n[key] = len(best)
         save_stock(st)
     print(f"      {game}: \"{title[:45]}\": {sum(n.values())} moments for {len(n)} themes, {n[topic]} for {topic} ({time.time() - t0:.0f} s)", flush=True)
@@ -755,7 +813,8 @@ def judge(shots, topic):
     s = [x[0] for x in sc]
     if sum(x[3].startswith("edit") for x in sc) >= 2:
         return "branded", sc
-    ok = (sum(s) / 3 >= 4 and sum(x >= 4 for x in s) >= 2                      # the theme is there most of the time
+    seen = max(s) >= 6 and sum(s) / 3 >= 2.5 if topic in ACTION else sum(s) / 3 >= 4 and sum(x >= 4 for x in s) >= 2
+    ok = (seen                    # calm: the theme is there most of the time. Action goes by fast: one great frame of the 3 is enough
           and sum("3" in x[2] for x in sc) >= 2)
     return "ok" if ok else "no", sc
 
@@ -873,14 +932,14 @@ def get_clip(st, topic, g):
         with LOCK:
             six = fresh(st, topic, TOP)
             tod = six[0]["tod"] if six and g != TOP else ""
-            m = max(fresh(st, topic, g), key=lambda m: (m["tod"] == tod, m["s"]))
+            m = max(fresh(st, topic, g), key=lambda m: (m.get("q", 1080) >= 700, m["tod"] == tod, m["s"]))
             spend(st, m)                                     # spent whatever happens: never tried twice
         t0 = time.time()
         try:
-            if (info(m["vid"])["sharp"].get("height") or 0) < 1080:
+            if too_blurry(m["vid"], g):
                 with LOCK:
                     st["branded"][m["vid"]] = True
-                raise Skip("not HD, video dropped")
+                raise Skip(too_blurry(m["vid"], g))
             got = check_first(m, topic, part.stem)
             if not got or got[0] == "ok":
                 clip(m, part)
@@ -978,7 +1037,7 @@ def make_many(n, only=None):
             todo = [k for k in (only or TOPICS) if k not in dead and (k != "driving" or only)]
             if not todo:
                 break
-            topic = min(todo, key=lambda k: (counts[k], random.random()))      # the theme with the fewest reels goes next
+            topic = min(todo, key=lambda k: (counts[k] - 2 * (k in ACTION), random.random()))      # fewest reels first, action themes 2 reels ahead
             print(f"\n   {topic.upper()} #{counts[topic] + 1}")
             t0 = time.time()
             try:
@@ -986,7 +1045,7 @@ def make_many(n, only=None):
                 if not r:
                     dead.add(topic)
                     spare = sum(r["key"] == "driving" for r in waiting())
-                    if not only and "driving" not in dead and spare < SPARE:
+                    if not only and topic not in ACTION and "driving" not in dead and spare < SPARE:
                         print(f"      nothing for {topic}, a driving reel instead", flush=True)
                         topic = "driving"
                         r = make_one(st, topic)
@@ -1034,9 +1093,11 @@ def make(dry=False, today=None):
         raise RuntimeError("no GTA Evolution reels in stock (run python -m engine.evolution --make 120 on the Mac)")
     cutoff = (today - timedelta(days=GAP_DAYS)).isoformat()
     ready = [r for r in left if st["last"].get(r["key"], "0000") <= cutoff]
+    if any(st["last"].get(k, "0000") > cutoff for k in HEAVY):
+        ready = [r for r in ready if r["key"] not in HEAVY]
     if not ready:
         raise RuntimeError(f"every waiting GTA Evolution reel's theme posted in the last {GAP_DAYS} days")
-    r = min(ready, key=lambda r: (len(set(r.get("tod") or [])) != 1, r.get("sec", 9) < CLIP))   # matching day or night, then the 13 s ones; oldest first
+    r = min(ready, key=lambda r: (r["key"] not in ACTION, len(set(r.get("tod") or [])) != 1, r.get("sec", 9) < CLIP))   # action, matching day or night, then the 13 s ones; oldest first
     topic = f"evo__{r['key']}_{r['n']}"
     games = r.get("games") or ["GTA 6", "GTA 5", "GTA 4"]
     title = f"{' vs '.join(GAMES[g][1] for g in games)}: {r['label']} {r['emoji']}" + (f" Pt. {r['n']}" if r["n"] > 1 else "")

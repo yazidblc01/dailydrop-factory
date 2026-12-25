@@ -64,7 +64,7 @@ def is_gta(meta):
     return bool(re.search(r"\bgta\b|grand theft|lucia|rockstar|vice city", f"{meta.get('title', '')} {meta.get('description', '')}", re.I))
 
 
-GTA_HASHTAGS = "#GTA6 #GTAVI #Shorts"   # a few only: search runs on the words now, not on hashtags
+GTA_HASHTAGS = "#GTA6 #GTAVI #GrandTheftAuto #Shorts"   # a few only: search runs on the words now, not on hashtags
 
 
 def keywords(meta):
@@ -82,7 +82,7 @@ def keywords(meta):
 
 
 def seo(meta):
-    """GTA reels lead with "GTA 6" in the title, open the description with a plain search line, and keep 2 or 3 hashtags."""
+    """GTA reels lead with "GTA 6" in the title, open the description with a plain search line, and keep 4 hashtags at most."""
     if not is_gta(meta):
         return meta
     m = dict(meta)
