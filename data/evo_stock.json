@@ -733,6 +733,51 @@
      "video": "a8Ly9uBtnpE",
      "t": 536
     }
+   ],
+   "bad": true
+  },
+  {
+   "v": 2,
+   "sec": 13.0,
+   "key": "thunder",
+   "n": 1,
+   "file": "evo_thunder_1_20261225120557.mp4",
+   "label": "Thunderstorm",
+   "emoji": "⛈️",
+   "music": "need-for-speed.mp3",
+   "games": [
+    "GTA 6",
+    "GTA San Andreas",
+    "GTA Vice City"
+   ],
+   "credits": "Only in Leonida on YouTube, gameAmbient on YouTube, KILL3R 7290 on YouTube",
+   "tod": [
+    "night",
+    "night",
+    "day"
+   ],
+   "scores": [
+    8.0,
+    8.0,
+    7.0
+   ],
+   "made": "2026-12-25",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "O-y5_uTeVs0",
+     "t": 312
+    },
+    {
+     "game": "GTA San Andreas",
+     "video": "oEX5mD4oHkE",
+     "t": 133
+    },
+    {
+     "game": "GTA Vice City",
+     "video": "-MG3tYFqBvY",
+     "t": 2290
+    }
    ]
   }
  ],
@@ -901,7 +946,8 @@
    190,
    870,
    670,
-   1110
+   1110,
+   3192
   ],
   "9DQs8ocrTtU": [
    790,
@@ -1140,6 +1186,15 @@
   ],
   "a8Ly9uBtnpE": [
    536
+  ],
+  "oEX5mD4oHkE": [
+   133
+  ],
+  "O-y5_uTeVs0": [
+   312
+  ],
+  "-MG3tYFqBvY": [
+   2290
   ]
  }
 }
