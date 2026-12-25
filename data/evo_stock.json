@@ -859,6 +859,42 @@
      "t": 287
     }
    ]
+  },
+  {
+   "v": 2,
+   "sec": 13.0,
+   "key": "sunrise",
+   "n": 1,
+   "file": "evo_sunrise_1_20261225121148.mp4",
+   "label": "Sunrise",
+   "emoji": "🌄",
+   "music": "trill-beat.mp3",
+   "games": [
+    "GTA 6",
+    "GTA 5"
+   ],
+   "credits": "GTA 6 Explorer on YouTube, Video Game Ambience Asmr on YouTube",
+   "tod": [
+    "day",
+    "day"
+   ],
+   "scores": [
+    6.0,
+    7.0
+   ],
+   "made": "2026-12-25",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "Rdj3_mKRcYY",
+     "t": 310
+    },
+    {
+     "game": "GTA 5",
+     "video": "tKKFkHoI224",
+     "t": 2887
+    }
+   ]
   }
  ],
  "spent": {
@@ -1224,7 +1260,8 @@
   ],
   "tKKFkHoI224": [
    139,
-   3067
+   3067,
+   2887
   ],
   "0Siv0P-4V0Q": [
    212
@@ -1294,6 +1331,9 @@
   ],
   "XAZSGq-hmQE": [
    287
+  ],
+  "Rdj3_mKRcYY": [
+   310
   ]
  }
 }
