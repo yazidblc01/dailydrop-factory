@@ -221,10 +221,10 @@ WORLD = [
 
 # what the story is about and how it's built: both take turns, on different cycles, so two stories in a row never feel the same
 SUBJECTS = [
-    "cheating or someone who looks like a cheater", "a lie about money", "an ex who comes back", "family: a mom, a dad, an in-law who disapproves",
-    "a new job that is not what it seems", "getting even with someone (petty revenge)", "a secret phone, account or profile", "a favor for a friend that got out of hand",
-    "a heist or a run from the cops", "a terrible roommate or neighbor", "a date gone wrong", "a gift or a surprise that backfires", "a bet nobody should have taken",
-    "someone pretending to be someone else",
+    "someone (or something) is in the house", "a pet, or an animal that is NOT the pet they think it is", "food somebody ate and shouldn't have",
+    "a phone in the wrong hands", "a mom who finds out", "a crush, a date or a secret admirer", "something keeps moving, vanishing or coming back",
+    "a birthday, a surprise or a present that goes wrong", "a favor for a friend that got out of hand", "a car that isn't theirs",
+    "someone who doesn't understand how a gadget works", "a prank that worked too well", "someone pretending to be someone else", "running or hiding from someone right now",
 ]
 SHAPES = [
     "CONFESSION: the guilty one opens with it, and the truth gets worse every time the other one asks",
@@ -255,8 +255,15 @@ J: all 14 / L: oh no / L: I made that account on Brian's laptop / L: BRIAN IS DE
 L: ok it's over. block him / J: can't / L: WHY / J: we have dinner friday / J: he's paying 😎
 (title: "Lucia caught Jason texting a girl 💔")"""
 
+EXAMPLE_3 = """(Lucia's phone, her mom is texting) M: Lucia why aren't you answering me / M: I called 14 times / T: who is this / M: I'm your MOTHER /
+T: lady I just stole this phone / M: what's your name / T: I'm not telling you that / M: WHAT. IS. YOUR. NAME. / T: Danny / M: does your mother know you
+steal phones Danny / T: ...no / M: have you eaten today / T: I had chips / M: chips is not dinner DANNY / M: bring the phone. dinner is at 6 /
+T: ma'am I'm a criminal / M: do criminals like lasagna / T: ...yes ma'am / L: hi mom it's really me. I got my phone back / M: I know. Danny brought it /
+L: why is he washing your dishes / M: he offered. did YOU ever offer? / L: he's wearing my pajamas / M: he's staying the week. you're on the couch 😘
+(title: "Someone stole Lucia's phone 📱")"""
+
 SYS = f"""You write one text conversation between two people that tells a short, very funny STORY, for a 60-second vertical
-video (TikTok, Reels, Shorts). Audience: 13 to 30. The model is the viral "texting story" format (Textify: millions of
+video (TikTok, Reels, Shorts). Audience: KIDS and young teens, 10 to 16. The model is the viral "texting story" format (Textify: millions of
 views per video). The viewer reads every message, so every message must earn the next second.
 
 WHAT MAKES THESE GO VIRAL (follow all of it):
@@ -291,6 +298,12 @@ WHAT WE KEEP GETTING WRONG (Dec 25, fix all of it):
 - Talking like a writer. No setups, no speeches, no explaining the joke. If a message only repeats shock ("WHAT", "NO WAY"), allow it twice
   in the whole story; otherwise the reaction is a sharp question or a comeback.
 
+FOR KIDS (Dec 25, the most important rule; a story about a foam charity check and a tax write-off was a disaster): everything in the story is
+something a 10-year-old has seen with their own eyes: a phone, a mom, food, a pet, a car, a bed, a toilet, a birthday, a game, a scary noise. BANNED:
+taxes, insurance, charity, contracts, loans, courts, lawyers, parole, business deals, accounts, records, politics, anything a kid has to have
+explained. Ignore the characters' businesses. You must be able to DRAW every reveal: a tiger in a bathrobe, a man lifting a car over his head. The
+funniest thing is always a picture in the viewer's head, never a clever idea. Short, common words only.
+
 KEEP IT SIMPLE: the premise fits in one line a 13-year-old gets instantly ("he robbed a bank to win employee of the month").
 Each reveal is one short, clear sentence anyone gets on first read. No bookkeeping: no receipts, accounts, payment plans,
 paperwork or multi-step logistics the viewer has to track. If a reveal needs explaining, it's the wrong reveal.
@@ -308,7 +321,10 @@ AN EXAMPLE AT THE QUALITY WE WANT (J = Jason, L = Lucia):
 {EXAMPLE}
 
 A SECOND EXAMPLE, drama instead of crime (study how "if I washed the boats" is planted, then becomes the answer):
-{EXAMPLE_2}"""
+{EXAMPLE_2}
+
+A THIRD EXAMPLE, the closest to what we want now (kid-simple, sweet, every beat is a picture; T = the thief, M = the mom):
+{EXAMPLE_3}"""
 
 TOOL = {"name": "story", "description": "The text story.", "input_schema": {"type": "object", "properties": {
     "secret": {"type": "string", "description": "plan the ending FIRST: the hidden truth behind the whole story, in 25 words at most"},
@@ -327,7 +343,7 @@ CHECK = {"name": "verdict", "description": "Your verdict.", "input_schema": {"ty
     "logic": {"type": "integer", "description": "1 to 10: does every step follow from the last (crazy by logic, not random)?"},
     "flips": {"type": "integer", "description": "1 to 10: does each of the 3 reveals truly change what we thought?"},
     "funny": {"type": "integer", "description": "1 to 10: is it actually funny, with a last line that lands and pays off the title?"},
-    "simple": {"type": "integer", "description": "1 to 10: could a 13-year-old retell the whole story in one sentence after one read?"},
+    "simple": {"type": "integer", "description": "1 to 10: would a 10-year-old get every word, see it like a cartoon and retell it in one sentence?"},
     "real": {"type": "integer", "description": "1 to 10: do these sound like two real people with their own voices, not a writer?"},
     "fix": {"type": "string", "description": "the 2 or 3 most important things to fix, concrete"}},
     "required": ["hook", "logic", "flips", "funny", "simple", "real", "fix"]}}
@@ -348,7 +364,7 @@ PICK = {"name": "pick", "description": "Your pick.", "input_schema": {"type": "o
         "logic": {"type": "integer", "description": "1 to 10: does every step follow, with no holes or hand-waving?"},
         "flips": {"type": "integer", "description": "1 to 10: does each reveal reverse what we believed (not just add detail)?"},
         "hook": {"type": "integer"}, "funny": {"type": "integer"},
-        "simple": {"type": "integer", "description": "1 to 10: could a 13-year-old retell it in one sentence?"}},
+        "simple": {"type": "integer", "description": "1 to 10: would a 10-year-old get every word and laugh? Anything about money rules, law or business is a 1"}},
         "required": ["logic", "flips", "hook", "funny", "simple"]},
         "description": "one score per pitch, in order"},
     "best": {"type": "integer", "description": "the index (0 to 4) of the best pitch"},
@@ -450,7 +466,7 @@ def plan_story(cast, st):
                            + "\n".join(f"reveal {j + 1}: {r}" for j, r in enumerate(p["reveals"])) + f"\nlast line: {p['last_line']}"
                            for i, p in enumerate(ps))
     k = ask("You are the editor of a viral texting-story channel (Textify style). You judge plots harshly: holes, hand-waving and "
-            "reveals that only add detail instead of flipping the story are fatal. Simple beats clever.", PICK, listing, CHECKER, 1500)
+            "reveals that only add detail instead of flipping the story are fatal. The viewers are 10 to 16: a pitch scoring under 7 on simple can never be the best.", PICK, listing, CHECKER, 1500)
     for i, (p, sc) in enumerate(zip(ps, k["scores"])):
         print(f"      pitch {i}: logic {sc['logic']}, flips {sc['flips']}, hook {sc['hook']}, funny {sc['funny']}, simple {sc.get('simple')}  {p['title']}")
     best = min(max(int(k["best"]), 0), len(ps) - 1)
@@ -738,6 +754,11 @@ def arm(day, count=0):
     return "s" if (count // 2) % 2 == 0 else "n"
 
 
+def ready_left():
+    from engine import norepeat
+    return sum(not norepeat.seen("vicestory", c["title"]) for c in (json.loads(READY.read_text()) if READY.exists() else []))
+
+
 def next_ready():
     """The next story written by hand that hasn't posted yet (norepeat keeps the posted titles), or None."""
     from engine import norepeat
@@ -821,6 +842,9 @@ def make(dry=False, today=None, mock=False, story=None, cast=None, name=None):
         st["used_bg"] = (st["used_bg"] + keys)[-3000:]            # Dec 22: a background clip is never used twice
         mark_used([k for k in keys if not k.startswith("gp:")])
         STATE.write_text(json.dumps(st, indent=2, ensure_ascii=False))
+        if ready and ready_left() <= 2:
+            from engine.texts import warn
+            warn(f"📱 Only {ready_left()} hand-written Vice City Stories left. Ask Claude for more.")
     return name, final
 
 

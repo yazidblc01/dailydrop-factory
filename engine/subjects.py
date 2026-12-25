@@ -70,8 +70,8 @@ def repeat(subject, fmt=""):
     try:
         from engine.autoexplain import quick, text_of
         r = quick([{"role": "user", "content": ASK + "\n".join(past[-1500:]) + f"\n\nNEW ({fmt}): {subject}"}], max_tokens=200)
-        m = re.search(r"\{.*\}", text_of(r), re.S)
-        v = json.loads(m.group(0)) if m else {}
+        txt = text_of(r)
+        v = json.JSONDecoder().raw_decode(txt[txt.index("{"):])[0] if "{" in txt else {}     # the first object: text after it is ignored
         if v.get("same"):
             print(f"      same subject as: {v.get('match', '')[:120]}")
             return v.get("match") or "a past reel"
