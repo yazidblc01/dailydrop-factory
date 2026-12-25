@@ -695,6 +695,45 @@
      "t": 1105
     }
    ]
+  },
+  {
+   "v": 2,
+   "sec": 13.0,
+   "key": "countryside",
+   "n": 1,
+   "file": "evo_countryside_1_202612251200.mp4",
+   "label": "Countryside",
+   "emoji": "🌾",
+   "music": "born-to-win.mp3",
+   "credits": "Based Piyush on YouTube, Katzenwagen TV on YouTube, 【rkmario2009】ものづくりGAME CHANNEL on YouTube",
+   "tod": [
+    "day",
+    "day",
+    "day"
+   ],
+   "scores": [
+    8.0,
+    7.0,
+    5.0
+   ],
+   "made": "2026-12-25",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "xF6no2x2vAc",
+     "t": 1353
+    },
+    {
+     "game": "GTA 5",
+     "video": "h9i3fT0kXOc",
+     "t": 230
+    },
+    {
+     "game": "GTA 4",
+     "video": "a8Ly9uBtnpE",
+     "t": 536
+    }
+   ]
   }
  ],
  "spent": {
@@ -1006,7 +1045,8 @@
    70,
    825,
    308,
-   1859
+   1859,
+   746
   ],
   "tIzmzk8F-i0": [
    2420,
@@ -1047,7 +1087,8 @@
    94
   ],
   "xDTjZHaARQc": [
-   212
+   212,
+   15
   ],
   "lYQQIfxdnas": [
    74
@@ -1083,6 +1124,22 @@
   "LYRzhrExjhA": [
    310,
    192
+  ],
+  "nHh1H3yG5xU": [
+   512
+  ],
+  "lAnBdreCSJU": [
+   1724
+  ],
+  "h9i3fT0kXOc": [
+   367,
+   230
+  ],
+  "xF6no2x2vAc": [
+   1353
+  ],
+  "a8Ly9uBtnpE": [
+   536
   ]
  }
 }
