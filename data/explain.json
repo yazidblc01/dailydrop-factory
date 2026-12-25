@@ -16,6 +16,13 @@
       "date": "2026-12-18",
       "cost": 0.237,
       "score": 7.0
+    },
+    {
+      "topic": "spotify_money",
+      "canvas": "breakdown",
+      "date": "2026-12-25",
+      "cost": 0.11,
+      "score": 6.0
     }
   ]
 }

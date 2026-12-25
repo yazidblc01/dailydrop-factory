@@ -3740,5 +3740,22 @@
     "posted_at": "2026-12-25T17:10:24+00:00",
     "url": "https://www.youtube.com/watch?v=dNEZqEAZqps",
     "slot": "waited"
+  },
+  "auto__spotify_money": {
+    "urls": {
+      "instagram": "https://www.instagram.com/reel/DhYnUmmoQdB/",
+      "facebook": "https://www.facebook.com/reel/1842432437009071",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7723337968164949269"
+    },
+    "title": "Spotify keeps only 9 cents of every euro 🎧",
+    "platforms": [
+      "facebook",
+      "tiktok",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b2ecefacefc88e3d4b3e088",
+    "posted_at": "2026-12-25T20:16:56+00:00",
+    "slot": "waited"
   }
 }
