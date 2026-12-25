@@ -1055,6 +1055,50 @@
      "t": 266
     }
    ]
+  },
+  {
+   "v": 2,
+   "sec": 13.0,
+   "key": "stunt",
+   "n": 1,
+   "file": "evo_stunt_1_20261225123304.mp4",
+   "label": "Stunt Jumps",
+   "emoji": "🪂",
+   "music": "sun-in-your-eyes.mp3",
+   "games": [
+    "GTA 6",
+    "GTA 5",
+    "GTA San Andreas"
+   ],
+   "credits": "IsuckAtDriving on YouTube, Skrillys World on YouTube, Jeffrey E. on YouTube",
+   "tod": [
+    "day",
+    "day",
+    "day"
+   ],
+   "scores": [
+    9.0,
+    8.0,
+    8.0
+   ],
+   "made": "2026-12-25",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "NvX3SaEH72U",
+     "t": 425
+    },
+    {
+     "game": "GTA 5",
+     "video": "NQmJV_KFYmU",
+     "t": 213
+    },
+    {
+     "game": "GTA San Andreas",
+     "video": "Kc486lucwAk",
+     "t": 398
+    }
+   ]
   }
  ],
  "spent": {
@@ -1548,7 +1592,39 @@
    1349
   ],
   "R2Ea3z7W_6A": [
-   266
+   266,
+   808
+  ],
+  "NvX3SaEH72U": [
+   425
+  ],
+  "B9gWMdg4__M": [
+   2407,
+   2646,
+   1492,
+   1213
+  ],
+  "tX9X0o0yJ5g": [
+   229
+  ],
+  "U6sFoI-j5qg": [
+   183
+  ],
+  "Kc486lucwAk": [
+   497,
+   398
+  ],
+  "X_mWfiF-i7o": [
+   12
+  ],
+  "y-NYwS2nnAY": [
+   548
+  ],
+  "NQmJV_KFYmU": [
+   489,
+   410,
+   321,
+   213
   ]
  }
 }
