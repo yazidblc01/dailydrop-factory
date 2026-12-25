@@ -17,6 +17,11 @@ the writer turns it into messages and a judge checks them (one rewrite if a scor
   bombshell, a half answer, 2 rounds of escalation ("there's more"), the WHY mystery with 3 reveals that each flip the story,
   then the consequence and an unrepentant last line that pays off the title.
 
+Dec 25: the scripts got simpler and less alike. Over half the last 29 titles said "finally" and most Jason & Lucia plots were a
+robbery with a twist too long to follow. Now every story gets its own SUBJECT and SHAPE in turn, the truth must fit in 25 words, a
+judge also scores "would a friend retell it in one sentence", and titles read like gossip with the name in it. Stories written by
+hand (data/vicestory_ready.json, both parts of the Destiny one) post first.
+
 Casts: 26 real GTA 6 pairs, spoiler-free. Jason & Lucia every other episode, the others take turns in between.
 
     python -m engine.vicestory --dry      writes the story and prints it, nothing rendered
@@ -36,6 +41,7 @@ from engine.render import PUBLIC, VIDEO_DIR
 STATE = DATA_DIR / "vicestory.json"
 WRITER = "claude-opus-5-5"          # the writing is the whole show: the strongest model writes it
 CHECKER = "claude-sonnet-5-5"
+READY = DATA_DIR / "vicestory_ready.json"   # written by hand, posted first, in order
 HOLD = 2.6                          # seconds on the last message before the outro
 
 # whose phone it is ("me", the blue texts), who they text (the header), how each one talks, and real details of their life.
@@ -213,6 +219,22 @@ WORLD = [
     "Island Dreams dive shop and the sunken treasure off Key Lento",
 ]
 
+# what the story is about and how it's built: both take turns, on different cycles, so two stories in a row never feel the same
+SUBJECTS = [
+    "cheating or someone who looks like a cheater", "a lie about money", "an ex who comes back", "family: a mom, a dad, an in-law who disapproves",
+    "a new job that is not what it seems", "getting even with someone (petty revenge)", "a secret phone, account or profile", "a favor for a friend that got out of hand",
+    "a heist or a run from the cops", "a terrible roommate or neighbor", "a date gone wrong", "a gift or a surprise that backfires", "a bet nobody should have taken",
+    "someone pretending to be someone else",
+]
+SHAPES = [
+    "CONFESSION: the guilty one opens with it, and the truth gets worse every time the other one asks",
+    "CAUGHT: the other one opens with proof (a photo, a receipt, a location) and the guilty one's excuses are all true, which is worse",
+    "TABLES TURNED: halfway, the one asking the questions turns out to be the guiltier one",
+    "LIVE: it's happening right now while they text, with a clock running (someone is at the door, dinner is in 10 minutes)",
+    "BOTH LYING: each one hides half of the same secret, and the two halves only make sense together at the end",
+    "WRONG ABOUT EVERYTHING: the other one guesses the truth three times, each guess sounds right, each one is wrong",
+]
+
 EXAMPLE = """J: babe I got arrested today / L: WHAT?! / L: for what?? / J: robbing a bank / L: JASON. you PROMISED / L: you said you got a real job /
 J: I did / L: then why were you robbing a bank?? / J: it's complicated / L: uncomplicate it RIGHT NOW / J: ok so I walked in with a ski mask /
 J: yelled everybody get down / J: filled a bag with cash / J: and ran out the back / L: JASON!! / J: but babe that's not the worst part /
@@ -223,6 +245,15 @@ L: how many times / J: this month? / L: JASON HOW MANY / J: 11 / J: I'm employee
 J: I stopped a robbery on my day off / J: the manager got suspicious / L: you're going to prison / J: nah I'm already out / L: HOW /
 J: the manager bailed me out / L: why would he do that / J: he wants 50% / J: we start monday 😎
 (title: "He finally got a real job 💼")"""
+
+EXAMPLE_2 = """J: babe I need to confess something / J: I've been texting another girl / L: I know / J: you KNOW?? / L: her name is Destiny /
+J: HOW do you know that / L: because I'M Destiny / J: WHAT / L: I made a fake account to test you / J: did I pass / L: you told her you have a girlfriend /
+L: and that she's scary / J: scary in a hot way / L: ok that was cute / L: so I felt bad and quit after 3 days / J: 3 days? / J: babe /
+J: Destiny texted me this morning / L: Jason that's NOT me / J: then who have I been telling everything to / L: what does she ask you about /
+J: my day. my dreams / J: if I washed the boats / L: ...what boats / J: Brian's boats / J: she says men who wash boats are hot / L: how many did you wash /
+J: all 14 / L: oh no / L: I made that account on Brian's laptop / L: BRIAN IS DESTINY / J: no. Destiny loves my poems / L: you wrote your landlord POEMS?? /
+L: ok it's over. block him / J: can't / L: WHY / J: we have dinner friday / J: he's paying 😎
+(title: "Lucia caught Jason texting a girl 💔")"""
 
 SYS = f"""You write one text conversation between two people that tells a short, very funny STORY, for a 60-second vertical
 video (TikTok, Reels, Shorts). Audience: 13 to 30. The model is the viral "texting story" format (Textify: millions of
@@ -249,6 +280,17 @@ WHAT MAKES THESE GO VIRAL (follow all of it):
    Crime and chaos are welcome (robberies, cops, schemes, getaways), but nothing gory or graphic. Never meta: no game,
    player, mission, NPC, streamer, wanted level or anything that breaks the world.
 
+WHAT WE KEEP GETTING WRONG (Dec 25, fix all of it):
+- Plots too long to follow. The whole truth fits in 25 words, or it's the wrong story. One lie, one place, 2 or 3 people. A friend must be
+  able to retell it in one sentence.
+- Always a robbery. Crime only when the SUBJECT given to you is crime. The best ones start from something the viewer knows: a jealous
+  girlfriend, a lie, rent, a mom, a boss.
+- Flat people. Both want something and both say things only THEY would say. Give the calm one a weird but honest logic, and the other one a
+  soft spot: one short moment where they almost forgive (a real feeling), right before the next blow.
+- Jokes from nowhere. Plant a small detail early that sounds like nothing ("if I washed the boats") and make it the key to the truth later.
+- Talking like a writer. No setups, no speeches, no explaining the joke. If a message only repeats shock ("WHAT", "NO WAY"), allow it twice
+  in the whole story; otherwise the reaction is a sharp question or a comeback.
+
 KEEP IT SIMPLE: the premise fits in one line a 13-year-old gets instantly ("he robbed a bank to win employee of the month").
 Each reveal is one short, clear sentence anyone gets on first read. No bookkeeping: no receipts, accounts, payment plans,
 paperwork or multi-step logistics the viewer has to track. If a reveal needs explaining, it's the wrong reveal.
@@ -263,13 +305,15 @@ reveal messages and the last message (exactly 4 hits). No slurs, no sexual conte
 real people.
 
 AN EXAMPLE AT THE QUALITY WE WANT (J = Jason, L = Lucia):
-{EXAMPLE}"""
+{EXAMPLE}
+
+A SECOND EXAMPLE, drama instead of crime (study how "if I washed the boats" is planted, then becomes the answer):
+{EXAMPLE_2}"""
 
 TOOL = {"name": "story", "description": "The text story.", "input_schema": {"type": "object", "properties": {
-    "secret": {"type": "string", "description": "plan the ending FIRST: the hidden truth behind the whole story, in 1 or 2 sentences"},
+    "secret": {"type": "string", "description": "plan the ending FIRST: the hidden truth behind the whole story, in 25 words at most"},
     "reveals": {"type": "array", "items": {"type": "string"}, "description": "the 3 reveals in order, each one flipping what we thought"},
-    "title": {"type": "string", "description": "the post title: a tease that only makes sense at the very end, never spoils a reveal, "
-              "max 40 characters, ends with one emoji, e.g. 'He finally got a real job 💼'. Never start it with a name, 'Babe' or a pet name, "
+    "title": {"type": "string", "description": "the post title, like gossip: says WHO and what went wrong, using the name of at least one of the two, never spoils a reveal, max 45 characters, ends with one emoji, e.g. 'Lucia caught Jason texting a girl 💔'. Never the word 'finally', never GTA (added later), "
               "and never reuse the opening words of a recent title"},
     "msgs": {"type": "array", "items": {"type": "object", "properties": {
         "me": {"type": "boolean", "description": "true: sent by the phone owner (blue)"},
@@ -283,17 +327,19 @@ CHECK = {"name": "verdict", "description": "Your verdict.", "input_schema": {"ty
     "logic": {"type": "integer", "description": "1 to 10: does every step follow from the last (crazy by logic, not random)?"},
     "flips": {"type": "integer", "description": "1 to 10: does each of the 3 reveals truly change what we thought?"},
     "funny": {"type": "integer", "description": "1 to 10: is it actually funny, with a last line that lands and pays off the title?"},
+    "simple": {"type": "integer", "description": "1 to 10: could a 13-year-old retell the whole story in one sentence after one read?"},
+    "real": {"type": "integer", "description": "1 to 10: do these sound like two real people with their own voices, not a writer?"},
     "fix": {"type": "string", "description": "the 2 or 3 most important things to fix, concrete"}},
-    "required": ["hook", "logic", "flips", "funny", "fix"]}}
+    "required": ["hook", "logic", "flips", "funny", "simple", "real", "fix"]}}
 
 
 PITCH = {"name": "pitches", "description": "5 story pitches.", "input_schema": {"type": "object", "properties": {
     "pitches": {"type": "array", "minItems": 5, "maxItems": 5, "items": {"type": "object", "properties": {
-        "secret": {"type": "string", "description": "the hidden truth behind the whole story, 1 or 2 plain sentences"},
+        "secret": {"type": "string", "description": "the hidden truth behind the whole story, 25 plain words at most"},
         "bombshell": {"type": "string", "description": "the first message"},
         "reveals": {"type": "array", "items": {"type": "string"}, "description": "the 3 reveals, one short sentence each, each flipping what we thought"},
         "last_line": {"type": "string", "description": "the final punchline message"},
-        "title": {"type": "string", "description": "a tease that only makes sense at the end, max 40 characters, ends with one emoji"}},
+        "title": {"type": "string", "description": "like gossip: who and what went wrong, with a name, no spoiler, max 45 characters, never 'finally', ends with one emoji"}},
         "required": ["secret", "bombshell", "reveals", "last_line", "title"]}}},
     "required": ["pitches"]}}
 
@@ -301,7 +347,9 @@ PICK = {"name": "pick", "description": "Your pick.", "input_schema": {"type": "o
     "scores": {"type": "array", "items": {"type": "object", "properties": {
         "logic": {"type": "integer", "description": "1 to 10: does every step follow, with no holes or hand-waving?"},
         "flips": {"type": "integer", "description": "1 to 10: does each reveal reverse what we believed (not just add detail)?"},
-        "hook": {"type": "integer"}, "funny": {"type": "integer"}}, "required": ["logic", "flips", "hook", "funny"]},
+        "hook": {"type": "integer"}, "funny": {"type": "integer"},
+        "simple": {"type": "integer", "description": "1 to 10: could a 13-year-old retell it in one sentence?"}},
+        "required": ["logic", "flips", "hook", "funny", "simple"]},
         "description": "one score per pitch, in order"},
     "best": {"type": "integer", "description": "the index (0 to 4) of the best pitch"},
     "fix": {"type": "string", "description": "how to make the best pitch airtight: any hole to close, any reveal to sharpen. Concrete"}},
@@ -367,9 +415,15 @@ SHORT = ("\nLENGTH FOR THIS ONE (a test, overrides the FORMAT count): 22 to 26 m
          "the same 3 reveals and the same last line, everything tighter.\n")
 
 
+def turn(st):
+    """This story's subject and shape (14 and 6 turns: the same pair comes back after 42 stories)."""
+    n = st["count"]
+    return f"SUBJECT for this one: {SUBJECTS[n % len(SUBJECTS)]}.\nSHAPE for this one: {SHAPES[n % len(SHAPES)]}.\n"
+
+
 def brief(cast, st, notes=None, draft=None, plan=None, short=False):
     recent = "\n".join(f"- {r}" for r in st["recent"][-30:]) or "- (none yet)"
-    s = (f"The two people: {people(cast)}.\nThe phone is {cast['me']}'s: \"me\": true is {cast['me']}, false is {cast['them']}.\n"
+    s = (f"The two people: {people(cast)}.\nThe phone is {cast['me']}'s: \"me\": true is {cast['me']}, false is {cast['them']}.\n{turn(st)}"
          f"Recent stories (don't reuse their premise, scheme or twist):\n{recent}\n")
     if plan:
         s += (f"\nWRITE THIS STORY, already planned and approved (keep its plot, reveals and last line; you write the messages):\n"
@@ -384,8 +438,8 @@ def plan_story(cast, st):
     recent = "\n".join(f"- {r}" for r in st["recent"][-30:]) or "- (none yet)"
     ps = None
     for _ in range(2):                                   # Dec 15: a cut-off answer once came back without its pitches: try again
-        got = ask(SYS, PITCH, f"The two people: {people(cast)}.\nRecent stories (don't reuse their premise, scheme or twist):\n{recent}\n\n"
-                  "Pitch 5 DIFFERENT stories (different premises, not variations of one). Plot only, no messages yet.", WRITER, 8000)
+        got = ask(SYS, PITCH, f"The two people: {people(cast)}.\n{turn(st)}Recent stories (don't reuse their premise, scheme or twist):\n{recent}\n\n"
+                  "Pitch 5 DIFFERENT stories on that subject (different premises, not variations of one). Plot only, no messages yet.", WRITER, 8000)
         ps = got.get("pitches")
         if ps:
             break
@@ -398,7 +452,7 @@ def plan_story(cast, st):
     k = ask("You are the editor of a viral texting-story channel (Textify style). You judge plots harshly: holes, hand-waving and "
             "reveals that only add detail instead of flipping the story are fatal. Simple beats clever.", PICK, listing, CHECKER, 1500)
     for i, (p, sc) in enumerate(zip(ps, k["scores"])):
-        print(f"      pitch {i}: logic {sc['logic']}, flips {sc['flips']}, hook {sc['hook']}, funny {sc['funny']}  {p['title']}")
+        print(f"      pitch {i}: logic {sc['logic']}, flips {sc['flips']}, hook {sc['hook']}, funny {sc['funny']}, simple {sc.get('simple')}  {p['title']}")
     best = min(max(int(k["best"]), 0), len(ps) - 1)
     print(f"      picked {best}: {k['fix'][:300]}")
     return {"pitch": ps[best], "fix": k["fix"]}
@@ -421,13 +475,19 @@ def write(cast, st, short=False):
     for n in range(3):
         c = ask(SYS, TOOL, brief(cast, st, notes, draft, plan, short), WRITER)
         v = judge(c, cast)
-        print(f"      draft {n + 1}: hook {v['hook']}, logic {v['logic']}, flips {v['flips']}, funny {v['funny']}")
-        score = (min(v["hook"], v["logic"], v["flips"], v["funny"]), v["hook"] + v["logic"] + v["flips"] + v["funny"])
+        print(f"      draft {n + 1}: hook {v['hook']}, logic {v['logic']}, flips {v['flips']}, funny {v['funny']}, simple {v['simple']}, real {v['real']}")
+        marks = [v[k] for k in ("hook", "logic", "flips", "funny", "simple", "real")]
+        score = (min(marks), sum(marks))
         first = next((i + 1 for i, m in enumerate(c["msgs"]) if m.get("hit")), 99)
         if first > 9:                                        # Dec 15: viewers leave around second 8, the first reveal must come before
             print(f"        first reveal at message {first}: too late")
             score = (min(score[0], 6), score[1])
             v["fix"] = f"The first reveal (hit) comes at message {first}: it must land by message 8. Tighten the opening. " + v["fix"]
+        words = len(c["secret"].split())
+        if words > 35 or "finally" in c["title"].lower():        # Dec 25: a truth nobody can retell, or the title we used 15 times
+            score = (min(score[0], 6), score[1])
+            v["fix"] = ((f"The truth takes {words} words to explain: cut the plot down until it fits in 25. " if words > 35 else "")
+                        + ("Never use the word 'finally' in the title. " if "finally" in c["title"].lower() else "") + v["fix"])
         if best is None or score > best_v:
             best, best_v = c, score
         if score[0] >= 7:
@@ -678,6 +738,15 @@ def arm(day, count=0):
     return "s" if (count // 2) % 2 == 0 else "n"
 
 
+def next_ready():
+    """The next story written by hand that hasn't posted yet (norepeat keeps the posted titles), or None."""
+    from engine import norepeat
+    for c in json.loads(READY.read_text()) if READY.exists() else []:
+        if not norepeat.seen("vicestory", c["title"]):
+            return c
+    return None
+
+
 def make(dry=False, today=None, mock=False, story=None, cast=None, name=None):
     """dry: write and print the story only. mock: render for review, but save no state (the pipeline calls make()).
     story/cast/name: render a story already written (tools/poststory.py), no writer call."""
@@ -685,9 +754,12 @@ def make(dry=False, today=None, mock=False, story=None, cast=None, name=None):
     from engine.autoexplain import outro_len
     today = today or datetime.now().date()
     st = load_state()
+    ready = None if story or mock or cast else next_ready()
+    if ready:
+        story, cast = ready, CASTS[ready["cast"]]
     cast = cast or pick_cast(st)
     short = arm(today, st["count"]) == "s"
-    name = name or f"story__{today:%Y%m%d}__{st['count']}{arm(today, st['count'])}"
+    name = name or f"story__{today:%Y%m%d}__{st['count']}{'' if ready else arm(today, st['count'])}"
     out = MEDIA_DIR / name
     print(f"      A VICE CITY STORY: {cast['top']}")
     from engine import norepeat
@@ -720,7 +792,7 @@ def make(dry=False, today=None, mock=False, story=None, cast=None, name=None):
     subprocess.run(["cp", str(bg), str(PUBLIC / rel)], check=True)
     from engine import music as _music
     music = _music.pick("fun", name)
-    props = {"top": cast["top"], "sub": "A VICE CITY STORY", "contact": cast["them"], "msgs": msgs, "bg": rel,
+    props = {"top": cast["top"], "sub": "A VICE CITY STORY" + (f" · PART {c['part']}" if c.get("part") else ""), "contact": cast["them"], "msgs": msgs, "bg": rel,
              "music": f"music/{music}" if music else None, "duration": dur, "outroAt": end,
              "headA": c["title"], "pal": "vice", "avMe": avatar(cast["me"]), "avThem": avatar(cast["them"])}                       # headA/pal: for the cover (engine/cover.py)
     (out / "props.json").write_text(json.dumps(props, indent=2, ensure_ascii=False))

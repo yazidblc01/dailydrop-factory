@@ -1,0 +1,322 @@
+[
+ {
+  "cast": 0,
+  "part": 1,
+  "title": "Lucia caught Jason texting a girl 💔",
+  "secret": "Lucia made a fake girl to test Jason and quit after 3 days, but someone kept texting him as her.",
+  "msgs": [
+   {
+    "me": false,
+    "text": "babe I need to confess something",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "I've been texting another girl",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "I know",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "you KNOW??",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "her name is Destiny",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "HOW do you know that",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "because I'M Destiny",
+    "hit": true
+   },
+   {
+    "me": false,
+    "text": "WHAT",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "I made a fake account to test you",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "that's insane",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "did I pass",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "you told her you have a girlfriend",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "and that she's scary",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "scary in a hot way",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "ok that was cute",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "so I felt bad and quit after 3 days",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "3 days?",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "yeah why",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "babe",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "Destiny texted me this morning",
+    "hit": true
+   },
+   {
+    "me": true,
+    "text": "...what",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "Jason that's NOT me",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "then who have I been telling everything to",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "define EVERYTHING",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "where we hid the money 😬",
+    "hit": true
+   }
+  ],
+  "description": "She already knew her name. Part 2 is next.",
+  "pinned_comment": "Who do you think Destiny is? Part 2 is next 👀"
+ },
+ {
+  "cast": 0,
+  "part": 2,
+  "title": "Jason finds out who Destiny is 😳",
+  "secret": "Lucia never logged out on Brian's laptop, so his landlord Brian played the fake girl to get his boats washed.",
+  "msgs": [
+   {
+    "me": true,
+    "text": "ok so I made a fake girl to test you",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "and quit after 3 days",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "and she's STILL texting me",
+    "hit": true
+   },
+   {
+    "me": true,
+    "text": "what does she ask you about",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "normal girl stuff",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "my day. my dreams",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "if I washed the boats",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "...what boats",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "Brian's boats",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "she says men who wash boats are hot",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "how many did you wash",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "all 14",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "twice",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "oh no",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "I made that account on Brian's laptop",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "I never logged out",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "so?",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "BRIAN IS DESTINY",
+    "hit": true
+   },
+   {
+    "me": false,
+    "text": "no. Destiny loves my poems",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "you wrote your landlord POEMS??",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "he called me handsome",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "and now he knows where our money is!!",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "nah I lied about that",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "you LIED to her?",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "she's some girl online. you're my girl",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "aww",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "wait where did you say it was",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "under the septic tank",
+    "hit": true
+   },
+   {
+    "me": true,
+    "text": "Jason he's been digging since 6am",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "so THAT'S the smell",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "ok it's over. block him",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "can't",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "WHY",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "we have dinner friday",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "he's paying 😎",
+    "hit": true
+   }
+  ],
+  "description": "Lucia made a fake girl to test Jason. She quit. The girl didn't.",
+  "pinned_comment": "Would you cancel the dinner? 😂"
+ }
+]

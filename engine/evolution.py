@@ -8,7 +8,8 @@ theme but don't have to match; the same time of day is preferred, not required. 
 reel. A theme comes back with new moments, never the same moment twice and never the same theme within 7 days.
 
 v5 (Dec 25): action themes (chases, explosions, shootouts, rampages, blood...) are made and posted first; the bloodiest ones (HEAVY)
-post at most once every 7 days. Lowest quality: 720p for GTA 6 and 5, 480p for the older games, sharper videos first.
+post at most once every 7 days. v6: action reels are 20 s; a 32 s piece is downloaded and the AI looks at a frame every 2 s, so the cut
+always holds the shot AND what comes after it (Dec 25: a rocket reel ended right as the rocket left the tube). Lowest quality: 720p for GTA 6 and 5, 480p for the older games, sharper videos first.
 
 Made ahead on the Mac (YouTube blocks downloads from GitHub's servers), posted from the stock by the pipeline:
 
@@ -82,7 +83,7 @@ BAD = re.compile(r"\b(mod|mods|modded|modding|reshade|ray ?trac\w*|remaster\w*|r
                  r"evolved|mountains v|map expansion|next.?gen|ps5|xbox series|switch|mobile|android|ios|ipad|netflix|unreal|ue[45]|anniversary|definitive|trilogy|de|"
                  r"trailers?|leak\w*|vs|versus|comparison|compared|walkt\w*|missions?|story|stories|endings?|"
                  r"pov|first.?person|cockpit|deathmatch|"
-                 r"rp|roleplay\w*|fivem|samp|mta|multiplayer|l[cs]pd\w*|assetto|forza|beamng|minecraft|simcity|skylines|cyberpunk|red dead|rdr\d?|watch ?dogs|mafia|"
+                 r"rp|roleplay\w*|fivem|samp|sa ?[:-] ?mp|mta|multiplayer|l[cs]pd\w*|assetto|forza|beamng|minecraft|simcity|skylines|cyberpunk|red dead|rdr\d?|watch ?dogs|mafia|"
                  r"saints row|countdown|top \d+|best cars|every car|tested|reviews?|tier|rank|ranks|ranked|ranking|lap times?|speed test|"
                  r"challenge|without|can you|explained|essay|lying|forgot|still fun|still worth|best way|things|restored|removed|"
                  r"secrets?|easter eggs?|zombies?|flood\w*|lore|i solo|i finished|i beat|i robbed|fusion|lemmings?|simulator|tutorial|guide|"
@@ -90,6 +91,7 @@ BAD = re.compile(r"\b(mod|mods|modded|modding|reshade|ray ?trac\w*|remaster\w*|r
 # these words mean a plain gameplay video: such titles go first (the AI looks at the pictures anyway, so it is not a must)
 PLAIN = re.compile(r"no commentary|no talking|gameplay|free ?roam|ambien|relax|driv|walk|ride|riding|cruise|4k|60 ?fps|asmr|tour|explor|"
                    r"showcase|flight|flying|sail", re.I)
+LONG, RAW, AFTER = 20.0, 32.0, 5.0            # action reels: length, piece downloaded to choose from, seconds kept after the big moment
 CLIP, STEP, PICS, BATCH = 13.0, 20, 60, 15     # clip length, seconds between two preview pictures, pictures per video, pictures per AI call
 W, HB = 1080, 252                             # the frame, the wordmark band
 TALL = (1920 - HB) // 2                       # 834: a panel with 2 games (3 games: 556)
@@ -103,12 +105,21 @@ ACTION = {
     "explosion": ("Explosions", "💥", "explosions gameplay", "an explosion: a fireball, or cars blowing up or burning"),
     "shootout": ("Shootouts", "🔫", "police shootout gameplay", "a gunfight: the character shooting or being shot at, muzzle flashes, enemies or cops"),
     "fivestar": ("Max Wanted Level", "⭐", "5 star wanted level gameplay", "a big police response: several cop cars, SWAT, army or a police helicopter after the player"),
-    "rocket": ("Rocket Launchers", "🚀", "rocket launcher gameplay", "the character aiming or firing a rocket launcher, or its rocket blowing something up"),
+    "rocket": ("Rocket Launchers", "🚀", "rocket launcher gameplay", "a rocket launcher being fired, its rocket flying or its explosion (only holding or aiming it: 4 at most)"),
     "tank": ("Tanks", "🛡️", "tank rampage gameplay", "a tank driving, crushing cars or firing"),
     "stunt": ("Stunt Jumps", "🪂", "stunt jumps", "a car or motorcycle high in the air during a jump or a flip"),
     "fistfight": ("Fist Fights", "👊", "fist fight", "a hand to hand fight: the character punching or kicking someone"),
     "pileup": ("Pile Ups", "🚙", "car crash pile up chaos", "a big car crash: several wrecked cars, smoke, parts flying"),
     "carjack": ("Stealing Cars", "🔑", "stealing cars gameplay", "the character pulling a driver out of a car or breaking into one"),
+    "grenade": ("Grenades", "💣", "grenades gameplay", "a grenade being thrown or blowing up"),
+    "c4": ("C4 Bombs", "🧨", "sticky bomb c4 explosion", "a sticky bomb, C4 or car bomb being planted or blowing up"),
+    "driveby": ("Drive-Bys", "🚘", "drive by shooting", "someone shooting out of a moving car or off a motorcycle"),
+    "gunship": ("Attack Helicopters", "🚁", "attack helicopter rampage", "an armed helicopter shooting or firing rockets, or being shot at"),
+    "sniper": ("Snipers", "🎯", "sniper rifle gameplay", "a sniper rifle being used: aiming from far away, the scope view or the hit"),
+    "gangwar": ("Gang Fights", "🔫", "gang war shootout", "a gunfight against a gang, several armed people shooting"),
+    "gasstation": ("Gas Station Explosions", "⛽", "blowing up gas station", "a gas station or fuel tanks blowing up or on fire"),
+    "army": ("Fighting the Army", "🪖", "military base army fight", "fighting the army or a military base: soldiers, tanks, jets"),
+    "melee": ("Bats and Knives", "🏏", "melee weapon bat gameplay", "the character hitting someone with a bat, a knife or another hand weapon"),
     "minigun": ("Miniguns", "🔥", "minigun rampage", "the character firing a minigun or a big machine gun"),
     "molotov": ("Fire", "🔥", "molotov flamethrower gameplay", "fire spreading: a molotov, a flamethrower, burning cars or people"),
     "rampage": ("Rampage", "😈", "rampage gameplay", "the character attacking people in the street, crowds running away, bodies on the ground"),
@@ -182,7 +193,9 @@ TOPICS = {
 
 
 # what a title says when the video really is about the theme (default: the theme's own name). The first one is also searched on its own.
-WORDS = {"chase": "police chase|chase|cops|escape|pursuit", "explosion": "explosion|explosive|blow", "shootout": "shootout|gunfight|shooting|cops",
+WORDS = {"grenade": "grenade", "c4": "c4|sticky bomb|car bomb|bomb", "driveby": "drive by|driveby|drive-by", "gunship": "attack helicopter|hunter|buzzard|helicopter",
+         "sniper": "sniper", "gangwar": "gang war|gang fight|gang|ballas", "gasstation": "gas station|petrol station|explosion", "army": "military base|army|military|fort zancudo",
+         "melee": "melee|baseball bat|knife|chainsaw|katana", "chase": "police chase|chase|cops|escape|pursuit", "explosion": "explosion|explosive|blow", "shootout": "shootout|gunfight|shooting|cops",
          "fivestar": "5 star|five star|6 star|six star|wanted level|wanted", "rocket": "rocket launcher|rocket|rpg|bazooka", "tank": "tank|rhino",
          "stunt": "stunt|jump", "fistfight": "fist fight|street fight|fight|brawl|punch", "pileup": "car crash|pile up|crash|chaos", "carjack": "stealing car|steal|carjack",
          "minigun": "minigun|machine gun", "molotov": "molotov|flamethrower|fire", "rampage": "rampage|chaos|killing", "roadkill": "running over|run over|pedestrian",
@@ -269,11 +282,19 @@ def run(cmd, timeout):
 BLOCKED = re.compile(r"not a bot|HTTP Error 429|too many requests|rate.?limit", re.I)
 
 
+PACE = {"next": 0.0}
+
+
 def ytdl(*args, timeout=120):
     """yt-dlp's output. No internet: waits and tries again. Blocked by YouTube: rests, then tries with the Chrome login."""
     blocks = 0
     while True:
         wait_online()
+        with LOCK:                                        # Dec 25: YouTube asked to slow down after 25 min: at least 3 s between two requests
+            now = time.time()
+            turn = PACE["next"] = max(now, PACE["next"] + 3)
+        if turn > now and STOPPING.wait(turn - now):
+            raise KeyboardInterrupt
         code, out, err = run(["yt-dlp", *YT, *(COOKIES if blocks else []), *args], timeout)
         if code == 0:
             return out
@@ -282,6 +303,8 @@ def ytdl(*args, timeout=120):
             if blocks > 3:
                 raise Stop("YouTube is blocking downloads for now, run it again in a few hours")
             print(f"      YouTube asks to slow down, resting {10 * blocks} min...", flush=True)
+            with LOCK:                                    # everyone rests, not just this search
+                PACE["next"] = max(PACE["next"], time.time() + 600 * blocks - 3)
             if STOPPING.wait(600 * blocks):
                 raise KeyboardInterrupt
             continue
@@ -351,8 +374,8 @@ def waiting():
     return [r for r in load_stock()["made"] if r["file"] not in used and not r.get("bad")]
 
 
-# Dec 24 review: a GTA IV panel from an edited car-review video, a GTA V panel with a bird instead of a motorcycle
-BANNED = {"evo_sportscar_1_202612240147.mp4", "evo_motorcycle_1_202612240901.mp4"}
+# Dec 25: the rocket reel that ends as the rocket is fired. Dec 24 review: a GTA IV panel from an edited car-review video, a GTA V panel with a bird instead of a motorcycle
+BANNED = {"evo_rocket_1_20261225122831.mp4", "evo_sportscar_1_202612240147.mp4", "evo_motorcycle_1_202612240901.mp4"}
 
 
 def clean_up(st):
@@ -414,7 +437,7 @@ def find_video(game, topic, skip=()):
     gameplay ones. (id, duration, title, channel, names the theme) or None."""
     base = TOPICS[topic][2]
     short, word = base.split(" no ")[0], words(topic)[0]
-    qs = list(dict.fromkeys((f"{game} {word}", f"{GAMES[game][0]} {word}", f"{game} {short}", f"{GAMES[game][0]} {short}", f"{game} {word} no commentary",
+    qs = list(dict.fromkeys((*(f"{game} {w}" for w in words(topic)[:4]), f"{GAMES[game][0]} {word}", f"{game} {short}", f"{GAMES[game][0]} {short}", f"{game} {word} no commentary",
                              f"{game} {words(topic)[-1]} gameplay") if topic in ACTION else (f"{game} {word}", f"{GAMES[game][0]} {word}", f"{GAMES[game][0]} {word} gameplay", f"{game} {short}", f"{game} {base}", f"{GAMES[game][0]} {base}")))
 
     def search(q):
@@ -598,7 +621,7 @@ def tag(pics):
             content += [{"type": "text", "text": f"frame {k}"}, picture(data)]
         content.append({"type": "text", "text": "These are small frames from a GTA gameplay video. Themes (key: what the frame must show):\n"
                         f"{themes}\n\nFor each frame, list the themes that are clearly a main subject of it, with a score 5 to 10 for how "
-                        "clearly and beautifully it shows (at most 6 themes, be strict, only what you really see). "
+                        "clearly and beautifully it shows (at most 8 themes, be strict, only what you really see). "
                         f"If a frame shows shooting, blood or people hurt, list only these themes for it: {', '.join(ACTION)}. "
                         "Leave a frame out completely if it is a menu, map, loading or black screen, cutscene with subtitles, first person or "
                         "inside a car, has a webcam, or anything the video maker added (titles, stats, split screen, "
@@ -710,7 +733,7 @@ def look(st, topic, game):
     with LOCK:
         looked = st["looked"].setdefault(game, [])
         tries = st["tries"].setdefault(topic, {})
-        if tries.get(game, 0) >= (3 if game == TOP else 2):   # another old game can take over, so no long search
+        if tries.get(game, 0) >= (3 if game == TOP else 2) * (2 if topic in ACTION else 1):   # another old game can take over, so no long search
             return False
         tries[game] = tries.get(game, 0) + 1
     try:
@@ -776,13 +799,14 @@ def framed(vid):
     return ("-an", "-vf", f"{crop_of(vid)}scale={W}:{TALL}:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,setsar=1,fps=30", *KEEP)
 
 
-def clip(m, out):
-    """The sharp 13 s clip, already cut to its panel: read straight from the stream, or through yt-dlp if that fails."""
-    a, b = window(m)
+def clip(m, out, a=None, sec=CLIP):
+    """The sharp clip (13 s), already cut to its panel: read straight from the stream, or through yt-dlp if that fails."""
+    a = window(m)[0] if a is None else a
+    b = a + int(sec) + 1
     if DIRECT["ok"]:
         try:
-            ffmpeg(*source(info(m["vid"])["sharp"], a), "-t", CLIP, *framed(m["vid"]), out, timeout=90)
-            if length(out) > CLIP - 0.5:
+            ffmpeg(*source(info(m["vid"])["sharp"], a), "-t", sec, *framed(m["vid"]), out, timeout=90 if sec == CLIP else 150)
+            if length(out) > sec - 0.5:
                 return
         except Skip:
             pass
@@ -790,8 +814,8 @@ def clip(m, out):
     raw.unlink(missing_ok=True)
     try:
         ytdl("-q", "-f", FMT, "--download-sections", f"*{a}-{b}", "--force-keyframes-at-cuts", "--force-overwrites",
-             "-o", str(raw), f"https://www.youtube.com/watch?v={m['vid']}", timeout=150)
-        ffmpeg("-i", raw, "-t", CLIP, *framed(m["vid"]), out)
+             "-o", str(raw), f"https://www.youtube.com/watch?v={m['vid']}", timeout=150 if sec == CLIP else 240)
+        ffmpeg("-i", raw, "-t", sec, *framed(m["vid"]), out)
     finally:
         for f in WORK.glob(f"{raw.stem}*"):
             f.unlink(missing_ok=True)
@@ -836,6 +860,52 @@ def verify(part, topic):
             raise Skip("the clip came out too short")
         shots.append(f)
     return judge(shots, topic)
+
+
+def best_cut(sc, end):
+    """Where an action clip starts: sc = [(second, score)]. The window with the most action that holds a big moment (6 or more) at
+    least 2 s after its start and AFTER s before its end, and doesn't stop in the middle of another one. None if there's none."""
+    best = None
+    for a in range(0, int(end - LONG) + 1):
+        inside = [(t - a, s) for t, s in sc if a <= t <= a + LONG]
+        if not any(s >= 6 and 2 <= t <= LONG - AFTER for t, s in inside):
+            continue
+        late = max((s for t, s in inside if t > LONG - 2.5), default=0)
+        value = sum(s for _, s in inside) - (8 if late >= 7 else 0)
+        if best is None or value > best[0]:
+            best = (value, a, sum(s for _, s in inside) / len(inside))
+    return best[1] if best and best[2] >= 1.8 else None
+
+
+def action_clip(m, part, topic):
+    """Downloads 32 s around the moment, scores a frame every 2 s and keeps the best 20 s. (verdict, scores) like judge()."""
+    raw = part.with_name(f"{part.stem}_long.mp4")
+    a = max(0, min(int(m["t"] - RAW / 2), int(info(m["vid"])["dur"] - RAW - 1)))
+    try:
+        clip(m, raw, a, RAW)
+        end = length(raw)
+        if end < LONG + 0.5:
+            raise Skip("the clip came out too short")
+        times, shots = [t + 1.0 for t in range(0, int(end) - 1, 2)], []
+        for i, t in enumerate(times):
+            f = WORK / f"{part.stem}_a{i}.jpg"
+            f.unlink(missing_ok=True)
+            ffmpeg("-ss", t, "-i", raw, "-frames:v", "1", "-vf", "scale=-2:360", f)
+            if not f.exists():
+                raise Skip("the clip came out too short")
+            shots.append(f)
+        sc = ask_scores(shots, topic)
+        if sum(x[3].startswith("edit") for x in sc) >= len(sc) / 2:
+            return "branded", sc
+        good = [(t, x[0] if x[3].startswith("clean") else 0.0) for t, x in zip(times, sc)]
+        s = best_cut(good, end) if sum("3" in x[2] for x in sc) >= len(sc) * 0.6 or topic == "sniper" else None
+        if s is None:
+            return "no", sc
+        ffmpeg("-ss", s, "-i", raw, "-t", LONG, "-an", "-r", "30", *KEEP, part)
+        return "ok", sc
+    finally:
+        for f in [raw, *WORK.glob(f"{part.stem}_a*.jpg")]:
+            f.unlink(missing_ok=True)
 
 
 def font(name, size):
@@ -885,17 +955,17 @@ def music():
     return name, float(lib[name].get("start", 0))
 
 
-def stack(parts, games, track, start, out):
+def stack(parts, games, track, start, out, sec=CLIP):
     lab = WORK / "overlay.png"
     overlay(games, lab)
     n, ph = len(parts), (1920 - HB) // len(parts)
     fc = "".join(f"[{i}:v]crop={W}:{ph},setsar=1[p{i}];" for i in range(n)) if n == 2 else "".join(
         f"[{i}:v]scale={W}:{ph}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{ph},setsar=1[p{i}];" for i in range(n))
     fc += "".join(f"[p{i}]" for i in range(n)) + (
-        f"vstack=inputs={n}[s];color=c=0x14081E:s={W}x1920:r=30:d={CLIP}[bg];[bg][s]overlay=0:{HB}[b];"
-        f"[b][{n}:v]overlay=0:0[v];[{n + 1}:a]volume=0.5,afade=t=out:st={CLIP - 1:.1f}:d=1[a]")
+        f"vstack=inputs={n}[s];color=c=0x14081E:s={W}x1920:r=30:d={sec}[bg];[bg][s]overlay=0:{HB}[b];"
+        f"[b][{n}:v]overlay=0:0[v];[{n + 1}:a]volume=0.5,afade=t=out:st={sec - 1:.1f}:d=1[a]")
     ffmpeg(*sum([["-i", str(p)] for p in parts], []), "-i", str(lab), "-ss", str(start), "-i", str(ROOT / "video" / "public" / "music" / track),
-           "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-t", str(CLIP), "-c:v", "libx264", "-preset", "veryfast",
+           "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-t", str(sec), "-c:v", "libx264", "-preset", "veryfast",
            "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-movflags", "+faststart", str(out), timeout=300)
 
 
@@ -940,8 +1010,11 @@ def get_clip(st, topic, g):
                 with LOCK:
                     st["branded"][m["vid"]] = True
                 raise Skip(too_blurry(m["vid"], g))
-            got = check_first(m, topic, part.stem)
-            if not got or got[0] == "ok":
+            if topic in ACTION:
+                got = action_clip(m, part, topic)
+            else:
+                got = check_first(m, topic, part.stem)
+            if not got or (got[0] == "ok" and topic not in ACTION):
                 clip(m, part)
                 got = got or verify(part, topic)
         except Skip as e:
@@ -955,7 +1028,7 @@ def get_clip(st, topic, g):
             with LOCK:
                 st["branded"][m["vid"]] = True
         print(f"      {g}: {'has added graphics, video dropped' if verdict == 'branded' else 'no good'} "
-              f"{[(int(s), t, c, e) for s, t, c, e in sc]}, next moment ({time.time() - t0:.0f} s)", flush=True)
+              f"{[int(x[0]) for x in sc] if len(sc) > 3 else [(int(s), t, c, e) for s, t, c, e in sc]}, next moment ({time.time() - t0:.0f} s)", flush=True)
     return None
 
 
@@ -1010,12 +1083,13 @@ def make_one(st, topic):
     n = sum(1 for r in st["made"] if r["key"] == topic and not r.get("bad")) + 1
     name = f"evo_{topic}_{n}_{datetime.now():%Y%m%d%H%M%S}.mp4"
     final = WORK / name
-    stack(parts, games, track, start, final)
+    sec = LONG if topic in ACTION else CLIP
+    stack(parts, games, track, start, final, sec)
     for p in parts:
         p.unlink(missing_ok=True)
     upload_asset(final)
     final.unlink(missing_ok=True)
-    return {"v": 2, "sec": CLIP, "key": topic, "n": n, "file": name, "label": label, "emoji": emoji, "music": track, "games": games,
+    return {"v": 2, "sec": sec, "key": topic, "n": n, "file": name, "label": label, "emoji": emoji, "music": track, "games": games,
             "credits": ", ".join(dict.fromkeys(f"{m['ch'].strip()} on YouTube" for m in chosen if m.get("ch"))),
             "tod": [m["tod"] for m in chosen], "scores": [m["s"] for m in chosen], "made": date.today().isoformat(),
             "sources": [{"game": g, "video": m["vid"], "t": m["t"]} for g, m in zip(games, chosen)]}
@@ -1037,7 +1111,7 @@ def make_many(n, only=None):
             todo = [k for k in (only or TOPICS) if k not in dead and (k != "driving" or only)]
             if not todo:
                 break
-            topic = min(todo, key=lambda k: (counts[k] - 2 * (k in ACTION), random.random()))      # fewest reels first, action themes 2 reels ahead
+            topic = min(todo, key=lambda k: (counts[k] - 4 * (k in ACTION), random.random()))      # fewest reels first, action themes 4 reels ahead
             print(f"\n   {topic.upper()} #{counts[topic] + 1}")
             t0 = time.time()
             try:
@@ -1097,10 +1171,11 @@ def make(dry=False, today=None):
         ready = [r for r in ready if r["key"] not in HEAVY]
     if not ready:
         raise RuntimeError(f"every waiting GTA Evolution reel's theme posted in the last {GAP_DAYS} days")
-    r = min(ready, key=lambda r: (r["key"] not in ACTION, len(set(r.get("tod") or [])) != 1, r.get("sec", 9) < CLIP))   # action, matching day or night, then the 13 s ones; oldest first
+    r = min(ready, key=lambda r: (r["key"] not in ACTION, r["key"] in ACTION and r.get("sec", 9) < LONG, len(set(r.get("tod") or [])) != 1, r.get("sec", 9) < CLIP))   # action (the 20 s ones first), matching day or night, then the 13 s ones; oldest first
     topic = f"evo__{r['key']}_{r['n']}"
     games = r.get("games") or ["GTA 6", "GTA 5", "GTA 4"]
-    title = f"{' vs '.join(GAMES[g][1] for g in games)}: {r['label']} {r['emoji']}" + (f" Pt. {r['n']}" if r["n"] > 1 else "")
+    pt = 1 + sum(x["key"] == r["key"] and x["file"] in st["used"] for x in load_stock()["made"])      # counted by what was posted
+    title = f"{' vs '.join(GAMES[g][1] for g in games)}: {r['label']} {r['emoji']}" + (f" Pt. {pt}" if pt > 1 else "")
     print(f"      GTA EVOLUTION: {title} ({len(left) - 1} more in stock)")
     if dry:
         return topic, None
