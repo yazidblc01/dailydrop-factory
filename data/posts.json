@@ -3690,5 +3690,23 @@
     "zernio_id": "6b2da798dbae9315d9810595",
     "posted_at": "2026-12-24T23:16:45+00:00",
     "slot": "waited"
+  },
+  "series__rec_biggest_launches": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=pSINBaNi-zY",
+      "tiktok": "https://www.tiktok.com/@thedailydrop.ytb/video/7723029547150626100",
+      "facebook": "https://www.facebook.com/reel/1474645218215164"
+    },
+    "url": "https://www.youtube.com/watch?v=pSINBaNi-zY",
+    "title": "GTA 6: GTA V vs Endgame: Which Launch Was Bigger? 💥",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b2db678118bd1218f5ab5b9",
+    "posted_at": "2026-12-25T00:20:01+00:00",
+    "slot": "waited"
   }
 }
