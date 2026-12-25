@@ -939,6 +939,42 @@
      "t": 1691
     }
    ]
+  },
+  {
+   "v": 2,
+   "sec": 13.0,
+   "key": "fivestar",
+   "n": 1,
+   "file": "evo_fivestar_1_20261225122519.mp4",
+   "label": "Max Wanted Level",
+   "emoji": "⭐",
+   "music": "cbpd.mp3",
+   "games": [
+    "GTA 6",
+    "GTA Vice City"
+   ],
+   "credits": "Jmax04 on YouTube, HUM PAK GAMERZ on YouTube",
+   "tod": [
+    "night",
+    "day"
+   ],
+   "scores": [
+    5.0,
+    7.0
+   ],
+   "made": "2026-12-25",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "5vNTjHPmRn4",
+     "t": 234
+    },
+    {
+     "game": "GTA Vice City",
+     "video": "OVYsgbFQ8uA",
+     "t": 281
+    }
+   ]
   }
  ],
  "spent": {
@@ -1402,6 +1438,18 @@
   ],
   "b4fZUgY5pyE": [
    114
+  ],
+  "2-bS65rYfIA": [
+   1506
+  ],
+  "gfnnGjtiz1o": [
+   434
+  ],
+  "OVYsgbFQ8uA": [
+   281
+  ],
+  "5vNTjHPmRn4": [
+   234
   ]
  }
 }
