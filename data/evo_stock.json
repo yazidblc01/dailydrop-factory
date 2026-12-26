@@ -1234,6 +1234,50 @@
      "t": 579
     }
    ]
+  },
+  {
+   "v": 2,
+   "sec": 20.0,
+   "key": "chase",
+   "n": 1,
+   "file": "evo_chase_1_20261226000612.mp4",
+   "label": "Police Chases",
+   "emoji": "🚔",
+   "music": "sun-in-your-eyes.mp3",
+   "games": [
+    "GTA 6",
+    "GTA 5",
+    "GTA San Andreas"
+   ],
+   "credits": "Jmax04 on YouTube, Mike Lalonde on YouTube, Jibran Ali on YouTube",
+   "tod": [
+    "night",
+    "night",
+    "day"
+   ],
+   "scores": [
+    6.0,
+    7.0,
+    8.0
+   ],
+   "made": "2026-12-26",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "5vNTjHPmRn4",
+     "t": 35
+    },
+    {
+     "game": "GTA 5",
+     "video": "v8eUGuqfvcQ",
+     "t": 1111
+    },
+    {
+     "game": "GTA San Andreas",
+     "video": "AyEHIj9B_kQ",
+     "t": 505
+    }
+   ]
   }
  ],
  "spent": {
@@ -1710,7 +1754,8 @@
   ],
   "5vNTjHPmRn4": [
    234,
-   433
+   433,
+   35
   ],
   "ieVJkSiFJug": [
    113,
@@ -1772,7 +1817,8 @@
    218
   ],
   "AyEHIj9B_kQ": [
-   683
+   683,
+   505
   ],
   "gaLCXutpEZ0": [
    230
@@ -1812,6 +1858,27 @@
   ],
   "T4iMXt3HdZk": [
    819
+  ],
+  "J-ZjxuDBt3U": [
+   159
+  ],
+  "oy3Oj-qIf4I": [
+   709
+  ],
+  "qg0qsMDfROA": [
+   379
+  ],
+  "4YRAOCCU7JU": [
+   331
+  ],
+  "ypV8xaVrD50": [
+   180
+  ],
+  "gMzFmC2DfX0": [
+   163
+  ],
+  "v8eUGuqfvcQ": [
+   1111
   ]
  }
 }
