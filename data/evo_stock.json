@@ -1146,6 +1146,50 @@
      "t": 110
     }
    ]
+  },
+  {
+   "v": 2,
+   "sec": 20.0,
+   "key": "molotov",
+   "n": 1,
+   "file": "evo_molotov_1_20261225235225.mp4",
+   "label": "Fire",
+   "emoji": "🔥",
+   "music": "dirty-thinkin.mp3",
+   "games": [
+    "GTA 6",
+    "GTA 4",
+    "GTA San Andreas"
+   ],
+   "credits": "AshesWolf on YouTube, Momit the Vicious on YouTube, Somi Gamer on YouTube",
+   "tod": [
+    "day",
+    "night",
+    "day"
+   ],
+   "scores": [
+    5.0,
+    7.0,
+    6.0
+   ],
+   "made": "2026-12-25",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "y7hDXHWonDY",
+     "t": 1548
+    },
+    {
+     "game": "GTA 4",
+     "video": "WpYecTnUFYg",
+     "t": 302
+    },
+    {
+     "game": "GTA San Andreas",
+     "video": "yAcveSPO8CQ",
+     "t": 142
+    }
+   ]
   }
  ],
  "spent": {
@@ -1637,7 +1681,8 @@
    94
   ],
   "y7hDXHWonDY": [
-   1349
+   1349,
+   1548
   ],
   "R2Ea3z7W_6A": [
    266,
@@ -1701,6 +1746,12 @@
   ],
   "q2ZYf0urRS8": [
    110
+  ],
+  "yAcveSPO8CQ": [
+   142
+  ],
+  "WpYecTnUFYg": [
+   302
   ]
  }
 }
