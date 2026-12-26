@@ -458,7 +458,7 @@ def ig_ok(topic, when=None):
         return False
     n = 0
     for k, p in load_posts().items():
-        if k == topic or not p.get("posted_at"):
+        if k == topic or k.startswith("auto__") or not p.get("posted_at"):      # auto__: the killed explainers don't use up a spot
             continue
         if datetime.fromisoformat(p["posted_at"]).astimezone(tz).date() == t.date() and (
                 "instagram" in (p.get("platforms") or []) or p.get("ig_zernio_id")):
@@ -510,7 +510,7 @@ def day_full(platform, topic, when=None):
     n = 0
     for k, p in load_posts().items():
         stamp = p.get("when") or p.get("posted_at")
-        if k == topic or not stamp or p.get("failed") or platform not in (p.get("platforms") or []):
+        if k == topic or k.startswith("auto__") or not stamp or p.get("failed") or platform not in (p.get("platforms") or []):
             continue
         d = datetime.fromisoformat(stamp)
         n += (d if d.tzinfo else d.replace(tzinfo=tz)).astimezone(tz).date() == t.date()

@@ -652,21 +652,8 @@ def make_next(dry=False, flat_only=False, today=None, kind=None, clip=None):
             return None, None
     if kind == "afternoon":                    # the 3:07 PM reel (Dec 25)
         return make_afternoon(dry, today)
-    if kind == "explain":                      # the explainer slots (3:07 and 7:13 PM)
-        from engine import explain, leonida
-        afternoon = datetime.now(ZoneInfo("America/Toronto")).hour < 17
-        if afternoon:                          # 3:07 PM: LEONIDA VS REAL LIFE, one episode a day until the series is done
-            got = leonida.next_episode(dry, today)
-            if got != (None, None):
-                return got
-        from engine import gtaseries           # Dec 20: the 92-episode GTA series takes both explainer slots (2 a day), our best format
-        got = gtaseries.next_episode(dry, today)
-        if got != (None, None):
-            return got
-        got = explain.next_queued(dry, today)  # the next one in the queue, or the automatic writer from Dec 5
-        if got == (None, None) and (afternoon or f"{today or date.today()}" >= explain.START):
-            return next_original(dry, today)   # nothing ready: an original instead (before Dec 5 the 7:13 PM explainers are hand-scheduled)
-        return got
+    if kind == "explain":                      # Dec 25: an old clock still asked for this and a Spotify reel went out. Now it's the same GTA reel.
+        return make_afternoon(dry, today)
     if kind in ("texts", "scale", "coins", "data", "chat", "hl", "pawn", "flip", "bars", "evo") or kind is None:
         if kind is None:                             # the 6:07 PM original: the next one in the rotation
             return next_original(dry, today)

@@ -928,6 +928,7 @@ def load_state():
 
 def make_auto(dry=False, canvas=None):
     """One automatic explainer, start to finish. Returns (name, final) or (None, None) when it isn't good enough or runs out of budget."""
+    raise RuntimeError("the automatic non-GTA explainers are killed (Dec 25 2026: a Spotify reel went out): GTA 6 only")
     from dotenv import load_dotenv
     from engine.texts import warn
     load_dotenv(ROOT / ".env")
