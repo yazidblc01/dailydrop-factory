@@ -1102,6 +1102,50 @@
     }
    ],
    "bad": true
+  },
+  {
+   "v": 2,
+   "sec": 20.0,
+   "key": "army",
+   "n": 1,
+   "file": "evo_army_1_20261225235019.mp4",
+   "label": "Fighting the Army",
+   "emoji": "🪖",
+   "music": "lonerism.mp3",
+   "games": [
+    "GTA 6",
+    "GTA 4",
+    "GTA 3"
+   ],
+   "credits": "TheGentlemen HDR on YouTube, Mattmcs2 on YouTube, 387WaysOfFighting on YouTube",
+   "tod": [
+    "day",
+    "day",
+    "night"
+   ],
+   "scores": [
+    8.0,
+    6.0,
+    6.0
+   ],
+   "made": "2026-12-25",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "X6oa5OlX0Ak",
+     "t": 113
+    },
+    {
+     "game": "GTA 4",
+     "video": "S7hTXnOkgOA",
+     "t": 439
+    },
+    {
+     "game": "GTA 3",
+     "video": "q2ZYf0urRS8",
+     "t": 110
+    }
+   ]
   }
  ],
  "spent": {
@@ -1642,6 +1686,21 @@
   ],
   "gaLCXutpEZ0": [
    230
+  ],
+  "X6oa5OlX0Ak": [
+   113
+  ],
+  "B_0lK3VG1XA": [
+   260
+  ],
+  "S7hTXnOkgOA": [
+   439
+  ],
+  "8LrBoYHIoYo": [
+   220
+  ],
+  "q2ZYf0urRS8": [
+   110
   ]
  }
 }
