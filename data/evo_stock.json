@@ -1322,6 +1322,50 @@
      "t": 1123
     }
    ]
+  },
+  {
+   "v": 2,
+   "sec": 20.0,
+   "key": "gangwar",
+   "n": 2,
+   "file": "evo_gangwar_2_20261226002446.mp4",
+   "label": "Gang Fights",
+   "emoji": "🔫",
+   "music": "propulsive.mp3",
+   "games": [
+    "GTA 6",
+    "GTA Vice City",
+    "GTA 3"
+   ],
+   "credits": "Distinguished Psycho on YouTube, GTA Classic Gamer on YouTube, AdamG007 on YouTube",
+   "tod": [
+    "night",
+    "night",
+    "day"
+   ],
+   "scores": [
+    4.5,
+    6.0,
+    5.0
+   ],
+   "made": "2026-12-26",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "0TaToOC5B3c",
+     "t": 64
+    },
+    {
+     "game": "GTA Vice City",
+     "video": "1_LUE3Qe87o",
+     "t": 177
+    },
+    {
+     "game": "GTA 3",
+     "video": "ssiMmy8PiU4",
+     "t": 64
+    }
+   ]
   }
  ],
  "spent": {
@@ -1903,7 +1947,8 @@
    2532
   ],
   "ssiMmy8PiU4": [
-   579
+   579,
+   64
   ],
   "T4iMXt3HdZk": [
    819
@@ -1964,14 +2009,20 @@
   ],
   "0TaToOC5B3c": [
    241,
-   142
+   142,
+   437,
+   64
   ],
   "1_LUE3Qe87o": [
-   1123
+   1123,
+   177
   ],
   "nJLfYz7X8sE": [
    143,
    74
+  ],
+  "dBRMN7rToxc": [
+   2210
   ]
  }
 }
