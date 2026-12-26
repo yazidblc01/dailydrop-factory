@@ -275,7 +275,7 @@
    "v": 2,
    "key": "water",
    "n": 1,
-   "file": "evo_water_1_202612240628.mp4",
+   "file": "evo_water_1_202612240628t.mp4",
    "label": "Water",
    "emoji": "💧",
    "music": "cbpd.mp3",
@@ -307,7 +307,8 @@
      "video": "4zYgbJ6ewRw",
      "t": 270
     }
-   ]
+   ],
+   "look": 3
   },
   {
    "v": 2,
