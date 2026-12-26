@@ -2296,6 +2296,51 @@
      "t": 377
     }
    ]
+  },
+  {
+   "v": 2,
+   "look": 3,
+   "sec": 20.0,
+   "key": "army",
+   "n": 2,
+   "file": "evo_army_2_20261226131147.mp4",
+   "label": "Fighting the Army",
+   "emoji": "🪖",
+   "music": "propulsive.mp3",
+   "games": [
+    "GTA 6",
+    "GTA 5",
+    "GTA San Andreas"
+   ],
+   "credits": "toaster on YouTube, Mike The Goon on YouTube, San Andreas Chainsaw Massacre on YouTube",
+   "tod": [
+    "day",
+    "day",
+    "day"
+   ],
+   "scores": [
+    8.0,
+    6.5,
+    7.0
+   ],
+   "made": "2026-12-26",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "oYTEDBayOpQ",
+     "t": 20
+    },
+    {
+     "game": "GTA 5",
+     "video": "BnXn8qywPEU",
+     "t": 377
+    },
+    {
+     "game": "GTA San Andreas",
+     "video": "ncjREEYruYY",
+     "t": 542
+    }
+   ]
   }
  ],
  "spent": {
@@ -3185,7 +3230,8 @@
   ],
   "XpZocT9wVVg": [
    130,
-   61
+   61,
+   209
   ],
   "0_Bs6Myctzw": [
    114,
@@ -3237,7 +3283,8 @@
   ],
   "r1SBvToXKYM": [
    201,
-   64
+   64,
+   426
   ],
   "W4hxBtdKo1s": [
    70
@@ -3249,7 +3296,8 @@
    308
   ],
   "3OXp_9l6oro": [
-   647
+   647,
+   451
   ],
   "ft8GkYogEb4": [
    71,
@@ -3304,7 +3352,8 @@
   ],
   "ncjREEYruYY": [
    204,
-   651
+   651,
+   542
   ],
   "KxvRv3jXHnY": [
    374
@@ -3363,9 +3412,44 @@
   ],
   "lxSrflV428g": [],
   "oYTEDBayOpQ": [
-   985
+   985,
+   20
   ],
   "WsoGTg3rlZc": [
+   377
+  ],
+  "aj6qGC_uuR0": [
+   83
+  ],
+  "2__zZndecug": [
+   332
+  ],
+  "2xuv30lZnO8": [
+   32
+  ],
+  "ff8O94G3CWM": [
+   153
+  ],
+  "8OByR2czlnM": [
+   160
+  ],
+  "GFtmqG_zH14": [
+   109
+  ],
+  "o4x3OLT1BCQ": [],
+  "bWaFHLqamcc": [
+   730
+  ],
+  "VWvICl1JQi4": [
+   202
+  ],
+  "3MPxAfzVLf4": [
+   51
+  ],
+  "Elwyg-lqk8k": [
+   1960
+  ],
+  "BnXn8qywPEU": [
    377
   ]
  }
