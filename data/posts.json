@@ -3791,5 +3791,18 @@
     "posted_at": "2026-12-26T20:10:25+00:00",
     "url": "https://www.youtube.com/watch?v=zp4HoS8z5YY",
     "slot": "waited"
+  },
+  "story__20261226__30": {
+    "urls": {
+      "tiktok": "https://www.tiktok.com/@vicestories.hq/video/7723728662385691910"
+    },
+    "title": "GTA 6: Jason finds out who Destiny is 😳",
+    "platforms": [
+      "tiktok"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b30324aa02d2998f8d85149",
+    "posted_at": "2026-12-26T21:32:00+00:00",
+    "slot": "waited"
   }
 }
