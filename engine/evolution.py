@@ -127,6 +127,7 @@ ACTION = {
     "massacre": ("Total Chaos", "☠️", "killing spree gameplay", "a massacre: many bodies on the ground, shooting or explosions around"),
     "blood": ("Blood Physics", "🩸", "blood gore kills", "blood: blood on the ground, on a body or spraying from a hit"),
 }
+IN_A_ROW = 3                                                 # reels of one theme made in a row while it has good moments (never the same moment)
 HEAVY = ("rampage", "roadkill", "massacre", "blood")        # adults-only risk on the platforms: at most one of these posts every 7 days
 # key: (label for the title, emoji, search words, what the frame must show). Scenes all 3 games can show, no violence.
 # GTA IV is all city (no forest, desert or mountains): themes it can't match get skipped by the scores, nothing breaks.
@@ -215,6 +216,7 @@ WORDS = {"grenade": "grenade", "c4": "c4|sticky bomb|car bomb|bomb", "driveby": 
 # So when a video's title names the weapon, its gunfight or explosion moments count for that theme too. The big frames still get checked.
 COUSINS = {"minigun": (r"mini ?gun|machine ?gun|\blmg", ("shootout", "gangwar", "massacre", "rampage", "fivestar", "driveby", "army")),
            "gasstation": (r"(gas|petrol|fuel) ?station", ("explosion", "molotov")),
+           "chase": (r"chase|escape|pursuit|getaway|police|cops", ("fivestar", "police", "driveby")),
            "rocket": (r"rocket|\brpg\b|bazooka", ("explosion", "shootout")), "grenade": (r"grenade", ("explosion", "shootout")),
            "c4": (r"\bc4\b|sticky ?bomb|car ?bomb|\bbombs?\b", ("explosion",)), "molotov": (r"molotov|flame ?thrower|\bfire\b", ("explosion", "rampage")),
            "driveby": (r"drive[- ]?by", ("shootout", "chase", "gangwar")), "sniper": (r"sniper|sniping", ("shootout", "gangwar", "massacre")),
@@ -960,16 +962,13 @@ def font(name, size):
 
 
 def layout(n):
-    """Where each game goes (approved Dec 25): the part of the screen no app covers (SEE) is shared equally, and each clip is centred in
-    its share. The top and bottom ones run on behind the phone's bars. [(top on screen, top inside the clip, height)], all even numbers."""
-    even = lambda v: int(v) // 2 * 2
-    share, out = (SEE[1] - SEE[0]) / n, []
-    for i in range(n):
-        at = even(SEE[0] + share * (i + 0.5) - TALL / 2)                          # the whole clip's top edge
-        lo = at if i == 0 else max(at, even(SEE[0] + share * i))
-        hi = at + TALL if i == n - 1 else min(at + TALL, even(SEE[0] + share * (i + 1)))
-        out.append((lo, lo - at, hi - lo))
-    return out
+    """Where each game goes: [(top on screen, height)]. 2 games: the part of the screen no app covers (SEE) is shared equally.
+    3 games (Dec 26, the middle one was squeezed): 3 panels of the same size, almost the whole width of each video shows."""
+    if n == 3:
+        return [(90 + i * 570, 570) for i in range(3)]
+    even, mid = lambda v: int(v) // 2 * 2, sum(SEE) // 2 // 2 * 2
+    lo, hi = even(SEE[0] + (mid - SEE[0]) / 2 - TALL / 2), even(SEE[1] - (SEE[1] - mid) / 2 + TALL / 2)
+    return [(lo, mid - lo), (mid, hi - mid)]
 
 
 def overlay(games, out):
@@ -991,7 +990,7 @@ def overlay(games, out):
     d.text((x + 7, y + 7), t, font=brush, fill=PURPLE + (255,), stroke_width=2, stroke_fill=PURPLE + (255,))
     d.text((x, y), t, font=brush, fill=(255, 255, 255, 255), stroke_width=2, stroke_fill=(255, 255, 255, 255))
     year = font("bebas-neue-latin-400-normal.ttf", 54)
-    for i, (g, (top, _, _)) in enumerate(zip(games, layout(len(games)))):
+    for i, (g, (top, _)) in enumerate(zip(games, layout(len(games)))):
         _, _, name, yr = GAMES[g]
         size = 112 if len(name) < 4 else 84
         num = font("kaushan-script-latin-400-normal.ttf", size)
@@ -1019,8 +1018,8 @@ def stack(parts, games, track, start, out, sec=CLIP):
     overlay(games, lab)
     n = len(parts)
     fc = f"color=c=0x14081E:s={W}x1920:r=30:d={sec}[b0];"
-    for i, (top, cut, h) in enumerate(layout(n)):
-        fc += (f"[{i}:v]scale={W}:{TALL}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{TALL},crop={W}:{h}:0:{cut},setsar=1[p{i}];"
+    for i, (top, h) in enumerate(layout(n)):
+        fc += (f"[{i}:v]scale={W}:{h if n == 3 else TALL}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{h},setsar=1[p{i}];"
                f"[b{i}][p{i}]overlay=0:{top}[b{i + 1}];")
     fc += f"[b{n}][{n}:v]overlay=0:0[v];[{n + 1}:a]volume=0.5,afade=t=out:st={sec - 1:.1f}:d=1[a]"
     ffmpeg(*sum([["-i", str(p)] for p in parts], []), "-i", str(lab), "-ss", str(start), "-i", str(ROOT / "video" / "public" / "music" / track),
@@ -1061,7 +1060,8 @@ def get_clip(st, topic, g):
         with LOCK:
             six = fresh(st, topic, TOP)
             tod = six[0]["tod"] if six and g != TOP else ""
-            m = max(fresh(st, topic, g), key=lambda m: (m.get("q", 1080) >= 700, m["tod"] == tod, m["s"]))
+            seen = {s["video"] for r in st["made"] if r["key"] == topic for s in r.get("sources", [])}      # number 2 and 3 of a theme come from other videos when there are any
+            m = max(fresh(st, topic, g), key=lambda m: (m.get("q", 1080) >= 700, m["vid"] not in seen, m["tod"] == tod, m["s"]))
             spend(st, m)                                     # spent whatever happens: never tried twice
         t0 = time.time()
         try:
@@ -1165,13 +1165,16 @@ def make_many(n, only=None):
         st["tries"] = {}                                     # a theme that found nothing last time gets new searches
         save_stock(st)
         dead = set()                                         # themes with no usable moment left this run
+        last, row = None, 0                                  # the theme of the last reel, and how many of it in a row
         while made < n:
             counts = Counter(r["key"] for r in st["made"] if not r.get("bad"))
             todo = [k for k in (only or TOPICS) if k not in dead and (k != "driving" or only)]
             if not todo:
                 break
-            topic = min(todo, key=lambda k: (counts[k] - 4 * (k in ACTION), not ready(st, k), random.random()))
-            # ^ fewest reels first, action themes 4 reels ahead, then the ones that need no search
+            if last in todo and row < IN_A_ROW and last not in HEAVY and ready(st, last):
+                topic = last                                 # good moments left: another one right away, no new search
+            else:       # fewest reels first, action themes 4 reels ahead, then the ones that need no search
+                topic = min(todo, key=lambda k: (counts[k] - 4 * (k in ACTION), not ready(st, k), random.random()))
             print(f"\n   {topic.upper()} #{counts[topic] + 1}")
             t0 = time.time()
             try:
@@ -1189,6 +1192,7 @@ def make_many(n, only=None):
             if r:
                 st["made"].append(r)
                 made += 1
+                last, row = r["key"], row + 1 if r["key"] == last else 1
                 print(f"      -> {r['file']} ({' + '.join(GAMES[g][1] for g in r['games'])})  [{made}/{n} this run, {(time.time() - t0) / 60:.1f} min]", flush=True)
             else:
                 dead.add(topic)
