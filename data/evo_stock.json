@@ -1435,7 +1435,7 @@
    "sec": 20.0,
    "key": "rocket",
    "n": 1,
-   "file": "evo_rocket_1_20261226003511.mp4",
+   "file": "evo_rocket_1_20261226003511t.mp4",
    "label": "Rocket Launchers",
    "emoji": "🚀",
    "music": "kk-quirky.mp3",
@@ -1472,7 +1472,8 @@
      "video": "M6hYOpypdw0",
      "t": 678
     }
-   ]
+   ],
+   "look": 3
   },
   {
    "v": 2,
