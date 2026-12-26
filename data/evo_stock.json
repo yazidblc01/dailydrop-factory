@@ -1366,6 +1366,50 @@
      "t": 64
     }
    ]
+  },
+  {
+   "v": 2,
+   "sec": 20.0,
+   "key": "explosion",
+   "n": 1,
+   "file": "evo_explosion_1_20261226002839.mp4",
+   "label": "Explosions",
+   "emoji": "💥",
+   "music": "uk-grime.mp3",
+   "games": [
+    "GTA 6",
+    "GTA 4",
+    "GTA San Andreas"
+   ],
+   "credits": "ClownGoesDown on YouTube, Mike The Goon on YouTube, Somi Gamer on YouTube",
+   "tod": [
+    "day",
+    "day",
+    "day"
+   ],
+   "scores": [
+    8.0,
+    8.0,
+    9.0
+   ],
+   "made": "2026-12-26",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "qlt7Ng73LfA",
+     "t": 308
+    },
+    {
+     "game": "GTA 4",
+     "video": "_l_lImKzgPg",
+     "t": 690
+    },
+    {
+     "game": "GTA San Andreas",
+     "video": "yAcveSPO8CQ",
+     "t": 34
+    }
+   ]
   }
  ],
  "spent": {
@@ -1932,7 +1976,8 @@
    110
   ],
   "yAcveSPO8CQ": [
-   142
+   142,
+   34
   ],
   "WpYecTnUFYg": [
    302
@@ -1996,7 +2041,8 @@
   ],
   "9SjGGV2lyww": [],
   "u5vckRkSsdQ": [
-   897
+   897,
+   207
   ],
   "r9oHnpDGgTw": [
    465
@@ -2023,6 +2069,19 @@
   ],
   "dBRMN7rToxc": [
    2210
+  ],
+  "Y8avD3Xvy04": [
+   35,
+   321
+  ],
+  "_l_lImKzgPg": [
+   690
+  ],
+  "IjgQMwM4lfc": [
+   489
+  ],
+  "qlt7Ng73LfA": [
+   308
   ]
  }
 }
