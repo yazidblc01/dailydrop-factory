@@ -1897,7 +1897,7 @@
    "sec": 20.0,
    "key": "rampage",
    "n": 1,
-   "file": "evo_rampage_1_20261226013806.mp4",
+   "file": "evo_rampage_1_20261226013806t.mp4",
    "label": "Rampage",
    "emoji": "😈",
    "music": "lonerism.mp3",
@@ -1934,7 +1934,8 @@
      "video": "B_0lK3VG1XA",
      "t": 64
     }
-   ]
+   ],
+   "look": 3
   }
  ],
  "spent": {
