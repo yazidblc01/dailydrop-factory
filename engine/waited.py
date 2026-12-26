@@ -610,7 +610,7 @@ def only_on(topic, platforms):
 
 
 def make_afternoon(dry=False, today=None):
-    """The 3:07 PM reel (Dec 25: 2 a day). GTA Evolution on Tuesday and Thursday, the GTA series the other days; each one steps in
+    """The 3:07 PM reel (Dec 25: 2 a day). GTA Evolution on Tuesday, Thursday and Sunday, the GTA series the other days; each one steps in
     for the other, then A Vice City Story. On Saturday it skips TikTok, which gets the stream clip instead."""
     from engine import evolution, gtaseries, leonida
     today = today or datetime.now(ZoneInfo("America/Toronto")).date()
@@ -623,7 +623,7 @@ def make_afternoon(dry=False, today=None):
         raise RuntimeError("no GTA series episode today")
 
     evo = ("evolution", lambda: evolution.make(dry, today))
-    order = [evo, ("series", series)] if today.weekday() in (1, 3) else [("series", series), evo]
+    order = [evo, ("series", series)] if today.weekday() in (1, 3, 6) else [("series", series), evo]
     for name, go in [*order, ("story", lambda: make_original("chat", dry, today))]:
         try:
             topic, final = go()

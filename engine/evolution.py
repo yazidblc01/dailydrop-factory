@@ -37,9 +37,11 @@ import json
 import os
 import random
 import re
+import shutil
 import signal
 import socket
 import subprocess
+import sys
 import threading
 import time
 from collections import Counter
@@ -94,7 +96,8 @@ LONG, RAW, AFTER = 20.0, 32.0, 5.0            # action reels: length, piece down
 CLIP, STEP, PICS, BATCH = 13.0, 20, 60, 15     # clip length, seconds between two preview pictures, pictures per video, pictures per AI call
 W, HB = 1080, 252                             # the frame; HB only sets TALL
 TALL = (1920 - HB) // 2                       # 834: the height every clip is saved at
-SEE = (250, 1600)                              # what no phone or app covers (measured on his screenshots)
+LOOK = 3                                       # the design of the finished reels (Dec 26: title in the header); --restyle brings older ones to it
+PANELS = (250, 1750)                           # the games: from under the phone's search bar to behind the app's caption
 FONTS = ROOT / "video" / "public" / "fonts"
 STRIPES = [(255, 200, 60), (255, 120, 70), (240, 60, 120)]
 PURPLE, BAND = (60, 10, 70), (20, 8, 30)
@@ -480,7 +483,7 @@ def find_video(game, topic, skip=()):
     for lines in lists:
         for place, line in enumerate(lines):
             vid, dur, ch, title = (line.split("\t") + ["", "", "", ""])[:4]
-            if vid in skip or dur in ("", "NA") or not 120 <= float(dur) <= 6 * 3600 or not ok_title(game, title, topic in ACTION):
+            if vid in skip or not re.fullmatch(r"\d+(\.\d+)?", dur) or not 120 <= float(dur) <= 6 * 3600 or not ok_title(game, title, topic in ACTION):
                 continue
             key = (bool(names.search(title)), bool(PLAIN.search(title)), -place)
             if not best or key > best[0]:
@@ -962,32 +965,28 @@ def font(name, size):
 
 
 def layout(n):
-    """Where each game goes: [(top on screen, height)]. 2 games: the part of the screen no app covers (SEE) is shared equally.
-    3 games (Dec 26, the middle one was squeezed): 3 panels of the same size, almost the whole width of each video shows."""
-    if n == 3:
-        return [(90 + i * 570, 570) for i in range(3)]
-    even, mid = lambda v: int(v) // 2 * 2, sum(SEE) // 2 // 2 * 2
-    lo, hi = even(SEE[0] + (mid - SEE[0]) / 2 - TALL / 2), even(SEE[1] - (SEE[1] - mid) / 2 + TALL / 2)
-    return [(lo, mid - lo), (mid, hi - mid)]
+    """Where each game goes: [(top on screen, height)]: equal panels from right under the phone's search bar (Dec 26: the title sits
+    where the header fades into the GTA 6 picture, so nothing covers the gameplay)."""
+    return [(PANELS[0] + i * ((PANELS[1] - PANELS[0]) // n), (PANELS[1] - PANELS[0]) // n) for i in range(n)]
 
 
 def overlay(games, out):
-    """The new look (approved Dec 25): the title on the GTA 6 picture, under the phone's search bar; names clear of the cut-off left edge;
+    """The new look (Dec 26): the title in the header, just under the phone's search bar; names clear of the cut-off left edge;
     dark top and bottom where the apps put their own text; stripes between the games."""
     from PIL import Image, ImageDraw
     shade = Image.new("L", (1, 1920))
     for y in range(1920):
-        shade.putpixel((0, y), int(max(0, min(255, 255 - (y - 120) * 1.05 if y < 370 else (y - 1560) * 0.9))))
+        shade.putpixel((0, y), int(max(0, min(255, 255 - (y - 285) * 2.6 if y < 400 else (y - 1560) * 1.35))))
     im = Image.new("RGBA", (W, 1920), BAND + (0,))
     im.putalpha(shade.resize((W, 1920)))
     d = ImageDraw.Draw(im)
-    size = 92
+    size = 74
     brush = font("kaushan-script-latin-400-normal.ttf", size)
-    t, cx, cy = "GTA Evolution", W // 2, 335
+    t, cx, cy = "GTA Evolution", W // 2, 306
     for k, c in enumerate(STRIPES):
-        d.rounded_rectangle((cx - 280, cy + 12 + k * 15, cx + 280, cy + 22 + k * 15), 5, fill=c + (255,))
+        d.rounded_rectangle((cx - 226, cy + 8 + k * 12, cx + 226, cy + 16 + k * 12), 4, fill=c + (255,))
     x, y = cx - d.textlength(t, font=brush) / 2, cy - size * 0.72
-    d.text((x + 7, y + 7), t, font=brush, fill=PURPLE + (255,), stroke_width=2, stroke_fill=PURPLE + (255,))
+    d.text((x + 6, y + 6), t, font=brush, fill=PURPLE + (255,), stroke_width=2, stroke_fill=PURPLE + (255,))
     d.text((x, y), t, font=brush, fill=(255, 255, 255, 255), stroke_width=2, stroke_fill=(255, 255, 255, 255))
     year = font("bebas-neue-latin-400-normal.ttf", 54)
     for i, (g, (top, _)) in enumerate(zip(games, layout(len(games)))):
@@ -997,7 +996,7 @@ def overlay(games, out):
         if i:
             for k, c in enumerate(STRIPES):
                 d.rectangle((0, top - 9 + k * 6, W, top - 4 + k * 6), fill=c + (255,))
-        y = SEE[0] + 150 if i == 0 else top + 26                                  # the first name sits under the title
+        y = PANELS[0] + 125 if i == 0 else top + 26                                 # the first name sits under the title
         d.text((90, y + 6), name, font=num, fill=PURPLE + (255,), stroke_width=2, stroke_fill=PURPLE + (255,))
         d.text((84, y), name, font=num, fill=(255, 255, 255, 255))
         d.text((90, y + int(size * 1.28)), yr, font=year, fill=(255, 255, 255, 255), stroke_width=4, stroke_fill=(0, 0, 0, 255))
@@ -1013,15 +1012,21 @@ def music():
     return name, float(lib[name].get("start", 0))
 
 
-def stack(parts, games, track, start, out, sec=CLIP):
+def stack(parts, games, track, start, out, sec=CLIP, sound=None):
     lab = WORK / "overlay.png"
     overlay(games, lab)
     n = len(parts)
     fc = f"color=c=0x14081E:s={W}x1920:r=30:d={sec}[b0];"
     for i, (top, h) in enumerate(layout(n)):
-        fc += (f"[{i}:v]scale={W}:{h if n == 3 else TALL}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{h},setsar=1[p{i}];"
+        fc += (f"[{i}:v]scale={W}:{h}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{h},setsar=1[p{i}];"
                f"[b{i}][p{i}]overlay=0:{top}[b{i + 1}];")
-    fc += f"[b{n}][{n}:v]overlay=0:0[v];[{n + 1}:a]volume=0.5,afade=t=out:st={sec - 1:.1f}:d=1[a]"
+    fc += f"[b{n}][{n}:v]overlay=0:0[v]"
+    if sound:                                                # a finished reel getting the new look: its own sound, untouched
+        ffmpeg(*sum([["-i", str(p)] for p in parts], []), "-i", str(lab), "-i", str(sound), "-filter_complex", fc, "-map", "[v]", "-map", f"{n + 1}:a",
+               "-t", str(sec), "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart",
+               str(out), timeout=300)
+        return
+    fc += f";[{n + 1}:a]volume=0.5,afade=t=out:st={sec - 1:.1f}:d=1[a]"
     ffmpeg(*sum([["-i", str(p)] for p in parts], []), "-i", str(lab), "-ss", str(start), "-i", str(ROOT / "video" / "public" / "music" / track),
            "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-t", str(sec), "-c:v", "libx264", "-preset", "veryfast",
            "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-movflags", "+faststart", str(out), timeout=300)
@@ -1148,7 +1153,7 @@ def make_one(st, topic):
         p.unlink(missing_ok=True)
     upload_asset(final)
     final.unlink(missing_ok=True)
-    return {"v": 2, "sec": sec, "key": topic, "n": n, "file": name, "label": label, "emoji": emoji, "music": track, "games": games,
+    return {"v": 2, "look": LOOK, "sec": sec, "key": topic, "n": n, "file": name, "label": label, "emoji": emoji, "music": track, "games": games,
             "credits": ", ".join(dict.fromkeys(f"{m['ch'].strip()} on YouTube" for m in chosen if m.get("ch"))),
             "tod": [m["tod"] for m in chosen], "scores": [m["s"] for m in chosen], "made": date.today().isoformat(),
             "sources": [{"game": g, "video": m["vid"], "t": m["t"]} for g, m in zip(games, chosen)]}
@@ -1271,6 +1276,157 @@ def make(dry=False, today=None):
     return topic, final
 
 
+# ---------- finished reels get the new look (Dec 26): same clips to the frame, same sound, only the design changes ----------
+def old_panels(file, n):
+    """How the earlier designs placed game i of n: [(top on screen, height, the filter that cuts it from the clip)]."""
+    at = file[:-4].split("_")[-1].ljust(14, "0")
+    cover = lambda h: f"scale={W}:{h}:force_original_aspect_ratio=increase,crop={W}:{h}"
+    if at < "20261225234600":                                # the wordmark band on top, equal panels under it
+        h = (1920 - HB) // n
+        return [(HB + i * h, h, cover(h)) for i in range(n)]
+    if n == 3 and at >= "20261226001200":
+        return [(90 + i * 570, 570, cover(570)) for i in range(3)]
+    if n == 3:
+        return [(58, 642, f"{cover(TALL)},crop={W}:642:0:0"), (700, 450, f"{cover(TALL)},crop={W}:450:0:192"), (1150, 642, f"{cover(TALL)},crop={W}:642:0:192")]
+    cut = (0, 80) if at < "20261226001200" else (40, 40)
+    return [(170 + i * 754, 754, f"{cover(TALL)},crop={W}:754:0:{cut[i]}") for i in range(2)]
+
+
+def tiny(src, vf):
+    """Every frame at 30 a second as a small grey picture, brightness evened out, to compare two videos."""
+    import numpy as np
+    out = subprocess.run(["ffmpeg", "-v", "error", "-i", str(src), "-an", "-vf", f"fps=30,{vf},scale=48:27:flags=area,format=gray", "-f", "rawvideo", "-"],
+                         capture_output=True, timeout=180).stdout
+    a = np.frombuffer(out, np.uint8)[:len(out) // 1296 * 1296].reshape(-1, 1296).astype(np.float32)
+    a = a - a.mean(1, keepdims=True)
+    return a / (np.linalg.norm(a, axis=1, keepdims=True) + 1e-3)
+
+
+def find_in(raw, final, panel):
+    """(seconds into raw where the finished reel's clip starts, how sure 0 to 1), from the part of the panel with no text on it."""
+    import numpy as np
+    top, h, vf = panel
+    y0, y1 = max(int(h * 0.3), 420 - top), min(int(h * 0.85), 1880 - top)
+    spot = f"crop={int(W * 0.4)}:{(y1 - y0) // 2 * 2}:{int(W * 0.42)}:"
+    a, b = tiny(final, f"{spot}{top + y0}"), tiny(raw, f"{vf},{spot}{y0}")
+    pick = np.arange(3, len(a) - 3, 10)
+    if len(b) < len(a) or not len(pick):
+        return 0.0, 0.0
+    sure = [float((a[pick] * b[pick + o]).sum(1).mean()) for o in range(len(b) - len(a) + 1)]
+    o = int(np.argmax(sure))
+    return o / 30, sure[o]
+
+
+def restyle_one(r, old):
+    """Downloads the same moments again, finds the exact frame each clip starts at, and builds the reel in the new look. Returns its file."""
+    sec, games = round(length(old), 2), r.get("games") or ["GTA 6", "GTA 5", "GTA 4"]
+    where = old_panels(r["file"], len(games))
+
+    def one(i):
+        m, part = r["sources"][i], WORK / f"re_{i}.mp4"
+        raw = WORK / f"re_{i}_long.mp4"
+        clip({"vid": m["video"], "t": m["t"]}, raw, max(0, min(int(m["t"] - RAW / 2), int(info(m["video"])["dur"] - RAW - 1))), RAW)
+        at, sure = find_in(raw, old, where[i])
+        if sure < 0.6:                                       # the right clip gives 0.8 to 1, a wrong one 0.1 at most
+            raise Skip(f"{games[i]}: could not find the same clip again ({sure:.2f})")
+        ffmpeg("-ss", f"{at:.4f}", "-i", raw, "-t", sec, "-an", "-r", "30", *KEEP, part)
+        if length(part) < sec - 0.2:
+            raise Skip(f"{games[i]}: the clip came out too short")
+        return part
+    try:
+        with ThreadPoolExecutor(3) as ex:
+            parts = list(ex.map(one, range(len(games))))
+        new = WORK / f"{r['file'][:-4]}t.mp4"
+        stack(parts, games, None, 0, new, sec, sound=old)
+        return new
+    finally:
+        for f in WORK.glob("re_*"):
+            f.unlink(missing_ok=True)
+
+
+def restyle():
+    """Every waiting reel made with an older design. One that can't be redone stays as it is. True when it went through the whole list."""
+    import requests
+    WORK.mkdir(parents=True, exist_ok=True)
+    st = load_stock()
+    CROP.update(st["crop"])
+    names = {r["file"] for r in waiting()}
+    todo = [r for r in st["made"] if r["file"] in names and r.get("look") != LOOK]
+    print(f"\n   NEW LOOK for {len(todo)} finished reels", flush=True)
+    done = 0
+    try:
+        for k, r in enumerate(todo, 1):
+            t0, old, new = time.time(), WORK / f"old_{r['file']}", None
+            try:
+                wait_online()
+                got = requests.get(URL.format(r["file"]), timeout=180)
+                got.raise_for_status()
+                old.write_bytes(got.content)
+                new = restyle_one(r, old)
+                upload_asset(new)
+                subprocess.run(["git", "pull", "--rebase", "--autostash"], cwd=ROOT, capture_output=True, timeout=90)
+                if r["file"] in load_state()["used"]:        # it posted in the meantime: swapping it now would post it twice
+                    print(f"      {k}/{len(todo)} {r['label']}: just posted, left alone", flush=True)
+                    continue
+                r["file"], r["look"] = new.name, LOOK
+                save_stock(st)
+                push_stock()
+                done += 1
+                print(f"      {k}/{len(todo)} {r['label']}: done ({time.time() - t0:.0f} s)", flush=True)
+            except (Skip, OSError, ValueError, KeyError, subprocess.TimeoutExpired) as e:
+                print(f"      {k}/{len(todo)} {r['label']}: kept the old look ({str(e)[:140]})", flush=True)
+            finally:
+                for f in (old, new):
+                    if f:
+                        f.unlink(missing_ok=True)
+        print(f"\n   {done} of {len(todo)} reels have the new look", flush=True)
+        return True
+    except (KeyboardInterrupt, Stop) as e:
+        stop_all()
+        save_stock(st)
+        print(f"\n   stopped ({str(e) or 'you stopped it'}): {done} of {len(todo)} reels have the new look, the rest are untouched", flush=True)
+        return False
+
+
+def running():
+    """The process number of the run in progress on this Mac (terminal or background), or None."""
+    try:
+        pid = int((WORK / "run.pid").read_text())
+        cmd = subprocess.run(["ps", "-o", "command=", "-p", str(pid)], capture_output=True, text=True).stdout
+        return pid if "engine.evolution" in cmd or "evolution.py" in cmd else None
+    except (OSError, ValueError):
+        return None
+
+
+def background(a):
+    """--background starts the run in its own session (closing the terminal doesn't matter), --status shows it, --stop ends it cleanly."""
+    log, pid = WORK / "background.log", running()
+    if a.stop:
+        if not pid:
+            return print("      nothing is running")
+        os.kill(pid, signal.SIGINT)
+        print("      stopping, it saves first...", flush=True)
+        for _ in range(180):
+            time.sleep(1)
+            if not running():
+                return print(f"      stopped. {len(waiting())} reels waiting to post.")
+        return print("      still saving, check again with --status")
+    if a.background:
+        if pid:
+            return print("      already running, nothing started")
+        WORK.mkdir(parents=True, exist_ok=True)
+        cmd = [sys.executable, "-u", "-m", "engine.evolution", "--make", str(a.make or 30), *(["--restyle"] if a.restyle else []), *(["--only", *a.only] if a.only else [])]
+        with open(log, "w") as f:
+            p = subprocess.Popen(cmd, cwd=ROOT, stdin=subprocess.DEVNULL, stdout=f, stderr=subprocess.STDOUT, start_new_session=True)
+        (WORK / "run.pid").write_text(str(p.pid))
+        if shutil.which("caffeinate"):                       # keeps the Mac awake until the run ends
+            subprocess.Popen(["caffeinate", "-i", "-w", str(p.pid)], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+        return print(f"      started in the background: up to {a.make or 30} new reels. You can close the terminal, but keep the laptop open.")
+    print("      RUNNING" if pid else "      NOT RUNNING", f"({len(waiting())} reels waiting to post)")
+    if log.exists():
+        print("\n".join(log.read_text(errors="replace").splitlines()[-15:]))
+
+
 if __name__ == "__main__":
     from dotenv import load_dotenv
     load_dotenv()
@@ -1278,8 +1434,19 @@ if __name__ == "__main__":
     ap.add_argument("--make", type=int, help="make up to this many new reels (on the Mac)")
     ap.add_argument("--only", nargs="*", choices=list(TOPICS))
     ap.add_argument("--left", action="store_true")
+    ap.add_argument("--restyle", action="store_true", help="the waiting reels get the newest design, same clips (before --make)")
+    ap.add_argument("--background", action="store_true", help="with --make: keeps going with the terminal closed")
+    ap.add_argument("--status", action="store_true", help="is it running, and its last lines")
+    ap.add_argument("--stop", action="store_true", help="stops the background run cleanly")
     a = ap.parse_args()
-    if a.make:
-        make_many(a.make, a.only)
+    if a.background or a.status or a.stop:
+        background(a)
+    elif a.make or a.restyle:
+        if running() not in (None, os.getpid()):             # two runs at once would overwrite each other's list
+            raise SystemExit("      already running in the background. Stop it first: python -m engine.evolution --stop")
+        WORK.mkdir(parents=True, exist_ok=True)
+        (WORK / "run.pid").write_text(str(os.getpid()))
+        if (not a.restyle or restyle()) and a.make:
+            make_many(a.make, a.only)
     else:
         print(f"{len(waiting())} GTA Evolution reels waiting to post")
