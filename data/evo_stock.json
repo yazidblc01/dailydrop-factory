@@ -2116,6 +2116,51 @@
      "t": 361
     }
    ]
+  },
+  {
+   "v": 2,
+   "look": 3,
+   "sec": 20.0,
+   "key": "melee",
+   "n": 1,
+   "file": "evo_melee_1_20261226121446.mp4",
+   "label": "Bats and Knives",
+   "emoji": "🏏",
+   "music": "born-to-win.mp3",
+   "games": [
+    "GTA 6",
+    "GTA 5",
+    "GTA 3"
+   ],
+   "credits": "Yor_Forger on YouTube, TheLoudDude on YouTube, JupiterSailfish on YouTube",
+   "tod": [
+    "night",
+    "day",
+    "day"
+   ],
+   "scores": [
+    6.5,
+    4.5,
+    3.5
+   ],
+   "made": "2026-12-26",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "O9lWGEUcIPg",
+     "t": 113
+    },
+    {
+     "game": "GTA 5",
+     "video": "1aHrlBA6Gcs",
+     "t": 168
+    },
+    {
+     "game": "GTA 3",
+     "video": "MuyCQeEkqDM",
+     "t": 751
+    }
+   ]
   }
  ],
  "spent": {
@@ -2702,7 +2747,8 @@
   ],
   "NlGkWtDoPgs": [
    2532,
-   2592
+   2592,
+   1456
   ],
   "ssiMmy8PiU4": [
    579,
@@ -2957,7 +3003,8 @@
    250
   ],
   "5odeH2DtUAA": [
-   707
+   707,
+   1305
   ],
   "Afsid0nfV64": [
    2662,
@@ -3045,7 +3092,8 @@
   "aDZTQzbBR1c": [
    850,
    651,
-   582
+   582,
+   442
   ],
   "kUrJCdhbWQs": [
    202
@@ -3072,6 +3120,34 @@
   ],
   "0QclCK1Vdfc": [
    361
+  ],
+  "4lWLcIzfxpk": [
+   143,
+   54
+  ],
+  "MuyCQeEkqDM": [
+   751
+  ],
+  "O9lWGEUcIPg": [
+   113
+  ],
+  "y572bRH-mnw": [
+   467,
+   15
+  ],
+  "XqCNCWZhjEY": [
+   431
+  ],
+  "9V-PLZd9FkA": [
+   141
+  ],
+  "ADTFf88zhw8": [
+   51
+  ],
+  "1aHrlBA6Gcs": [
+   861,
+   237,
+   168
   ]
  }
 }
