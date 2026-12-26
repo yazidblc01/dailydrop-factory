@@ -1754,6 +1754,42 @@
      "t": 2009
     }
    ]
+  },
+  {
+   "v": 2,
+   "sec": 20.0,
+   "key": "grenade",
+   "n": 1,
+   "file": "evo_grenade_1_20261226013126.mp4",
+   "label": "Grenades",
+   "emoji": "💣",
+   "music": "propulsive.mp3",
+   "games": [
+    "GTA 6",
+    "GTA San Andreas"
+   ],
+   "credits": "Seydou on YouTube, Tamba Game Studio on YouTube",
+   "tod": [
+    "day",
+    "day"
+   ],
+   "scores": [
+    7.5,
+    7.5
+   ],
+   "made": "2026-12-26",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "lAi8SkVuePE",
+     "t": 480
+    },
+    {
+     "game": "GTA San Andreas",
+     "video": "Pws3S9A4pSc",
+     "t": 21
+    }
+   ]
   }
  ],
  "spent": {
@@ -2608,6 +2644,50 @@
   ],
   "bBAkPbnAX0U": [
    2009
+  ],
+  "eUDQ4r8kDAM": [
+   371,
+   193
+  ],
+  "VErn_-C58jA": [
+   100
+  ],
+  "yWsAaIu4ndI": [
+   370
+  ],
+  "lAi8SkVuePE": [
+   480
+  ],
+  "QittTEBIqL8": [
+   61
+  ],
+  "XpZocT9wVVg": [
+   130,
+   61
+  ],
+  "0_Bs6Myctzw": [
+   114,
+   54,
+   461
+  ],
+  "3iqsofAluWA": [
+   52
+  ],
+  "bOQZCfgSg7o": [
+   707
+  ],
+  "wEM8MRWmui8": [
+   101
+  ],
+  "OV-xvk1-GYs": [
+   12
+  ],
+  "g2f2V2qarq4": [
+   874,
+   776
+  ],
+  "Pws3S9A4pSc": [
+   21
   ]
  }
 }
