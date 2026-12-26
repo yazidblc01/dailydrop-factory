@@ -1630,6 +1630,42 @@
      "t": 174
     }
    ]
+  },
+  {
+   "v": 2,
+   "sec": 20.0,
+   "key": "carjack",
+   "n": 1,
+   "file": "evo_carjack_1_20261226011246.mp4",
+   "label": "Stealing Cars",
+   "emoji": "🔑",
+   "music": "trap-hamza.mp3",
+   "games": [
+    "GTA 6",
+    "GTA San Andreas"
+   ],
+   "credits": "Saintsfan on YouTube, Jibran Ali on YouTube",
+   "tod": [
+    "day",
+    "day"
+   ],
+   "scores": [
+    5.0,
+    5.0
+   ],
+   "made": "2026-12-26",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "YIoUvkRD8Gw",
+     "t": 289
+    },
+    {
+     "game": "GTA San Andreas",
+     "video": "AyEHIj9B_kQ",
+     "t": 336
+    }
+   ]
   }
  ],
  "spent": {
@@ -2169,11 +2205,13 @@
    213
   ],
   "CdJDrOE6Ei8": [
-   218
+   218,
+   41
   ],
   "AyEHIj9B_kQ": [
    683,
-   505
+   505,
+   336
   ],
   "gaLCXutpEZ0": [
    230
@@ -2287,7 +2325,8 @@
   ],
   "1_LUE3Qe87o": [
    1123,
-   177
+   177,
+   315
   ],
   "nJLfYz7X8sE": [
    143,
@@ -2335,7 +2374,8 @@
   ],
   "ec7TnEaFCv0": [
    888,
-   118
+   118,
+   217
   ],
   "M7VdQTI44ro": [
    293
@@ -2421,6 +2461,30 @@
   "PMsPmkyzNhQ": [
    761,
    174
+  ],
+  "YIoUvkRD8Gw": [
+   289
+  ],
+  "09aDQ9Jw0MM": [
+   497
+  ],
+  "4eaxWAtN1M4": [
+   64
+  ],
+  "UIjmqRKNtyQ": [
+   169
+  ],
+  "I9CqzSqEBMA": [
+   99
+  ],
+  "P9RxAKu5Nl0": [
+   302
+  ],
+  "hawZr6BZuQ4": [
+   133
+  ],
+  "MvtQi3J_yho": [
+   569
   ]
  }
 }
