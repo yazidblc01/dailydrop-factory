@@ -92,8 +92,9 @@ PLAIN = re.compile(r"no commentary|no talking|gameplay|free ?roam|ambien|relax|d
                    r"showcase|flight|flying|sail", re.I)
 LONG, RAW, AFTER = 20.0, 32.0, 5.0            # action reels: length, piece downloaded to choose from, seconds kept after the big moment
 CLIP, STEP, PICS, BATCH = 13.0, 20, 60, 15     # clip length, seconds between two preview pictures, pictures per video, pictures per AI call
-W, HB = 1080, 252                             # the frame, the wordmark band
-TALL = (1920 - HB) // 2                       # 834: a panel with 2 games (3 games: 556)
+W, HB = 1080, 252                             # the frame; HB only sets TALL
+TALL = (1920 - HB) // 2                       # 834: the height every clip is saved at
+SEE = (250, 1600)                              # what no phone or app covers (measured on his screenshots)
 FONTS = ROOT / "video" / "public" / "fonts"
 STRIPES = [(255, 200, 60), (255, 120, 70), (240, 60, 120)]
 PURPLE, BAND = (60, 10, 70), (20, 8, 30)
@@ -208,6 +209,18 @@ WORDS = {"grenade": "grenade", "c4": "c4|sticky bomb|car bomb|bomb", "driveby": 
          "cars": "car|driving", "crash": "crash", "crowd": "busy street|crowd|walk", "walking": "walking|walk", "running": "running|run|jog",
          "swimming": "swimming|swim|diving", "waves": "waves|surf|beach", "sunrise": "sunrise|morning|dawn", "sunset": "sunset|dusk|golden hour",
          "fog": "fog|mist", "clouds": "cloud", "water": "water|boat", "bridge": "bridge", "traffic": "traffic", "beach": "beach"}
+
+
+# The small preview pictures show a gunfight or a fireball, never which weapon it is (Dec 25: 14 minigun videos, 0 minigun moments).
+# So when a video's title names the weapon, its gunfight or explosion moments count for that theme too. The big frames still get checked.
+COUSINS = {"minigun": (r"mini ?gun|machine ?gun|\blmg", ("shootout", "gangwar", "massacre", "rampage", "fivestar", "driveby", "army")),
+           "gasstation": (r"(gas|petrol|fuel) ?station", ("explosion", "molotov")),
+           "rocket": (r"rocket|\brpg\b|bazooka", ("explosion", "shootout")), "grenade": (r"grenade", ("explosion", "shootout")),
+           "c4": (r"\bc4\b|sticky ?bomb|car ?bomb|\bbombs?\b", ("explosion",)), "molotov": (r"molotov|flame ?thrower|\bfire\b", ("explosion", "rampage")),
+           "driveby": (r"drive[- ]?by", ("shootout", "chase", "gangwar")), "sniper": (r"sniper|sniping", ("shootout", "gangwar", "massacre")),
+           "gunship": (r"attack helicopter|\bhunter\b|buzzard|gunship", ("helicopter", "explosion", "army")),
+           "gangwar": (r"\bgangs?\b|ballas", ("shootout", "driveby")), "army": (r"military|\barmy\b|zancudo", ("shootout", "tank", "explosion", "fivestar")),
+           "melee": (r"melee|baseball|\bbat\b|knife|chainsaw|katana", ("fistfight", "rampage", "blood")), "tank": (r"\btanks?\b|rhino", ("explosion", "army"))}
 
 
 def words(topic):
@@ -782,7 +795,7 @@ def look(st, topic, game):
                 st["pool"].setdefault(key, {}).setdefault(game, []).extend({"vid": vid, "t": t, "s": s, "tod": tod, "ch": ch, "q": q} for s, t, tod in best)
                 n[key] = len(best)
         save_stock(st)
-    print(f"      {game}: \"{title[:45]}\": {sum(n.values())} moments for {len(n)} themes, {n[topic]} for {topic} ({time.time() - t0:.0f} s)", flush=True)
+    print(f"      {game}: \"{title[:45]}\": {sum(n.values())} moments for {len(n)} themes, {sum(m["vid"] == vid for m in fresh(st, topic, game))} for {topic} ({time.time() - t0:.0f} s)", flush=True)
     return True
 
 
@@ -795,7 +808,21 @@ def spend(st, m):
 
 
 def fresh(st, topic, game):
-    return sorted((m for m in st["pool"].get(topic, {}).get(game, []) if not is_spent(st, m)), key=lambda m: -m["s"])
+    own = [m for m in st["pool"].get(topic, {}).get(game, []) if not is_spent(st, m)]
+    if topic in COUSINS:                                     # the title names the weapon: its fight moments count, a bit lower
+        name, near = COUSINS[topic]
+        seen = {(m["vid"], m["t"]) for m in own}
+        for k in near:
+            for m in st["pool"].get(k, {}).get(game, []):
+                if (m["vid"], m["t"]) not in seen and re.search(name, st["titles"].get(m["vid"], ""), re.I) and not is_spent(st, m):
+                    seen.add((m["vid"], m["t"]))
+                    own.append({**m, "s": m["s"] - 1.5})
+    return sorted(own, key=lambda m: -m["s"])
+
+
+def ready(st, topic):
+    """GTA 6 and an older game already have a moment for this theme: no searching needed."""
+    return bool(fresh(st, topic, TOP)) and any(fresh(st, topic, g) for g in OLD)
 
 
 # ---------- the Mac side: making a reel ----------
@@ -932,31 +959,49 @@ def font(name, size):
     return ImageFont.load_default()
 
 
+def layout(n):
+    """Where each game goes (approved Dec 25): the part of the screen no app covers (SEE) is shared equally, and each clip is centred in
+    its share. The top and bottom ones run on behind the phone's bars. [(top on screen, top inside the clip, height)], all even numbers."""
+    even = lambda v: int(v) // 2 * 2
+    share, out = (SEE[1] - SEE[0]) / n, []
+    for i in range(n):
+        at = even(SEE[0] + share * (i + 0.5) - TALL / 2)                          # the whole clip's top edge
+        lo = at if i == 0 else max(at, even(SEE[0] + share * i))
+        hi = at + TALL if i == n - 1 else min(at + TALL, even(SEE[0] + share * (i + 1)))
+        out.append((lo, lo - at, hi - lo))
+    return out
+
+
 def overlay(games, out):
-    """Design 1 (approved Dec 24, 2 games and the old names Dec 25): the wordmark band, brush names and Bebas years, stripes between panels."""
+    """The new look (approved Dec 25): the title on the GTA 6 picture, under the phone's search bar; names clear of the cut-off left edge;
+    dark top and bottom where the apps put their own text; stripes between the games."""
     from PIL import Image, ImageDraw
-    im = Image.new("RGBA", (W, 1920), (0, 0, 0, 0))
+    shade = Image.new("L", (1, 1920))
+    for y in range(1920):
+        shade.putpixel((0, y), int(max(0, min(255, 255 - (y - 120) * 1.05 if y < 370 else (y - 1560) * 0.9))))
+    im = Image.new("RGBA", (W, 1920), BAND + (0,))
+    im.putalpha(shade.resize((W, 1920)))
     d = ImageDraw.Draw(im)
-    d.rectangle((0, 0, W, HB), fill=BAND + (255,))
-    size = 112
+    size = 92
     brush = font("kaushan-script-latin-400-normal.ttf", size)
-    t, cx, cy = "GTA Evolution", W // 2, 140
+    t, cx, cy = "GTA Evolution", W // 2, 335
     for k, c in enumerate(STRIPES):
-        d.rounded_rectangle((cx - 360, cy + 14 + k * 18, cx + 360, cy + 26 + k * 18), 6, fill=c + (255,))
+        d.rounded_rectangle((cx - 280, cy + 12 + k * 15, cx + 280, cy + 22 + k * 15), 5, fill=c + (255,))
     x, y = cx - d.textlength(t, font=brush) / 2, cy - size * 0.72
-    d.text((x + 8, y + 8), t, font=brush, fill=PURPLE + (255,), stroke_width=2, stroke_fill=PURPLE + (255,))
+    d.text((x + 7, y + 7), t, font=brush, fill=PURPLE + (255,), stroke_width=2, stroke_fill=PURPLE + (255,))
     d.text((x, y), t, font=brush, fill=(255, 255, 255, 255), stroke_width=2, stroke_fill=(255, 255, 255, 255))
-    year, ph = font("bebas-neue-latin-400-normal.ttf", 58), (1920 - HB) // len(games)
-    for i, g in enumerate(games):
+    year = font("bebas-neue-latin-400-normal.ttf", 54)
+    for i, (g, (top, _, _)) in enumerate(zip(games, layout(len(games)))):
         _, _, name, yr = GAMES[g]
-        top, size = HB + i * ph, 120 if len(name) < 4 else 92
+        size = 112 if len(name) < 4 else 84
         num = font("kaushan-script-latin-400-normal.ttf", size)
         if i:
             for k, c in enumerate(STRIPES):
-                d.rectangle((0, top - 6 + k * 4, W, top - 2 + k * 4), fill=c + (255,))
-        d.text((48, top + 22), name, font=num, fill=PURPLE + (255,), stroke_width=2, stroke_fill=PURPLE + (255,))
-        d.text((42, top + 16), name, font=num, fill=(255, 255, 255, 255))
-        d.text((50, top + 16 + int(size * 1.3)), yr, font=year, fill=(255, 255, 255, 255), stroke_width=4, stroke_fill=(0, 0, 0, 255))
+                d.rectangle((0, top - 9 + k * 6, W, top - 4 + k * 6), fill=c + (255,))
+        y = SEE[0] + 150 if i == 0 else top + 26                                  # the first name sits under the title
+        d.text((90, y + 6), name, font=num, fill=PURPLE + (255,), stroke_width=2, stroke_fill=PURPLE + (255,))
+        d.text((84, y), name, font=num, fill=(255, 255, 255, 255))
+        d.text((90, y + int(size * 1.28)), yr, font=year, fill=(255, 255, 255, 255), stroke_width=4, stroke_fill=(0, 0, 0, 255))
     im.save(out)
 
 
@@ -972,12 +1017,12 @@ def music():
 def stack(parts, games, track, start, out, sec=CLIP):
     lab = WORK / "overlay.png"
     overlay(games, lab)
-    n, ph = len(parts), (1920 - HB) // len(parts)
-    fc = "".join(f"[{i}:v]crop={W}:{ph},setsar=1[p{i}];" for i in range(n)) if n == 2 else "".join(
-        f"[{i}:v]scale={W}:{ph}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{ph},setsar=1[p{i}];" for i in range(n))
-    fc += "".join(f"[p{i}]" for i in range(n)) + (
-        f"vstack=inputs={n}[s];color=c=0x14081E:s={W}x1920:r=30:d={sec}[bg];[bg][s]overlay=0:{HB}[b];"
-        f"[b][{n}:v]overlay=0:0[v];[{n + 1}:a]volume=0.5,afade=t=out:st={sec - 1:.1f}:d=1[a]")
+    n = len(parts)
+    fc = f"color=c=0x14081E:s={W}x1920:r=30:d={sec}[b0];"
+    for i, (top, cut, h) in enumerate(layout(n)):
+        fc += (f"[{i}:v]scale={W}:{TALL}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{TALL},crop={W}:{h}:0:{cut},setsar=1[p{i}];"
+               f"[b{i}][p{i}]overlay=0:{top}[b{i + 1}];")
+    fc += f"[b{n}][{n}:v]overlay=0:0[v];[{n + 1}:a]volume=0.5,afade=t=out:st={sec - 1:.1f}:d=1[a]"
     ffmpeg(*sum([["-i", str(p)] for p in parts], []), "-i", str(lab), "-ss", str(start), "-i", str(ROOT / "video" / "public" / "music" / track),
            "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-t", str(sec), "-c:v", "libx264", "-preset", "veryfast",
            "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-movflags", "+faststart", str(out), timeout=300)
@@ -1125,7 +1170,8 @@ def make_many(n, only=None):
             todo = [k for k in (only or TOPICS) if k not in dead and (k != "driving" or only)]
             if not todo:
                 break
-            topic = min(todo, key=lambda k: (counts[k] - 4 * (k in ACTION), random.random()))      # fewest reels first, action themes 4 reels ahead
+            topic = min(todo, key=lambda k: (counts[k] - 4 * (k in ACTION), not ready(st, k), random.random()))
+            # ^ fewest reels first, action themes 4 reels ahead, then the ones that need no search
             print(f"\n   {topic.upper()} #{counts[topic] + 1}")
             t0 = time.time()
             try:
