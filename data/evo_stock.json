@@ -874,7 +874,7 @@
    "sec": 13.0,
    "key": "sunrise",
    "n": 1,
-   "file": "evo_sunrise_1_20261225121148.mp4",
+   "file": "evo_sunrise_1_20261225121148t.mp4",
    "label": "Sunrise",
    "emoji": "🌄",
    "music": "trill-beat.mp3",
@@ -903,7 +903,8 @@
      "video": "tKKFkHoI224",
      "t": 2887
     }
-   ]
+   ],
+   "look": 3
   },
   {
    "v": 2,
