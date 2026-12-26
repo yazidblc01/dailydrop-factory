@@ -1826,6 +1826,42 @@
      "t": 412
     }
    ]
+  },
+  {
+   "v": 2,
+   "sec": 20.0,
+   "key": "grenade",
+   "n": 3,
+   "file": "evo_grenade_3_20261226013626.mp4",
+   "label": "Grenades",
+   "emoji": "💣",
+   "music": "dirty-thinkin.mp3",
+   "games": [
+    "GTA 6",
+    "GTA 4"
+   ],
+   "credits": "Seydou on YouTube, GameZemo on YouTube",
+   "tod": [
+    "day",
+    "day"
+   ],
+   "scores": [
+    6.5,
+    4.5
+   ],
+   "made": "2026-12-26",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "lAi8SkVuePE",
+     "t": 292
+    },
+    {
+     "game": "GTA 4",
+     "video": "g2f2V2qarq4",
+     "t": 540
+    }
+   ]
   }
  ],
  "spent": {
@@ -2693,7 +2729,8 @@
   ],
   "lAi8SkVuePE": [
    480,
-   361
+   361,
+   292
   ],
   "QittTEBIqL8": [
    61
@@ -2722,7 +2759,9 @@
   "g2f2V2qarq4": [
    874,
    776,
-   412
+   412,
+   962,
+   540
   ],
   "Pws3S9A4pSc": [
    21
