@@ -1190,6 +1190,50 @@
      "t": 142
     }
    ]
+  },
+  {
+   "v": 2,
+   "sec": 20.0,
+   "key": "sniper",
+   "n": 1,
+   "file": "evo_sniper_1_20261225235615.mp4",
+   "label": "Snipers",
+   "emoji": "🎯",
+   "music": "lonerism.mp3",
+   "games": [
+    "GTA 6",
+    "GTA 5",
+    "GTA 3"
+   ],
+   "credits": "Kakarot Gaming on YouTube, AkhiLesh YT on YouTube, AdamG007 on YouTube",
+   "tod": [
+    "day",
+    "day",
+    "day"
+   ],
+   "scores": [
+    4.5,
+    8.0,
+    6.0
+   ],
+   "made": "2026-12-25",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "2-bS65rYfIA",
+     "t": 1070
+    },
+    {
+     "game": "GTA 5",
+     "video": "NlGkWtDoPgs",
+     "t": 2532
+    },
+    {
+     "game": "GTA 3",
+     "video": "ssiMmy8PiU4",
+     "t": 579
+    }
+   ]
   }
  ],
  "spent": {
@@ -1655,7 +1699,8 @@
    114
   ],
   "2-bS65rYfIA": [
-   1506
+   1506,
+   1070
   ],
   "gfnnGjtiz1o": [
    434
@@ -1752,6 +1797,21 @@
   ],
   "WpYecTnUFYg": [
    302
+  ],
+  "x6R28Fx0fP0": [
+   1131
+  ],
+  "6uMRk1kF4ow": [
+   151
+  ],
+  "NlGkWtDoPgs": [
+   2532
+  ],
+  "ssiMmy8PiU4": [
+   579
+  ],
+  "T4iMXt3HdZk": [
+   819
   ]
  }
 }
