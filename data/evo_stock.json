@@ -2026,6 +2026,51 @@
      "t": 201
     }
    ]
+  },
+  {
+   "v": 2,
+   "look": 3,
+   "sec": 20.0,
+   "key": "fistfight",
+   "n": 3,
+   "file": "evo_fistfight_3_20261226120216.mp4",
+   "label": "Fist Fights",
+   "emoji": "👊",
+   "music": "headphonk.mp3",
+   "games": [
+    "GTA 6",
+    "GTA Vice City",
+    "GTA 3"
+   ],
+   "credits": "Destroyer FGC on YouTube, Matt Read on YouTube, Koolaid_8585 on YouTube",
+   "tod": [
+    "day",
+    "day",
+    "day"
+   ],
+   "scores": [
+    8.0,
+    8.0,
+    6.0
+   ],
+   "made": "2026-12-26",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "aDZTQzbBR1c",
+     "t": 582
+    },
+    {
+     "game": "GTA Vice City",
+     "video": "2vs8gpzrqyw",
+     "t": 308
+    },
+    {
+     "game": "GTA 3",
+     "video": "r1SBvToXKYM",
+     "t": 64
+    }
+   ]
   }
  ],
  "spent": {
@@ -2948,13 +2993,24 @@
   ],
   "aDZTQzbBR1c": [
    850,
-   651
+   651,
+   582
   ],
   "kUrJCdhbWQs": [
    202
   ],
   "r1SBvToXKYM": [
-   201
+   201,
+   64
+  ],
+  "W4hxBtdKo1s": [
+   70
+  ],
+  "0wR88i1VZfk": [
+   611
+  ],
+  "2vs8gpzrqyw": [
+   308
   ]
  }
 }
