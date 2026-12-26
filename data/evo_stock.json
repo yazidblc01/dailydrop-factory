@@ -2386,6 +2386,51 @@
      "t": 71
     }
    ]
+  },
+  {
+   "v": 2,
+   "look": 3,
+   "sec": 20.0,
+   "key": "army",
+   "n": 4,
+   "file": "evo_army_4_20261226132649.mp4",
+   "label": "Fighting the Army",
+   "emoji": "🪖",
+   "music": "basketball-training.mp3",
+   "games": [
+    "GTA 6",
+    "GTA 4",
+    "GTA Vice City"
+   ],
+   "credits": "Mike The Goon on YouTube, Mattmcs2 on YouTube, Creepyhail on YouTube",
+   "tod": [
+    "day",
+    "day",
+    "day"
+   ],
+   "scores": [
+    6.0,
+    6.0,
+    6.0
+   ],
+   "made": "2026-12-26",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "om0eqpR3h-w",
+     "t": 263
+    },
+    {
+     "game": "GTA 4",
+     "video": "S7hTXnOkgOA",
+     "t": 84
+    },
+    {
+     "game": "GTA Vice City",
+     "video": "WsoGTg3rlZc",
+     "t": 159
+    }
+   ]
   }
  ],
  "spent": {
@@ -2949,7 +2994,8 @@
   ],
   "S7hTXnOkgOA": [
    439,
-   291
+   291,
+   84
   ],
   "8LrBoYHIoYo": [
    220
@@ -3067,7 +3113,8 @@
   ],
   "_l_lImKzgPg": [
    690,
-   283
+   283,
+   382
   ],
   "IjgQMwM4lfc": [
    489,
@@ -3445,7 +3492,8 @@
   ],
   "7tT6ynvQjkU": [
    394,
-   315
+   315,
+   79
   ],
   "637RBQdup_8": [
    151,
@@ -3463,7 +3511,8 @@
    20
   ],
   "WsoGTg3rlZc": [
-   377
+   377,
+   159
   ],
   "aj6qGC_uuR0": [
    83
@@ -3505,6 +3554,9 @@
   ],
   "O6-tiGtgWm0": [
    71
+  ],
+  "om0eqpR3h-w": [
+   263
   ]
  }
 }
