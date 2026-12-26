@@ -2251,6 +2251,51 @@
      "t": 15
     }
    ]
+  },
+  {
+   "v": 2,
+   "look": 3,
+   "sec": 20.0,
+   "key": "tank",
+   "n": 3,
+   "file": "evo_tank_3_20261226123840.mp4",
+   "label": "Tanks",
+   "emoji": "🛡️",
+   "music": "better-times.mp3",
+   "games": [
+    "GTA 6",
+    "GTA San Andreas",
+    "GTA Vice City"
+   ],
+   "credits": "toaster on YouTube, San Andreas Chainsaw Massacre on YouTube, Creepyhail on YouTube",
+   "tod": [
+    "day",
+    "day",
+    "day"
+   ],
+   "scores": [
+    8.0,
+    8.0,
+    8.0
+   ],
+   "made": "2026-12-26",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "oYTEDBayOpQ",
+     "t": 985
+    },
+    {
+     "game": "GTA San Andreas",
+     "video": "ncjREEYruYY",
+     "t": 651
+    },
+    {
+     "game": "GTA Vice City",
+     "video": "WsoGTg3rlZc",
+     "t": 377
+    }
+   ]
   }
  ],
  "spent": {
@@ -3258,7 +3303,8 @@
    233
   ],
   "ncjREEYruYY": [
-   204
+   204,
+   651
   ],
   "KxvRv3jXHnY": [
    374
@@ -3308,6 +3354,19 @@
   "637RBQdup_8": [
    151,
    73
+  ],
+  "Lr_VogoAwQA": [
+   192
+  ],
+  "u4Tpe_oUBPE": [
+   22
+  ],
+  "lxSrflV428g": [],
+  "oYTEDBayOpQ": [
+   985
+  ],
+  "WsoGTg3rlZc": [
+   377
   ]
  }
 }
