@@ -6,7 +6,7 @@
 // blurred backdrop when there's no facecam. Hook on the seam, word-by-word captions, a punch-in on the peak reaction,
 // the streamer's credit, then the follow card.
 import React from 'react';
-import {AbsoluteFill, Audio, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Follow, VICE, LogoOutro, SANS, MONO, clamp01, outBack, useEdFonts} from './kit';
 import {MONT, NEO, NeoHead, useNeoFonts} from './neo';
 
@@ -23,7 +23,8 @@ export type Seg = {src: string; srcW: number; srcH: number; from: number; dur: n
   facecam?: Box | null; gamebox?: Box | null; star?: 'reaction' | 'gameplay'; peak?: number | null;
   words?: Word[]; credit: string; label?: string; flash?: boolean; face?: boolean;   // face: a real human facecam (not an avatar)
   blurs?: {t0: number; t1: number; x: number; y: number; w: number; h: number}[];   // nudity to blur: segment seconds, source fractions
-  layout?: 'crop' | 'zoom'; bg?: string | null};   // bg: the small pre-blurred background video (zoom layout)   // crop: the game fills the screen; zoom: the whole game width in a band, the facecam large on top
+  card?: Box | null; view?: Box | null;   // w2: the face (a square) and the part of the game shown, found by engine/webcam.py
+  layout?: 'crop' | 'zoom' | 'w2'; bg?: string | null};   // bg: the small pre-blurred background video (zoom layout)   // crop: the game fills the screen; zoom: the whole game width in a band, the facecam large on top
 export type EdClipProps = {segs: Seg[]; hook: string; badge: string; duration: number; follow?: Follow; react?: boolean;
   setup?: string; setupAt?: number};   // setup: one line of context shown for the first seconds of the story
 
@@ -47,13 +48,13 @@ export const Win: React.FC<{s: Seg; r: Box; W: number; H: number; top: number; b
   );
 };
 
-const groups = (words: Word[]) => {   // 1 to 4 words per caption, broken at pauses and punctuation
+const groups = (words: Word[], most = 99) => {   // 1 to 4 words per caption, broken at pauses and punctuation; most: letters on one line
   const out: Word[][] = [];
   let cur: Word[] = [];
   words.forEach((w, i) => {
     cur.push(w);
     const next = words[i + 1];
-    if (cur.length >= 4 || !next || next.start - w.end > 0.35 || /[.!?,]$/.test(w.w)) {
+    if (cur.length >= 4 || !next || cur.concat(next).reduce((a, x) => a + x.w.length + 1, 0) > most || next.start - w.end > 0.35 || /[.!?,]$/.test(w.w)) {
       out.push(cur);
       cur = [];
     }
@@ -121,15 +122,78 @@ export const textSpots = (s?: Seg) => {
   return {hook: b + 40, setup: b + 170, cap: Math.min(1640, b + 60)};
 };
 
+// ---------- W2 (approved Dec 25): the Miami night, the wordmark under the phone's search bar, the game big, the face in a card,
+// captions on the game, credit right under it (the game's own subtitles sit at the bottom). Nothing under y=1540 (the app's own text) or in the outer 60 px (cut off on tall phones).
+const GAME_Y = 430, GAME_H = 1000, CARD = 340, CARD_X = 84, CARD_Y = 470;
+const Wordmark: React.FC<{text: string; y: number; size: number; w: number}> = ({text, y, size, w}) => (
+  <>
+    {VICE.stripes.map((c, i) => <div key={c} style={{position: 'absolute', left: 540 - w / 2, top: y + 12 + i * 15, width: w, height: 10, borderRadius: 5, background: c}} />)}
+    <div style={{position: 'absolute', left: 0, width: 1080, top: y - size * 0.72, textAlign: 'center', fontFamily: VICE.brush, fontSize: size, lineHeight: 1.3, color: '#fff', whiteSpace: 'nowrap',
+      WebkitTextStroke: '2px #fff', textShadow: `7px 7px 0 ${VICE.shade}`}}>{text}</div>
+  </>
+);
+let ruler: CanvasRenderingContext2D | null = null;
+const fit = (words: string[]) => {          // one line, always: it shrinks until it fits between the edge and the app's buttons
+  ruler = ruler ?? document.createElement('canvas').getContext('2d');
+  for (let size = 66; size > 34; size -= 2) {
+    ruler!.font = `800 ${size}px Inter`;
+    if (words.reduce((a, w) => a + ruler!.measureText(w).width, 0) + 20 * (words.length - 1) <= 800) return size;
+  }
+  return 34;
+};
+const W2Shot: React.FC<{s: Seg; t: number; zoom: number; cap?: Word[]}> = ({s, t, zoom, cap}) => {
+  const said = cap?.map((w) => w.w.toUpperCase()) ?? [];
+  const size = said.length ? fit(said) : 66;
+  return (
+    <>
+      <Img src={staticFile('neo/miami.jpg')} style={{position: 'absolute', width: 1080, height: 1920, objectFit: 'cover'}} />
+      <Wordmark text="Grand Theft Auto 6" y={335} size={90} w={700} />
+      <div style={{position: 'absolute', left: 0, top: GAME_Y, width: 1080, height: GAME_H, overflow: 'hidden'}}>
+        <Win s={s} r={s.view ?? gameRegion(s, 1080, GAME_H)} W={1080} H={GAME_H} top={0} zoom={zoom} t={t} />
+      </div>
+      {VICE.stripes.map((c, i) => <div key={c} style={{position: 'absolute', left: 0, top: GAME_Y + GAME_H + i * 8, width: 1080, height: 8, background: c}} />)}
+      {s.card && (
+        <div style={{position: 'absolute', left: CARD_X, top: CARD_Y, width: CARD, height: CARD, borderRadius: 30, overflow: 'hidden', boxShadow: '0 0 0 7px #fff, 0 12px 44px rgba(0,0,0,.7)'}}>
+          <Win s={s} r={s.card} W={CARD} H={CARD} top={0} muted t={t} />
+        </div>
+      )}
+      <div style={{position: 'absolute', left: CARD_X, top: 1472, display: 'flex', alignItems: 'center', gap: 12, height: 54, padding: '0 24px 0 20px', borderRadius: 27, background: '#14081e',
+        fontFamily: 'Inter', fontWeight: 600, fontSize: 26, color: '#fff', whiteSpace: 'nowrap'}}>
+        <span style={{width: 16, height: 16, borderRadius: 8, background: '#9146ff'}} />{s.credit.replace(/^🎥\s*/, '')}</div>
+      {cap && (
+        <div style={{position: 'absolute', left: 0, width: 1080, top: 1225, display: 'flex', justifyContent: 'center', gap: 20, fontFamily: 'Inter', fontWeight: 800, fontSize: size, lineHeight: 1.25, whiteSpace: 'nowrap'}}>
+          {cap.map((w, i) => {
+            const now = t >= w.start - 0.03 && t <= w.end + 0.08;
+            return (
+              <span key={i} style={{position: 'relative', color: '#fff', WebkitTextStroke: now ? undefined : '12px #14051e', paintOrder: 'stroke fill'}}>
+                {now && <span style={{position: 'absolute', left: -12, right: -12, top: -4, bottom: -4, borderRadius: 14, background: VICE.stripes[2]}} />}
+                <span style={{position: 'relative'}}>{said[i]}</span>
+              </span>
+            );
+          })}
+        </div>
+      )}
+    </>
+  );
+};
+
 export const Shot: React.FC<{s: Seg; t: number; camY?: number}> = ({s, t, camY = SQY}) => {
   const cam = s.face !== false && s.facecam && s.facecam.w > 0.05 ? s.facecam : null;
   const game = gameRegion(s, 1080, 1920);
   // punch-in on the peak: up to 10% over 0.35 s, held, then eased back
   const pk = s.peak ?? -9;
   const zoom = 1 + 0.1 * clamp01((t - (pk - 0.35)) / 0.35) * clamp01((pk + 1.4 - t) / 0.4);
-  const caps = groups(s.words ?? []);
+  const caps = groups(s.words ?? [], s.layout === 'w2' ? 21 : 99);
   const cap = caps.find((g) => t >= g[0].start - 0.05 && t <= g[g.length - 1].end + 0.25);
   const zl = s.layout === 'zoom';
+  if (s.layout === 'w2') {
+    return (
+      <AbsoluteFill style={{background: '#0d0718'}}>
+        <W2Shot s={s} t={t} zoom={zoom} cap={cap} />
+        {s.flash && <AbsoluteFill style={{background: '#fff', opacity: clamp01(1 - (s.dur - t) / 0.12) * 0.9}} />}
+      </AbsoluteFill>
+    );
+  }
   const spots = textSpots(s);
   return (
     <AbsoluteFill style={{background: '#0d0718'}}>
@@ -216,6 +280,7 @@ export const EdClip: React.FC<EdClipProps> = (p) => {
   const {fps} = useVideoConfig();
   useEdFonts();
   useNeoFonts();
+  const w2 = p.segs[0]?.layout === 'w2';       // the new look carries its own title and no other text
   let at = 0;
   const parts = p.segs.map((s, i) => {
     const from = Math.round(at * fps), len = Math.max(1, Math.round(s.dur * fps));
@@ -236,10 +301,10 @@ export const EdClip: React.FC<EdClipProps> = (p) => {
   return (
     <AbsoluteFill style={{background: '#0d0718'}}>
       {parts}
-      <Hook text={p.hook} t={frame / fps} top={textSpots(p.segs[0]).hook} />
-      {p.setup && <Setup text={p.setup} t={frame / fps - (p.setupAt ?? 0)} top={textSpots(p.segs[p.segs.length - 1]).setup} />}
-      <GtaMark />
-      <Brand t={frame / fps} />
+      {!w2 && <Hook text={p.hook} t={frame / fps} top={textSpots(p.segs[0]).hook} />}
+      {!w2 && p.setup && <Setup text={p.setup} t={frame / fps - (p.setupAt ?? 0)} top={textSpots(p.segs[p.segs.length - 1]).setup} />}
+      {!w2 && <GtaMark />}
+      {!w2 && <Brand t={frame / fps} />}
       {p.follow && <LogoOutro t={frame / fps} at={p.follow.at} />}
     </AbsoluteFill>
   );

@@ -39,7 +39,7 @@ from datetime import datetime, timedelta, timezone
 import requests
 
 from config import CLAUDE_FAST, CLAUDE_MODEL, DATA_DIR, MEDIA_DIR
-from engine import render
+from engine import render, webcam
 from engine.render import VIDEO_DIR
 from engine.waited import GTA6, follow_card
 FOLLOW = 1.2                     # the logo outro at the end of every clip
@@ -515,6 +515,8 @@ GAUNTLET = {"name": "verdict", "description": "Pass or fail the vertical.", "inp
 GAUNTLET_SYS = """You review frames of a finished vertical Short before it posts. Fail it ONLY if something is broken:
 the video is black, frozen or just blur; the facecam crop cuts the face off badly; the hook text is unreadable or covers the
 streamer's face; or nudity is visible. Small layout preferences are not a reason to fail. Otherwise pass it.
+Most reels: "Grand Theft Auto 6" on a purple night city, the game big in the middle, the streamer's face in a small white-framed
+card on it (no card when there's no webcam), captions on the game: that's our design, not a fault.
 Some reels show the whole game in a band across the middle with a blurred copy of it behind and the facecam on top: that's our
 design, not a fault (only fail if the sharp game band itself is blurry, black or frozen)."""
 
@@ -610,8 +612,8 @@ What wins: an absurd, chaotic or funny thing happening, with the streamer's face
 so a funny line of dialogue works too. Chaos is a story: an action and its consequence, or a fail and the reaction.
 Our hit: a streamer knocks a grandma off her mobility scooter and steals it. A flop: a streamer says the game is too easy as a truck drives by.
 Judge each clip as it will look in OUR finished reel, not raw: swears get bleeped,
-every word said is captioned on screen, and the setup line you write explains the context in the first seconds.
-So never mark a clip down for swearing or needing context (clips with nudity never reach you). Mark it down for a weak or unclear payoff, no reaction,
+every word said is captioned on screen. No other text explains the clip, so it must be clear from what we see and hear.
+Never mark a clip down for swearing (clips with nudity never reach you). Mark it down for a weak or unclear payoff, no reaction,
 or nothing really happening on screen (a small bump or crash with no clear consequence is a 5 at most, however loud the streamer is),
 or a moment we already posted. Name the best clip and score it honestly (7+ = we'd be proud to post it).
 Never pick a moment we already posted recently (the list is given). Then write its words:
@@ -922,7 +924,7 @@ def seg(info, v, rel, credit, start, end, label=None, words=True, flash=False, b
             "facecam": v.get("facecam"), "gamebox": v.get("gamebox"), "star": v.get("star") or "gameplay",
             "peak": round(v["peak"] - start, 2) if start <= v["peak"] <= end else None,
             "words": ws, "credit": credit, "label": label, "flash": flash, "face": bool(v.get("face_visible", True)),
-            "layout": v.get("layout") if v.get("layout") in ("crop", "zoom") else "crop", "bg": bg,
+            "layout": v.get("layout") if v.get("layout") in ("crop", "zoom", "w2") else "crop", "bg": bg, "card": v.get("card"), "view": v.get("view"),
             "blurs": [{**b, "t0": round(b["t0"] - start, 2), "t1": round(b["t1"] - start, 2)} for b in (blurs or []) if b["t1"] > start and b["t0"] < end]}
 
 
@@ -1025,6 +1027,15 @@ def build(c, v, info, name, out, st, today, worded=False, fmt=None):
         lay, by = v.get("layout"), "claude"
         if lay not in ("crop", "zoom"):
             lay, by = random.choice(["crop", "zoom"]), "coin"
+        if not is_news:                            # Dec 25: every clip gets the new look (W2): the game big, the face in a small card
+            ims = webcam.frames(info["src"], v["start"], v["end"], out)
+            spot = webcam.plan(ims, v) if ims else None
+            if not spot:
+                print("        skipped: mostly the streamer, not enough game" if ims else "        skipped: no frames")
+                return None
+            lay, by = "w2", "design"
+            v = {**v, "card": spot["card"], "view": spot["view"]}
+            print(f"        {spot['how']}")
         v = {**v, "layout": lay}
         print(f"        layout: {lay} ({by})")
         info = bleep(info, out)
@@ -1051,7 +1062,7 @@ def build(c, v, info, name, out, st, today, worded=False, fmt=None):
             final, dur = render_reel(segs, v["hook"], out, today, setup=v.get("setup"), setup_at=sum(x["dur"] for x in segs[:-1]))
         g = gauntlet(final, dur, out, news=is_news)
         if g["pass"]:                                          # the safety net: any nudity the screener missed fails the reel
-            left = still_exposed(final, dur + (FOLLOW if is_news else 0), out, zoom=lay == "zoom" and not is_news)
+            left = still_exposed(final, dur + (FOLLOW if is_news else 0), out, zoom=lay in ("zoom", "w2") and not is_news)
             if left:
                 g = {"pass": False, "faults": f"nudity in {left} frame(s)"}
         print(f"        gauntlet: {'PASS' if g['pass'] else 'FAIL'} {g['faults'][:160]}")
