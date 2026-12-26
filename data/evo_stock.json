@@ -1586,6 +1586,50 @@
      "t": 761
     }
    ]
+  },
+  {
+   "v": 2,
+   "sec": 20.0,
+   "key": "gunship",
+   "n": 3,
+   "file": "evo_gunship_3_20261226010513.mp4",
+   "label": "Attack Helicopters",
+   "emoji": "🚁",
+   "music": "lonerism.mp3",
+   "games": [
+    "GTA 6",
+    "GTA 4",
+    "GTA San Andreas"
+   ],
+   "credits": "Canuck In Combat on YouTube, Gameplay of games fi on YouTube, Game loader on YouTube",
+   "tod": [
+    "day",
+    "day",
+    "day"
+   ],
+   "scores": [
+    6.5,
+    6.5,
+    7.5
+   ],
+   "made": "2026-12-26",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "a2UwKHNVOe0",
+     "t": 329
+    },
+    {
+     "game": "GTA 4",
+     "video": "OovzWuRR6Ks",
+     "t": 54
+    },
+    {
+     "game": "GTA San Andreas",
+     "video": "PMsPmkyzNhQ",
+     "t": 174
+    }
+   ]
   }
  ],
  "spent": {
@@ -2361,10 +2405,12 @@
   ],
   "OovzWuRR6Ks": [
    298,
-   151
+   151,
+   54
   ],
   "a2UwKHNVOe0": [
-   397
+   397,
+   329
   ],
   "KP-aZqf0fYY": [
    1367
@@ -2373,7 +2419,8 @@
    529
   ],
   "PMsPmkyzNhQ": [
-   761
+   761,
+   174
   ]
  }
 }
