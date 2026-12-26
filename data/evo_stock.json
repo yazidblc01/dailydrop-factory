@@ -1862,6 +1862,50 @@
      "t": 540
     }
    ]
+  },
+  {
+   "v": 2,
+   "sec": 20.0,
+   "key": "rampage",
+   "n": 1,
+   "file": "evo_rampage_1_20261226013806.mp4",
+   "label": "Rampage",
+   "emoji": "😈",
+   "music": "lonerism.mp3",
+   "games": [
+    "GTA 6",
+    "GTA 5",
+    "GTA 3"
+   ],
+   "credits": "Seydou on YouTube, Madd Trevor on YouTube, Mike The Goon on YouTube",
+   "tod": [
+    "day",
+    "day",
+    "night"
+   ],
+   "scores": [
+    6.0,
+    7.0,
+    5.0
+   ],
+   "made": "2026-12-26",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "lAi8SkVuePE",
+     "t": 114
+    },
+    {
+     "game": "GTA 5",
+     "video": "Ytk_rA9Dy90",
+     "t": 99
+    },
+    {
+     "game": "GTA 3",
+     "video": "B_0lK3VG1XA",
+     "t": 64
+    }
+   ]
   }
  ],
  "spent": {
@@ -2418,7 +2462,8 @@
    173
   ],
   "B_0lK3VG1XA": [
-   260
+   260,
+   64
   ],
   "S7hTXnOkgOA": [
    439,
@@ -2730,7 +2775,8 @@
   "lAi8SkVuePE": [
    480,
    361,
-   292
+   292,
+   114
   ],
   "QittTEBIqL8": [
    61
@@ -2772,6 +2818,9 @@
   "XZNBq5_8Q50": [
    200,
    91
+  ],
+  "Ytk_rA9Dy90": [
+   99
   ]
  }
 }
