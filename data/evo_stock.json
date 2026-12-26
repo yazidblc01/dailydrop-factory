@@ -1480,7 +1480,7 @@
    "sec": 20.0,
    "key": "blood",
    "n": 1,
-   "file": "evo_blood_1_20261226003710.mp4",
+   "file": "evo_blood_1_20261226003710t.mp4",
    "label": "Blood Physics",
    "emoji": "🩸",
    "music": "head-bang.mp3",
@@ -1517,7 +1517,8 @@
      "video": "4YRAOCCU7JU",
      "t": 44
     }
-   ]
+   ],
+   "look": 3
   },
   {
    "v": 2,
