@@ -1410,6 +1410,50 @@
      "t": 34
     }
    ]
+  },
+  {
+   "v": 2,
+   "sec": 20.0,
+   "key": "rocket",
+   "n": 1,
+   "file": "evo_rocket_1_20261226003511.mp4",
+   "label": "Rocket Launchers",
+   "emoji": "🚀",
+   "music": "kk-quirky.mp3",
+   "games": [
+    "GTA 6",
+    "GTA 5",
+    "GTA 3"
+   ],
+   "credits": "shiv YT on YouTube, Arbaz Khan on YouTube, c0lin200 on YouTube",
+   "tod": [
+    "night",
+    "day",
+    "day"
+   ],
+   "scores": [
+    4.5,
+    5.5,
+    6.5
+   ],
+   "made": "2026-12-26",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "0UTIAXus6K0",
+     "t": 572
+    },
+    {
+     "game": "GTA 5",
+     "video": "ec7TnEaFCv0",
+     "t": 118
+    },
+    {
+     "game": "GTA 3",
+     "video": "M6hYOpypdw0",
+     "t": 678
+    }
+   ]
   }
  ],
  "spent": {
@@ -1993,7 +2037,8 @@
   ],
   "ssiMmy8PiU4": [
    579,
-   64
+   64,
+   242
   ],
   "T4iMXt3HdZk": [
    819
@@ -2078,10 +2123,43 @@
    690
   ],
   "IjgQMwM4lfc": [
-   489
+   489,
+   232
   ],
   "qlt7Ng73LfA": [
    308
+  ],
+  "8ykpxSZtFWQ": [
+   458,
+   389
+  ],
+  "QoVMduxuqMI": [
+   1582
+  ],
+  "uwCv4KEQZno": [
+   100
+  ],
+  "pZyZApVMjWA": [
+   122
+  ],
+  "G-8AXLjcTVE": [
+   407
+  ],
+  "m0LotLXFxGo": [
+   259
+  ],
+  "0UTIAXus6K0": [
+   572
+  ],
+  "ec7TnEaFCv0": [
+   888,
+   118
+  ],
+  "M7VdQTI44ro": [
+   293
+  ],
+  "M6hYOpypdw0": [
+   678
   ]
  }
 }
