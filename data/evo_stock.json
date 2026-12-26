@@ -1030,7 +1030,7 @@
    "sec": 13.0,
    "key": "shootout",
    "n": 1,
-   "file": "evo_shootout_1_20261225122932.mp4",
+   "file": "evo_shootout_1_20261225122932t.mp4",
    "label": "Shootouts",
    "emoji": "🔫",
    "music": "better-times.mp3",
@@ -1067,7 +1067,8 @@
      "video": "R2Ea3z7W_6A",
      "t": 266
     }
-   ]
+   ],
+   "look": 3
   },
   {
    "v": 2,
