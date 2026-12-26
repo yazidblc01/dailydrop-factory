@@ -3804,5 +3804,25 @@
     "zernio_id": "6b30324aa02d2998f8d85149",
     "posted_at": "2026-12-26T21:32:00+00:00",
     "slot": "waited"
+  },
+  "story__20261226__31": {
+    "urls": {
+      "instagram": "https://www.instagram.com/reel/DhbgddHIJaQ/",
+      "youtube": "https://www.youtube.com/watch?v=rYkUqbGROME",
+      "facebook": "https://www.facebook.com/reel/1662501671689854",
+      "tiktok": "https://www.tiktok.com/@vicestories.hq/video/7723754828748377365"
+    },
+    "title": "GTA 6: Someone stole Lucia's phone 📱",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b304a242080305eb35a8ca5",
+    "posted_at": "2026-12-26T23:14:35+00:00",
+    "url": "https://www.youtube.com/watch?v=rYkUqbGROME",
+    "slot": "waited"
   }
 }
