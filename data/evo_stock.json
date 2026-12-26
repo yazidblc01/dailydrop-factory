@@ -1936,6 +1936,51 @@
     }
    ],
    "look": 3
+  },
+  {
+   "v": 2,
+   "look": 3,
+   "sec": 20.0,
+   "key": "fistfight",
+   "n": 1,
+   "file": "evo_fistfight_1_20261226115736.mp4",
+   "label": "Fist Fights",
+   "emoji": "👊",
+   "music": "born-to-win.mp3",
+   "games": [
+    "GTA 6",
+    "GTA Vice City",
+    "GTA 3"
+   ],
+   "credits": "Destroyer FGC on YouTube, The Car Enthusiasts 🏎 on YouTube, Koolaid_8585 on YouTube",
+   "tod": [
+    "day",
+    "day",
+    "day"
+   ],
+   "scores": [
+    8.0,
+    7.0,
+    5.0
+   ],
+   "made": "2026-12-26",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "aDZTQzbBR1c",
+     "t": 850
+    },
+    {
+     "game": "GTA Vice City",
+     "video": "lF7FjrVuNvU",
+     "t": 158
+    },
+    {
+     "game": "GTA 3",
+     "video": "PMufbhK7JMw",
+     "t": 250
+    }
+   ]
   }
  ],
  "spent": {
@@ -2739,7 +2784,8 @@
   ],
   "YIoUvkRD8Gw": [
    289,
-   677
+   677,
+   2109
   ],
   "09aDQ9Jw0MM": [
    497
@@ -2769,7 +2815,8 @@
   ],
   "PMufbhK7JMw": [
    318,
-   83
+   83,
+   250
   ],
   "5odeH2DtUAA": [
    707
@@ -2787,7 +2834,8 @@
    211
   ],
   "lF7FjrVuNvU": [
-   1763
+   1763,
+   158
   ],
   "bBAkPbnAX0U": [
    2009
@@ -2851,6 +2899,9 @@
   ],
   "Ytk_rA9Dy90": [
    99
+  ],
+  "aDZTQzbBR1c": [
+   850
   ]
  }
 }
