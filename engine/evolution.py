@@ -1240,7 +1240,7 @@ def make(dry=False, today=None):
         ready = [r for r in ready if r["key"] not in HEAVY]
     if not ready:
         raise RuntimeError(f"every waiting GTA Evolution reel's theme posted in the last {GAP_DAYS} days")
-    r = min(ready, key=lambda r: (r["key"] not in ACTION, r["key"] in ACTION and r.get("sec", 9) < LONG, len(set(r.get("tod") or [])) != 1, r.get("sec", 9) < CLIP))   # action (the 20 s ones first), matching day or night, then the 13 s ones; oldest first
+    r = ready[0]                                             # Dec 26: they post in the order they were made
     topic = f"evo__{r['key']}_{r['n']}"
     games = r.get("games") or ["GTA 6", "GTA 5", "GTA 4"]
     pt = 1 + sum(x["key"] == r["key"] and x["file"] in st["used"] for x in load_stock()["made"])      # counted by what was posted
@@ -1259,7 +1259,7 @@ def make(dry=False, today=None):
     (out / "render.json").write_text(json.dumps({"music": r["music"]}))
     (out / "upload.json").write_text(json.dumps({
         "topic": topic, "title": title, "file": str(final),
-        "platforms": ["youtube", "tiktok", "instagram"],          # Dec 25: not on Facebook (stitched clips count as unoriginal there)
+        "platforms": ["youtube", "facebook", "tiktok", "instagram"],      # Dec 26: Facebook too (it can hold back stitched clips: watch its views)
         "pinned_comment": "Which one looks the best to you? 👀",
         "description": f"{r['label']} in {' and '.join(f'{GAMES[g][1]} ({GAMES[g][3]})' for g in games)}, side by side.\n#GTA6 #GTAVI "
                        + " ".join("#" + GAMES[g][1].replace(" ", "") for g in games[1:]) + " #gaming"},

@@ -609,9 +609,17 @@ def only_on(topic, platforms):
     f.write_text(json.dumps({**meta, "platforms": platforms}, indent=2, ensure_ascii=False))
 
 
+EVO_DAILY = (date(2026, 12, 27), date(2027, 1, 2))      # Dec 26: GTA Evolution every day this week, on all platforms; then Tuesday, Thursday, Sunday
+
+
+def evo_daily(today=None):
+    today = today or datetime.now(ZoneInfo("America/Toronto")).date()
+    return EVO_DAILY[0] <= today <= EVO_DAILY[1]
+
+
 def make_afternoon(dry=False, today=None):
-    """The 3:07 PM reel (Dec 25: 2 a day). GTA Evolution on Tuesday, Thursday and Sunday, the GTA series the other days; each one steps in
-    for the other, then A Vice City Story. On Saturday it skips TikTok, which gets the stream clip instead."""
+    """The 3:07 PM reel (Dec 25: 2 a day). GTA Evolution on Tuesday, Thursday and Sunday (every day in EVO_DAILY), the GTA series the
+    other days; each one steps in for the other, then A Vice City Story. On Saturday it skips TikTok, which gets the stream clip instead."""
     from engine import evolution, gtaseries, leonida
     today = today or datetime.now(ZoneInfo("America/Toronto")).date()
 
@@ -623,7 +631,7 @@ def make_afternoon(dry=False, today=None):
         raise RuntimeError("no GTA series episode today")
 
     evo = ("evolution", lambda: evolution.make(dry, today))
-    order = [evo, ("series", series)] if today.weekday() in (1, 3, 6) else [("series", series), evo]
+    order = [evo, ("series", series)] if today.weekday() in (1, 3, 6) or evo_daily(today) else [("series", series), evo]
     for name, go in [*order, ("story", lambda: make_original("chat", dry, today))]:
         try:
             topic, final = go()
@@ -632,7 +640,7 @@ def make_afternoon(dry=False, today=None):
             print(f"      {name} failed ({e}), trying the next format")
     else:
         raise RuntimeError("every afternoon format failed")
-    if final and today.weekday() == 5:
+    if final and today.weekday() == 5 and not evo_daily(today):
         meta = json.loads((MEDIA_DIR / topic / "upload.json").read_text())
         only_on(topic, [p for p in meta.get("platforms") or ["youtube", "facebook", "instagram"] if p != "tiktok"])
     return topic, final
@@ -659,6 +667,9 @@ def make_next(dry=False, flat_only=False, today=None, kind=None, clip=None):
             return next_original(dry, today)
         return make_original(kind, dry, today)
     if kind in ("streamclip", "streamreact", "streamvs"):   # streamers' GTA 6 Twitch moments (engine/streamclips.py)
+        if evo_daily(today):                       # TikTok already gets GTA Evolution and a story that day: a clip would make 3
+            print("      no stream clip this Saturday: GTA Evolution has its spot")
+            return None, None
         from engine import streamclips
         from engine.texts import warn
         # Dec 19: the react (2-3 streamers) and GTA 5 vs 6 reels are dropped: every clip slot makes one single clip
