@@ -2206,6 +2206,51 @@
      "t": 193
     }
    ]
+  },
+  {
+   "v": 2,
+   "look": 3,
+   "sec": 20.0,
+   "key": "tank",
+   "n": 2,
+   "file": "evo_tank_2_20261226123509.mp4",
+   "label": "Tanks",
+   "emoji": "🛡️",
+   "music": "trill-beat.mp3",
+   "games": [
+    "GTA 6",
+    "GTA 4",
+    "GTA 3"
+   ],
+   "credits": "A N on YouTube, GTA4Life on YouTube, AngelofLove57 on YouTube",
+   "tod": [
+    "day",
+    "day",
+    "day"
+   ],
+   "scores": [
+    8.0,
+    8.0,
+    8.0
+   ],
+   "made": "2026-12-26",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "637RBQdup_8",
+     "t": 73
+    },
+    {
+     "game": "GTA 4",
+     "video": "7tT6ynvQjkU",
+     "t": 315
+    },
+    {
+     "game": "GTA 3",
+     "video": "tX9X0o0yJ5g",
+     "t": 15
+    }
+   ]
   }
  ],
  "spent": {
@@ -2724,7 +2769,8 @@
   ],
   "tX9X0o0yJ5g": [
    229,
-   112
+   112,
+   15
   ],
   "U6sFoI-j5qg": [
    183
@@ -3256,10 +3302,12 @@
    152
   ],
   "7tT6ynvQjkU": [
-   394
+   394,
+   315
   ],
   "637RBQdup_8": [
-   151
+   151,
+   73
   ]
  }
 }
