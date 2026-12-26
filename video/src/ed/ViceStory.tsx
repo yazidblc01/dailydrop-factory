@@ -19,7 +19,7 @@ export type EdViceStoryProps = {top: string; sub: string; contact: string; msgs:
   duration: number; outroAt: number; avMe?: string; avThem?: string};
 
 const TXT = 'ViceStory Text', BRUSH = 'ViceStory Brush', CAPS = 'ViceStory Caps';
-const AV = 92, AVG = 16, AX = 52;  // the avatar: size, gap to its bubble, distance from the screen edge
+const AV = 92, AVG = 16, AX = 76;  // the avatar: size, gap to its bubble, distance from the screen edge (phones cut about 55 px off each side)
 const XL = AX + AV + AVG, XR = 1080 - XL, TOP = 610, FADE = 600, MAXY = 1400;
 const FS = 44, LH = 56, BW = 680, BPX = 30, BPY = 15, GAP_SAME = 12, GAP_SWAP = 22, NAME = 40;
 const BLUE = '#0A84FF';
@@ -93,7 +93,7 @@ const Wordmark: React.FC<{top: string; sub: string; t: number}> = ({top, sub, t}
 
 const Avatar: React.FC<{src: string; me: boolean; y: number; o: number; k: number}> = ({src, me, y, o, k}) => (!src ? null :
   <img src={staticFile(src)} style={{position: 'absolute', left: me ? 1080 - AX - AV : AX, top: y - AV, width: AV, height: AV, borderRadius: AV / 2,
-    objectFit: 'cover', border: '4px solid #fff', boxSizing: 'border-box', boxShadow: '0 10px 26px rgba(0,0,0,.6)', opacity: o,
+    objectFit: 'cover', boxShadow: '0 10px 26px rgba(0,0,0,.6)', opacity: o,
     transform: `scale(${0.5 + 0.5 * outBack(k, 1.7)})`, transformOrigin: '50% 100%'}} />
 );
 

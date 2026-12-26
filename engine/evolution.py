@@ -376,8 +376,8 @@ def waiting():
     return [r for r in load_stock()["made"] if r["file"] not in used and not r.get("bad")]
 
 
-# Dec 25: the rocket reel that ends as the rocket is fired. Dec 24 review: a GTA IV panel from an edited car-review video, a GTA V panel with a bird instead of a motorcycle
-BANNED = {"evo_rocket_1_20261225122831.mp4", "evo_sportscar_1_202612240147.mp4", "evo_motorcycle_1_202612240901.mp4"}
+# Dec 25: the clouds reel with a YouTuber's "REALITY IV" title in it, the rocket reel that ends as the rocket is fired. Dec 24 review: a GTA IV panel from an edited car-review video, a GTA V panel with a bird instead of a motorcycle
+BANNED = {"evo_clouds_1_20261225120723.mp4", "evo_rocket_1_20261225122831.mp4", "evo_sportscar_1_202612240147.mp4", "evo_motorcycle_1_202612240901.mp4"}
 
 
 def clean_up(st):

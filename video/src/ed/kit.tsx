@@ -244,7 +244,7 @@ export const VICE = {brush: 'Kaushan Script', stripes: ['#FFC83C', '#FF7846', '#
 export const Logo: React.FC<{P: Pal; size?: number}> = ({P, size = 44}) => (
   <div style={{fontFamily: VICE.brush, fontSize: size * 1.25, color: P.ink, lineHeight: 1, whiteSpace: 'nowrap'}}>Vice Stories</div>
 );
-export const Masthead: React.FC<{P: Pal; label: string; opacity?: number; top?: number}> = ({P, label, opacity = 1, top = 276}) => (
+export const Masthead: React.FC<{P: Pal; label: string; opacity?: number; top?: number}> = ({P, label, opacity = 1, top = 276}) => top < 250 ? null : (   // Dec 25: above 250 the phone's own search bar covers it: not drawn
   <div style={{position: 'absolute', top, left: 84, width: 912, opacity}}>
     <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
       <Logo P={P} />

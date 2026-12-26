@@ -213,7 +213,8 @@ export const EdExplain: React.FC<EdExplainProps> = (p) => {
       <MiamiBg t={t} dof={1} dur={p.duration} />
       {!isMap && <AbsoluteFill style={{background: `rgba(10,2,24,${(p as any).gp ? 0.12 : 0.42})`}} />}{/* charts float on the scene: dim the sun behind them */}
 
-      <AbsoluteFill style={{opacity: fade * intro, perspective: 1800, perspectiveOrigin: '50% 40%'}}>
+      {/* Dec 25: maps are 84% so the stat card and the subtitle fit under them, above the app's own caption (y 1540 on a phone) */}
+      <AbsoluteFill style={{opacity: fade * intro, perspective: 1800, perspectiveOrigin: '50% 40%', ...(isMap ? {transform: 'scale(0.84)', transformOrigin: '540px 580px'} : {})}}>
         <AbsoluteFill style={{transform: `rotateX(${tilt}deg)`, transformOrigin: isMap ? '50% 46%' : '50% 60%'}}>
           {isMap ? <>
             {/* the table: an extruded edge under a plate with a glowing pink-to-cyan rim */}
@@ -241,8 +242,8 @@ export const EdExplain: React.FC<EdExplainProps> = (p) => {
       </div>
 
       {/* the stat card and the subtitle, stacked and anchored above the apps' caption area (SAFE.bottom): never hidden, never overlapping */}
-      {isMap && <div style={{position: 'absolute', left: 0, right: 0, top: 1380, bottom: 0, background: 'linear-gradient(transparent, rgba(8,2,22,.88) 18%)', opacity: fade}} />}{/* a dark band: captions never sit on the busy scene */}
-      <div style={{position: 'absolute', left: 70, right: 70, bottom: isMap ? 160 : 1920 - SAFE.bottom, display: 'flex', flexDirection: 'column', alignItems: 'stretch', gap: 22}}>
+      {isMap && <div style={{position: 'absolute', left: 0, right: 0, top: 1190, bottom: 0, background: 'linear-gradient(transparent, rgba(8,2,22,.88) 18%)', opacity: fade}} />}{/* a dark band: captions never sit on the busy scene */}
+      <div style={{position: 'absolute', left: 70, right: 70, bottom: isMap ? 400 : 1920 - SAFE.bottom, display: 'flex', flexDirection: 'column', alignItems: 'stretch', gap: 22}}>
         {card && ck > 0 && (
           <Glass style={{padding: isMap ? '14px 26px' : '26px 34px', opacity: fade, transform: `scale(${ck})`, transformOrigin: '50% 100%'}}>
             <div style={{display: 'flex', alignItems: 'center', gap: 28}}>
