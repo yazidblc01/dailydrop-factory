@@ -3773,5 +3773,23 @@
     "zernio_id": "6b2ef84f21e13f9f6dbfdbb1",
     "posted_at": "2026-12-25T23:12:59+00:00",
     "slot": "waited"
+  },
+  "evo__fivestar_1": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=zp4HoS8z5YY",
+      "facebook": "https://www.facebook.com/reel/4725373804452614",
+      "instagram": "https://www.instagram.com/reel/DhbLh9EA3HI/"
+    },
+    "title": "GTA 6 vs Vice City: Max Wanted Level ⭐",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b301f1df810137d513341a2",
+    "posted_at": "2026-12-26T20:10:25+00:00",
+    "url": "https://www.youtube.com/watch?v=zp4HoS8z5YY",
+    "slot": "waited"
   }
 }

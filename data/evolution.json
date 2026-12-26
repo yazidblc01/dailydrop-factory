@@ -2,12 +2,14 @@
   "used": [
     "evo_lighting_1_202612240118.mp4",
     "evo_reflections_1_202612240615.mp4",
-    "evo_sunset_1_202612251153.mp4"
+    "evo_sunset_1_202612251153.mp4",
+    "evo_fivestar_1_20261225122519t.mp4"
   ],
   "last": {
     "lighting": "2026-12-24",
     "reflections": "2026-12-24",
-    "sunset": "2026-12-25"
+    "sunset": "2026-12-25",
+    "fivestar": "2026-12-26"
   },
   "warned": "2026-12-24"
 }
