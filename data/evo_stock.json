@@ -1300,7 +1300,7 @@
    "sec": 20.0,
    "key": "gangwar",
    "n": 1,
-   "file": "evo_gangwar_1_20261226002252.mp4",
+   "file": "evo_gangwar_1_20261226002252t.mp4",
    "label": "Gang Fights",
    "emoji": "🔫",
    "music": "basketball-training.mp3",
@@ -1337,7 +1337,8 @@
      "video": "1_LUE3Qe87o",
      "t": 1123
     }
-   ]
+   ],
+   "look": 3
   },
   {
    "v": 2,
