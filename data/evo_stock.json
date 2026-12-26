@@ -1210,7 +1210,7 @@
    "sec": 20.0,
    "key": "sniper",
    "n": 1,
-   "file": "evo_sniper_1_20261225235615.mp4",
+   "file": "evo_sniper_1_20261225235615t.mp4",
    "label": "Snipers",
    "emoji": "🎯",
    "music": "lonerism.mp3",
@@ -1247,7 +1247,8 @@
      "video": "ssiMmy8PiU4",
      "t": 579
     }
-   ]
+   ],
+   "look": 3
   },
   {
    "v": 2,
