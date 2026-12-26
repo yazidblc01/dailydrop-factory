@@ -1981,6 +1981,51 @@
      "t": 250
     }
    ]
+  },
+  {
+   "v": 2,
+   "look": 3,
+   "sec": 20.0,
+   "key": "fistfight",
+   "n": 2,
+   "file": "evo_fistfight_2_20261226115955.mp4",
+   "label": "Fist Fights",
+   "emoji": "👊",
+   "music": "quirky-trap.mp3",
+   "games": [
+    "GTA 6",
+    "GTA 5",
+    "GTA 3"
+   ],
+   "credits": "Destroyer FGC on YouTube, AkhiLesh YT on YouTube, Koolaid_8585 on YouTube",
+   "tod": [
+    "day",
+    "day",
+    "day"
+   ],
+   "scores": [
+    8.0,
+    8.0,
+    6.0
+   ],
+   "made": "2026-12-26",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "aDZTQzbBR1c",
+     "t": 651
+    },
+    {
+     "game": "GTA 5",
+     "video": "Afsid0nfV64",
+     "t": 219
+    },
+    {
+     "game": "GTA 3",
+     "video": "r1SBvToXKYM",
+     "t": 201
+    }
+   ]
   }
  ],
  "spent": {
@@ -2822,7 +2867,8 @@
    707
   ],
   "Afsid0nfV64": [
-   2662
+   2662,
+   219
   ],
   "P9E9Gr-Skc4": [
    210
@@ -2901,7 +2947,14 @@
    99
   ],
   "aDZTQzbBR1c": [
-   850
+   850,
+   651
+  ],
+  "kUrJCdhbWQs": [
+   202
+  ],
+  "r1SBvToXKYM": [
+   201
   ]
  }
 }
