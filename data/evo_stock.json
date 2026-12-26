@@ -1498,6 +1498,50 @@
      "t": 44
     }
    ]
+  },
+  {
+   "v": 2,
+   "sec": 20.0,
+   "key": "gunship",
+   "n": 1,
+   "file": "evo_gunship_1_20261226005727.mp4",
+   "label": "Attack Helicopters",
+   "emoji": "🚁",
+   "music": "sun-in-your-eyes.mp3",
+   "games": [
+    "GTA 6",
+    "GTA 5",
+    "GTA 4"
+   ],
+   "credits": "Canuck In Combat on YouTube, Gaming Realm on YouTube, Gameplay of games fi on YouTube",
+   "tod": [
+    "day",
+    "day",
+    "day"
+   ],
+   "scores": [
+    7.5,
+    5.0,
+    6.5
+   ],
+   "made": "2026-12-26",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "ViMEiwGCoYY",
+     "t": 301
+    },
+    {
+     "game": "GTA 5",
+     "video": "QbAsgD68ISM",
+     "t": 91
+    },
+    {
+     "game": "GTA 4",
+     "video": "OovzWuRR6Ks",
+     "t": 298
+    }
+   ]
   }
  ],
  "spent": {
@@ -2068,7 +2112,8 @@
    34
   ],
   "WpYecTnUFYg": [
-   302
+   302,
+   430
   ],
   "x6R28Fx0fP0": [
    1131
@@ -2077,7 +2122,8 @@
    151
   ],
   "NlGkWtDoPgs": [
-   2532
+   2532,
+   2592
   ],
   "ssiMmy8PiU4": [
    579,
@@ -2107,7 +2153,9 @@
    163
   ],
   "v8eUGuqfvcQ": [
-   1111
+   1111,
+   159,
+   20
   ],
   "6lSy09Uruz0": [
    530
@@ -2165,7 +2213,8 @@
    321
   ],
   "_l_lImKzgPg": [
-   690
+   690,
+   283
   ],
   "IjgQMwM4lfc": [
    489,
@@ -2207,10 +2256,66 @@
    678
   ],
   "CSZQF9lTFKo": [
-   428
+   428,
+   300
   ],
   "X2cTQPz4QbM": [
    192
+  ],
+  "9VbvrdP-EzI": [
+   834
+  ],
+  "P5WPo5RjLJw": [],
+  "LHVcjKd_yvQ": [
+   1591
+  ],
+  "NKBOMq8I4aM": [
+   1506
+  ],
+  "_1ykDl3lRFM": [
+   1408
+  ],
+  "89ySATfbExo": [
+   45
+  ],
+  "ZtJdZEhTM4k": [
+   51
+  ],
+  "mmGXROINZUQ": [],
+  "KJx_cWPnjGk": [
+   911
+  ],
+  "Kpp3rcc4PCM": [
+   461,
+   391
+  ],
+  "FACvV5RgSf8": [
+   110
+  ],
+  "n1gGRJyuF8M": [
+   99,
+   819,
+   611
+  ],
+  "PYNfLs7uyGc": [
+   495
+  ],
+  "BXhR96ZUX1w": [
+   540,
+   15,
+   292,
+   193
+  ],
+  "ViMEiwGCoYY": [
+   301
+  ],
+  "QbAsgD68ISM": [
+   270,
+   201,
+   91
+  ],
+  "OovzWuRR6Ks": [
+   298
   ]
  }
 }
