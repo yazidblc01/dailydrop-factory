@@ -1240,7 +1240,9 @@ def make(dry=False, today=None):
         ready = [r for r in ready if r["key"] not in HEAVY]
     if not ready:
         raise RuntimeError(f"every waiting GTA Evolution reel's theme posted in the last {GAP_DAYS} days")
-    r = ready[0]                                             # Dec 26: they post in the order they were made
+    # Dec 26: one calm, one action, each in the order they were made
+    was_action = bool(st["used"]) and st["used"][-1].split("_")[1] in ACTION
+    r = next((r for r in ready if (r["key"] in ACTION) != was_action), ready[0])
     topic = f"evo__{r['key']}_{r['n']}"
     games = r.get("games") or ["GTA 6", "GTA 5", "GTA 4"]
     pt = 1 + sum(x["key"] == r["key"] and x["file"] in st["used"] for x in load_stock()["made"])      # counted by what was posted
