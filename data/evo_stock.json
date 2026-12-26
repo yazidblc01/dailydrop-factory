@@ -1165,7 +1165,7 @@
    "sec": 20.0,
    "key": "molotov",
    "n": 1,
-   "file": "evo_molotov_1_20261225235225.mp4",
+   "file": "evo_molotov_1_20261225235225t.mp4",
    "label": "Fire",
    "emoji": "🔥",
    "music": "dirty-thinkin.mp3",
@@ -1202,7 +1202,8 @@
      "video": "yAcveSPO8CQ",
      "t": 142
     }
-   ]
+   ],
+   "look": 3
   },
   {
    "v": 2,
