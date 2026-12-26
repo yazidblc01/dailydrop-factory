@@ -2341,6 +2341,51 @@
      "t": 542
     }
    ]
+  },
+  {
+   "v": 2,
+   "look": 3,
+   "sec": 20.0,
+   "key": "army",
+   "n": 3,
+   "file": "evo_army_3_20261226132504.mp4",
+   "label": "Fighting the Army",
+   "emoji": "🪖",
+   "music": "better-times.mp3",
+   "games": [
+    "GTA 6",
+    "GTA 5",
+    "GTA 3"
+   ],
+   "credits": "CrazyXJason on YouTube, Mike The Goon on YouTube, Retro Boi on YouTube",
+   "tod": [
+    "day",
+    "day",
+    "day"
+   ],
+   "scores": [
+    7.0,
+    6.0,
+    3.5
+   ],
+   "made": "2026-12-26",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "vbP8skUMItE",
+     "t": 836
+    },
+    {
+     "game": "GTA 5",
+     "video": "BnXn8qywPEU",
+     "t": 675
+    },
+    {
+     "game": "GTA 3",
+     "video": "O6-tiGtgWm0",
+     "t": 71
+    }
+   ]
   }
  ],
  "spent": {
@@ -2910,7 +2955,8 @@
    220
   ],
   "q2ZYf0urRS8": [
-   110
+   110,
+   31
   ],
   "yAcveSPO8CQ": [
    142,
@@ -3095,7 +3141,8 @@
    151
   ],
   "KJx_cWPnjGk": [
-   911
+   911,
+   588
   ],
   "Kpp3rcc4PCM": [
    461,
@@ -3450,7 +3497,14 @@
    1960
   ],
   "BnXn8qywPEU": [
-   377
+   377,
+   675
+  ],
+  "vbP8skUMItE": [
+   836
+  ],
+  "O6-tiGtgWm0": [
+   71
   ]
  }
 }
