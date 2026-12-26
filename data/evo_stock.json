@@ -1860,7 +1860,7 @@
    "sec": 20.0,
    "key": "grenade",
    "n": 3,
-   "file": "evo_grenade_3_20261226013626.mp4",
+   "file": "evo_grenade_3_20261226013626t.mp4",
    "label": "Grenades",
    "emoji": "💣",
    "music": "dirty-thinkin.mp3",
@@ -1889,7 +1889,8 @@
      "video": "g2f2V2qarq4",
      "t": 540
     }
-   ]
+   ],
+   "look": 3
   },
   {
    "v": 2,
