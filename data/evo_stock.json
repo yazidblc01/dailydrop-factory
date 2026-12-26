@@ -2071,6 +2071,51 @@
      "t": 64
     }
    ]
+  },
+  {
+   "v": 2,
+   "look": 3,
+   "sec": 20.0,
+   "key": "stunt",
+   "n": 1,
+   "file": "evo_stunt_1_20261226120530.mp4",
+   "label": "Stunt Jumps",
+   "emoji": "🪂",
+   "music": "need-for-speed.mp3",
+   "games": [
+    "GTA 6",
+    "GTA 5",
+    "GTA San Andreas"
+   ],
+   "credits": "Wanted Cut on YouTube, NorWinz on YouTube, Swegit Maximum on YouTube",
+   "tod": [
+    "day",
+    "day",
+    "day"
+   ],
+   "scores": [
+    7.0,
+    7.0,
+    8.0
+   ],
+   "made": "2026-12-26",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "ft8GkYogEb4",
+     "t": 131
+    },
+    {
+     "game": "GTA 5",
+     "video": "P5WPo5RjLJw",
+     "t": 122
+    },
+    {
+     "game": "GTA San Andreas",
+     "video": "0QclCK1Vdfc",
+     "t": 361
+    }
+   ]
   }
  ],
  "spent": {
@@ -2617,7 +2662,8 @@
   "AyEHIj9B_kQ": [
    683,
    505,
-   336
+   336,
+   218
   ],
   "gaLCXutpEZ0": [
    230
@@ -2800,7 +2846,9 @@
   "9VbvrdP-EzI": [
    834
   ],
-  "P5WPo5RjLJw": [],
+  "P5WPo5RjLJw": [
+   122
+  ],
   "LHVcjKd_yvQ": [
    1591
   ],
@@ -2916,7 +2964,8 @@
    219
   ],
   "P9E9Gr-Skc4": [
-   210
+   210,
+   22
   ],
   "pgkrCo5efX0": [
    409
@@ -2979,7 +3028,8 @@
    540
   ],
   "Pws3S9A4pSc": [
-   21
+   21,
+   109
   ],
   "3ewTIiu1vkU": [
    498
@@ -2989,7 +3039,8 @@
    91
   ],
   "Ytk_rA9Dy90": [
-   99
+   99,
+   496
   ],
   "aDZTQzbBR1c": [
    850,
@@ -3011,6 +3062,16 @@
   ],
   "2vs8gpzrqyw": [
    308
+  ],
+  "3OXp_9l6oro": [
+   647
+  ],
+  "ft8GkYogEb4": [
+   71,
+   131
+  ],
+  "0QclCK1Vdfc": [
+   361
   ]
  }
 }
