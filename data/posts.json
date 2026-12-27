@@ -3843,5 +3843,25 @@
     "posted_at": "2026-12-27T20:09:25+00:00",
     "url": "https://www.youtube.com/watch?v=-uL7q3F5G94",
     "slot": "waited"
+  },
+  "story__20261227__32": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=X13Hnc3K2MM",
+      "tiktok": "https://www.tiktok.com/@vicestories.hq/video/7724125856238472454",
+      "instagram": "https://www.instagram.com/reel/DheFQV2Rzsj/",
+      "facebook": "https://www.facebook.com/reel/1188669617418813"
+    },
+    "url": "https://www.youtube.com/watch?v=X13Hnc3K2MM",
+    "title": "GTA 6: Someone is in Cal's house 😱",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b319b91258b3be73ad4733a",
+    "posted_at": "2026-12-27T23:14:43+00:00",
+    "slot": "waited"
   }
 }
