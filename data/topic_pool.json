@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-20T14:43:36+00:00",
+  "checked": "2026-12-27T15:32:00+00:00",
   "topics": {
     "consoles__playstation": {
       "interest": 6.7,
@@ -14,11 +14,11 @@
       "status": "ok"
     },
     "invest__airlines__2005": {
-      "interest": 8.1,
+      "interest": 8.0,
       "status": "ok"
     },
     "invest__airlines__2008": {
-      "interest": 13.1,
+      "interest": 11.1,
       "status": "ok"
     },
     "invest__airlines__2010": {
@@ -34,7 +34,7 @@
       "status": "ok"
     },
     "invest__airlines__2015": {
-      "interest": 6.8,
+      "interest": 6.9,
       "status": "ok"
     },
     "invest__airlines__2018": {
@@ -106,7 +106,7 @@
       "status": "ok"
     },
     "invest__banks__2012": {
-      "interest": 13.7,
+      "interest": 13.6,
       "status": "ok"
     },
     "invest__banks__2013": {
@@ -122,7 +122,7 @@
       "status": "ok"
     },
     "invest__banks__2020": {
-      "interest": 15.3,
+      "interest": 15.2,
       "status": "ok"
     },
     "invest__banks__2021": {
@@ -170,7 +170,7 @@
       "status": "ok"
     },
     "invest__big_funds__2022": {
-      "interest": 9.1,
+      "interest": 9.2,
       "status": "ok"
     },
     "invest__big_tech__2005": {
@@ -178,7 +178,7 @@
       "status": "ok"
     },
     "invest__big_tech__2008": {
-      "interest": 9.2,
+      "interest": 9.1,
       "status": "ok"
     },
     "invest__big_tech__2010": {
@@ -190,23 +190,23 @@
       "status": "ok"
     },
     "invest__big_tech__2013": {
-      "interest": 18.5,
+      "interest": 18.4,
       "status": "ok"
     },
     "invest__big_tech__2018": {
-      "interest": 8.6,
+      "interest": 8.5,
       "status": "ok"
     },
     "invest__big_tech__2020": {
-      "interest": 14.8,
+      "interest": 14.7,
       "status": "ok"
     },
     "invest__big_tech__2021": {
-      "interest": 16.4,
+      "interest": 18.4,
       "status": "ok"
     },
     "invest__big_tech__2022": {
-      "interest": 17.6,
+      "interest": 17.5,
       "status": "ok"
     },
     "invest__car_makers__2005": {
@@ -218,7 +218,7 @@
       "status": "data"
     },
     "invest__car_makers__2010": {
-      "interest": 8.8,
+      "interest": 8.7,
       "status": "ok"
     },
     "invest__car_makers__2012": {
@@ -230,7 +230,7 @@
       "status": "ok"
     },
     "invest__car_makers__2015": {
-      "interest": 13.8,
+      "interest": 13.7,
       "status": "ok"
     },
     "invest__car_makers__2018": {
@@ -258,23 +258,23 @@
       "status": "ok"
     },
     "invest__chips__2012": {
-      "interest": 12.3,
-      "status": "ok"
-    },
-    "invest__chips__2013": {
-      "interest": 12.3,
-      "status": "ok"
-    },
-    "invest__chips__2015": {
       "interest": 12.4,
       "status": "ok"
     },
-    "invest__chips__2018": {
+    "invest__chips__2013": {
+      "interest": 12.4,
+      "status": "ok"
+    },
+    "invest__chips__2015": {
       "interest": 12.5,
       "status": "ok"
     },
+    "invest__chips__2018": {
+      "interest": 12.4,
+      "status": "ok"
+    },
     "invest__chips__2020": {
-      "interest": 10.0,
+      "interest": 10.1,
       "status": "ok"
     },
     "invest__chips__2021": {
@@ -310,7 +310,7 @@
       "status": "data"
     },
     "invest__crypto__2018": {
-      "interest": 18.6,
+      "interest": 18.7,
       "status": "ok"
     },
     "invest__crypto__2020": {
@@ -322,7 +322,7 @@
       "status": "ok"
     },
     "invest__crypto__2022": {
-      "interest": 11.6,
+      "interest": 11.7,
       "status": "ok"
     },
     "invest__energy__2005": {
@@ -354,7 +354,7 @@
       "status": "ok"
     },
     "invest__energy__2020": {
-      "interest": 7.1,
+      "interest": 7.0,
       "status": "ok"
     },
     "invest__energy__2021": {
@@ -362,7 +362,7 @@
       "status": "ok"
     },
     "invest__energy__2022": {
-      "interest": 6.7,
+      "interest": 6.6,
       "status": "ok"
     },
     "invest__fast_food__2005": {
@@ -378,7 +378,7 @@
       "status": "ok"
     },
     "invest__fast_food__2012": {
-      "interest": 14.1,
+      "interest": 12.1,
       "status": "ok"
     },
     "invest__fast_food__2013": {
@@ -390,7 +390,7 @@
       "status": "ok"
     },
     "invest__fast_food__2018": {
-      "interest": 14.7,
+      "interest": 16.7,
       "status": "ok"
     },
     "invest__fast_food__2020": {
@@ -398,7 +398,7 @@
       "status": "ok"
     },
     "invest__fast_food__2021": {
-      "interest": 9.5,
+      "interest": 9.4,
       "status": "ok"
     },
     "invest__fast_food__2022": {
@@ -410,11 +410,11 @@
       "status": "ok"
     },
     "invest__gamer_gear__2008": {
-      "interest": 5.8,
+      "interest": 7.8,
       "status": "ok"
     },
     "invest__gamer_gear__2010": {
-      "interest": 10.6,
+      "interest": 10.5,
       "status": "ok"
     },
     "invest__gamer_gear__2012": {
@@ -422,7 +422,7 @@
       "status": "ok"
     },
     "invest__gamer_gear__2013": {
-      "interest": 13.0,
+      "interest": 12.9,
       "status": "ok"
     },
     "invest__gamer_gear__2015": {
@@ -430,19 +430,19 @@
       "status": "ok"
     },
     "invest__gamer_gear__2018": {
-      "interest": 14.5,
+      "interest": 14.4,
       "status": "ok"
     },
     "invest__gamer_gear__2020": {
-      "interest": 12.0,
+      "interest": 12.1,
       "status": "ok"
     },
     "invest__gamer_gear__2021": {
-      "interest": 7.6,
+      "interest": 7.5,
       "status": "ok"
     },
     "invest__gamer_gear__2022": {
-      "interest": 6.8,
+      "interest": 6.7,
       "status": "ok"
     },
     "invest__gaming__2005": {
@@ -454,7 +454,7 @@
       "status": "ok"
     },
     "invest__gaming__2010": {
-      "interest": 6.9,
+      "interest": 8.8,
       "status": "ok"
     },
     "invest__gaming__2012": {
@@ -462,11 +462,11 @@
       "status": "ok"
     },
     "invest__gaming__2013": {
-      "interest": 7.8,
+      "interest": 7.7,
       "status": "ok"
     },
     "invest__gaming__2015": {
-      "interest": 7.0,
+      "interest": 6.9,
       "status": "ok"
     },
     "invest__gaming__2018": {
@@ -478,7 +478,7 @@
       "status": "ok"
     },
     "invest__gaming__2021": {
-      "interest": 7.2,
+      "interest": 7.1,
       "status": "ok"
     },
     "invest__gaming__2022": {
@@ -494,7 +494,7 @@
       "status": "data"
     },
     "invest__luxury__2010": {
-      "interest": 6.6,
+      "interest": 6.5,
       "status": "ok"
     },
     "invest__luxury__2012": {
@@ -502,7 +502,7 @@
       "status": "ok"
     },
     "invest__luxury__2013": {
-      "interest": 17.6,
+      "interest": 17.7,
       "status": "ok"
     },
     "invest__luxury__2015": {
@@ -510,11 +510,11 @@
       "status": "ok"
     },
     "invest__luxury__2018": {
-      "interest": 19.0,
+      "interest": 18.9,
       "status": "ok"
     },
     "invest__luxury__2020": {
-      "interest": 19.8,
+      "interest": 19.9,
       "status": "ok"
     },
     "invest__luxury__2021": {
@@ -546,7 +546,7 @@
       "status": "ok"
     },
     "invest__money_assets__2015": {
-      "interest": 10.7,
+      "interest": 10.8,
       "status": "ok"
     },
     "invest__money_assets__2018": {
@@ -554,7 +554,7 @@
       "status": "ok"
     },
     "invest__money_assets__2020": {
-      "interest": 6.8,
+      "interest": 6.9,
       "status": "ok"
     },
     "invest__money_assets__2021": {
@@ -562,7 +562,7 @@
       "status": "ok"
     },
     "invest__money_assets__2022": {
-      "interest": 11.4,
+      "interest": 11.5,
       "status": "ok"
     },
     "invest__pharma__2005": {
@@ -606,7 +606,7 @@
       "status": "ok"
     },
     "invest__retail__2005": {
-      "interest": 12.6,
+      "interest": 12.7,
       "status": "ok"
     },
     "invest__retail__2008": {
@@ -614,35 +614,35 @@
       "status": "ok"
     },
     "invest__retail__2010": {
-      "interest": 12.3,
+      "interest": 12.4,
       "status": "ok"
     },
     "invest__retail__2012": {
-      "interest": 13.6,
+      "interest": 13.7,
       "status": "ok"
     },
     "invest__retail__2013": {
-      "interest": 15.5,
+      "interest": 15.6,
       "status": "ok"
     },
     "invest__retail__2015": {
-      "interest": 9.4,
+      "interest": 9.5,
       "status": "ok"
     },
     "invest__retail__2018": {
-      "interest": 5.5,
+      "interest": 5.6,
       "status": "ok"
     },
     "invest__retail__2020": {
-      "interest": 7.3,
+      "interest": 7.4,
       "status": "ok"
     },
     "invest__retail__2021": {
-      "interest": 9.3,
+      "interest": 9.4,
       "status": "ok"
     },
     "invest__retail__2022": {
-      "interest": 9.5,
+      "interest": 9.6,
       "status": "ok"
     },
     "invest__sportswear__2005": {
@@ -650,23 +650,23 @@
       "status": "data"
     },
     "invest__sportswear__2008": {
-      "interest": 13.3,
-      "status": "ok"
-    },
-    "invest__sportswear__2010": {
       "interest": 13.2,
       "status": "ok"
     },
+    "invest__sportswear__2010": {
+      "interest": 13.1,
+      "status": "ok"
+    },
     "invest__sportswear__2012": {
-      "interest": 11.4,
+      "interest": 11.3,
       "status": "ok"
     },
     "invest__sportswear__2013": {
-      "interest": 12.7,
+      "interest": 12.6,
       "status": "ok"
     },
     "invest__sportswear__2015": {
-      "interest": 12.9,
+      "interest": 12.8,
       "status": "ok"
     },
     "invest__sportswear__2018": {
@@ -674,7 +674,7 @@
       "status": "ok"
     },
     "invest__sportswear__2020": {
-      "interest": 13.5,
+      "interest": 13.4,
       "status": "ok"
     },
     "invest__sportswear__2021": {
@@ -782,20 +782,20 @@
       "status": "ok"
     },
     "since__gamer_gear__gta5": {
-      "interest": 11.4,
+      "interest": 11.3,
       "status": "ok"
     },
     "since__gamer_gear__trailer1": {
-      "interest": 9.7,
+      "interest": 11.6,
       "status": "ok"
     },
     "since__gaming__gta5": {
-      "interest": 7.6,
+      "interest": 7.5,
       "status": "ok"
     },
     "since__gaming__trailer1": {
-      "interest": 4.3,
-      "status": "ok"
+      "interest": 2.2,
+      "status": "flat"
     },
     "ttwo_gta6_news": {
       "interest": 2.5,
@@ -1006,8 +1006,8 @@
       "status": "dull"
     },
     "wb__pop__americas__1990": {
-      "interest": 3.7,
-      "status": "dull"
+      "reason": "ReadTimeout: HTTPSConnectionPool(host='api.worldbank.org', port=443): Read timed out. (read timeout=40)",
+      "status": "error"
     },
     "wb__pop__asia__1990": {
       "interest": 9.1,
