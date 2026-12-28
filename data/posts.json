@@ -3882,5 +3882,25 @@
     "posted_at": "2026-12-28T20:09:12+00:00",
     "url": "https://www.youtube.com/watch?v=Zg-oMDvo3CI",
     "slot": "waited"
+  },
+  "story__20261228__33": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=hZT_um_2Uuk",
+      "tiktok": "https://www.tiktok.com/@vicestories.hq/video/7724496622985547009",
+      "instagram": "https://www.instagram.com/reel/Dhgp36mBCqJ/",
+      "facebook": "https://www.facebook.com/reel/2104097806956469"
+    },
+    "url": "https://www.youtube.com/watch?v=hZT_um_2Uuk",
+    "title": "GTA 6: Something keeps moving Jason's car 👻",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b32ecc65ad327e5217ce2c5",
+    "posted_at": "2026-12-28T23:13:11+00:00",
+    "slot": "waited"
   }
 }
