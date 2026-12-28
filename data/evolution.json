@@ -4,14 +4,16 @@
     "evo_reflections_1_202612240615.mp4",
     "evo_sunset_1_202612251153.mp4",
     "evo_fivestar_1_20261225122519t.mp4",
-    "evo_water_1_202612240628t.mp4"
+    "evo_water_1_202612240628t.mp4",
+    "evo_shootout_1_20261225122932t.mp4"
   ],
   "last": {
     "lighting": "2026-12-24",
     "reflections": "2026-12-24",
     "sunset": "2026-12-25",
     "fivestar": "2026-12-26",
-    "water": "2026-12-27"
+    "water": "2026-12-27",
+    "shootout": "2026-12-28"
   },
   "warned": "2026-12-24"
 }

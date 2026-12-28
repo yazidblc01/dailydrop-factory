@@ -3863,5 +3863,24 @@
     "zernio_id": "6b319b91258b3be73ad4733a",
     "posted_at": "2026-12-27T23:14:43+00:00",
     "slot": "waited"
+  },
+  "evo__shootout_1": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=Zg-oMDvo3CI",
+      "facebook": "https://www.facebook.com/reel/1677023117230626",
+      "instagram": "https://www.instagram.com/reel/DhgU5o8CIJs/"
+    },
+    "title": "GTA 6 vs GTA 4 vs GTA 3: Shootouts 🔫",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b32c1d35bc4f9cdcad60c88",
+    "posted_at": "2026-12-28T20:09:12+00:00",
+    "url": "https://www.youtube.com/watch?v=Zg-oMDvo3CI",
+    "slot": "waited"
   }
 }
