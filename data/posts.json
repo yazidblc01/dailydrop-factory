@@ -3902,5 +3902,25 @@
     "zernio_id": "6b32ecc65ad327e5217ce2c5",
     "posted_at": "2026-12-28T23:13:11+00:00",
     "slot": "waited"
+  },
+  "evo__downtown_1": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=ijqiKJNuHEk",
+      "facebook": "https://www.facebook.com/reel/1003332175935444",
+      "tiktok": "https://www.tiktok.com/@vicestories.hq/video/7724820398084214036",
+      "instagram": "https://www.instagram.com/reel/Dhi5vAgh8dE/"
+    },
+    "title": "GTA 6 vs GTA 5 vs GTA 4: Downtown 🌆",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b34133d450a45908088cae5",
+    "posted_at": "2026-12-29T20:08:45+00:00",
+    "url": "https://www.youtube.com/watch?v=ijqiKJNuHEk",
+    "slot": "waited"
   }
 }
