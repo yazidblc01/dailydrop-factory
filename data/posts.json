@@ -3922,5 +3922,25 @@
     "posted_at": "2026-12-29T20:08:45+00:00",
     "url": "https://www.youtube.com/watch?v=ijqiKJNuHEk",
     "slot": "waited"
+  },
+  "story__20261229__34": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=XCRuBvMHcf8",
+      "tiktok": "https://www.tiktok.com/@vicestories.hq/video/7724873477655629076",
+      "facebook": "https://www.facebook.com/reel/1704531227885196",
+      "instagram": "https://www.instagram.com/reel/DhjRQa5p9XY/"
+    },
+    "url": "https://www.youtube.com/watch?v=XCRuBvMHcf8",
+    "title": "GTA 6: Andy is feeding Lucia's cat 🐱",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b3443821661d06dfeecbc84",
+    "posted_at": "2026-12-29T23:35:47+00:00",
+    "slot": "waited"
   }
 }
