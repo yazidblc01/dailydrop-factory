@@ -7,14 +7,15 @@ import React, {useEffect, useMemo, useState} from 'react';
 import {AbsoluteFill, Audio, OffthreadVideo, Sequence, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {clamp01, lerp, outBack, outCubic, rnd} from './kit';
 
-export type Msg2 = {me: boolean; text: string; hit?: boolean; at: number; len: number; scene: number};
+export type Msg2 = {me: boolean; who?: string; text: string;              // who: only in a group chat
+  hit?: boolean; at: number; len: number; scene: number};
 export type Cut = {at: number; label: string};
-export type EdViceStory2Props = {hook: string[]; cast: string[]; chatAt: number; end: string[]; endAt: number; contact: string; avThem: string;
+export type EdViceStory2Props = {hook: string[]; cast: string[]; chatAt: number; end: string[]; endAt: number; contact: string; avThem: string; group?: {name: string; src: string}[] | null;
   unread: string; stamps: string[]; msgs: Msg2[]; cuts: Cut[]; likeAt?: number | null; bgs: {src: string; at: number}[]; music?: string | null; voice?: string | null; duration: number};
 
 const TXT = 'VS2 Text', BRUSH = 'VS2 Brush', TITLE = 'VS2 Title';
 const L = 168, W = 744, T = 262, HEAD = 158, LINE = 2, FOOT = 104, MAXB = 1342;          // the chat card
-const FS = 46, LH = 54, BPX = 28, BPY = 11, GAP = 11, PADX = 26, PADT = 104, PADB = 20, BW = 560;
+const FS = 46, LH = 54, BPX = 28, BPY = 11, GAP = 11, PADX = 26, PADT = 104, PADB = 20, BW = 560, AV = 62, IN = AV + 14, NAME = 36;          // a group chat: the face, the room it takes, the name line
 const VIEW = MAXB - T - HEAD - LINE - FOOT;                                            // room for the messages
 const PINK = '#F03C78', ORANGE = '#FF7846', YELLOW = '#FFC83C', PURPLE = '#3c0a46', BLUE = '#0A84FF';
 export const CUT_IN = 0.24, CUT_HOLD = 0.46, CUT_OUT = 0.24;                    // one stripes transition: 0.94 s
@@ -31,23 +32,25 @@ export const useFonts = () => {
   return ready;
 };
 
-type Row = {i: number; y: number; w: number; h: number; lines: string[]; tail: boolean};
-const layout = (msgs: Msg2[], scene: number): Row[] => {                         // y from the top of the message area, as if nothing scrolled
+type Row = {i: number; y: number; w: number; h: number; lines: string[]; tail: boolean; first: boolean};
+const layout = (msgs: Msg2[], scene: number, group: boolean): Row[] => {                         // y from the top of the message area, as if nothing scrolled
   const c = document.createElement('canvas').getContext('2d')!;
   c.font = `600 ${FS}px "${TXT}"`;
   const rows: Row[] = [];
   let y = PADT;
   msgs.forEach((m, i) => {
     if (m.scene !== scene) return;
-    const lines: string[] = [];
+    const lines: string[] = [], pv = msgs[i - 1], other = (n?: Msg2) => !n || n.scene !== scene || n.me !== m.me || n.who !== m.who;
+    const first = group && !m.me && other(pv), room = group && !m.me ? BW - IN + 20 : BW;
+    if (first) y += NAME;
     let cur = '';
     for (const w of m.text.split(/\s+/)) {
       const x = cur ? `${cur} ${w}` : w;
-      if (!cur || c.measureText(x).width <= BW) cur = x; else { lines.push(cur); cur = w; }
+      if (!cur || c.measureText(x).width <= room) cur = x; else { lines.push(cur); cur = w; }
     }
     lines.push(cur);
     const h = lines.length * LH + 2 * BPY, nx = msgs[i + 1];
-    rows.push({i, y, h, lines, w: Math.max(...lines.map((l) => c.measureText(l).width)) + 2 * BPX, tail: !nx || nx.scene !== scene || nx.me !== m.me});
+    rows.push({i, y, h, lines, w: Math.max(...lines.map((l) => c.measureText(l).width)) + 2 * BPX, tail: other(nx), first});
     y += h + GAP;
   });
   return rows;
@@ -86,9 +89,16 @@ export const Logo: React.FC<{size: number; y: number; o?: number; k?: number}> =
   </div>
 );
 
+export const Header: React.FC<{t: string; w: number; y: number; k: number}> = ({t, w, y, k}) => (       // the show's name, where the video's own header is
+  <div style={{position: 'absolute', left: 0, top: y, width: 1080, transform: `scale(${k})`}}>
+    {[YELLOW, ORANGE, PINK].map((c, i) => <div key={c} style={{position: 'absolute', left: 540 - w / 2, top: 74 + i * 12, width: w, height: 9, borderRadius: 5, background: c}} />)}
+    <div style={{position: 'relative', textAlign: 'center', fontFamily: BRUSH, fontSize: 92, lineHeight: 1.2, color: '#fff', whiteSpace: 'nowrap', textShadow: '6px 6px 0 #3c0a46'}}>{t}</div>
+  </div>
+);
+
 // everyone in the conversation, side by side (2 rows from 4 people up), clear of the app buttons
 const Cast: React.FC<{cast: string[]; mid: number; k: (i: number) => number}> = ({cast, mid, k}) => {
-  const n = cast.length, per = n > 3 ? Math.ceil(n / 2) : n, z = n === 1 ? 390 : n === 2 ? 340 : n === 3 ? 226 : 205, gap = n === 2 ? 30 : 22;
+  const n = cast.length, per = n > 3 ? Math.ceil(n / 2) : n, z = n === 1 ? 390 : n === 2 ? 340 : n === 3 ? 240 : 214, gap = n === 2 ? 30 : n === 3 ? 12 : 18;
   const rows = Math.ceil(n / per);
   return <>{cast.map((src, i) => {
     const r = Math.floor(i / per), inRow = r === rows - 1 ? n - per * r : per, w = inRow * z + (inRow - 1) * gap;
@@ -146,7 +156,7 @@ export const EdViceStory2: React.FC<EdViceStory2Props> = (p) => {
   const ready = useFonts();
   const {fps} = useVideoConfig();
   const t = useCurrentFrame() / fps;
-  const scenes = useMemo(() => (ready ? [...new Set(p.msgs.map((m) => m.scene))].map((s) => layout(p.msgs, s)) : []), [ready, p.msgs]);
+  const scenes = useMemo(() => (ready ? [...new Set(p.msgs.map((m) => m.scene))].map((s) => layout(p.msgs, s, !!p.group)) : []), [ready, p.msgs]);
   if (!ready) return null;
   const M = p.msgs, swap = CUT_IN + CUT_HOLD / 2;                                // the picture changes while the purple covers it
   const scene = p.cuts.filter((c) => t >= c.at + swap).length;
@@ -171,8 +181,9 @@ export const EdViceStory2: React.FC<EdViceStory2Props> = (p) => {
         <AbsoluteFill>
           <Dim o={1 - hookOut} />
           <AbsoluteFill style={{transform: `translateY(${-1300 * hookOut * hookOut}px)`}}>
-            <Title lines={p.hook} top={350} box={[800, 530]} k={1 + 0.05 * (1 - outCubic(clamp01(t / 0.22))) + 0.02 * t} />
-            <Cast cast={p.cast} mid={1150} k={(i) => 0.85 + 0.15 * outBack(clamp01((t - i * 0.06) / 0.3), 2.2)} />
+            <Header t="Grand Theft Auto 6" w={790} y={262} k={1} />
+            <Title lines={p.hook} top={p.cast.length > 3 ? 422 : 428} box={[800, p.cast.length > 3 ? 390 : 480]} k={1 + 0.05 * (1 - outCubic(clamp01(t / 0.22))) + 0.02 * t} />
+            <Cast cast={p.cast} mid={p.cast.length > 3 ? 1115 : 1150} k={(i) => 0.85 + 0.15 * outBack(clamp01((t - i * 0.06) / 0.3), 2.2)} />
           </AbsoluteFill>
         </AbsoluteFill>
       )}
@@ -186,7 +197,13 @@ export const EdViceStory2: React.FC<EdViceStory2Props> = (p) => {
                 <svg width={26} height={44} fill="none" stroke={BLUE} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round"><path d="M21 5 5 22 21 39" /></svg>
                 <span style={{background: BLUE, borderRadius: 30, minWidth: 44, height: 44, lineHeight: '44px', textAlign: 'center', padding: '0 12px', boxSizing: 'border-box', fontSize: 28}}>{p.unread}</span>
               </div>
-              <img src={staticFile(p.avThem)} style={{width: 92, height: 92, borderRadius: 46, marginTop: 12, objectFit: 'cover'}} />
+              {p.group ? (
+                <div style={{position: 'relative', height: 92, marginTop: 12}}>
+                  {p.group.map((g, i) => { const n = p.group!.length, z = n > 2 ? 78 : 84, st = 58; return (
+                    <img key={g.name} src={staticFile(g.src)} style={{position: 'absolute', width: z, height: z, borderRadius: z / 2, objectFit: 'cover', border: '4px solid #1c1c1e', boxSizing: 'border-box',
+                      left: W / 2 - (z + (n - 1) * st) / 2 + i * st, top: 6, zIndex: n - i}} />); })}
+                </div>
+              ) : <img src={staticFile(p.avThem)} style={{width: 92, height: 92, borderRadius: 46, marginTop: 12, objectFit: 'cover'}} />}
               <div style={{fontSize: 28, lineHeight: '36px', marginTop: 2}}>{p.contact} <span style={{color: '#8e8e93'}}>›</span></div>
               <svg width={74} height={46} fill="none" stroke={BLUE} strokeWidth={6} strokeLinejoin="round" style={{position: 'absolute', right: 26, top: 52}}>
                 <rect x={3} y={3} width={48} height={40} rx={10} /><path d="M51 19 70 7v32L51 27" /></svg>
@@ -197,10 +214,14 @@ export const EdViceStory2: React.FC<EdViceStory2Props> = (p) => {
                 iMessage<br />{p.stamps[scene] || ''}</div>
               {shown.map((r) => {
                 const m = M[r.i], k = clamp01((t - m.at) / 0.2), y = r.y - scroll, talking = p.voice && t < m.at + m.len;
-                const wave: React.CSSProperties = {position: 'absolute', top: y + r.h / 2 - 20, ...(m.me ? {right: PADX + r.w + 14} : {left: PADX + r.w + 14})};
+                const x0 = PADX + (p.group && !m.me ? IN : 0), face = p.group && !m.me && p.group.find((g) => g.name === m.who);
+                const lastOf = !shown.some((q) => q.i > r.i && M[q.i].who === m.who && M[q.i].me === m.me && shown.every((z) => z.i <= r.i || z.i >= q.i || M[z.i].who === m.who));
+                const wave: React.CSSProperties = {position: 'absolute', top: y + r.h / 2 - 20, ...(m.me ? {right: PADX + r.w + 14} : {left: x0 + r.w + 14})};
                 return (
                   <React.Fragment key={r.i}>
-                    <div style={{position: 'absolute', top: y, ...(m.me ? {right: PADX} : {left: PADX}), width: r.w, height: r.h, boxSizing: 'border-box', padding: `${BPY}px ${BPX}px`,
+                    {r.first && <div style={{position: 'absolute', top: y - NAME, left: x0 + BPX - 6, height: NAME, lineHeight: `${NAME - 4}px`, color: '#8e8e93', fontFamily: TXT, fontWeight: 600, fontSize: 27, opacity: clamp01(k * 2)}}>{m.who}</div>}
+                    {face && lastOf && <img src={staticFile(face.src)} style={{position: 'absolute', left: PADX - 6, top: y + r.h - AV, width: AV, height: AV, borderRadius: AV / 2, objectFit: 'cover', opacity: clamp01(k * 2)}} />}
+                    <div style={{position: 'absolute', top: y, ...(m.me ? {right: PADX} : {left: x0}), width: r.w, height: r.h, boxSizing: 'border-box', padding: `${BPY}px ${BPX}px`,
                       background: m.me ? BLUE : '#2c2c2e', color: '#fff', fontFamily: TXT, fontWeight: 600, fontSize: FS, lineHeight: `${LH}px`, whiteSpace: 'nowrap',
                       borderRadius: 38,
                       opacity: clamp01(k * 2), transform: `scale(${0.6 + 0.4 * outBack(k, m.hit ? 3 : 1.6)})`, transformOrigin: m.me ? '100% 100%' : '0% 100%'}}>
@@ -229,9 +250,9 @@ export const EdViceStory2: React.FC<EdViceStory2Props> = (p) => {
       {ending && (
         <AbsoluteFill>
           <Dim o={1} />
-          <Title lines={p.end} top={330} box={[820, 470]} k={outBack(clamp01(es / 0.26), 1.6) * (1 + 0.012 * es)} />
-          <Cast cast={p.cast} mid={1040} k={(i) => outBack(clamp01((es - 0.1 - i * 0.08) / 0.28), 2)} />
-          <Logo size={128} y={1255} k={outBack(clamp01((es - 0.3) / 0.3), 1.8)} o={es > 0.3 ? 1 : 0} />
+          <Title lines={p.end} top={p.cast.length > 3 ? 290 : 330} box={[820, p.cast.length > 3 ? 400 : 470]} k={outBack(clamp01(es / 0.26), 1.6) * (1 + 0.012 * es)} />
+          <Cast cast={p.cast} mid={p.cast.length > 3 ? 1000 : 1040} k={(i) => outBack(clamp01((es - 0.1 - i * 0.08) / 0.28), 2)} />
+          <Logo size={128} y={p.cast.length > 3 ? 1282 : 1255} k={outBack(clamp01((es - 0.3) / 0.3), 1.8)} o={es > 0.3 ? 1 : 0} />
         </AbsoluteFill>
       )}
       {p.cuts.map((c, i) => <Stripes key={i} t={t} cut={c} />)}

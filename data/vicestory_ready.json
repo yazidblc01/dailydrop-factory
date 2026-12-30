@@ -1703,6 +1703,371 @@
   }
  },
  {
+  "cast": {
+   "me": "Jason",
+   "others": [
+    "Cal",
+    "Lucia"
+   ],
+   "group": "Couch for sale 🛋️"
+  },
+  "title": "Jason is selling the couch 🛋️",
+  "secret": "Lucia is still sitting on the couch Jason sold to Cal, so the movers carry her out with it.",
+  "description": "20 dollars. Lucia comes free.",
+  "pinned_comment": "Would you sell the couch? 😂",
+  "msgs": [
+   {
+    "me": true,
+    "text": "selling my couch. 20 dollars",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "Cal: I want it",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "Lucia: Jason that's OUR couch",
+    "hit": true
+   },
+   {
+    "me": true,
+    "text": "we have two",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "Lucia: we have ONE",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "then it's rare. 30 dollars",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "Cal: deal!",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "Lucia: nobody is taking my couch",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "Cal: my guys are at your door",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "Lucia: I'm ON the couch",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "so get off",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "Lucia: I can't. they're CARRYING me",
+    "hit": true
+   },
+   {
+    "me": false,
+    "text": "Cal: does she come with it",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "Lucia: NO",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "for 10 more dollars",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "Lucia: JASON",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "Lucia: I'm in a TRUCK",
+    "hit": true
+   },
+   {
+    "me": false,
+    "text": "Cal: she's very loud for a couch",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "Lucia: why are there 9 couches in here",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "Cal: I collect them",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "Lucia: Jason. this one is our OLD couch",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "I sold him that last year",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "Lucia: we sat on the FLOOR for a year",
+    "hit": true
+   },
+   {
+    "me": true,
+    "text": "for 20 dollars",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "Lucia: I'm staying here. Cal has snacks",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "Cal: she's a good couch",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "...can I come 🥺",
+    "hit": true
+   }
+  ],
+  "v2": {
+   "hook": [
+    "jason is",
+    "selling the",
+    "couch"
+   ],
+   "end": [
+    "would you",
+    "sell the",
+    "couch?"
+   ],
+   "scenes": [
+    {
+     "stamp": "Today 2:05 PM",
+     "msgs": [
+      {
+       "me": true,
+       "who": "Jason",
+       "text": "selling my couch. 20 dollars",
+       "hit": false,
+       "how": "businesslike, confident"
+      },
+      {
+       "me": false,
+       "who": "Cal",
+       "text": "I want it",
+       "hit": false,
+       "how": "quick, excited"
+      },
+      {
+       "me": false,
+       "who": "Lucia",
+       "text": "Jason that's OUR couch",
+       "hit": true,
+       "how": "outraged"
+      },
+      {
+       "me": true,
+       "who": "Jason",
+       "text": "we have two",
+       "hit": false,
+       "how": "casual"
+      },
+      {
+       "me": false,
+       "who": "Lucia",
+       "text": "we have ONE",
+       "hit": false,
+       "how": "angry"
+      },
+      {
+       "me": true,
+       "who": "Jason",
+       "text": "then it's rare. 30 dollars",
+       "hit": false,
+       "how": "smug"
+      },
+      {
+       "me": false,
+       "who": "Cal",
+       "text": "deal!",
+       "hit": false,
+       "how": "excited"
+      },
+      {
+       "me": false,
+       "who": "Lucia",
+       "text": "nobody is taking my couch",
+       "hit": false,
+       "how": "firm, angry"
+      },
+      {
+       "me": false,
+       "who": "Cal",
+       "text": "my guys are at your door",
+       "hit": false,
+       "how": "casual"
+      },
+      {
+       "me": false,
+       "who": "Lucia",
+       "text": "I'm ON the couch",
+       "hit": false,
+       "how": "stubborn"
+      },
+      {
+       "me": true,
+       "who": "Jason",
+       "text": "so get off",
+       "hit": false,
+       "how": "impatient"
+      },
+      {
+       "me": false,
+       "who": "Lucia",
+       "text": "I can't. they're CARRYING me",
+       "hit": true,
+       "how": "panicked, shouting"
+      }
+     ]
+    },
+    {
+     "stamp": "Today 2:06 PM",
+     "label": "1 min later",
+     "msgs": [
+      {
+       "me": false,
+       "who": "Cal",
+       "text": "does she come with it",
+       "hit": false,
+       "how": "curious"
+      },
+      {
+       "me": false,
+       "who": "Lucia",
+       "text": "NO",
+       "hit": false,
+       "how": "shouting"
+      },
+      {
+       "me": true,
+       "who": "Jason",
+       "text": "for 10 more dollars",
+       "hit": false,
+       "how": "sly, quiet"
+      },
+      {
+       "me": false,
+       "who": "Lucia",
+       "text": "JASON",
+       "hit": false,
+       "how": "furious"
+      },
+      {
+       "me": false,
+       "who": "Lucia",
+       "text": "I'm in a TRUCK",
+       "hit": true,
+       "how": "screaming"
+      },
+      {
+       "me": false,
+       "who": "Cal",
+       "text": "she's very loud for a couch",
+       "hit": false,
+       "how": "puzzled"
+      },
+      {
+       "me": false,
+       "who": "Lucia",
+       "text": "why are there 9 couches in here",
+       "hit": false,
+       "how": "confused, amazed"
+      },
+      {
+       "me": false,
+       "who": "Cal",
+       "text": "I collect them",
+       "hit": false,
+       "how": "proud"
+      },
+      {
+       "me": false,
+       "who": "Lucia",
+       "text": "Jason. this one is our OLD couch",
+       "hit": false,
+       "how": "slow, shocked"
+      },
+      {
+       "me": true,
+       "who": "Jason",
+       "text": "I sold him that last year",
+       "hit": false,
+       "how": "proud"
+      },
+      {
+       "me": false,
+       "who": "Lucia",
+       "text": "we sat on the FLOOR for a year",
+       "hit": true,
+       "how": "furious"
+      },
+      {
+       "me": true,
+       "who": "Jason",
+       "text": "for 20 dollars",
+       "hit": false,
+       "how": "proud"
+      },
+      {
+       "me": false,
+       "who": "Lucia",
+       "text": "I'm staying here. Cal has snacks",
+       "hit": false,
+       "how": "calm, done with him"
+      },
+      {
+       "me": false,
+       "who": "Cal",
+       "text": "she's a good couch",
+       "hit": false,
+       "how": "happy"
+      },
+      {
+       "me": true,
+       "who": "Jason",
+       "text": "...can I come 🥺",
+       "hit": true,
+       "how": "small, sad voice"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
   "cast": 10,
   "title": "Shirley has a new boyfriend 😍",
   "secret": "Shirley's new boyfriend is the voice in her car's map, and she drove all the way to Canada to keep hearing him.",
@@ -3170,6 +3535,373 @@
        "text": "please rate your ride ⭐",
        "hit": false,
        "how": "cheerful robot voice"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "cast": {
+   "me": "Jason",
+   "others": [
+    "Cal",
+    "Nate",
+    "Brian"
+   ],
+   "group": "Don't tell Brian 🤫"
+  },
+  "title": "They have a secret group chat 🤫",
+  "secret": "Jason, Cal and Nate think they sank Brian's boat, but Brian is in the group and it was someone else's boat.",
+  "description": "They forgot to check who's in it.",
+  "pinned_comment": "Who pays for the boat? 👇",
+  "msgs": [
+   {
+    "me": true,
+    "text": "ok nobody tells Brian",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "Cal: tells him what",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "that we sank his boat",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "Nate: bro it was only a small hole",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "Cal: you made TWO holes",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "Nate: the second one was to let the water out",
+    "hit": true
+   },
+   {
+    "me": true,
+    "text": "he'll never find out",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "Cal: I told him it got stolen",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "Nate: I told him it was a shark",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "I told him he never HAD a boat",
+    "hit": true
+   },
+   {
+    "me": false,
+    "text": "Cal: wait. there are 4 people in here",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "Nate: who's the 4th",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "Brian: hi boys",
+    "hit": true
+   },
+   {
+    "me": false,
+    "text": "Cal: oh no",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "Brian! great guy. handsome",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "Nate: bro we love you",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "Brian: so where's my boat",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "Nate: it's safe",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "Brian: safe where",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "Nate: at the bottom",
+    "hit": true
+   },
+   {
+    "me": false,
+    "text": "Brian: that wasn't my boat",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "what",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "Brian: mine's right here. I'm on it",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "Cal: then whose boat did we SINK",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "Brian: the police chief's",
+    "hit": true
+   },
+   {
+    "me": true,
+    "text": "he'll never find out",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "Nate: guys. there are 5 people in here",
+    "hit": true
+   }
+  ],
+  "v2": {
+   "hook": [
+    "they have",
+    "a secret",
+    "group chat"
+   ],
+   "end": [
+    "who pays",
+    "for the",
+    "boat?"
+   ],
+   "scenes": [
+    {
+     "stamp": "Today 9:12 PM",
+     "msgs": [
+      {
+       "me": true,
+       "who": "Jason",
+       "text": "ok nobody tells Brian",
+       "hit": false,
+       "how": "low, serious"
+      },
+      {
+       "me": false,
+       "who": "Cal",
+       "text": "tells him what",
+       "hit": false,
+       "how": "nervous"
+      },
+      {
+       "me": true,
+       "who": "Jason",
+       "text": "that we sank his boat",
+       "hit": false,
+       "how": "hushed"
+      },
+      {
+       "me": false,
+       "who": "Nate",
+       "text": "bro it was only a small hole",
+       "hit": false,
+       "how": "loud, cheerful"
+      },
+      {
+       "me": false,
+       "who": "Cal",
+       "text": "you made TWO holes",
+       "hit": false,
+       "how": "panicked"
+      },
+      {
+       "me": false,
+       "who": "Nate",
+       "text": "the second one was to let the water out",
+       "hit": true,
+       "how": "proud, explaining"
+      },
+      {
+       "me": true,
+       "who": "Jason",
+       "text": "he'll never find out",
+       "hit": false,
+       "how": "confident"
+      },
+      {
+       "me": false,
+       "who": "Cal",
+       "text": "I told him it got stolen",
+       "hit": false,
+       "how": "nervous"
+      },
+      {
+       "me": false,
+       "who": "Nate",
+       "text": "I told him it was a shark",
+       "hit": false,
+       "how": "proud"
+      },
+      {
+       "me": true,
+       "who": "Jason",
+       "text": "I told him he never HAD a boat",
+       "hit": true,
+       "how": "very calm"
+      },
+      {
+       "me": false,
+       "who": "Cal",
+       "text": "wait. there are 4 people in here",
+       "hit": false,
+       "how": "slow, scared"
+      },
+      {
+       "me": false,
+       "who": "Nate",
+       "text": "who's the 4th",
+       "hit": false,
+       "how": "confused",
+       "say": "Who's the fourth?"
+      }
+     ]
+    },
+    {
+     "stamp": "Today 9:14 PM",
+     "label": "Uh oh",
+     "msgs": [
+      {
+       "me": false,
+       "who": "Brian",
+       "text": "hi boys",
+       "hit": true,
+       "how": "slow, amused, scary calm"
+      },
+      {
+       "me": false,
+       "who": "Cal",
+       "text": "oh no",
+       "hit": false,
+       "how": "tiny whisper"
+      },
+      {
+       "me": true,
+       "who": "Jason",
+       "text": "Brian! great guy. handsome",
+       "hit": false,
+       "how": "fake cheerful, sucking up"
+      },
+      {
+       "me": false,
+       "who": "Nate",
+       "text": "bro we love you",
+       "hit": false,
+       "how": "loud, nervous"
+      },
+      {
+       "me": false,
+       "who": "Brian",
+       "text": "so where's my boat",
+       "hit": false,
+       "how": "calm"
+      },
+      {
+       "me": false,
+       "who": "Nate",
+       "text": "it's safe",
+       "hit": false,
+       "how": "cheerful"
+      },
+      {
+       "me": false,
+       "who": "Brian",
+       "text": "safe where",
+       "hit": false,
+       "how": "calm, suspicious"
+      },
+      {
+       "me": false,
+       "who": "Nate",
+       "text": "at the bottom",
+       "hit": true,
+       "how": "cheerful"
+      },
+      {
+       "me": false,
+       "who": "Brian",
+       "text": "that wasn't my boat",
+       "hit": false,
+       "how": "chuckling"
+      },
+      {
+       "me": true,
+       "who": "Jason",
+       "text": "what",
+       "hit": false,
+       "how": "confused"
+      },
+      {
+       "me": false,
+       "who": "Brian",
+       "text": "mine's right here. I'm on it",
+       "hit": false,
+       "how": "relaxed"
+      },
+      {
+       "me": false,
+       "who": "Cal",
+       "text": "then whose boat did we SINK",
+       "hit": false,
+       "how": "terrified"
+      },
+      {
+       "me": false,
+       "who": "Brian",
+       "text": "the police chief's",
+       "hit": true,
+       "how": "slow, enjoying it"
+      },
+      {
+       "me": true,
+       "who": "Jason",
+       "text": "he'll never find out",
+       "hit": false,
+       "how": "nervous, weak"
+      },
+      {
+       "me": false,
+       "who": "Nate",
+       "text": "guys. there are 5 people in here",
+       "hit": true,
+       "how": "scared whisper"
       }
      ]
     }

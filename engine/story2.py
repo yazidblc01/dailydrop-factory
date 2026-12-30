@@ -50,15 +50,15 @@ def ensure(names):
     return out
 
 
-def flat(lines, sex, host=False):
-    """The free voices: not acted, always there."""
-    v, sp = ("am_fenrir", 1.1) if host else ("af_bella", 1.05) if sex == "female" else ("am_puck", 1.05)
+def flat(lines, sex, host=False, nth=0):
+    """The free voices: not acted, always there. nth: another voice for each person."""
+    v, sp = ("am_fenrir", 1.1) if host else (("af_bella", "af_sarah", "af_nicole", "bf_emma")[nth % 4], 1.05) if sex == "female" else (("am_puck", "am_michael", "am_eric", "am_liam")[nth % 4], 1.05)
     return [gemvoice.trim(narrate.model().create(narrate.sayable(t), voice=v, speed=sp, lang="en-us")[0]) for t, _ in lines]
 
 
-def act(lines, voice, sex, host=False):
+def act(lines, voice, sex, host=False, nth=0):
     """[(words, how)] -> one recording per line. A cut that can't be right (a line far too short or long) is asked again once."""
-    plain = flat(lines, sex, host)
+    plain = flat(lines, sex, host, nth)
     for turn in range(2):
         try:
             got = gemvoice.read(lines, voice)
@@ -74,7 +74,16 @@ def act(lines, voice, sex, host=False):
 
 def sexes(cast):
     from tools.voices import CAST
-    return [CAST.get(cast[k], ("male",))[0] for k in ("me", "them")]
+    return [CAST.get(n, ("male",))[0] for n in people(cast)]
+
+
+def people(cast):
+    """Everyone in the chat, the phone's owner first. A group chat has more than one other person."""
+    return [cast["me"], *(cast.get("others") or [cast["them"]])]
+
+
+def who(m, cast):
+    return cast["me"] if m["me"] else m.get("who") or cast["them"]
 
 
 def voices(v2, cast):
@@ -82,15 +91,16 @@ def voices(v2, cast):
     L = [m for s in v2["scenes"] for m in s["msgs"]]
     sex = sexes(cast)
     try:
-        ids = ensure([cast["me"], cast["them"]])
+        ids = ensure(people(cast))
     except Exception as e:
         print(f"      no Google voices ({str(e)[:300]}), the free ones read it", flush=True)
         ids = None
     out = {}
-    for who, key in ((True, "me"), (False, "them")):
-        mine = [i for i, m in enumerate(L) if bool(m["me"]) == who]
+    for k, name in enumerate(people(cast)):
+        mine = [i for i, m in enumerate(L) if who(m, cast) == name]
         lines = [(spoken(L[i]), L[i].get("how") or "natural, reacting to the last line") for i in mine]
-        got = act(lines, {"voice": ids[cast[key]]}, sex[0 if who else 1]) if ids else flat(lines, sex[0 if who else 1])
+        nth = sex[:k].count(sex[k])
+        got = act(lines, {"voice": ids[name]}, sex[k], nth=nth) if ids else flat(lines, sex[k], nth=nth)
         out.update(zip(mine, got))
     ask = [(" ".join(v2["hook"]), "dramatic, playful storyteller"), (" ".join(v2["end"]), "playful, teasing the viewer")]
     ask = [(spoken({"text": t if t[-1] in "?!." else t + "!"}), h) for t, h in ask]
@@ -131,7 +141,7 @@ def lay(v2, cast, takes, tag, faces):
         for m in scene["msgs"]:
             a = takes.pop(0)
             n = len(a) / SR
-            msgs.append({"me": bool(m["me"]), "text": m["text"], "hit": bool(m.get("hit")), "at": round(t, 2), "len": round(n, 2), "scene": s})
+            msgs.append({"me": bool(m["me"]), "text": m["text"], "hit": bool(m.get("hit")), "who": who(m, cast), "at": round(t, 2), "len": round(n, 2), "scene": s})
             clips.append((t + 0.05, a))
             t += n + 0.05 + (GAP_HIT if m.get("hit") else GAP)
             if m.get("hit"):
@@ -141,17 +151,18 @@ def lay(v2, cast, takes, tag, faces):
     clips.append((end + 0.15, a))
     dur = round(end + max(2.6, len(a) / SR + 0.8), 2)
     free = [h for h in hits if h >= 9 and h < end - 2.5 and not any(c["at"] - 2.4 < h < c["at"] + CUT for c in cuts)]
-    return {"hook": v2["hook"], "cast": [faces[1], faces[0]], "chatAt": chat, "end": v2["end"], "endAt": end, "contact": cast["them"] + (" ❤️" if {cast["me"], cast["them"]} == {"Jason", "Lucia"} else ""),
+    return {"hook": v2["hook"], "cast": [*faces[1:], faces[0]], "chatAt": chat, "end": v2["end"], "endAt": end,
+            "group": [{"name": n, "src": f} for n, f in zip(people(cast)[1:], faces[1:])] if cast.get("group") else None, "contact": cast.get("group") or cast["them"] + (" ❤️" if {cast["me"], cast["them"]} == {"Jason", "Lucia"} else ""),
             "avThem": faces[1], "unread": str(2 + sum(map(ord, tag)) % 7), "stamps": [s.get("stamp", "") for s in v2["scenes"]], "msgs": msgs, "cuts": cuts,
             "likeAt": free[0] if free else None, "voice": narrate.place(clips, dur, tag), "duration": dur}
 
 
-def check(v2):
+def check(v2, cast):
     """The shape the video needs. Raises when something is off."""
     L = [m for s in v2["scenes"] for m in s["msgs"]]
     if not 1 <= len(v2["hook"]) <= 3 or not 1 <= len(v2["end"]) <= 3 or not 1 <= len(v2["scenes"]) <= 3 or not 14 <= len(L) <= 34:
         raise RuntimeError(f"story shape: {len(v2['hook'])} hook lines, {len(v2['end'])} end lines, {len(v2['scenes'])} scenes, {len(L)} messages")
-    if not {True, False} <= {bool(m["me"]) for m in L} or any(not spoken(m) for m in L):
+    if {who(m, cast) for m in L} != set(people(cast)) or any(not spoken(m) for m in L):
         raise RuntimeError("story shape: someone never talks, or an empty line")
 
 
@@ -159,13 +170,13 @@ def render(out, name, cast, v2, st, title, music=None):
     """final.mp4, final_facebook.mp4 (no like button: Facebook shows posts asking for likes to fewer people) and props.json in out.
     Returns (seconds, credits, background keys)."""
     from engine import vicestory
-    check(v2)
+    check(v2, cast)
     takes, acted = voices(v2, cast)
     mine = []
     try:
         faces = []
-        for i, k in enumerate(("me", "them")):
-            rel, f = face(cast[k], f"{name}_{k}")
+        for i, k in enumerate(people(cast)):
+            rel, f = face(k, f"{name}_{i}")
             faces.append(rel)
             mine += [f] if f else []
         p = lay(v2, cast, takes, name, faces)
@@ -216,5 +227,5 @@ def adapt(c, cast):
     v2 = V.ask("You turn a funny text conversation into a short video for kids that voice actors perform. Same story, same jokes, same ending. Very simple words, every text at most 9 words. "
                "22 to 28 texts in total, split in 2 scenes where time jumps. The first big joke is text 3 or 4. Cut anything that isn't funny or needed. No em dashes.",
                TOOL, f"Title: {c['title']}\nSecret: {c['secret']}\nMe = {cast['me']} (blue), the other one = {cast['them']}.\n\n{story}", V.WRITER)
-    check(v2)
+    check(v2, cast)
     return v2

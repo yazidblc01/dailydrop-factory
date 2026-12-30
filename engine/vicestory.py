@@ -762,6 +762,14 @@ def ready_left():
 PARTS_OK = True      # False while filling a one-platform slot: a story in parts must reach every platform (Dec 26: Destiny got split)
 
 
+def cast_of(c):
+    """Who talks: a pair from CASTS, or a group chat (Dec 30): {"me": "Jason", "others": ["Cal", "Lucia"], "group": "Couch for sale"}."""
+    if isinstance(c["cast"], int):
+        return CASTS[c["cast"]]
+    g = c["cast"]
+    return {**g, "them": g["others"][0], "top": ", ".join([g["me"], *g["others"][:-1]]) + " & " + g["others"][-1]}
+
+
 def next_ready():
     """The next story written by hand that hasn't posted yet (norepeat keeps the posted titles), or None."""
     from engine import norepeat
@@ -780,7 +788,7 @@ def make(dry=False, today=None, mock=False, story=None, cast=None, name=None):
     st = load_state()
     ready = None if story or mock or cast else next_ready()
     if ready:
-        story, cast = ready, CASTS[ready["cast"]]
+        story, cast = ready, cast_of(ready)
     cast = cast or pick_cast(st)
     short = arm(today, st["count"]) == "s"
     name = name or f"story__{today:%Y%m%d}__{st['count']}{'' if ready else arm(today, st['count'])}"
@@ -804,7 +812,7 @@ def make(dry=False, today=None, mock=False, story=None, cast=None, name=None):
     msgs, end = timed(c["msgs"])
     print(f"      {c['title']}  ({len(msgs)} messages, {end:.0f} s)\n      secret: {c['secret']}")
     for m in msgs:
-        print(f"        {(cast['me'] if m['me'] else cast['them']):>9}: {m['text']}{'   <<' if m['hit'] else ''}")
+        print(f"        {(cast['me'] if m['me'] else '' if cast.get('group') else cast['them']):>9}: {m['text']}{'   <<' if m['hit'] else ''}")
     if dry:
         return name, None
     subprocess.run(["rm", "-rf", str(out)])

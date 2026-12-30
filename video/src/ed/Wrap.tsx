@@ -5,7 +5,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {clamp01, outBack, outCubic} from './kit';
-import {Face, Like, Logo, Stripes, Title, useFonts} from './ViceStory2';
+import {Face, Header, Like, Logo, Stripes, Title, useFonts} from './ViceStory2';
 
 export type Badge = {src: string; name: string[]};
 export type EdWrapProps = {header: string; headerW: number; title: string[]; end: string[]; badges: Badge[]; face?: string | null; credit?: string | null;
@@ -13,15 +13,6 @@ export type EdWrapProps = {header: string; headerW: number; title: string[]; end
   likeAt?: number | null; likeX: number; likeY: number; voice?: string | null; sound: number};
 
 const FAST: [number, number, number] = [0.2, 0.08, 0.22];                       // the stripes here: half a second, no words
-const COLS = ['#FFC83C', '#FF7846', '#F03C78'];
-
-const Header: React.FC<{t: string; w: number; y: number; k: number}> = ({t, w, y, k}) => (       // the show's name, where the video's own header is
-  <div style={{position: 'absolute', left: 0, top: y, width: 1080, transform: `scale(${k})`}}>
-    {COLS.map((c, i) => <div key={c} style={{position: 'absolute', left: 540 - w / 2, top: 74 + i * 12, width: w, height: 9, borderRadius: 5, background: c}} />)}
-    <div style={{position: 'relative', textAlign: 'center', fontFamily: 'VS2 Brush', fontSize: 92, lineHeight: 1.2, color: '#fff', whiteSpace: 'nowrap', textShadow: '6px 6px 0 #3c0a46'}}>{t}</div>
-  </div>
-);
-
 const Games: React.FC<{badges: Badge[]; y: number; k: (i: number) => number}> = ({badges, y, k}) => {
   const n = badges.length, z = n > 2 ? 240 : 290, gap = n > 2 ? 12 : 40, w = n * z + (n - 1) * gap;
   return <>{badges.map((b, i) => {
