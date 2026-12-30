@@ -12,9 +12,7 @@ permissions:
   actions: write
   contents: read        # the spike watch reads data/streamclips.json and data/streamers.json
 
-concurrency:
-  group: clock
-  cancel-in-progress: false
+# Dec 30 2026: no concurrency group any more. GitHub's lock got stuck for hours and nothing posted; clock.py itself stops a second clock.
 
 jobs:
   tick:

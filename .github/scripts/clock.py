@@ -2,6 +2,7 @@
 Runs about 5.5 hours, then starts the next clock. Any slot missed in the last 90 minutes is started late rather than skipped.
 Each slot is started only once: before starting, it checks whether that workflow already has a run since the slot time."""
 import json
+import os
 import subprocess
 import time
 from datetime import datetime, timedelta, timezone
@@ -17,6 +18,8 @@ SLOTS = [("15:07", "gta_waited.yml", {"format": "afternoon"}, None),
          ("18:07", "gta_waited.yml", {"format": "chat"}, None),
          ("18:47", "daily.yml", {"mode": "check"}, None)]
 # the old 6:13 AM morning reel and the catch-up job are retired (nothing schedules them any more)
+# one time only: (date, time, workflow, inputs)
+ONCE = [("2026-12-30", "20:07", "gta_waited.yml", {"format": "afternoon"})]      # the 3:07 PM reel the stuck clock missed
 PAUSE_UNTIL = datetime(2000, 1, 1, tzinfo=TZ)
 PAUSED = set()
 LATE_OK = timedelta(minutes=90)
@@ -55,6 +58,31 @@ def due(now):
                 continue
             if at <= now < at + LATE_OK:
                 yield at, wf, inputs
+    for day, hm, wf, inputs in ONCE:
+        at = datetime.fromisoformat(f"{day}T{hm}").replace(tzinfo=TZ)
+        if at <= now < at + LATE_OK:
+            yield at, wf, inputs
+
+
+def another_clock():
+    """True when this clock is not needed: another one already runs. One started by hand or by the last clock gives that one a minute to end."""
+    me, planned = int(os.environ.get("GITHUB_RUN_ID", 0)), os.environ.get("GITHUB_EVENT_NAME") == "schedule"
+    if not planned:
+        time.sleep(60)
+    r = gh("run", "list", "--workflow", "clock.yml", "--limit", "15", "--json", "databaseId,status,createdAt")
+    if r.returncode:
+        print(r.stderr)
+        return planned
+    fresh = datetime.now(timezone.utc) - timedelta(minutes=10)
+    for x in json.loads(r.stdout):
+        if x["databaseId"] == me or x["status"] == "completed":
+            continue
+        new = datetime.fromisoformat(x["createdAt"].replace("Z", "+00:00")) > fresh
+        if x["status"] == "in_progress" and (planned or x["databaseId"] < me):
+            return True
+        if x["status"] != "in_progress" and planned and new:      # one is about to start; an old waiting one is stuck and doesn't count
+            return True
+    return False
 
 
 def fire(at, wf, inputs):
@@ -99,6 +127,8 @@ def spike_watch(now):
 def main():
     start = datetime.now(TZ)
     print(f"clock up at {start:%Y-%m-%d %H:%M} Toronto")
+    if another_clock():
+        return print("another clock is already running, this one stops")
     done = set()
     last_spike = start - SPIKE_EVERY
     while datetime.now(TZ) - start < LIFE:
