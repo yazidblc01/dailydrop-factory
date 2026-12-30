@@ -759,11 +759,14 @@ def ready_left():
     return sum(not norepeat.seen("vicestory", c["title"]) for c in (json.loads(READY.read_text()) if READY.exists() else []))
 
 
+PARTS_OK = True      # False while filling a one-platform slot: a story in parts must reach every platform (Dec 26: Destiny got split)
+
+
 def next_ready():
     """The next story written by hand that hasn't posted yet (norepeat keeps the posted titles), or None."""
     from engine import norepeat
     for c in json.loads(READY.read_text()) if READY.exists() else []:
-        if not norepeat.seen("vicestory", c["title"]):
+        if not norepeat.seen("vicestory", c["title"]) and (PARTS_OK or not c.get("part")):
             return c
     return None
 

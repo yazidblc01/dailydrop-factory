@@ -106,6 +106,19 @@ B = [
 ]
 SHOWS_ORDER = ["leon", "years", "fla", "rec"]
 
+# Dec 30: people left after about 4 seconds of a 30 to 47 second episode, so an episode is now 15 to 20 seconds and opens on its best fact
+MAX_WORDS = 46
+SHORT = f"""LENGTH AND ORDER (this overrides anything above): 15 to 20 seconds. EXACTLY 5 beats, max 11 words each, max {MAX_WORDS} words in total.
+Beat 1 says the single craziest fact right away, with its number or its place on screen (show the piece it talks about). Never open with
+a question, "did you know", or background. Beats 2 to 4: one surprising step each, the last of them on a stat card. Beat 5: a short
+question (max 7 words). Talk to a 10 year old: tiny words, no jargon."""
+
+
+def check_short(spec):
+    n = sum(len(b["say"].split()) for b in spec["beats"])
+    if len(spec["beats"]) != 5 or n > MAX_WORDS:
+        raise ValueError(f"too long: {len(spec['beats'])} beats and {n} spoken words, it must be exactly 5 beats and max {MAX_WORDS} words")
+
 
 def queue():
     """The briefs in posting order: the shows take turns, so no two episodes of one show run back to back."""
@@ -128,13 +141,19 @@ def example():
     """A hand-made series episode, as the model of the style (engine/leonida.py)."""
     from engine import leonida
     e = next(x for x in leonida.YEARS if x["topic"] == "gta_waits")
-    return {k: e[k] for k in ("canvas", "topic", "title", "description", "pinned", "data", "beats", "facts")}
+    e = {k: e[k] for k in ("canvas", "topic", "title", "description", "pinned", "data", "beats", "facts")}
+    b = [dict(x) for x in e["beats"]]                      # the short cut of it: 13 years, Vice City, GTA V, the kid, the question
+    b[0]["say"] = "GTA 6 took 13 years to come out."
+    b[1]["say"] = "Vice City took just one."
+    b[3].update(say="GTA IV took four. GTA V took five.", show=["item:g4", "item:g5"], head=["GTA V: ", "5 YEARS", ""])
+    b[5]["say"] = "Born when GTA V came out? You were 13 for GTA 6."
+    return {**e, "beats": [b[0], b[1], b[3], b[5], b[6]]}
 
 
 def write(meter, brief, fix=None, prev=None):
     from engine import autoexplain as ax
     show, slug, canvas, angle = brief
-    sys_blocks = [{"type": "text", "text": ax.GUIDE + "\nEXAMPLE (a breakdown):\n" + json.dumps(ax.EXAMPLE, ensure_ascii=False)
+    sys_blocks = [{"type": "text", "text": ax.GUIDE + "\n" + SHORT + "\nEXAMPLE (a breakdown):\n" + json.dumps(ax.EXAMPLE, ensure_ascii=False)
                    + "\n\nEXAMPLE (an episode of our GTA series, the style to copy: short spoken lines, one idea per beat, GTA fans 13 to 25):\n"
                    + json.dumps(example(), ensure_ascii=False), "cache_control": {"type": "ephemeral"}}]
     if fix:
@@ -143,7 +162,7 @@ def write(meter, brief, fix=None, prev=None):
         user = (f"Write one episode of our series {SHOWS[show]}. Canvas: {canvas}. topic: \"{slug}\".\nThe brief: {angle}\n"
                 f"Use the brief's numbers only if you're sure they are right; correct or drop any that aren't. Every number in facts needs a source "
                 f"that states it plainly. Tie it to GTA 6 or Vice City/Leonida in the first beat when it fits. No crime glamour, no drugs, nothing "
-                f"a 13-year-old shouldn't see. Hashtags: #gta6 plus 2 that fit. Today is {date.today():%B %d, %Y}. JSON only.")
+                f"a 13-year-old shouldn't see. Hashtags: #gta6 plus 2 that fit. Today is {date.today():%B %d, %Y}. JSON only.\n\n{SHORT}")
     r = ax.client().messages.create(model=ax.CLAUDE_MODEL, max_tokens=7000, system=sys_blocks, messages=[{"role": "user", "content": user}])
     meter.add(ax.CLAUDE_MODEL, r.usage, "write" if not fix else "fix")
     spec = ax.parse_json(ax.text_of(r))
@@ -167,6 +186,7 @@ def build(brief, ep):
         raise SameSubject(same)
     for attempt in range(2):
         try:
+            check_short(spec)
             props = ax.to_props(spec)
             break
         except ValueError as e:

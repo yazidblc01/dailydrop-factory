@@ -678,6 +678,8 @@ def make_next(dry=False, flat_only=False, today=None, kind=None, clip=None):
         except Exception as e:                     # nothing usable: a regular GTA wave reel, so the slot is never empty
             print(f"      stream clip failed ({e}), making a Vice City Story for TikTok instead")
             warn(f"ℹ️ No good stream clip this week ({e}), TikTok gets a Vice City Story instead.")
+            from engine import vicestory
+            vicestory.PARTS_OK = False             # TikTok only: never one half of a 2-part story
             topic, final = make_original("chat", dry, today)
             if final:
                 only_on(topic, ["tiktok"])
@@ -753,6 +755,11 @@ if __name__ == "__main__":
                 upload.retry_capped()
             except Exception as e:
                 print(f"      YouTube retry skipped: {e}")
+            try:                                   # Dec 30: every run refreshes the views (it was only the stream clip slot, now once a week)
+                from engine import reelstats
+                reelstats.run()
+            except Exception as e:
+                print(f"      view numbers skipped: {e}")
         topic, final = make_next(a.dry, a.flat, kind=a.format, clip=a.clip)
         if final and a.post:
             run.post(topic, now=True, slot="waited")
