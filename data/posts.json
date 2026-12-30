@@ -3942,5 +3942,25 @@
     "zernio_id": "6b3443821661d06dfeecbc84",
     "posted_at": "2026-12-29T23:35:47+00:00",
     "slot": "waited"
+  },
+  "story__20261230__35": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=rWVgeryWS_w",
+      "facebook": "https://www.facebook.com/reel/1984423032926536",
+      "tiktok": "https://www.tiktok.com/@vicestories.hq/video/7725242547668340020",
+      "instagram": "https://www.instagram.com/reel/Dhl1HpvIhW2/"
+    },
+    "title": "GTA 6: Jason is chasing a car thief 🚨",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b35932d3624638da728d19a",
+    "posted_at": "2026-12-30T23:26:42+00:00",
+    "url": "https://www.youtube.com/watch?v=rWVgeryWS_w",
+    "slot": "waited"
   }
 }

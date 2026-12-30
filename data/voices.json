@@ -1,58 +1,58 @@
 {
- "Lucia": {
-  "id": "voice_fuapih0opjhv",
-  "how": "A playful, confident Latina woman in her late 20s from Miami, with a bright, slightly raspy voice, a light Spanish accent and a teasing, flirty rhythm."
- },
- "Lucia 2": {
-  "id": "voice_tdqf14tbl2l7",
-  "how": "A young Puerto Rican American woman around 27 with a warm mid pitched voice, a New York Latina accent, quick, sassy and full of attitude."
- },
- "Lucia 3": {
-  "id": "voice_17le3ayjiu5n",
-  "how": "A mischievous Latina woman in her 20s with a smooth, smiling voice, a noticeable Spanish accent, lively ups and downs and a sarcastic edge."
- },
- "Cal": {
-  "id": "voice_70e5csjbkj9o",
-  "how": "A nervous, chubby man in his 30s with a slightly high, nasal, breathy voice, always a bit panicked, rambling and suspicious of everything."
- },
- "Jason": {
-  "id": "voice_kenzc7h69r2p",
-  "how": "A man in his early 30s with a very deep, low chest voice and a neutral General American accent, relaxed, a little mumbled, deadpan and cool."
- },
- "Jason 2": {
-  "id": "voice_a9uapskoi9qi",
-  "how": "A calm ex soldier around 32 with an extremely deep, slightly rough bass voice and a plain American accent with no regional twang, quiet, dry and unbothered."
- },
- "Jason 3": {
-  "id": "voice_4b99xw37xh0y",
-  "how": "A laid back, muscular man in his 30s with a deep, warm, gravelly voice and a standard American accent with only the faintest hint of Florida, understated and dry."
- },
- "Shirley": {
-  "id": "voice_mhsp7sur89og",
-  "how": "A loud, cheerful Southern woman around 70 with a smoky, scratchy voice and a big laugh, warm and a little tipsy."
- },
- "Brian": {
-  "id": "voice_dpkr6e130ozp",
-  "how": "A leathery old Florida beach bum in his 60s with a raspy, folksy, easygoing voice and a sly Southern charm."
- },
- "Mandy": {
-  "id": "voice_wz2wez8tbpkn",
-  "how": "A sweet but unsettling woman in her 30s with a soft, breathy, overly cheerful voice that lingers on words, with a hint of Florida."
- },
- "Andy": {
-  "id": "voice_33ribksdaozp",
-  "how": "An upbeat, loyal young woman in her late 20s with a light, quick, casual American voice, eager and slightly chaotic."
- },
- "Ms. Sharleen": {
-  "id": "voice_3scaalipacyd",
-  "how": "A blunt, funny Black Southern woman in her 60s with a deep, unbothered voice and perfect comic timing."
- },
- "Nate": {
-  "id": "voice_r5mb65quzprq",
-  "how": "A huge, friendly bodybuilder in his late 20s with a loud, dumb, enthusiastic gym bro voice, booming and always smiling."
- },
- "Mia": {
-  "id": "voice_27r79il4f6fi",
-  "how": "A dramatic Latina mother in her 50s with a rich, strong voice, a clear Spanish accent, worried, proud and always a bit offended."
- }
+  "Lucia": {
+    "id": "voice_fuapih0opjhv",
+    "how": "A playful, confident Latina woman in her late 20s from Miami, with a bright, slightly raspy voice, a light Spanish accent and a teasing, flirty rhythm."
+  },
+  "Lucia 2": {
+    "id": "voice_tdqf14tbl2l7",
+    "how": "A young Puerto Rican American woman around 27 with a warm mid pitched voice, a New York Latina accent, quick, sassy and full of attitude."
+  },
+  "Lucia 3": {
+    "id": "voice_17le3ayjiu5n",
+    "how": "A mischievous Latina woman in her 20s with a smooth, smiling voice, a noticeable Spanish accent, lively ups and downs and a sarcastic edge."
+  },
+  "Cal": {
+    "id": "voice_70e5csjbkj9o",
+    "how": "A nervous, chubby man in his 30s with a slightly high, nasal, breathy voice, always a bit panicked, rambling and suspicious of everything."
+  },
+  "Jason": {
+    "id": "voice_kenzc7h69r2p",
+    "how": "A man in his early 30s with a very deep, low chest voice and a neutral General American accent, relaxed, a little mumbled, deadpan and cool."
+  },
+  "Jason 2": {
+    "id": "voice_a9uapskoi9qi",
+    "how": "A calm ex soldier around 32 with an extremely deep, slightly rough bass voice and a plain American accent with no regional twang, quiet, dry and unbothered."
+  },
+  "Jason 3": {
+    "id": "voice_4b99xw37xh0y",
+    "how": "A laid back, muscular man in his 30s with a deep, warm, gravelly voice and a standard American accent with only the faintest hint of Florida, understated and dry."
+  },
+  "Shirley": {
+    "id": "voice_mhsp7sur89og",
+    "how": "A loud, cheerful Southern woman around 70 with a smoky, scratchy voice and a big laugh, warm and a little tipsy."
+  },
+  "Brian": {
+    "id": "voice_dpkr6e130ozp",
+    "how": "A leathery old Florida beach bum in his 60s with a raspy, folksy, easygoing voice and a sly Southern charm."
+  },
+  "Mandy": {
+    "id": "voice_wz2wez8tbpkn",
+    "how": "A sweet but unsettling woman in her 30s with a soft, breathy, overly cheerful voice that lingers on words, with a hint of Florida."
+  },
+  "Andy": {
+    "id": "voice_33ribksdaozp",
+    "how": "An upbeat, loyal young woman in her late 20s with a light, quick, casual American voice, eager and slightly chaotic."
+  },
+  "Ms. Sharleen": {
+    "id": "voice_3scaalipacyd",
+    "how": "A blunt, funny Black Southern woman in her 60s with a deep, unbothered voice and perfect comic timing."
+  },
+  "Nate": {
+    "id": "voice_r5mb65quzprq",
+    "how": "A huge, friendly bodybuilder in his late 20s with a loud, dumb, enthusiastic gym bro voice, booming and always smiling."
+  },
+  "Mia": {
+    "id": "voice_27r79il4f6fi",
+    "how": "A dramatic Latina mother in her 50s with a rich, strong voice, a clear Spanish accent, worried, proud and always a bit offended."
+  }
 }
