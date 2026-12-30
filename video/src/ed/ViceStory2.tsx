@@ -1,8 +1,8 @@
-// ---------- A Vice City Story, new look (Dec 30 2026, a mock: not used by the live reels yet) ----------
+// ---------- A Vice City Story, new look (live from Dec 30 2026) ----------
 // The flow: a stacked GTA style question on screen from the very first frame, then a dark iPhone chat that starts small and grows as they
 // text, with the channel's logo under it (the chat never touches the app buttons: x 168 to 912, down to y 1342), two voices, a like button that pops up once under the chat,
 // sunset stripes that slice across when the story jumps ("Night 2"), and an end card with a question for the viewer.
-// Every time is in seconds and comes from tools/story_mock.py, which lays the voices first.
+// Every time is in seconds and comes from engine/story2.py, which lays the voices first.
 import React, {useEffect, useMemo, useState} from 'react';
 import {AbsoluteFill, Audio, OffthreadVideo, Sequence, continueRender, delayRender, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {clamp01, lerp, outBack, outCubic, rnd} from './kit';
@@ -111,7 +111,7 @@ export const Stripes: React.FC<{t: number; cut: Cut; times?: [number, number, nu
       <div style={{position: 'absolute', left: x, top: 0, width: ALL, height: 1920, display: 'flex', transform: 'skewX(-14deg)'}}>
         {cols.map((c, i) => <div key={i} style={{width: i === 3 ? SLAB + 2 : BAND + 1, marginRight: -1, height: 1920, background: c, flexShrink: 0}} />)}
       </div>
-      <div style={{position: 'absolute', left: 0, top: 790, width: 1080, textAlign: 'center', fontFamily: BRUSH, fontSize: 210, lineHeight: 1.1, color: '#fff', whiteSpace: 'nowrap',
+      <div style={{position: 'absolute', left: 0, top: 790 + Math.max(0, 210 - 1900 / Math.max(1, cut.label.length)) / 2, width: 1080, textAlign: 'center', fontFamily: BRUSH, fontSize: Math.min(210, 1900 / Math.max(1, cut.label.length)), lineHeight: 1.1, color: '#fff', whiteSpace: 'nowrap',
         textShadow: '12px 12px 0 #14041c', transform: `translateX(${1500 * out * out}px) rotate(-8deg) scale(${pop})`, opacity: pop > 0 ? 1 : 0}}>{cut.label}</div>
     </AbsoluteFill>
   );

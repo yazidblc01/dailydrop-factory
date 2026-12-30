@@ -809,23 +809,34 @@ def make(dry=False, today=None, mock=False, story=None, cast=None, name=None):
         return name, None
     subprocess.run(["rm", "-rf", str(out)])
     out.mkdir(parents=True, exist_ok=True)
-    dur = round(end + outro_len(today), 2)
-    bg, credits, keys = background(out, dur, st)
-    (PUBLIC / "clips").mkdir(parents=True, exist_ok=True)
-    rel = f"clips/{name}_bg.mp4"
-    subprocess.run(["cp", str(bg), str(PUBLIC / rel)], check=True)
+    final, more, did = out / "final.mp4", {}, False
     from engine import music as _music
     music = _music.pick("fun", name)
-    props = {"top": cast["top"], "sub": "A VICE CITY STORY" + (f" · PART {c['part']}" if c.get("part") else ""), "contact": cast["them"], "msgs": msgs, "bg": rel,
-             "music": f"music/{music}" if music else None, "duration": dur, "outroAt": end,
-             "headA": c["title"], "pal": "vice", "avMe": avatar(cast["me"]), "avThem": avatar(cast["them"])}                       # headA/pal: for the cover (engine/cover.py)
-    (out / "props.json").write_text(json.dumps(props, indent=2, ensure_ascii=False))
-    final = out / "final.mp4"
-    try:
-        subprocess.run(["npx", "remotion", "render", "src/index.ts", "EdViceStory", str(final), f"--props={out / 'props.json'}",
-                        "--codec=h264", "--crf=18", "--image-format=jpeg"], cwd=VIDEO_DIR, check=True)
-    finally:
-        (PUBLIC / rel).unlink(missing_ok=True)
+    try:                                                                # Dec 30: the new look with acted voices; the old one below if anything fails
+        from engine import story2
+        dur, credits, keys = story2.render(out, name, cast, c.get("v2") or story2.adapt(c, cast), st, c["title"], music)
+        more, did = {"file_facebook": str(out / "final_facebook.mp4")}, True
+    except Exception as e:
+        print(f"      the new look failed, posting the old one: {str(e)[:500]}")
+        if mock:
+            raise
+        from engine.texts import warn
+        warn(f"⚠️ Tonight's story goes out in the OLD look, the new one failed: {str(e)[:200]}")
+    if not did:
+        dur = round(end + outro_len(today), 2)
+        bg, credits, keys = background(out, dur, st)
+        (PUBLIC / "clips").mkdir(parents=True, exist_ok=True)
+        rel = f"clips/{name}_bg.mp4"
+        subprocess.run(["cp", str(bg), str(PUBLIC / rel)], check=True)
+        props = {"top": cast["top"], "sub": "A VICE CITY STORY" + (f" · PART {c['part']}" if c.get("part") else ""), "contact": cast["them"], "msgs": msgs, "bg": rel,
+                 "music": f"music/{music}" if music else None, "duration": dur, "outroAt": end,
+                 "headA": c["title"], "pal": "vice", "avMe": avatar(cast["me"]), "avThem": avatar(cast["them"])}                       # headA/pal: for the cover (engine/cover.py)
+        (out / "props.json").write_text(json.dumps(props, indent=2, ensure_ascii=False))
+        try:
+            subprocess.run(["npx", "remotion", "render", "src/index.ts", "EdViceStory", str(final), f"--props={out / 'props.json'}",
+                            "--codec=h264", "--crf=18", "--image-format=jpeg"], cwd=VIDEO_DIR, check=True)
+        finally:
+            (PUBLIC / rel).unlink(missing_ok=True)
     faults = streamclips.free_checks(final, dur)
     if streamclips.still_exposed(final, dur, out):                     # the safety net: any nudity fails the reel
         faults.append("nudity in the reel")
@@ -833,7 +844,7 @@ def make(dry=False, today=None, mock=False, story=None, cast=None, name=None):
         raise RuntimeError(f"story reel failed its checks: {'; '.join(faults)}")
     who = ", ".join(dict.fromkeys(x for x in credits if x))
     (out / "upload.json").write_text(json.dumps({
-        "topic": name, "title": c["title"], "pinned_comment": c["pinned_comment"], "file": str(final),
+        "topic": name, "title": c["title"], "pinned_comment": c["pinned_comment"], "file": str(final), **more,
         "description": f"{c['description']}\n\nA Vice City Story. The texts are made up.\n🎮 Gameplay: {who}\n#GTA6 #ViceCity #textingstory"},
         indent=2, ensure_ascii=False))
     if not mock:

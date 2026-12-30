@@ -1187,7 +1187,182 @@
    }
   ],
   "description": "He was so sure that was his car.",
-  "pinned_comment": "Who's the bad guy here? 😂"
+  "pinned_comment": "Who's the bad guy here? 😂",
+  "v2": {
+   "hook": [
+    "jason is",
+    "chasing a",
+    "car thief"
+   ],
+   "end": [
+    "who's the",
+    "bad guy",
+    "here?"
+   ],
+   "scenes": [
+    {
+     "stamp": "Today 4:12 PM",
+     "msgs": [
+      {
+       "me": true,
+       "text": "babe someone stole our car",
+       "hit": false,
+       "how": "panicked, out of breath"
+      },
+      {
+       "me": false,
+       "text": "WHAT",
+       "hit": false,
+       "how": "shocked"
+      },
+      {
+       "me": true,
+       "text": "it's ok. I stole one too",
+       "hit": true,
+       "how": "proud, very calm"
+      },
+      {
+       "me": false,
+       "text": "you stole a CAR?",
+       "hit": false,
+       "how": "outraged"
+      },
+      {
+       "me": true,
+       "text": "to chase him!",
+       "hit": false,
+       "how": "like it's obvious"
+      },
+      {
+       "me": false,
+       "text": "what does he look like",
+       "hit": false,
+       "how": "serious, worried"
+      },
+      {
+       "me": true,
+       "text": "old guy. big hat",
+       "hit": false,
+       "how": "focused, driving"
+      },
+      {
+       "me": true,
+       "text": "he looks really scared",
+       "hit": false,
+       "how": "confused"
+      },
+      {
+       "me": false,
+       "text": "Jason",
+       "hit": false,
+       "how": "slow and flat"
+      },
+      {
+       "me": false,
+       "text": "I'm looking out the window",
+       "hit": false,
+       "how": "quiet, suspicious"
+      },
+      {
+       "me": true,
+       "text": "and?",
+       "hit": false,
+       "how": "impatient"
+      },
+      {
+       "me": false,
+       "text": "our car is in the DRIVEWAY",
+       "hit": true,
+       "how": "exasperated"
+      }
+     ]
+    },
+    {
+     "stamp": "Today 4:20 PM",
+     "label": "Oh no",
+     "msgs": [
+      {
+       "me": true,
+       "text": "so whose car am I chasing",
+       "hit": false,
+       "how": "nervous"
+      },
+      {
+       "me": false,
+       "text": "HIS. it's HIS car",
+       "hit": false,
+       "how": "yelling"
+      },
+      {
+       "me": false,
+       "text": "let him go!",
+       "hit": false,
+       "how": "urgent"
+      },
+      {
+       "me": true,
+       "text": "I can't. now he's chasing ME",
+       "hit": false,
+       "how": "scared, shouting"
+      },
+      {
+       "me": false,
+       "text": "why would he chase you??",
+       "hit": false,
+       "how": "confused"
+      },
+      {
+       "me": true,
+       "text": "he saw the car I'm in",
+       "hit": false,
+       "how": "guilty"
+      },
+      {
+       "me": false,
+       "text": "so?",
+       "hit": false,
+       "how": "impatient"
+      },
+      {
+       "me": true,
+       "text": "it's his too",
+       "hit": true,
+       "how": "tiny embarrassed voice"
+      },
+      {
+       "me": false,
+       "text": "you robbed him TWICE?",
+       "hit": false,
+       "how": "shouting in disbelief"
+      },
+      {
+       "me": true,
+       "text": "he's next to me. he's yelling",
+       "hit": false,
+       "how": "whispering, tense"
+      },
+      {
+       "me": false,
+       "text": "what's he saying",
+       "hit": false,
+       "how": "holding her breath"
+      },
+      {
+       "me": true,
+       "text": "he wants to race",
+       "hit": false,
+       "how": "confused"
+      },
+      {
+       "me": true,
+       "text": "loser buys burgers 😎",
+       "hit": true,
+       "how": "cool and smug"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "cast": 1,
@@ -1386,7 +1561,146 @@
    }
   ],
   "description": "He set a trap for the thief.",
-  "pinned_comment": "Who's the chip thief at your house? 👀"
+  "pinned_comment": "Who's the chip thief at your house? 👀",
+  "v2": {
+   "hook": [
+    "who stole",
+    "jason's",
+    "chips?"
+   ],
+   "end": [
+    "who steals",
+    "chips at",
+    "your house?"
+   ],
+   "scenes": [
+    {
+     "stamp": "Mon 2:14 AM",
+     "msgs": [
+      {
+       "me": true,
+       "text": "I caught the chip thief",
+       "hit": false,
+       "how": "proud"
+      },
+      {
+       "me": false,
+       "text": "who is it",
+       "hit": false,
+       "how": "curious"
+      },
+      {
+       "me": true,
+       "text": "no idea. he left footprints",
+       "hit": false,
+       "how": "mysterious"
+      },
+      {
+       "me": false,
+       "text": "ok?",
+       "hit": false,
+       "how": "confused"
+      },
+      {
+       "me": true,
+       "text": "and he STOLE MY FEET",
+       "hit": true,
+       "how": "shocked, shouting"
+      },
+      {
+       "me": false,
+       "text": "Jason",
+       "hit": false,
+       "how": "flat, tired"
+      },
+      {
+       "me": true,
+       "text": "they go to MY BED",
+       "hit": false,
+       "how": "scared"
+      },
+      {
+       "me": false,
+       "text": "look at your feet",
+       "hit": false,
+       "how": "slowly, deadpan"
+      },
+      {
+       "me": true,
+       "text": "they're covered in flour",
+       "hit": false,
+       "how": "gasping, horrified"
+      },
+      {
+       "me": true,
+       "text": "HE'S FRAMING ME",
+       "hit": true,
+       "how": "outraged, shouting"
+      }
+     ]
+    },
+    {
+     "stamp": "Tue 2:31 AM",
+     "label": "Night 2",
+     "msgs": [
+      {
+       "me": true,
+       "text": "I put up a camera",
+       "hit": false,
+       "how": "whispering"
+      },
+      {
+       "me": false,
+       "text": "and?",
+       "hit": false,
+       "how": "impatient"
+      },
+      {
+       "me": true,
+       "text": "a man is eating my chips",
+       "hit": false,
+       "how": "horrified"
+      },
+      {
+       "me": false,
+       "text": "what does he look like",
+       "hit": false,
+       "how": "curious"
+      },
+      {
+       "me": true,
+       "text": "handsome",
+       "hit": false,
+       "how": "smug"
+      },
+      {
+       "me": false,
+       "text": "Jason that's YOU",
+       "hit": true,
+       "how": "exasperated"
+      },
+      {
+       "me": true,
+       "text": "so I'm robbing MYSELF?",
+       "hit": false,
+       "how": "confused"
+      },
+      {
+       "me": false,
+       "text": "every night",
+       "hit": false,
+       "how": "sighing"
+      },
+      {
+       "me": true,
+       "text": "does he know I'm onto him 🤫",
+       "hit": true,
+       "how": "whispering, secretive"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "cast": 10,
@@ -1560,7 +1874,176 @@
    }
   ],
   "description": "He talks to her in the car every night.",
-  "pinned_comment": "Does your car talk to you too? 😂"
+  "pinned_comment": "Does your car talk to you too? 😂",
+  "v2": {
+   "hook": [
+    "shirley has",
+    "a secret",
+    "boyfriend"
+   ],
+   "end": [
+    "does your",
+    "car talk",
+    "to you?"
+   ],
+   "scenes": [
+    {
+     "stamp": "Friday 9:40 PM",
+     "msgs": [
+      {
+       "me": false,
+       "text": "honey I met a man",
+       "hit": false,
+       "how": "dreamy, excited"
+      },
+      {
+       "me": true,
+       "text": "great! who",
+       "hit": false,
+       "how": "cheerful"
+      },
+      {
+       "me": false,
+       "text": "he lives in my car",
+       "hit": true,
+       "how": "lovestruck"
+      },
+      {
+       "me": true,
+       "text": "WHAT",
+       "hit": false,
+       "how": "alarmed"
+      },
+      {
+       "me": false,
+       "text": "he talks to me all night",
+       "hit": false,
+       "how": "dreamy"
+      },
+      {
+       "me": true,
+       "text": "what does he SAY",
+       "hit": false,
+       "how": "scared"
+      },
+      {
+       "me": false,
+       "text": "he always knows where I'm going",
+       "hit": false,
+       "how": "sweetly"
+      },
+      {
+       "me": true,
+       "text": "Shirley get OUT of there",
+       "hit": false,
+       "how": "urgent, shouting"
+      },
+      {
+       "me": false,
+       "text": "and when I mess up he never yells",
+       "hit": false,
+       "how": "tender"
+      },
+      {
+       "me": false,
+       "text": "he just says \"turn around\"",
+       "hit": false,
+       "how": "imitating a calm man"
+      },
+      {
+       "me": true,
+       "text": "...what",
+       "hit": false,
+       "how": "confused"
+      },
+      {
+       "me": false,
+       "text": "or \"in 200 feet, turn left\"",
+       "hit": false,
+       "how": "dreamy"
+      },
+      {
+       "me": true,
+       "text": "that's the MAP",
+       "hit": true,
+       "how": "exasperated"
+      },
+      {
+       "me": false,
+       "text": "his name is Matt?",
+       "hit": false,
+       "how": "hopeful"
+      }
+     ]
+    },
+    {
+     "stamp": "Monday 8:05 AM",
+     "label": "3 days later",
+     "msgs": [
+      {
+       "me": false,
+       "text": "Matt and I took a little trip",
+       "hit": false,
+       "how": "happy, singing the words"
+      },
+      {
+       "me": true,
+       "text": "how little",
+       "hit": false,
+       "how": "suspicious"
+      },
+      {
+       "me": false,
+       "text": "honey why is everything white here",
+       "hit": false,
+       "how": "puzzled"
+      },
+      {
+       "me": true,
+       "text": "SHIRLEY",
+       "hit": false,
+       "how": "horrified"
+      },
+      {
+       "me": false,
+       "text": "the sign says Welcome to Canada",
+       "hit": true,
+       "how": "cheerful, reading a sign"
+      },
+      {
+       "me": true,
+       "text": "you drove for THREE DAYS??",
+       "hit": false,
+       "how": "shouting"
+      },
+      {
+       "me": false,
+       "text": "he said keep going",
+       "hit": false,
+       "how": "in love"
+      },
+      {
+       "me": true,
+       "text": "turn AROUND",
+       "hit": false,
+       "how": "desperate"
+      },
+      {
+       "me": false,
+       "text": "that's what HE says",
+       "hit": true,
+       "how": "giggling"
+      },
+      {
+       "me": false,
+       "text": "he's coming to dinner sunday 😍",
+       "hit": false,
+       "how": "delighted"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "cast": 4,
@@ -1754,7 +2237,183 @@
    }
   ],
   "description": "It started 3 nights ago.",
-  "pinned_comment": "What would you do? 👻"
+  "pinned_comment": "What would you do? 👻",
+  "v2": {
+   "hook": [
+    "a ghost",
+    "says cal's",
+    "name"
+   ],
+   "end": [
+    "ghost in",
+    "your house:",
+    "stay or run?"
+   ],
+   "scenes": [
+    {
+     "stamp": "Tue 3:02 AM",
+     "msgs": [
+      {
+       "me": true,
+       "text": "there's a ghost in my house",
+       "hit": false,
+       "how": "whispering, terrified"
+      },
+      {
+       "me": false,
+       "text": "what does it want",
+       "hit": false,
+       "how": "curious"
+      },
+      {
+       "me": true,
+       "text": "it told me to take out the trash",
+       "hit": true,
+       "how": "whispering, confused"
+      },
+      {
+       "me": false,
+       "text": "that's a clean ghost",
+       "hit": false,
+       "how": "impressed"
+      },
+      {
+       "me": true,
+       "text": "so I did",
+       "hit": false,
+       "how": "ashamed"
+      },
+      {
+       "me": true,
+       "text": "then it said \"good boy\"",
+       "hit": false,
+       "how": "creeped out"
+      },
+      {
+       "me": false,
+       "text": "I like this ghost",
+       "hit": false,
+       "how": "cheerful"
+      },
+      {
+       "me": true,
+       "text": "it knows my NAME",
+       "hit": false,
+       "how": "panicked"
+      },
+      {
+       "me": true,
+       "text": "every night. \"Caaaal\"",
+       "hit": false,
+       "how": "spooky ghost voice",
+       "say": "Every night. Caaaal. Caaaal."
+      },
+      {
+       "me": false,
+       "text": "spooky",
+       "hit": false,
+       "how": "delighted"
+      },
+      {
+       "me": true,
+       "text": "and it laughs like YOU",
+       "hit": false,
+       "how": "suspicious"
+      },
+      {
+       "me": false,
+       "text": "rude",
+       "hit": false,
+       "how": "offended"
+      }
+     ]
+    },
+    {
+     "stamp": "Thu 3:11 AM",
+     "label": "Night 3",
+     "msgs": [
+      {
+       "me": false,
+       "text": "I'm busy. I lost my parrot",
+       "hit": false,
+       "how": "distracted"
+      },
+      {
+       "me": true,
+       "text": "...your what",
+       "hit": false,
+       "how": "slow"
+      },
+      {
+       "me": false,
+       "text": "Kevin. he flew off 3 days ago",
+       "hit": false,
+       "how": "sad"
+      },
+      {
+       "me": true,
+       "text": "the ghost came 3 days ago",
+       "hit": true,
+       "how": "slowly realizing"
+      },
+      {
+       "me": false,
+       "text": "what a week",
+       "hit": false,
+       "how": "sighing"
+      },
+      {
+       "me": true,
+       "text": "what does Kevin sound like",
+       "hit": false,
+       "how": "tense"
+      },
+      {
+       "me": false,
+       "text": "me. he copies everything I say",
+       "hit": false,
+       "how": "proud"
+      },
+      {
+       "me": true,
+       "text": "THE GHOST IS KEVIN",
+       "hit": true,
+       "how": "shouting"
+      },
+      {
+       "me": false,
+       "text": "ask him who's the prettiest girl in the Keys",
+       "hit": false,
+       "how": "sweet and vain"
+      },
+      {
+       "me": true,
+       "text": "he said Peggy",
+       "hit": false,
+       "how": "flat"
+      },
+      {
+       "me": false,
+       "text": "that's not my parrot",
+       "hit": true,
+       "how": "cold, offended"
+      },
+      {
+       "me": true,
+       "text": "he's on my head now",
+       "hit": false,
+       "how": "scared whisper"
+      },
+      {
+       "me": true,
+       "text": "he says you snore 😭",
+       "hit": true,
+       "how": "laughing and crying"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "cast": 0,
@@ -1938,7 +2597,188 @@
    }
   ],
   "description": "Mom gets there in 10 minutes.",
-  "pinned_comment": "Would you tell her? 😂"
+  "pinned_comment": "Would you tell her? 😂",
+  "v2": {
+   "hook": [
+    "jason ate",
+    "mom's",
+    "birthday cake"
+   ],
+   "end": [
+    "would you",
+    "tell her",
+    "the truth?"
+   ],
+   "scenes": [
+    {
+     "stamp": "Today 5:50 PM",
+     "msgs": [
+      {
+       "me": true,
+       "text": "where's mom's cake",
+       "hit": false,
+       "how": "stressed"
+      },
+      {
+       "me": false,
+       "text": "the pink one with strawberries?",
+       "hit": false,
+       "how": "innocent"
+      },
+      {
+       "me": true,
+       "text": "YES",
+       "hit": false,
+       "how": "relieved, shouting"
+      },
+      {
+       "me": false,
+       "text": "never saw it",
+       "hit": true,
+       "how": "deadpan"
+      },
+      {
+       "me": true,
+       "text": "JASON you ATE it??",
+       "hit": false,
+       "how": "furious"
+      },
+      {
+       "me": false,
+       "text": "only the top",
+       "hit": false,
+       "how": "defensive"
+      },
+      {
+       "me": false,
+       "text": "and the bottom",
+       "hit": false,
+       "how": "quiet, guilty"
+      },
+      {
+       "me": true,
+       "text": "she's here in 10 MINUTES",
+       "hit": false,
+       "how": "panicking"
+      },
+      {
+       "me": false,
+       "text": "relax. I made a new one",
+       "hit": false,
+       "how": "calm, proud"
+      },
+      {
+       "me": true,
+       "text": "you can't cook",
+       "hit": false,
+       "how": "worried"
+      },
+      {
+       "me": false,
+       "text": "I know",
+       "hit": false,
+       "how": "calm"
+      },
+      {
+       "me": true,
+       "text": "what's it made of",
+       "hit": false,
+       "how": "suspicious"
+      },
+      {
+       "me": false,
+       "text": "sponge",
+       "hit": false,
+       "how": "proud"
+      },
+      {
+       "me": true,
+       "text": "oh. a sponge cake?",
+       "hit": false,
+       "how": "relieved"
+      },
+      {
+       "me": false,
+       "text": "no. a sponge",
+       "hit": true,
+       "how": "deadpan"
+      }
+     ]
+    },
+    {
+     "stamp": "Today 6:00 PM",
+     "label": "10 min later",
+     "msgs": [
+      {
+       "me": true,
+       "text": "you painted a COUCH PILLOW?",
+       "hit": false,
+       "how": "hissing, furious whisper"
+      },
+      {
+       "me": false,
+       "text": "pink",
+       "hit": false,
+       "how": "proud"
+      },
+      {
+       "me": true,
+       "text": "she's cutting it",
+       "hit": false,
+       "how": "terrified whisper"
+      },
+      {
+       "me": true,
+       "text": "the knife just BOUNCED",
+       "hit": true,
+       "how": "horrified"
+      },
+      {
+       "me": false,
+       "text": "say it's fresh",
+       "hit": false,
+       "how": "quick whisper"
+      },
+      {
+       "me": true,
+       "text": "she's crying",
+       "hit": false,
+       "how": "panicked"
+      },
+      {
+       "me": false,
+       "text": "oh no",
+       "hit": false,
+       "how": "worried"
+      },
+      {
+       "me": true,
+       "text": "she says it's too pretty to eat",
+       "hit": false,
+       "how": "amazed"
+      },
+      {
+       "me": true,
+       "text": "she wants to keep it FOREVER",
+       "hit": true,
+       "how": "in disbelief"
+      },
+      {
+       "me": false,
+       "text": "see",
+       "hit": false,
+       "how": "smug"
+      },
+      {
+       "me": false,
+       "text": "your cakes only last a day 😎",
+       "hit": true,
+       "how": "cool and smug"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "cast": 3,
@@ -2142,7 +2982,199 @@
    }
   ],
   "description": "It's going fast and nobody's at the wheel.",
-  "pinned_comment": "Would you get in? 😳"
+  "pinned_comment": "Would you get in? 😳",
+  "v2": {
+   "hook": [
+    "this taxi",
+    "has no",
+    "driver"
+   ],
+   "end": [
+    "would you",
+    "get in?"
+   ],
+   "scenes": [
+    {
+     "stamp": "Today 1:15 PM",
+     "msgs": [
+      {
+       "me": true,
+       "text": "I'm in a taxi with NO driver",
+       "hit": false,
+       "how": "amazed"
+      },
+      {
+       "me": false,
+       "text": "the future is here",
+       "hit": false,
+       "how": "mysterious"
+      },
+      {
+       "me": true,
+       "text": "it just said sorry to a trash can",
+       "hit": true,
+       "how": "confused"
+      },
+      {
+       "me": false,
+       "text": "so polite",
+       "hit": false,
+       "how": "impressed"
+      },
+      {
+       "me": true,
+       "text": "now it's coughing",
+       "hit": false,
+       "how": "worried"
+      },
+      {
+       "me": false,
+       "text": "new model",
+       "hit": false,
+       "how": "quick, nervous"
+      },
+      {
+       "me": true,
+       "text": "why does it smell like tuna",
+       "hit": false,
+       "how": "disgusted"
+      },
+      {
+       "me": false,
+       "text": "that's the battery",
+       "hit": false,
+       "how": "nervous"
+      },
+      {
+       "me": true,
+       "text": "Cal where are you",
+       "hit": false,
+       "how": "suspicious"
+      },
+      {
+       "me": false,
+       "text": "at work",
+       "hit": false,
+       "how": "too casual"
+      },
+      {
+       "me": true,
+       "text": "you don't have a job",
+       "hit": false,
+       "how": "flat"
+      },
+      {
+       "me": false,
+       "text": "I got one today",
+       "hit": false,
+       "how": "proud"
+      },
+      {
+       "me": true,
+       "text": "doing WHAT",
+       "hit": false,
+       "how": "shouting"
+      },
+      {
+       "me": false,
+       "text": "...look down",
+       "hit": true,
+       "how": "quiet, embarrassed"
+      }
+     ]
+    },
+    {
+     "stamp": "Today 1:22 PM",
+     "label": "1 sec later",
+     "msgs": [
+      {
+       "me": true,
+       "text": "WHY ARE YOU ON THE FLOOR",
+       "hit": false,
+       "how": "screaming"
+      },
+      {
+       "me": false,
+       "text": "people pay double for a robot",
+       "hit": true,
+       "how": "proud, whispering"
+      },
+      {
+       "me": true,
+       "text": "who's looking at the ROAD",
+       "hit": false,
+       "how": "panicking"
+      },
+      {
+       "me": false,
+       "text": "you are",
+       "hit": false,
+       "how": "calm"
+      },
+      {
+       "me": true,
+       "text": "ME??",
+       "hit": false,
+       "how": "screaming"
+      },
+      {
+       "me": false,
+       "text": "I push the pedals. you say when to turn",
+       "hit": false,
+       "how": "explaining calmly"
+      },
+      {
+       "me": true,
+       "text": "nobody TOLD me that",
+       "hit": false,
+       "how": "furious"
+      },
+      {
+       "me": false,
+       "text": "it's in the app",
+       "hit": false,
+       "how": "matter of fact"
+      },
+      {
+       "me": true,
+       "text": "LEFT. TURN LEFT",
+       "hit": false,
+       "how": "screaming"
+      },
+      {
+       "me": false,
+       "text": "my left or your left",
+       "hit": false,
+       "how": "confused"
+      },
+      {
+       "me": true,
+       "text": "CAL",
+       "hit": false,
+       "how": "screaming"
+      },
+      {
+       "me": false,
+       "text": "ok we stopped. what did we hit",
+       "hit": false,
+       "how": "out of breath"
+      },
+      {
+       "me": true,
+       "text": "the ocean",
+       "hit": true,
+       "how": "flat, defeated"
+      },
+      {
+       "me": false,
+       "text": "please rate your ride ⭐",
+       "hit": false,
+       "how": "cheerful robot voice"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "cast": 0,
@@ -2336,7 +3368,200 @@
    }
   ],
   "description": "He's been gone for a whole day.",
-  "pinned_comment": "How long would you stay in there? 😂"
+  "pinned_comment": "How long would you stay in there? 😂",
+  "v2": {
+   "hook": [
+    "jason has",
+    "been gone",
+    "all day"
+   ],
+   "end": [
+    "how long",
+    "would you",
+    "hide?"
+   ],
+   "scenes": [
+    {
+     "stamp": "Today 7:30 PM",
+     "msgs": [
+      {
+       "me": true,
+       "text": "where ARE you",
+       "hit": false,
+       "how": "annoyed"
+      },
+      {
+       "me": false,
+       "text": "shhh. she'll hear you",
+       "hit": false,
+       "how": "whispering"
+      },
+      {
+       "me": true,
+       "text": "WHO will hear me",
+       "hit": false,
+       "how": "loud, confused"
+      },
+      {
+       "me": false,
+       "text": "Lucia",
+       "hit": false,
+       "how": "whispering"
+      },
+      {
+       "me": true,
+       "text": "I'm Lucia",
+       "hit": true,
+       "how": "flat"
+      },
+      {
+       "me": false,
+       "text": "oh no",
+       "hit": false,
+       "how": "tiny whisper"
+      },
+      {
+       "me": false,
+       "text": "act surprised",
+       "hit": false,
+       "how": "whispering, urgent"
+      },
+      {
+       "me": true,
+       "text": "surprised about WHAT",
+       "hit": false,
+       "how": "impatient"
+      },
+      {
+       "me": false,
+       "text": "I can't say",
+       "hit": false,
+       "how": "whispering, proud"
+      },
+      {
+       "me": true,
+       "text": "Jason where are you",
+       "hit": false,
+       "how": "slow, serious"
+      },
+      {
+       "me": false,
+       "text": "somewhere dark. it smells like shoes",
+       "hit": false,
+       "how": "whispering"
+      },
+      {
+       "me": true,
+       "text": "are you in my CLOSET",
+       "hit": false,
+       "how": "shocked"
+      },
+      {
+       "me": false,
+       "text": "...no",
+       "hit": true,
+       "how": "terrible liar"
+      }
+     ]
+    },
+    {
+     "stamp": "Today 7:36 PM",
+     "label": "5 min later",
+     "msgs": [
+      {
+       "me": false,
+       "text": "it's your surprise party",
+       "hit": false,
+       "how": "whispering, excited"
+      },
+      {
+       "me": true,
+       "text": "who's in there with you",
+       "hit": false,
+       "how": "confused"
+      },
+      {
+       "me": false,
+       "text": "everyone. they're very quiet",
+       "hit": false,
+       "how": "whispering"
+      },
+      {
+       "me": true,
+       "text": "Jason",
+       "hit": false,
+       "how": "soft, sorry for him"
+      },
+      {
+       "me": true,
+       "text": "the party was YESTERDAY",
+       "hit": true,
+       "how": "exasperated"
+      },
+      {
+       "me": false,
+       "text": "what",
+       "hit": false,
+       "how": "shocked"
+      },
+      {
+       "me": true,
+       "text": "there was cake. there was a clown",
+       "hit": false,
+       "how": "amused"
+      },
+      {
+       "me": false,
+       "text": "I heard music",
+       "hit": false,
+       "how": "sad"
+      },
+      {
+       "me": false,
+       "text": "I was waiting for the signal",
+       "hit": false,
+       "how": "sad"
+      },
+      {
+       "me": true,
+       "text": "why didn't you come OUT",
+       "hit": false,
+       "how": "laughing in disbelief"
+      },
+      {
+       "me": false,
+       "text": "the door is locked",
+       "hit": false,
+       "how": "serious"
+      },
+      {
+       "me": true,
+       "text": "it's a SLIDING door",
+       "hit": true,
+       "how": "exasperated"
+      },
+      {
+       "me": false,
+       "text": "...is there cake left",
+       "hit": false,
+       "how": "small hopeful voice"
+      },
+      {
+       "me": true,
+       "text": "no",
+       "hit": false,
+       "how": "flat"
+      },
+      {
+       "me": false,
+       "text": "then I'm staying in here 😤",
+       "hit": true,
+       "how": "stubborn"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "cast": 2,
@@ -2520,7 +3745,200 @@
    }
   ],
   "description": "He only had one job.",
-  "pinned_comment": "Did Jason do anything wrong? 🦈"
+  "pinned_comment": "Did Jason do anything wrong? 🦈",
+  "v2": {
+   "hook": [
+    "one job:",
+    "watch",
+    "brian's fish"
+   ],
+   "end": [
+    "did jason",
+    "do anything",
+    "wrong?"
+   ],
+   "scenes": [
+    {
+     "stamp": "Sunday 10:02 AM",
+     "msgs": [
+      {
+       "me": false,
+       "text": "how's my little goldfish",
+       "hit": false,
+       "how": "sweet, loving"
+      },
+      {
+       "me": true,
+       "text": "good. big",
+       "hit": false,
+       "how": "casual"
+      },
+      {
+       "me": false,
+       "text": "he's not big",
+       "hit": false,
+       "how": "confused"
+      },
+      {
+       "me": true,
+       "text": "he's in the bathtub now",
+       "hit": true,
+       "how": "casual"
+      },
+      {
+       "me": false,
+       "text": "WHY",
+       "hit": false,
+       "how": "shouting"
+      },
+      {
+       "me": true,
+       "text": "he didn't fit in the bowl",
+       "hit": false,
+       "how": "matter of fact"
+      },
+      {
+       "me": false,
+       "text": "what did you DO",
+       "hit": false,
+       "how": "scared"
+      },
+      {
+       "me": true,
+       "text": "don't be mad. he died",
+       "hit": false,
+       "how": "careful"
+      },
+      {
+       "me": false,
+       "text": "Goldie DIED??",
+       "hit": false,
+       "how": "heartbroken shout"
+      },
+      {
+       "me": true,
+       "text": "day one. so I got you a new one",
+       "hit": false,
+       "how": "proud"
+      },
+      {
+       "me": false,
+       "text": "what does he look like",
+       "hit": false,
+       "how": "suspicious"
+      },
+      {
+       "me": true,
+       "text": "gray. lots of teeth",
+       "hit": false,
+       "how": "casual"
+      },
+      {
+       "me": false,
+       "text": "that's a SHARK",
+       "hit": true,
+       "how": "shouting"
+      }
+     ]
+    },
+    {
+     "stamp": "Sunday 10:09 AM",
+     "label": "Oh no",
+     "msgs": [
+      {
+       "me": false,
+       "text": "wait. how did Goldie die",
+       "hit": false,
+       "how": "slow, suspicious"
+      },
+      {
+       "me": true,
+       "text": "he was floating upside down",
+       "hit": false,
+       "how": "sad"
+      },
+      {
+       "me": false,
+       "text": "he does that for SNACKS",
+       "hit": true,
+       "how": "furious"
+      },
+      {
+       "me": true,
+       "text": "...what",
+       "hit": false,
+       "how": "small voice"
+      },
+      {
+       "me": false,
+       "text": "it's his TRICK",
+       "hit": false,
+       "how": "furious"
+      },
+      {
+       "me": true,
+       "text": "oh",
+       "hit": false,
+       "how": "guilty"
+      },
+      {
+       "me": false,
+       "text": "where is he now",
+       "hit": false,
+       "how": "serious"
+      },
+      {
+       "me": true,
+       "text": "so. I flushed him",
+       "hit": false,
+       "how": "quick, guilty"
+      },
+      {
+       "me": false,
+       "text": "you WHAT",
+       "hit": false,
+       "how": "screaming"
+      },
+      {
+       "me": true,
+       "text": "he's free. he's in the ocean",
+       "hit": false,
+       "how": "hopeful"
+      },
+      {
+       "me": false,
+       "text": "I'm on my boat right now",
+       "hit": false,
+       "how": "slow"
+      },
+      {
+       "me": false,
+       "text": "something orange is following me",
+       "hit": true,
+       "how": "whispering, amazed"
+      },
+      {
+       "me": true,
+       "text": "is he upside down",
+       "hit": false,
+       "how": "curious"
+      },
+      {
+       "me": false,
+       "text": "YES",
+       "hit": false,
+       "how": "amazed shout"
+      },
+      {
+       "me": true,
+       "text": "give him a snack 🐟",
+       "hit": true,
+       "how": "calm and wise"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "cast": 6,
@@ -2709,12 +4127,187 @@
    }
   ],
   "description": "Every number goes to the same girl.",
-  "pinned_comment": "Would you keep the phone? 😬"
+  "pinned_comment": "Would you keep the phone? 😬",
+  "v2": {
+   "hook": [
+    "mandy gave",
+    "jason a",
+    "free phone"
+   ],
+   "end": [
+    "would you",
+    "keep the",
+    "phone?"
+   ],
+   "scenes": [
+    {
+     "stamp": "Today 6:11 PM",
+     "msgs": [
+      {
+       "me": false,
+       "text": "do you like your new phone 🥰",
+       "hit": false,
+       "how": "sweet, a little creepy"
+      },
+      {
+       "me": true,
+       "text": "yeah! I'm ordering a pizza",
+       "hit": false,
+       "how": "happy"
+      },
+      {
+       "me": false,
+       "text": "yum",
+       "hit": false,
+       "how": "sweet"
+      },
+      {
+       "me": true,
+       "text": "the pizza girl sounds just like you",
+       "hit": true,
+       "how": "confused"
+      },
+      {
+       "me": false,
+       "text": "so many people do",
+       "hit": false,
+       "how": "innocent"
+      },
+      {
+       "me": true,
+       "text": "she asked if I'm warm enough",
+       "hit": false,
+       "how": "uneasy"
+      },
+      {
+       "me": false,
+       "text": "good service",
+       "hit": false,
+       "how": "sweet"
+      },
+      {
+       "me": true,
+       "text": "I'm calling Lucia",
+       "hit": false,
+       "how": "nervous"
+      },
+      {
+       "me": false,
+       "text": "ok",
+       "hit": false,
+       "how": "cheerful"
+      },
+      {
+       "me": true,
+       "text": "...Mandy why did you answer",
+       "hit": false,
+       "how": "slow, scared"
+      },
+      {
+       "me": false,
+       "text": "wrong number 🥰",
+       "hit": true,
+       "how": "sweet, sing song"
+      }
+     ]
+    },
+    {
+     "stamp": "Today 8:47 PM",
+     "label": "2 hours later",
+     "msgs": [
+      {
+       "me": true,
+       "text": "I called my DENTIST and you answered",
+       "hit": true,
+       "how": "shouting"
+      },
+      {
+       "me": false,
+       "text": "you have a cavity. back left",
+       "hit": false,
+       "how": "sweet"
+      },
+      {
+       "me": true,
+       "text": "HOW DO YOU KNOW",
+       "hit": false,
+       "how": "horrified"
+      },
+      {
+       "me": false,
+       "text": "you chew on the right",
+       "hit": false,
+       "how": "soft, creepy"
+      },
+      {
+       "me": true,
+       "text": "every number in here is YOU",
+       "hit": false,
+       "how": "panicking"
+      },
+      {
+       "me": false,
+       "text": "not every number",
+       "hit": false,
+       "how": "innocent"
+      },
+      {
+       "me": true,
+       "text": "who isn't",
+       "hit": false,
+       "how": "suspicious"
+      },
+      {
+       "me": false,
+       "text": "try \"Mom\"",
+       "hit": false,
+       "how": "sweet"
+      },
+      {
+       "me": true,
+       "text": "MANDY",
+       "hit": true,
+       "how": "screaming"
+      },
+      {
+       "me": false,
+       "text": "she says call more often",
+       "hit": false,
+       "how": "cheerful"
+      },
+      {
+       "me": true,
+       "text": "I'm buying a new phone",
+       "hit": false,
+       "how": "angry"
+      },
+      {
+       "me": false,
+       "text": "at Phone World? ask for the girl at the desk",
+       "hit": false,
+       "how": "helpful"
+      },
+      {
+       "me": true,
+       "text": "...who's at the desk",
+       "hit": false,
+       "how": "whispering, terrified"
+      },
+      {
+       "me": false,
+       "text": "turn around 🥰",
+       "hit": true,
+       "how": "slow, sweet whisper"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "cast": 5,
   "title": "Andy is stuck somewhere really weird 🧸",
-  "secret": "Andy climbed into a claw machine to get Lucia a teddy bear, and a little kid is winning him.",
+  "secret": "Andy climbed into a claw machine to get Lucia a teddy bear, and a little kid is winning her.",
   "msgs": [
    {
     "me": false,
@@ -2927,8 +4520,189 @@
     "hit": true
    }
   ],
-  "description": "He can see people, but he can't get out.",
-  "pinned_comment": "Would you try to win him? 😂"
+  "description": "She can see people, but she can't get out.",
+  "pinned_comment": "Would you try to win her? 😂",
+  "v2": {
+   "hook": [
+    "andy is",
+    "stuck in a",
+    "weird place"
+   ],
+   "end": [
+    "would you",
+    "try to",
+    "win her?"
+   ],
+   "scenes": [
+    {
+     "stamp": "Today 2:20 PM",
+     "msgs": [
+      {
+       "me": false,
+       "text": "I'm stuck. don't laugh",
+       "hit": false,
+       "how": "embarrassed"
+      },
+      {
+       "me": true,
+       "text": "where",
+       "hit": false,
+       "how": "worried"
+      },
+      {
+       "me": false,
+       "text": "it's warm. it's full of teddy bears",
+       "hit": false,
+       "how": "embarrassed"
+      },
+      {
+       "me": true,
+       "text": "are you in a CLAW MACHINE",
+       "hit": true,
+       "how": "shocked"
+      },
+      {
+       "me": false,
+       "text": "you said you wouldn't laugh",
+       "hit": false,
+       "how": "hurt"
+      },
+      {
+       "me": true,
+       "text": "I'm not laughing. I'm crying",
+       "hit": false,
+       "how": "trying not to laugh"
+      },
+      {
+       "me": false,
+       "text": "I wanted the pink bear for your birthday",
+       "hit": false,
+       "how": "sad, sweet"
+      },
+      {
+       "me": false,
+       "text": "the claw kept dropping it",
+       "hit": false,
+       "how": "frustrated"
+      },
+      {
+       "me": true,
+       "text": "so you climbed IN??",
+       "hit": false,
+       "how": "laughing in disbelief"
+      },
+      {
+       "me": false,
+       "text": "now I don't fit anymore",
+       "hit": false,
+       "how": "panicked"
+      },
+      {
+       "me": true,
+       "text": "call the guy who works there",
+       "hit": false,
+       "how": "practical"
+      },
+      {
+       "me": false,
+       "text": "he's at lunch",
+       "hit": false,
+       "how": "defeated"
+      }
+     ]
+    },
+    {
+     "stamp": "Today 2:22 PM",
+     "label": "2 min later",
+     "msgs": [
+      {
+       "me": false,
+       "text": "a kid just walked up",
+       "hit": false,
+       "how": "nervous"
+      },
+      {
+       "me": true,
+       "text": "good! tell him to get help",
+       "hit": false,
+       "how": "relieved"
+      },
+      {
+       "me": false,
+       "text": "he put in a dollar",
+       "hit": true,
+       "how": "horrified"
+      },
+      {
+       "me": true,
+       "text": "NO",
+       "hit": false,
+       "how": "shouting"
+      },
+      {
+       "me": false,
+       "text": "the claw is moving",
+       "hit": false,
+       "how": "panicking"
+      },
+      {
+       "me": true,
+       "text": "wave at him!",
+       "hit": false,
+       "how": "shouting"
+      },
+      {
+       "me": false,
+       "text": "he thinks I'm a prize",
+       "hit": false,
+       "how": "panicking"
+      },
+      {
+       "me": false,
+       "text": "I'm FLYING Lucia",
+       "hit": true,
+       "how": "screaming"
+      },
+      {
+       "me": true,
+       "text": "oh my god",
+       "hit": false,
+       "how": "laughing"
+      },
+      {
+       "me": false,
+       "text": "it dropped me. they always drop you",
+       "hit": false,
+       "how": "annoyed"
+      },
+      {
+       "me": false,
+       "text": "he's getting more dollars",
+       "hit": false,
+       "how": "worried"
+      },
+      {
+       "me": false,
+       "text": "ok. he won me",
+       "hit": false,
+       "how": "flat, defeated"
+      },
+      {
+       "me": true,
+       "text": "so you're free!",
+       "hit": false,
+       "how": "happy"
+      },
+      {
+       "me": false,
+       "text": "no. I live with Tyler now 😔",
+       "hit": true,
+       "how": "sad"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "cast": 12,
@@ -3122,7 +4896,188 @@
    }
   ],
   "description": "It doesn't bark. It doesn't blink.",
-  "pinned_comment": "Would you pet him? 😳"
+  "pinned_comment": "Would you pet him? 😳",
+  "v2": {
+   "hook": [
+    "this dog",
+    "is very",
+    "strange"
+   ],
+   "end": [
+    "would you",
+    "pet him?"
+   ],
+   "scenes": [
+    {
+     "stamp": "Today 11:05 AM",
+     "msgs": [
+      {
+       "me": true,
+       "text": "your dog is really quiet",
+       "hit": false,
+       "how": "casual"
+      },
+      {
+       "me": false,
+       "text": "Biscuit? he never shuts up",
+       "hit": false,
+       "how": "amused"
+      },
+      {
+       "me": true,
+       "text": "he ate his ball. then he ate the bowl",
+       "hit": true,
+       "how": "worried"
+      },
+      {
+       "me": false,
+       "text": "that's not like him",
+       "hit": false,
+       "how": "puzzled"
+      },
+      {
+       "me": true,
+       "text": "is he supposed to be green",
+       "hit": false,
+       "how": "curious"
+      },
+      {
+       "me": false,
+       "text": "...green?",
+       "hit": false,
+       "how": "slow"
+      },
+      {
+       "me": true,
+       "text": "yeah. and kind of flat",
+       "hit": false,
+       "how": "casual"
+      },
+      {
+       "me": false,
+       "text": "where did you pick him up",
+       "hit": false,
+       "how": "serious"
+      },
+      {
+       "me": true,
+       "text": "the bathtub. like you said",
+       "hit": false,
+       "how": "proud"
+      },
+      {
+       "me": false,
+       "text": "I said by the DOOR",
+       "hit": true,
+       "how": "loud, annoyed"
+      },
+      {
+       "me": true,
+       "text": "then who was in the bathtub",
+       "hit": false,
+       "how": "nervous"
+      },
+      {
+       "me": false,
+       "text": "that's Pickles",
+       "hit": false,
+       "how": "calm"
+      }
+     ]
+    },
+    {
+     "stamp": "Today 11:12 AM",
+     "label": "Uh oh",
+     "msgs": [
+      {
+       "me": true,
+       "text": "what's Pickles",
+       "hit": false,
+       "how": "scared"
+      },
+      {
+       "me": false,
+       "text": "count his teeth, baby",
+       "hit": false,
+       "how": "calm, amused"
+      },
+      {
+       "me": true,
+       "text": "1. 2. 3...",
+       "hit": false,
+       "how": "slow, getting scared",
+       "say": "One. Two. Three..."
+      },
+      {
+       "me": true,
+       "text": "THIS IS AN ALLIGATOR",
+       "hit": true,
+       "how": "screaming"
+      },
+      {
+       "me": false,
+       "text": "he's only a baby",
+       "hit": false,
+       "how": "soft"
+      },
+      {
+       "me": true,
+       "text": "I took him to the DOG PARK",
+       "hit": false,
+       "how": "panicking"
+      },
+      {
+       "me": false,
+       "text": "did he have fun",
+       "hit": false,
+       "how": "curious"
+      },
+      {
+       "me": true,
+       "text": "he's the ONLY one who had fun",
+       "hit": true,
+       "how": "horrified"
+      },
+      {
+       "me": false,
+       "text": "where is he now",
+       "hit": false,
+       "how": "curious"
+      },
+      {
+       "me": true,
+       "text": "on my couch. I gave him a belly rub",
+       "hit": false,
+       "how": "quiet"
+      },
+      {
+       "me": false,
+       "text": "and he LET you?",
+       "hit": false,
+       "how": "amazed"
+      },
+      {
+       "me": true,
+       "text": "he fell asleep",
+       "hit": false,
+       "how": "whispering"
+      },
+      {
+       "me": false,
+       "text": "oh honey",
+       "hit": false,
+       "how": "touched"
+      },
+      {
+       "me": false,
+       "text": "you're his mom now 🐊",
+       "hit": true,
+       "how": "warm, amused"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "cast": 2,
@@ -3321,7 +5276,195 @@
    }
   ],
   "description": "X marks the spot.",
-  "pinned_comment": "What would you buy with it? 😂"
+  "pinned_comment": "What would you buy with it? 😂",
+  "v2": {
+   "hook": [
+    "jason found",
+    "a treasure",
+    "map"
+   ],
+   "end": [
+    "what would",
+    "you do with",
+    "the treasure?"
+   ],
+   "scenes": [
+    {
+     "stamp": "Today 9:30 AM",
+     "msgs": [
+      {
+       "me": true,
+       "text": "Brian I found a treasure map",
+       "hit": false,
+       "how": "excited"
+      },
+      {
+       "me": false,
+       "text": "where",
+       "hit": false,
+       "how": "sharp, suspicious"
+      },
+      {
+       "me": true,
+       "text": "inside your couch",
+       "hit": false,
+       "how": "happy"
+      },
+      {
+       "me": false,
+       "text": "put it BACK",
+       "hit": true,
+       "how": "shouting"
+      },
+      {
+       "me": true,
+       "text": "too late. I'm following it",
+       "hit": false,
+       "how": "excited"
+      },
+      {
+       "me": false,
+       "text": "what does it say",
+       "hit": false,
+       "how": "nervous"
+      },
+      {
+       "me": true,
+       "text": "40 steps from the big tree",
+       "hit": false,
+       "how": "reading aloud"
+      },
+      {
+       "me": true,
+       "text": "38. 39. 40",
+       "hit": false,
+       "how": "counting, excited",
+       "say": "Thirty eight. Thirty nine. Forty."
+      },
+      {
+       "me": false,
+       "text": "where are you",
+       "hit": false,
+       "how": "tense"
+      },
+      {
+       "me": true,
+       "text": "...my own yard",
+       "hit": true,
+       "how": "confused"
+      },
+      {
+       "me": false,
+       "text": "don't dig",
+       "hit": false,
+       "how": "quick"
+      },
+      {
+       "me": true,
+       "text": "I'm digging",
+       "hit": false,
+       "how": "cheerful, out of breath"
+      },
+      {
+       "me": false,
+       "text": "that's my LAWN",
+       "hit": false,
+       "how": "shouting"
+      }
+     ]
+    },
+    {
+     "stamp": "Today 10:30 AM",
+     "label": "1 hour later",
+     "msgs": [
+      {
+       "me": true,
+       "text": "I found a BOX",
+       "hit": false,
+       "how": "excited shout"
+      },
+      {
+       "me": false,
+       "text": "don't open it",
+       "hit": false,
+       "how": "scared"
+      },
+      {
+       "me": true,
+       "text": "are you a PIRATE??",
+       "hit": false,
+       "how": "amazed"
+      },
+      {
+       "me": false,
+       "text": "I was nine",
+       "hit": true,
+       "how": "quiet, embarrassed"
+      },
+      {
+       "me": true,
+       "text": "what",
+       "hit": false,
+       "how": "confused"
+      },
+      {
+       "me": false,
+       "text": "a big kid kept taking my lunch money",
+       "hit": false,
+       "how": "sad, remembering"
+      },
+      {
+       "me": false,
+       "text": "so I buried it. then I forgot where",
+       "hit": false,
+       "how": "embarrassed"
+      },
+      {
+       "me": true,
+       "text": "you looked for it?",
+       "hit": false,
+       "how": "soft"
+      },
+      {
+       "me": false,
+       "text": "for 50 YEARS",
+       "hit": false,
+       "how": "emotional"
+      },
+      {
+       "me": false,
+       "text": "why do you think I bought this house",
+       "hit": true,
+       "how": "serious"
+      },
+      {
+       "me": true,
+       "text": "it's two dollars and a sandwich",
+       "hit": false,
+       "how": "disappointed"
+      },
+      {
+       "me": false,
+       "text": "is the sandwich ok",
+       "hit": false,
+       "how": "hopeful"
+      },
+      {
+       "me": true,
+       "text": "Brian NO",
+       "hit": false,
+       "how": "horrified"
+      },
+      {
+       "me": false,
+       "text": "too late. I'm already outside 🥪",
+       "hit": true,
+       "how": "happy, out of breath"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "cast": 26,
@@ -3525,7 +5668,183 @@
    }
   ],
   "description": "The show starts in 5 minutes.",
-  "pinned_comment": "What trick would you do? 😂"
+  "pinned_comment": "What trick would you do? 😂",
+  "v2": {
+   "hook": [
+    "nate entered",
+    "a dog show",
+    "with no dog"
+   ],
+   "end": [
+    "what trick",
+    "would you",
+    "do?"
+   ],
+   "scenes": [
+    {
+     "stamp": "Today 3:55 PM",
+     "msgs": [
+      {
+       "me": false,
+       "text": "bro I lost my dog at the dog show",
+       "hit": false,
+       "how": "panicked"
+      },
+      {
+       "me": true,
+       "text": "so go home",
+       "hit": false,
+       "how": "casual"
+      },
+      {
+       "me": false,
+       "text": "can't. I'm the dog now",
+       "hit": true,
+       "how": "very serious"
+      },
+      {
+       "me": true,
+       "text": "WHAT",
+       "hit": false,
+       "how": "shocked"
+      },
+      {
+       "me": false,
+       "text": "I paid 20 DOLLARS",
+       "hit": false,
+       "how": "defensive"
+      },
+      {
+       "me": true,
+       "text": "who's holding the leash",
+       "hit": false,
+       "how": "confused"
+      },
+      {
+       "me": false,
+       "text": "me",
+       "hit": false,
+       "how": "proud"
+      },
+      {
+       "me": true,
+       "text": "NO",
+       "hit": false,
+       "how": "shouting"
+      },
+      {
+       "me": false,
+       "text": "I'm on all fours. nobody noticed",
+       "hit": false,
+       "how": "whispering, excited"
+      },
+      {
+       "me": true,
+       "text": "you're 260 POUNDS",
+       "hit": false,
+       "how": "shouting",
+       "say": "You're two hundred and sixty pounds!"
+      },
+      {
+       "me": false,
+       "text": "they wrote \"large breed\"",
+       "hit": true,
+       "how": "proud"
+      }
+     ]
+    },
+    {
+     "stamp": "Today 4:10 PM",
+     "label": "Round 2",
+     "msgs": [
+      {
+       "me": false,
+       "text": "now I have to jump over the thing",
+       "hit": false,
+       "how": "nervous"
+      },
+      {
+       "me": true,
+       "text": "did you do it",
+       "hit": false,
+       "how": "curious"
+      },
+      {
+       "me": false,
+       "text": "I went THROUGH it",
+       "hit": false,
+       "how": "proud"
+      },
+      {
+       "me": false,
+       "text": "everyone clapped",
+       "hit": false,
+       "how": "happy"
+      },
+      {
+       "me": false,
+       "text": "now they want me to sit",
+       "hit": false,
+       "how": "whispering"
+      },
+      {
+       "me": true,
+       "text": "so sit",
+       "hit": false,
+       "how": "tired"
+      },
+      {
+       "me": false,
+       "text": "I'm a good boy Jason",
+       "hit": true,
+       "how": "emotional, happy"
+      },
+      {
+       "me": true,
+       "text": "please stop",
+       "hit": false,
+       "how": "begging"
+      },
+      {
+       "me": false,
+       "text": "WE WON. I got dog food",
+       "hit": false,
+       "how": "screaming, happy"
+      },
+      {
+       "me": true,
+       "text": "don't eat that",
+       "hit": false,
+       "how": "worried"
+      },
+      {
+       "me": false,
+       "text": "too late. it's all protein",
+       "hit": false,
+       "how": "mouth full"
+      },
+      {
+       "me": true,
+       "text": "what about your real dog??",
+       "hit": false,
+       "how": "remembering, worried"
+      },
+      {
+       "me": false,
+       "text": "found him. he's one of the judges",
+       "hit": false,
+       "how": "confused"
+      },
+      {
+       "me": false,
+       "text": "he gave me a 6 😭",
+       "hit": true,
+       "how": "crying"
+      }
+     ]
+    }
+   ]
+  }
  },
  {
   "cast": 25,
@@ -3729,6 +6048,191 @@
    }
   ],
   "description": "Jason has lost 46 times.",
-  "pinned_comment": "Is your mom better than you? 👇"
+  "pinned_comment": "Is your mom better than you? 👇",
+  "v2": {
+   "hook": [
+    "lucia's mom",
+    "is too good",
+    "at games"
+   ],
+   "end": [
+    "is your mom",
+    "better than",
+    "you?"
+   ],
+   "scenes": [
+    {
+     "stamp": "Wed 8:15 PM",
+     "msgs": [
+      {
+       "me": false,
+       "text": "honey how do I turn off the game",
+       "hit": false,
+       "how": "innocent"
+      },
+      {
+       "me": true,
+       "text": "mom you play GAMES?",
+       "hit": false,
+       "how": "amused, surprised"
+      },
+      {
+       "me": false,
+       "text": "only a little. I have 46 wins",
+       "hit": true,
+       "how": "modest"
+      },
+      {
+       "me": true,
+       "text": "FORTY SIX?",
+       "hit": false,
+       "how": "shocked"
+      },
+      {
+       "me": false,
+       "text": "a boy keeps crying",
+       "hit": false,
+       "how": "a little sorry"
+      },
+      {
+       "me": true,
+       "text": "just mute him",
+       "hit": false,
+       "how": "laughing"
+      },
+      {
+       "me": false,
+       "text": "but he's so bad at it",
+       "hit": false,
+       "how": "worried, motherly"
+      },
+      {
+       "me": true,
+       "text": "what's his name",
+       "hit": false,
+       "how": "curious"
+      },
+      {
+       "me": false,
+       "text": "BigJason99",
+       "hit": false,
+       "how": "reading slowly",
+       "say": "Big Jason ninety nine."
+      },
+      {
+       "me": true,
+       "text": "mom that's MY Jason",
+       "hit": true,
+       "how": "shocked"
+      },
+      {
+       "me": false,
+       "text": "the one who eats on my couch?",
+       "hit": false,
+       "how": "cold, offended"
+      }
+     ]
+    },
+    {
+     "stamp": "Wed 8:40 PM",
+     "label": "Game 47",
+     "msgs": [
+      {
+       "me": true,
+       "text": "he hasn't slept in 3 days",
+       "hit": false,
+       "how": "worried"
+      },
+      {
+       "me": true,
+       "text": "he says a pro is hunting him",
+       "hit": false,
+       "how": "trying not to laugh"
+      },
+      {
+       "me": false,
+       "text": "that's so nice",
+       "hit": false,
+       "how": "flattered"
+      },
+      {
+       "me": true,
+       "text": "what's YOUR name on there",
+       "hit": false,
+       "how": "curious"
+      },
+      {
+       "me": false,
+       "text": "LuciasMom",
+       "hit": true,
+       "how": "proud",
+       "say": "Lucia's mom."
+      },
+      {
+       "me": true,
+       "text": "and he didn't NOTICE??",
+       "hit": false,
+       "how": "exasperated"
+      },
+      {
+       "me": false,
+       "text": "tell him to look behind the door",
+       "hit": false,
+       "how": "sly"
+      },
+      {
+       "me": true,
+       "text": "he screamed",
+       "hit": false,
+       "how": "laughing"
+      },
+      {
+       "me": false,
+       "text": "47",
+       "hit": true,
+       "how": "calm, satisfied",
+       "say": "Forty seven."
+      },
+      {
+       "me": true,
+       "text": "mom he's crying",
+       "hit": false,
+       "how": "laughing"
+      },
+      {
+       "me": false,
+       "text": "I'll let him win",
+       "hit": false,
+       "how": "sweet"
+      },
+      {
+       "me": true,
+       "text": "really?",
+       "hit": false,
+       "how": "surprised"
+      },
+      {
+       "me": false,
+       "text": "if he eats his vegetables 🥦",
+       "hit": false,
+       "how": "strict"
+      },
+      {
+       "me": true,
+       "text": "he's eating broccoli",
+       "hit": false,
+       "how": "amazed"
+      },
+      {
+       "me": false,
+       "text": "good. 48 😌",
+       "hit": true,
+       "how": "calm, satisfied",
+       "say": "Good. Forty eight."
+      }
+     ]
+    }
+   ]
+  }
  }
 ]
