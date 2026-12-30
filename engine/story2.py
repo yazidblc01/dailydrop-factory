@@ -56,6 +56,16 @@ def flat(lines, sex, host=False, nth=0):
     return [gemvoice.trim(narrate.model().create(narrate.sayable(t), voice=v, speed=sp, lang="en-us")[0]) for t, _ in lines]
 
 
+def quick(a, normal):
+    """Texting pace (Dec 30: a 40 s story came out at 59): a slow line goes up to 1.45 times faster, same pitch, never faster than 1.15 times a normal reading."""
+    k = min(1.45, len(a) / (normal * 1.15))
+    if k <= 1.03:
+        return a
+    out = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", f"atempo={k:.3f}", "-f", "f32le", "-"],
+                         input=np.asarray(a, dtype=np.float32).tobytes(), capture_output=True, check=True).stdout
+    return np.frombuffer(out, dtype=np.float32)
+
+
 def act(lines, voice, sex, host=False, nth=0):
     """[(words, how)] -> one recording per line. A cut that can't be right (a line far too short or long) is asked again once."""
     plain = flat(lines, sex, host, nth)
@@ -63,9 +73,11 @@ def act(lines, voice, sex, host=False, nth=0):
         try:
             got = gemvoice.read(lines, voice)
             k = np.array([len(a) / len(b) for a, b in zip(got, plain)])
-            if (k > 0.3).all() and (k < 3.6).all():
-                return got
-            why = f"a line came out {k.min():.1f} to {k.max():.1f} times its length"
+            usual = float(np.median(k))                                       # Dec 30: a slow talker (Brian) is fine, one line far off HIS pace is not
+            late = np.array([(len(a) - usual * len(b)) / SR for a, b in zip(got, plain)])
+            if usual < 6 and (k > 0.3 * usual).all() and not ((k > 3 * usual) & (late > 1.2)).any():
+                return [quick(a, len(b)) for a, b in zip(got, plain)] if not host else got
+            why = f"a line came out {k.min():.1f} to {k.max():.1f} times its length (usually {usual:.1f})"
         except Exception as e:
             why = str(e)[:300]
         print(f"      Google voice, try {turn + 1}: {why}", flush=True)
@@ -98,7 +110,7 @@ def voices(v2, cast):
     out = {}
     for k, name in enumerate(people(cast)):
         mine = [i for i, m in enumerate(L) if who(m, cast) == name]
-        lines = [(spoken(L[i]), L[i].get("how") or "natural, reacting to the last line") for i in mine]
+        lines = [(spoken(L[i]), (L[i].get("how") or "natural, reacting to the last line") + ", quick" if "slow" not in (L[i].get("how") or "") else L[i]["how"]) for i in mine]
         nth = sex[:k].count(sex[k])
         got = act(lines, {"voice": ids[name]}, sex[k], nth=nth) if ids else flat(lines, sex[k], nth=nth)
         out.update(zip(mine, got))
