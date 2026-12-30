@@ -1282,11 +1282,21 @@ def make(dry=False, today=None):
         raw.unlink()
     else:
         final.write_bytes(got.content)
-    (out / "props.json").write_text(json.dumps({"headA": f"{r['label']}: {' vs '.join(GAMES[g][3] for g in reversed(games))}", "pal": "vice", "gpCredit": r["credits"]},
+    more = {}
+    try:                                                       # Dec 30: the start, the end and the like button (never blocks the post)
+        from engine import wrap
+        body, plain = out / "body.mp4", out / "final_facebook.mp4"
+        final.rename(body)
+        wrap.evo(body, final, r["key"], r["label"], games, plain=plain)
+        more = {"file_facebook": str(plain)}
+    except Exception as e:
+        print(f"      no start and end this time ({str(e)[:300]})")
+        shutil.copy(body, final)
+    (out / "props.json").write_text(json.dumps({"wrap": bool(more), "headA": f"{r['label']}: {' vs '.join(GAMES[g][3] for g in reversed(games))}", "pal": "vice", "gpCredit": r["credits"]},
                                                indent=2, ensure_ascii=False))
     (out / "render.json").write_text(json.dumps({"music": r["music"]}))
     (out / "upload.json").write_text(json.dumps({
-        "topic": topic, "title": title, "file": str(final),
+        "topic": topic, "title": title, "file": str(final), **more,
         "platforms": ["youtube", "facebook", "tiktok", "instagram"],      # Dec 26: Facebook too (it can hold back stitched clips: watch its views)
         "pinned_comment": "Which one looks the best to you? 👀",
         "description": f"{r['label']} in {' and '.join(f'{GAMES[g][1]} ({GAMES[g][3]})' for g in games)}, side by side.\n#GTA6 #GTAVI "

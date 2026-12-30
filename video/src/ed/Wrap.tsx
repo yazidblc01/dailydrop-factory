@@ -23,13 +23,13 @@ const Header: React.FC<{t: string; w: number; y: number; k: number}> = ({t, w, y
 );
 
 const Games: React.FC<{badges: Badge[]; y: number; k: (i: number) => number}> = ({badges, y, k}) => {
-  const n = badges.length, z = n > 2 ? 226 : 270, gap = 26, w = n * z + (n - 1) * gap;
+  const n = badges.length, z = n > 2 ? 240 : 290, gap = n > 2 ? 12 : 40, w = n * z + (n - 1) * gap;
   return <>{badges.map((b, i) => {
     const x = 540 - w / 2 + i * (z + gap), two = b.name.length > 1;
     return (
       <React.Fragment key={i}>
         <Face src={b.src} x={x} y={y} z={z} k={k(i)} />
-        {k(i) > 0 && <Title lines={b.name} cx={x + z / 2} top={y + z - (two ? 50 : 62)} box={[z * 0.98, two ? 128 : 120]} k={k(i)} />}
+        {k(i) > 0 && <Title lines={b.name} cx={x + z / 2} top={y + z - 14} box={[z * 0.94, two ? 116 : 92]} k={k(i)} />}
       </React.Fragment>
     );
   })}</>;
@@ -57,7 +57,8 @@ export const EdWrap: React.FC<EdWrapProps> = (p) => {
   const t = useCurrentFrame() / fps;
   if (!ready) return null;
   const half = FAST[0] + FAST[1] / 2, endAt = p.cutOut + half, es = t - endAt, starting = t < p.bodyAt, ending = es >= 0;
-  const bottom = p.badges.length ? 1010 : 912, eBottom = p.badges.length ? 905 : 800;
+  const three = p.badges.length > 2;                                             // the names sit under the bubbles, nothing covers a face
+  const bottom = p.badges.length ? (three ? 1005 : 975) : 912, eBottom = p.badges.length ? (three ? 870 : 840) : 800;
   return (
     <AbsoluteFill style={{background: '#000'}}>
       <Sequence from={Math.round(p.bodyAt * fps)} durationInFrames={Math.round(p.bodyDur * fps)}>

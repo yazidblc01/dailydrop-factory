@@ -1,6 +1,8 @@
 """The start, the end and the like button around a finished video (Dec 30 2026): GTA Evolution and the streamer clips. Look: video/src/ed/Wrap.tsx.
 The video itself is never touched, so any new start or end works on every reel in stock."""
+import itertools
 import json
+import shutil
 import subprocess
 
 from config import ROOT
@@ -31,8 +33,8 @@ def evo_words(key, label):
     return title, (["which one", "would you", "survive?"] if key in SURVIVE else ["which one", "do you", "pick?"])
 
 
-def wrap(body, out, header, header_w, title, end, badges=(), face=None, credit=None, like=True, like_x=390, like_y=1420, voice=True, tag="wrap"):
-    """body: the finished video. badges: [(picture file, [name lines])]. face: a picture file. Returns the seconds of the whole reel."""
+def wrap(body, out, header, header_w, title, end, badges=(), face=None, credit=None, like=True, like_x=390, like_y=1420, voice=True, tag="wrap", plain=None, scale=1, still=None):
+    """still: only a picture of the start, no video. plain: a second file without the like button (Facebook shows posts that ask for likes to fewer people). body: the finished video. badges: [(picture file, [name lines])]. face: a picture file. Returns the seconds of the whole reel."""
     from engine import narrate
     pub = PUBLIC / "clips"
     pub.mkdir(parents=True, exist_ok=True)
@@ -77,23 +79,68 @@ def wrap(body, out, header, header_w, title, end, badges=(), face=None, credit=N
     p = out.with_suffix(".json")
     p.write_text(json.dumps(props, indent=1, ensure_ascii=False))
     try:
-        subprocess.run(["npx", "remotion", "render", "src/index.ts", "EdWrap", str(out), f"--props={p}", "--codec=h264", "--crf=17", "--image-format=jpeg", "--jpeg-quality=95",
-                        "--log=error"], cwd=VIDEO, check=True)
+        if still:
+            subprocess.run(["npx", "remotion", "still", "src/index.ts", "EdWrap", str(still), f"--props={p}", "--frame=18", "--log=error"], cwd=VIDEO, check=True)
+            return total
+        for f in [out] + ([plain] if plain and like else []):
+            if f == plain:
+                p.write_text(json.dumps({**props, "likeAt": None}, indent=1, ensure_ascii=False))
+            subprocess.run(["npx", "remotion", "render", "src/index.ts", "EdWrap", str(f), f"--props={p}", "--codec=h264", "--crf=17", "--image-format=jpeg", "--jpeg-quality=95",
+                            f"--scale={scale}", "--log=error"], cwd=VIDEO, check=True)
     finally:
         for f in mine:
             f.unlink(missing_ok=True)
     return total
 
 
+def lines(text, most=3):
+    """A short title in 1 to 3 lines, as even as they can be."""
+    w = text.lower().split()
+    best = None
+    for n in range(1, min(most, len(w)) + 1):
+        for cut in itertools.combinations(range(1, len(w)), n - 1):
+            e = [0, *cut, len(w)]
+            ls = [" ".join(w[a:b]) for a, b in zip(e, e[1:])]
+            size = min(800 / max(len(x) for x in ls) / 0.42, 480 / (n * 0.96))      # how big the letters get in the title's box
+            if best is None or size > best[0]:
+                best = (size, ls)
+    return best[1]
+
+
+CLIP_END = [["what would", "you do?"], ["would you", "survive this?"], ["whose fault", "was that?"], ["did you see", "that coming?"]]
+
+
+def clip(body, out, hook, credit, src=None, card=None, at=0.0, **kw):
+    """A streamer clip: its hook as the title, the streamer's face cut out of the clip when there's a webcam, and the name."""
+    face = None
+    if src and card:
+        face = out.with_name("face.jpg")
+        ff("-ss", f"{at:.2f}", "-i", src, "-frames:v", "1", "-vf", f"crop=iw*{card['w']}:ih*{card['h']}:iw*{card['x']}:ih*{card['y']},scale=480:480", "-q:v", "3", face)
+    return wrap(body, out, "Grand Theft Auto 6", 790, lines(hook), CLIP_END[sum(map(ord, hook)) % len(CLIP_END)], face=face, credit=credit, like_x=520, like_y=1435, **kw)
+
+
+# the heroes in the bubble of each game (Dec 30: from the pictures Yaz picked), video/public/heroes/
+HEROES = {"GTA 6": "gta6", "GTA 5": "gta5", "GTA 4": "gta4", "GTA San Andreas": "sa", "GTA Vice City": "vc", "GTA 3": "gta3"}
+
+
+def hero(game, out):
+    """The game's heroes as one square picture, or False when there is none."""
+    f = PUBLIC / "heroes" / f"{HEROES.get(game)}.jpg"
+    if f.exists():
+        shutil.copy(f, out)
+    return f.exists()
+
+
 def evo(body, out, key, label, games, **kw):
-    """GTA Evolution: a picture of each game cut out of its own panel, clear of the name printed on the left."""
+    """GTA Evolution: the hero of each game. A face is missing: a picture of the game cut out of its own panel."""
     from engine.evolution import GAMES, layout
     title, end = evo_words(key, label)
     t, badges = length(body) * 0.5, []
     for i, (g, (top, h)) in enumerate(zip(games, layout(len(games)))):
         f = out.with_name(f"{out.stem}_g{i}.jpg")
         z = 330
-        ff("-ss", f"{t:.2f}", "-i", body, "-frames:v", "1", "-vf", f"crop={z}:{z}:560:{top + h - z - 12}", "-q:v", "3", f)
+        if not hero(g, f):
+            ff("-ss", f"{t:.2f}", "-i", body, "-frames:v", "1", "-vf", f"crop={z}:{z}:560:{top + h - z - 12}", "-q:v", "3", f)
         name = GAMES[g][2]
         badges.append((f, name.split(" ") if " " in name else [name]))
     try:

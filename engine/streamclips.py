@@ -928,7 +928,8 @@ def seg(info, v, rel, credit, start, end, label=None, words=True, flash=False, b
             "blurs": [{**b, "t0": round(b["t0"] - start, 2), "t1": round(b["t1"] - start, 2)} for b in (blurs or []) if b["t1"] > start and b["t0"] < end]}
 
 
-def render_reel(segs, hook, out, today, setup=None, setup_at=0.0):
+def render_reel(segs, hook, out, today, setup=None, setup_at=0.0, card=True):
+    """card False: no logo ending and no hook on screen, the start and end cards of engine/wrap.py go around it."""
     dur = sum(s["dur"] for s in segs)
     props = {"segs": segs, "hook": hook.upper()[:28], "badge": badge(today), "react": len({s["credit"] for s in segs}) > 1,
              "setup": setup, "setupAt": round(setup_at, 2),
@@ -936,6 +937,9 @@ def render_reel(segs, hook, out, today, setup=None, setup_at=0.0):
              "headA": hook.capitalize(), "pal": "vice"}       # headA/pal: for the cover (engine/cover.py)
     (out / "props.json").write_text(json.dumps(props, indent=2, ensure_ascii=False))
     final = out / "final.mp4"
+    if not card:
+        props.update({"follow": None, "duration": round(dur, 2), "hook": ""})
+        (out / "props.json").write_text(json.dumps(props, indent=2, ensure_ascii=False))
     if os.environ.get("DD_STILLS"):              # Dec 20: quick mocks: 3 JPEG frames in seconds instead of a 10-minute render
         try:
             lay = segs[0].get("layout", "crop")
@@ -1057,9 +1061,8 @@ def build(c, v, info, name, out, st, today, worded=False, fmt=None):
             bg = zoom_bg(info, v, name, 0) if lay == "zoom" else None
             main = seg(info, v, rel, credit, v["start"], v["end"], blurs=blurs, bg=bg)
             segs = [main]
-            if v.get("cold_open"):                     # the payoff flashed first, only when it makes sense on its own
-                segs = [seg(info, v, rel, credit, max(0.0, v["peak"] - 0.45), min(info["dur"], v["peak"] + 0.55), words=False, flash=True, blurs=blurs, bg=bg), main]
-            final, dur = render_reel(segs, v["hook"], out, today, setup=v.get("setup"), setup_at=sum(x["dur"] for x in segs[:-1]))
+            # Dec 30: no cold open any more, the start card does that job
+            final, dur = render_reel(segs, v["hook"], out, today, setup=v.get("setup"), setup_at=sum(x["dur"] for x in segs[:-1]), card=False)
         g = gauntlet(final, dur, out, news=is_news)
         if g["pass"]:                                          # the safety net: any nudity the screener missed fails the reel
             left = still_exposed(final, dur + (FOLLOW if is_news else 0), out, zoom=lay in ("zoom", "w2") and not is_news)
@@ -1068,6 +1071,17 @@ def build(c, v, info, name, out, st, today, worded=False, fmt=None):
         print(f"        gauntlet: {'PASS' if g['pass'] else 'FAIL'} {g['faults'][:160]}")
         if not g["pass"]:
             return None
+        if not is_news:                                        # Dec 30: the start and the end around it (never blocks the post)
+            try:
+                from engine import wrap
+                body = out / "body.mp4"
+                final.rename(body)
+                wrap.clip(body, final, v["hook"], credit, src=info["src"], card=v.get("card"), at=min(max(float(v.get("peak") or 0), v["start"]), v["end"]), scale=2, tag=name)
+                pj = json.loads((out / "props.json").read_text())
+                (out / "props.json").write_text(json.dumps({**pj, "wrap": True}, indent=2, ensure_ascii=False))
+            except Exception as e:
+                print(f"        no start and end this time ({str(e)[:300]})")
+                subprocess.run(["cp", str(body), str(final)], check=True)
     except Exception as e:
         print(f"        render failed: {e}")
         return None

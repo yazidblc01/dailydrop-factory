@@ -393,7 +393,7 @@ def zget(post_id):
     return body.get("post", body)
 
 
-def zernio_body(topic, meta, media_url, when, platforms, draft, cover_url=None, cover_ms=1000):
+def zernio_body(topic, meta, media_url, when, platforms, draft, cover_url=None, cover_ms=1000, fb_url=None):
     title = meta["title"][:100]
     description = description_of(topic, meta)
     targets, missing = [], []
@@ -420,8 +420,8 @@ def zernio_body(topic, meta, media_url, when, platforms, draft, cover_url=None, 
         if meta.get("pinned_comment") and p in ("youtube", "facebook", "instagram"):
             data["firstComment"] = meta["pinned_comment"]
         entry = {"platform": p, "accountId": account, "platformSpecificData": data}
-        if p == "facebook" and cover_url:   # Facebook takes the cover on the video itself
-            entry["customMedia"] = [{"type": "video", "url": media_url, "thumbnail": cover_url}]
+        if p == "facebook" and (cover_url or fb_url):   # Facebook takes the cover on the video itself; Dec 30: and its own version, without the like button
+            entry["customMedia"] = [{"type": "video", "url": fb_url or media_url, **({"thumbnail": cover_url} if cover_url else {})}]
         if p in ("tiktok", "instagram"):   # one text field there: the title leads the caption (TikTok drops line breaks)
             sep = " " if p == "tiktok" else "\n\n"
             entry["customContent"] = f"{title}{sep}{few_tags(description, 5)}"[:2200]
@@ -579,11 +579,23 @@ def z_post(topic, when=None, only=None, draft=False):
     except Exception as e:
         print(f"      cover not used ({e})")
 
+    fb_url, own = None, meta.get("file_facebook")
+    if own and "facebook" in platforms and os.path.exists(own):
+        try:
+            r = requests.post(f"{ZAPI}/media/presign", headers=zheaders(), timeout=60, json={"filename": f"{topic}_facebook.mp4", "contentType": "video/mp4"})
+            fp = zjson(r, "Facebook upload link")
+            with open(own, "rb") as f:
+                up = requests.put(fp["uploadUrl"], data=f, headers={"Content-Type": "video/mp4"}, timeout=600)
+            if up.status_code < 400:
+                fb_url = fp["publicUrl"]
+        except Exception as e:
+            print(f"      Facebook gets the same video as the others ({e})")
+
     # 3. create the post. If one account is restricted (TikTok, Dec 2026), Zernio refuses the whole post: post without that
     # account instead of losing the reel everywhere (it was rendered, and its subject is already marked as used)
     for _ in range(len(platforms)):
         r = requests.post(f"{ZAPI}/posts", headers=zheaders(), timeout=300,    # Dec 15: 120 s timed out once
-                          json=zernio_body(topic, meta, pre["publicUrl"], when, platforms, draft, cover_url, cover_ms))
+                          json=zernio_body(topic, meta, pre["publicUrl"], when, platforms, draft, cover_url, cover_ms, fb_url))
         try:
             created = zjson(r, "post")
             break

@@ -4,6 +4,7 @@ Instagram and Facebook get it as the reel's cover; TikTok can only pick a frame,
 cover is built from (or 1 s in, where every reel's hook is fully on screen). YouTube doesn't let apps set a Shorts cover.
 
     skits and texts (the scene sells them)   still: the title over a frame of the reel
+    reels with a start card (Dec 30)          that card: the picture at 0.6 s
     everything else (data and money reels)   text:  the title and one big number on the palette's backdrop
 
     python -m engine.cover <topic>     make the cover of a rendered reel and print its path
@@ -58,6 +59,11 @@ def make(out):
         pal = props.get("pal") if props.get("pal") in ("paper", "green", "night", "vice") else "paper"
         cp = {"kind": "text", "pal": pal, "a": a, "b": b or "", "big": big or ""}   # every key set: the defaults never leak in
         ms = 1000
+        if props.get("wrap"):                                      # Dec 30: the start card is the cover (the title, the games or the faces)
+            dst = out / "cover.jpg"
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "0.6", "-i", str(out / "final.mp4"), "-frames:v", "1", "-vf", "scale=1080:1920", "-q:v", "2", str(dst)],
+                           check=True, capture_output=True)
+            return dst, 600
         kind = next((k for k in VHS if topic.startswith(k)), None)
         if kind:
             series, ink = VHS[kind]
