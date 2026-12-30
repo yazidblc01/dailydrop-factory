@@ -16,12 +16,21 @@ ASK = ("This is the sound of a short piece of GTA gameplay. Answer in JSON with 
 
 def fetch(vid, at, sec, out):
     """The sound of a video from `at` on, at a normal loudness."""
+    norm = ("-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "48000", "-ac", "2")
+    s = E.info(vid).get("audio") or {}
+    if s.get("url"):                                         # straight from the stream, no extra visit to YouTube
+        try:
+            E.ffmpeg(*E.source(s, at), "-t", sec, *norm, out, timeout=90)
+            if E.length(out) > sec - 0.5:
+                return out
+        except E.Skip:
+            pass
     raw = out.with_name(out.stem + "_dl")
     a = max(0, int(at) - 1)
     try:
         E.ytdl("-q", "-f", "ba[language_preference>=0]/ba/b", "--download-sections", f"*{a}-{int(at + sec) + 2}", "--force-keyframes-at-cuts", "--force-overwrites",
                "-x", "--audio-format", "wav", "-o", f"{raw}.%(ext)s", f"https://www.youtube.com/watch?v={vid}", timeout=240)
-        E.ffmpeg("-ss", f"{at - a:.3f}", "-i", f"{raw}.wav", "-t", sec, "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "48000", "-ac", "2", out)
+        E.ffmpeg("-ss", f"{at - a:.3f}", "-i", f"{raw}.wav", "-t", sec, *norm, out)
     finally:
         for f in out.parent.glob(f"{raw.name}*"):
             f.unlink(missing_ok=True)

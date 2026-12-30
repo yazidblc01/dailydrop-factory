@@ -510,7 +510,10 @@ def info(vid):
     small = {k: (f or {}).get(k) for f in [pick(480, True)] for k in ("url", "http_headers", "height", "width")}
     sharp = {k: (f or {}).get(k) for f in [pick(1080, False)] for k in ("url", "http_headers", "height", "width")}
     sb = next((f for f in j.get("formats", []) if f.get("format_id") == "sb0"), None)
-    got = {"at": time.time(), "dur": float(j.get("duration") or 0), "small": small, "sharp": sharp, "sb": sb}
+    au = [f for f in j.get("formats", []) if f.get("url") and f.get("acodec") not in (None, "none") and f.get("vcodec") in (None, "none")
+          and str(f.get("protocol", "")).startswith(("http", "m3u8"))]                      # Dec 30: the original language first, never a dub
+    au = max(au, key=lambda f: (f.get("language_preference") or 0, f.get("abr") or f.get("tbr") or 0)) if au else {}
+    got = {"at": time.time(), "dur": float(j.get("duration") or 0), "small": small, "sharp": sharp, "sb": sb, "audio": {k: au.get(k) for k in ("url", "http_headers")}}
     INFO[vid] = got
     return got
 
@@ -949,6 +952,7 @@ def action_clip(m, part, topic):
         if s is None:
             return "no", sc
         ffmpeg("-ss", s, "-i", raw, "-t", LONG, "-an", "-r", "30", *KEEP, part)
+        m["at"] = round(a + s, 2)                                # where it starts in the video, for its sound
         return "ok", sc
     finally:
         for f in [raw, *WORK.glob(f"{part.stem}_a*.jpg")]:
@@ -1033,10 +1037,11 @@ def stack(parts, games, track, start, out, sec=CLIP, sound=None):
            "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-movflags", "+faststart", str(out), timeout=300)
 
 
-def pack(parts, out):
+def pack(parts, out, sounds=()):
     """The clean clips of a reel in one file, one video track per game, untouched: no text, no music. The design is added when it posts
-    (Dec 30), so a new design never means making the stock again."""
-    ffmpeg(*sum([["-i", str(p)] for p in parts], []), *sum([["-map", f"{i}:v:0"] for i in range(len(parts))], []), "-c", "copy", "-movflags", "+faststart", str(out))
+    (Dec 30), so a new design never means making the stock again. sounds: the games' own sound, one audio track each."""
+    ffmpeg(*sum([["-i", str(p)] for p in [*parts, *sounds]], []), *sum([["-map", f"{i}:v:0"] for i in range(len(parts))], []),
+           *sum([["-map", f"{len(parts) + i}:a:0"] for i in range(len(sounds))], []), "-c:v", "copy", *(["-c:a", "aac", "-b:a", "192k"] if sounds else []), "-movflags", "+faststart", str(out))
 
 
 def finish(r, raw, out):
@@ -1046,9 +1051,19 @@ def finish(r, raw, out):
     try:
         for i, p in enumerate(parts):
             ffmpeg("-i", str(raw), "-map", f"0:v:{i}", "-c", "copy", str(p))
+        if r.get("sound"):                                       # the panels whose own sound is good (engine/gamesound.py)
+            try:
+                from engine import gamesound
+                wavs = {i: WORK / f"track_{i}.wav" for i in r["sound"]}
+                for j, i in enumerate(r["sound"]):
+                    ffmpeg("-i", str(raw), "-map", f"0:a:{j}", str(wavs[i]))
+                gamesound.reel(parts, r["games"], wavs, r["music"], r["start"], out, r["sec"])
+                return
+            except (Skip, OSError, ValueError, KeyError) as e:
+                print(f"      the games' sound did not work ({str(e)[:160]}), music only")
         stack(parts, r["games"], r["music"], r["start"], out, r["sec"])
     finally:
-        for p in parts:
+        for p in [*parts, *WORK.glob("track_*.wav")]:
             p.unlink(missing_ok=True)
 
 
@@ -1100,6 +1115,7 @@ def get_clip(st, topic, g):
                 got = check_first(m, topic, part.stem)
             if not got or (got[0] == "ok" and topic not in ACTION):
                 clip(m, part)
+                m["at"] = window(m)[0]
                 got = got or verify(part, topic)
         except Skip as e:
             print(f"      {g}: moment skipped ({e}, {time.time() - t0:.0f} s)")
@@ -1168,12 +1184,23 @@ def make_one(st, topic):
     name = f"evo_{topic}_{n}_{datetime.now():%Y%m%d%H%M%S}.mp4"
     final = WORK / name
     sec = LONG if topic in ACTION else CLIP
-    pack(parts, final)
-    for p in parts:
+    from engine import gamesound                             # Dec 30: the sound of each game, when it has no song and nobody talking
+    sounds = {}
+    for i, (g, m) in enumerate(zip(games, chosen)):
+        wav = WORK / f"sound_{i}.wav"
+        try:
+            ok, how = gamesound.listen(gamesound.fetch(m["vid"], m["at"], sec, wav))
+        except (Skip, OSError, KeyError, ValueError) as e:
+            ok, how = False, str(e)[:120]
+        print(f"      {g} sound: {how}", flush=True)
+        if ok:
+            sounds[i] = wav
+    pack(parts, final, list(sounds.values()))
+    for p in [*parts, *WORK.glob("sound_*.wav")]:
         p.unlink(missing_ok=True)
     upload_asset(final)
     final.unlink(missing_ok=True)
-    return {"v": 2, "raw": True, "start": start, "look": LOOK, "sec": sec, "key": topic, "n": n, "file": name, "label": label, "emoji": emoji, "music": track, "games": games,
+    return {"v": 2, "raw": True, "start": start, "look": LOOK, "sec": sec, "sound": list(sounds), "key": topic, "n": n, "file": name, "label": label, "emoji": emoji, "music": track, "games": games,
             "credits": ", ".join(dict.fromkeys(f"{m['ch'].strip()} on YouTube" for m in chosen if m.get("ch"))),
             "tod": [m["tod"] for m in chosen], "scores": [m["s"] for m in chosen], "made": date.today().isoformat(),
             "sources": [{"game": g, "video": m["vid"], "t": m["t"]} for g, m in zip(games, chosen)]}
@@ -1426,6 +1453,24 @@ def restyle():
         return False
 
 
+def watch():
+    """The newest clean reel as it will post (without the start and end)."""
+    import requests
+    r = next((r for r in reversed(load_stock()["made"]) if r.get("raw") and not r.get("bad")), None)
+    if not r:
+        return print("      no new reel yet: python -m engine.evolution --make 1")
+    WORK.mkdir(parents=True, exist_ok=True)
+    raw, out = WORK / "watch_raw.mp4", MEDIA_DIR / "evolution_newest.mp4"
+    got = requests.get(URL.format(r["file"]), timeout=300)
+    got.raise_for_status()
+    raw.write_bytes(got.content)
+    finish(r, raw, out)
+    raw.unlink()
+    print(f"      {r['label']}: you hear {', '.join(r['games'][i] for i in reversed(r.get('sound') or [])) or 'only the music (no good game sound)'}\n      {out}")
+    if sys.platform == "darwin":
+        subprocess.run(["open", str(out)])
+
+
 def running():
     """The process number of the run in progress on this Mac (terminal or background), or None."""
     try:
@@ -1473,11 +1518,14 @@ if __name__ == "__main__":
     ap.add_argument("--only", nargs="*", choices=list(TOPICS))
     ap.add_argument("--left", action="store_true")
     ap.add_argument("--restyle", action="store_true", help="the waiting reels get the newest design, same clips (before --make)")
+    ap.add_argument("--watch", action="store_true", help="the newest reel with the design and the sounds on it, opened here; posts nothing")
     ap.add_argument("--background", action="store_true", help="with --make: keeps going with the terminal closed")
     ap.add_argument("--status", action="store_true", help="is it running, and its last lines")
     ap.add_argument("--stop", action="store_true", help="stops the background run cleanly")
     a = ap.parse_args()
-    if a.background or a.status or a.stop:
+    if a.watch:
+        watch()
+    elif a.background or a.status or a.stop:
         background(a)
     elif a.make or a.restyle:
         if running() not in (None, os.getpid()):             # two runs at once would overwrite each other's list
