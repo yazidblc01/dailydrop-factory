@@ -21,6 +21,7 @@ Made ahead on the Mac (YouTube blocks downloads from GitHub's servers), posted f
             downloaded (quality, no added graphics or logos, third person, the theme there), or the next moment is tried. Black bars are
             cropped off. Then the clips are stacked under the wordmark with music, uploaded to the repo's "evolution" release and
             listed in data/evo_stock.json (only the Mac writes that file).
+            Dec 30: a reel is stored as its clean clips (pack); titles, stripes and music go on when it posts (finish).
             Nothing can hang: every download has a time limit. No internet means it waits and carries on. The stock is pushed to
             GitHub after every reel, and Telegram says when the run stops.
   Pipeline: make() posts a waiting reel whose theme hasn't posted in 7 days (action first, then matching day or night, then the 13 s ones) (data/evolution.json, only the pipeline writes
@@ -1032,6 +1033,25 @@ def stack(parts, games, track, start, out, sec=CLIP, sound=None):
            "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-movflags", "+faststart", str(out), timeout=300)
 
 
+def pack(parts, out):
+    """The clean clips of a reel in one file, one video track per game, untouched: no text, no music. The design is added when it posts
+    (Dec 30), so a new design never means making the stock again."""
+    ffmpeg(*sum([["-i", str(p)] for p in parts], []), *sum([["-map", f"{i}:v:0"] for i in range(len(parts))], []), "-c", "copy", "-movflags", "+faststart", str(out))
+
+
+def finish(r, raw, out):
+    """A packed reel in today's design, with its music."""
+    WORK.mkdir(parents=True, exist_ok=True)
+    parts = [WORK / f"track_{i}.mp4" for i in range(len(r["games"]))]
+    try:
+        for i, p in enumerate(parts):
+            ffmpeg("-i", str(raw), "-map", f"0:v:{i}", "-c", "copy", str(p))
+        stack(parts, r["games"], r["music"], r["start"], out, r["sec"])
+    finally:
+        for p in parts:
+            p.unlink(missing_ok=True)
+
+
 def upload_asset(f):
     err = ""
     for i in range(5):
@@ -1148,12 +1168,12 @@ def make_one(st, topic):
     name = f"evo_{topic}_{n}_{datetime.now():%Y%m%d%H%M%S}.mp4"
     final = WORK / name
     sec = LONG if topic in ACTION else CLIP
-    stack(parts, games, track, start, final, sec)
+    pack(parts, final)
     for p in parts:
         p.unlink(missing_ok=True)
     upload_asset(final)
     final.unlink(missing_ok=True)
-    return {"v": 2, "look": LOOK, "sec": sec, "key": topic, "n": n, "file": name, "label": label, "emoji": emoji, "music": track, "games": games,
+    return {"v": 2, "raw": True, "start": start, "look": LOOK, "sec": sec, "key": topic, "n": n, "file": name, "label": label, "emoji": emoji, "music": track, "games": games,
             "credits": ", ".join(dict.fromkeys(f"{m['ch'].strip()} on YouTube" for m in chosen if m.get("ch"))),
             "tod": [m["tod"] for m in chosen], "scores": [m["s"] for m in chosen], "made": date.today().isoformat(),
             "sources": [{"game": g, "video": m["vid"], "t": m["t"]} for g, m in zip(games, chosen)]}
@@ -1255,7 +1275,13 @@ def make(dry=False, today=None):
     final = out / "final.mp4"
     got = requests.get(URL.format(r["file"]), timeout=180)
     got.raise_for_status()
-    final.write_bytes(got.content)
+    if r.get("raw"):                                          # clean clips: the design goes on now
+        raw = out / "raw.mp4"
+        raw.write_bytes(got.content)
+        finish(r, raw, final)
+        raw.unlink()
+    else:
+        final.write_bytes(got.content)
     (out / "props.json").write_text(json.dumps({"headA": f"{r['label']}: {' vs '.join(GAMES[g][3] for g in reversed(games))}", "pal": "vice", "gpCredit": r["credits"]},
                                                indent=2, ensure_ascii=False))
     (out / "render.json").write_text(json.dumps({"music": r["music"]}))
@@ -1353,7 +1379,7 @@ def restyle():
     st = load_stock()
     CROP.update(st["crop"])
     names = {r["file"] for r in waiting()}
-    todo = [r for r in st["made"] if r["file"] in names and r.get("look") != LOOK]
+    todo = [r for r in st["made"] if r["file"] in names and not r.get("raw") and r.get("look") != LOOK]
     print(f"\n   NEW LOOK for {len(todo)} finished reels", flush=True)
     done = 0
     try:

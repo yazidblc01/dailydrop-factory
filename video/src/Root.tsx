@@ -13,6 +13,8 @@ import {Cover} from './ed/Cover';
 import {EdClip, EdVs} from './ed/Clip';
 import {EdChat} from './ed/Chat';
 import {EdViceStory} from './ed/ViceStory';
+import {EdViceStory2} from './ed/ViceStory2';
+import {EdWrap} from './ed/Wrap';
 import {EdRace} from './ed/Race';
 import {EdCards} from './ed/Cards';
 import {EdPodium} from './ed/Podium';
@@ -112,6 +114,12 @@ export const RemotionRoot: React.FC = () => {
       calculateMetadata={({props}: any) => ({durationInFrames: Math.ceil(props.duration * FPS)})} />
     <Composition id="EdViceStory" component={EdViceStory as any} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(10 * FPS)}
       defaultProps={{top: 'Jason & Lucia', sub: 'A VICE CITY STORY', contact: 'Jason', msgs: [], bg: '', duration: 10, outroAt: 8.4} as any}
+      calculateMetadata={({props}: any) => ({durationInFrames: Math.ceil(props.duration * FPS)})} />
+    <Composition id="EdViceStory2" component={EdViceStory2 as any} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(10 * FPS)}
+      defaultProps={{hook: ['who stole', "jason's", 'chips?'], cast: ['avatars/lucia.png', 'avatars/jason.png'], chatAt: 1.2, end: ['who steals', 'chips at', 'your house?'], endAt: 8, contact: 'Lucia', avThem: 'avatars/lucia.png', unread: '3', stamps: [], msgs: [], cuts: [], bgs: [], duration: 10} as any}
+      calculateMetadata={({props}: any) => ({durationInFrames: Math.ceil(props.duration * FPS)})} />
+    <Composition id="EdWrap" component={EdWrap as any} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(10 * FPS)}
+      defaultProps={{header: 'GTA Evolution', headerW: 600, title: [''], end: [''], badges: [], first: '', last: '', body: '', bodyAt: 1, bodyDur: 5, cutIn: 1, cutOut: 6, duration: 10, likeX: 390, likeY: 1420, sound: 1} as any}
       calculateMetadata={({props}: any) => ({durationInFrames: Math.ceil(props.duration * FPS)})} />
     <Composition id="EdTale" component={EdTale as any} width={1080} height={1920} fps={FPS} durationInFrames={Math.ceil(10 * FPS)}
       defaultProps={{mode: 'confession', gp: [], voice: null, music: null, subs: [], pill: '', outroAt: 8.4, duration: 10} as any}
