@@ -610,7 +610,6 @@ def only_on(topic, platforms):
 
 
 EVO_DAILY = (date(2026, 12, 27), date(2027, 1, 2))      # Dec 26: GTA Evolution every day this week, on all platforms
-SERIES_DAYS = (0, 4)                                     # Dec 30: then the (short) GTA series only Monday and Friday, Evolution the other 5 days; judge it Jan 18
 
 
 def evo_daily(today=None):
@@ -619,21 +618,11 @@ def evo_daily(today=None):
 
 
 def make_afternoon(dry=False, today=None):
-    """The 3:07 PM reel (Dec 25: 2 a day). GTA Evolution, except on SERIES_DAYS (every day in EVO_DAILY): the GTA series those
-    other days; each one steps in for the other, then A Vice City Story. On Saturday it skips TikTok, which gets the stream clip instead."""
-    from engine import evolution, gtaseries, leonida
+    """The 3:07 PM reel: GTA Evolution every day (Dec 30: the GTA series is killed, about 880 views a reel against 2,100). A Vice City Story
+    steps in when no Evolution reel is left. On Saturday it skips TikTok, which gets the stream clip instead."""
+    from engine import evolution
     today = today or datetime.now(ZoneInfo("America/Toronto")).date()
-
-    def series():
-        for step in (leonida.next_episode, gtaseries.next_episode, gtaseries.next_episode):   # a failed episode: the next one gets a try
-            topic, final = step(dry, today)
-            if topic:
-                return topic, final
-        raise RuntimeError("no GTA series episode today")
-
-    evo = ("evolution", lambda: evolution.make(dry, today))
-    order = [evo, ("series", series)] if today.weekday() not in SERIES_DAYS or evo_daily(today) else [("series", series), evo]
-    for name, go in [*order, ("story", lambda: make_original("chat", dry, today))]:
+    for name, go in [("evolution", lambda: evolution.make(dry, today)), ("story", lambda: make_original("chat", dry, today))]:
         try:
             topic, final = go()
             break
