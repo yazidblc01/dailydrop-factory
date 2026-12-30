@@ -10,7 +10,7 @@ from zoneinfo import ZoneInfo
 TZ = ZoneInfo("America/Toronto")
 # (Toronto time, workflow, inputs, weekdays Mon=0; None = every day)
 # Dec 25 2026: 2 reels a day max on every platform (was 5): a 2-week test of fewer, better reels, judged Jan 9.
-#   3:07 PM: the GTA series; Tuesday and Thursday GTA Evolution (engine/waited.py "afternoon"). 6:07 PM: A Vice City Story.
+#   3:07 PM: GTA Evolution; Monday and Friday the GTA series (engine/waited.py "afternoon"). 6:07 PM: A Vice City Story.
 #   Saturday 4:07 PM: one stream clip, TikTok only (that day's GTA series skips TikTok).
 SLOTS = [("15:07", "gta_waited.yml", {"format": "afternoon"}, None),
          ("16:07", "gta_waited.yml", {"format": "streamclip"}, {5}),

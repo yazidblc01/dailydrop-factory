@@ -1190,1339 +1190,6 @@
   "pinned_comment": "Who's the bad guy here? 😂"
  },
  {
-  "cast": 10,
-  "title": "Shirley has a new boyfriend 😍",
-  "secret": "Shirley's new boyfriend is the voice in her car's map, and she drove all the way to Canada to keep hearing him.",
-  "msgs": [
-   {
-    "me": false,
-    "text": "honey I met a man",
-    "hit": true
-   },
-   {
-    "me": true,
-    "text": "that's great Shirley. who",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "he talks to me in my car every night",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "...a man is in your car?",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "he has the most beautiful voice",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "what does he say",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "he always knows where I'm going",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "that's scary Shirley",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "and he never yells",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "when I mess up he just says \"turn around\"",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "what",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "so patient",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "Shirley does he say \"in 200 feet, turn left\"",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "YES. do you know him??",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "that's the MAP",
-    "hit": true
-   },
-   {
-    "me": false,
-    "text": "his name is Matt?",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "no. the map. the map in your car",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "well Matt is a gentleman",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "he's not real",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "then why did he say \"you have arrived\"",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "nobody ever told me that before",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "Shirley where are you right now",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "we went for a little drive",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "how little",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "honey why is everything white here",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "SHIRLEY",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "the sign says Welcome to Canada",
-    "hit": true
-   },
-   {
-    "me": true,
-    "text": "you drove for THREE DAYS?",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "he kept saying keep going",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "turn around right now",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "that's what he said",
-    "hit": true
-   },
-   {
-    "me": false,
-    "text": "you two would get along",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "anyway he's coming for christmas 😍",
-    "hit": true
-   }
-  ],
-  "description": "He talks to her in the car every night.",
-  "pinned_comment": "Does your car talk to you too? 😂"
- },
- {
-  "cast": 0,
-  "title": "Jason ate the birthday cake 🎂",
-  "secret": "Jason ate the cake for Lucia's mom, so he painted a couch cushion pink and put candles on it.",
-  "msgs": [
-   {
-    "me": true,
-    "text": "where's the cake",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "what cake",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "mom's birthday cake. it was in the fridge",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "the pink one?",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "yes",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "with the strawberries",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "YES",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "never saw it",
-    "hit": true
-   },
-   {
-    "me": true,
-    "text": "JASON you ATE it??",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "only the top",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "and the bottom",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "she's here in 10 MINUTES",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "relax. I already made a new one",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "you can't cook",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "I know",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "what did you make it with",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "sponge",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "oh. a sponge cake?",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "no. a sponge",
-    "hit": true
-   },
-   {
-    "me": true,
-    "text": "WHAT",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "from the couch",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "I painted it pink",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "you gave my mom a COUCH?",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "just one pillow of it",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "she's here. she's looking at it",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "does she like it",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "she's cutting it",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "the knife just BOUNCED",
-    "hit": true
-   },
-   {
-    "me": false,
-    "text": "say it's fresh",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "she started crying",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "oh no",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "she says it's too pretty to eat",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "she wants to keep it FOREVER",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "see",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "your cakes only last a day 😎",
-    "hit": true
-   }
-  ],
-  "description": "Mom gets there in 10 minutes.",
-  "pinned_comment": "Would you tell her? 😂"
- },
- {
-  "cast": 2,
-  "title": "Jason was watching Brian's fish 🐟",
-  "secret": "Brian's fish only plays dead for snacks. Jason flushed him and bought a new one, which is a shark.",
-  "msgs": [
-   {
-    "me": false,
-    "text": "how's my little fish",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "good",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "big",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "...he's not big. he's a goldfish",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "he's big now",
-    "hit": true
-   },
-   {
-    "me": false,
-    "text": "how big",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "he's in the bathtub",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "WHY is he in the bathtub",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "he didn't fit in the bowl",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "Jason what did you do",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "ok don't be mad",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "your fish died",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "Goldie DIED??",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "day one. so I got you a new one",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "what does it look like",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "gray. lots of teeth",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "JASON THAT'S A SHARK",
-    "hit": true
-   },
-   {
-    "me": true,
-    "text": "the guy said it's a fish",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "wait. how did Goldie die",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "he was floating upside down",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "he does that for SNACKS",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "...what",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "it's a TRICK. he plays dead for snacks",
-    "hit": true
-   },
-   {
-    "me": true,
-    "text": "oh",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "where is he now",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "so",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "I kind of flushed him",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "you FLUSHED Goldie??",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "he's in the ocean now. he's free",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "I'm on my boat right now",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "something orange is following me",
-    "hit": true
-   },
-   {
-    "me": true,
-    "text": "is he upside down",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "YES",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "Brian",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "give him a snack 🐟",
-    "hit": true
-   }
-  ],
-  "description": "He only had one job.",
-  "pinned_comment": "Did Jason do anything wrong? 🦈"
- },
- {
-  "cast": 0,
-  "title": "Lucia can't find Jason anywhere 🔦",
-  "secret": "Jason hid in the closet for Lucia's surprise party, but the party was yesterday and everyone forgot him.",
-  "msgs": [
-   {
-    "me": true,
-    "text": "where ARE you",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "I've been looking all day",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "shhh",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "she'll hear you",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "WHO will hear me",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "Lucia",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "I'm Lucia",
-    "hit": true
-   },
-   {
-    "me": false,
-    "text": "oh no",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "act surprised",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "surprised about what",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "I can't say",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "Jason where are you",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "somewhere dark",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "it smells like shoes",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "are you in the CLOSET",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "...no",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "why are you in my closet",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "it's your surprise party",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "we're all hiding",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "who is \"we\"",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "everyone. they're very quiet",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "Jason",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "the party was YESTERDAY",
-    "hit": true
-   },
-   {
-    "me": false,
-    "text": "what",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "there was cake. there was a clown",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "I heard music",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "I was waiting for the signal",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "you've been in there since YESTERDAY??",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "I thought you were late",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "why didn't you just come out",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "the door is locked",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "it's not locked",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "it's a sliding door",
-    "hit": true
-   },
-   {
-    "me": false,
-    "text": "...",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "is there cake left",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "no",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "then I'm staying in here 😤",
-    "hit": true
-   }
-  ],
-  "description": "He's been gone for a whole day.",
-  "pinned_comment": "How long would you stay in there? 😂"
- },
- {
-  "cast": 4,
-  "title": "A ghost says Cal's name every night 👻",
-  "secret": "The ghost in Cal's house is Shirley's lost parrot, and it learned to talk by listening to her.",
-  "msgs": [
-   {
-    "me": true,
-    "text": "Shirley there's a ghost in my house",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "what kind",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "the kind that knows my NAME",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "what does it say",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "every night. \"Cal. Caaaal\"",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "spooky",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "then it says \"take out the trash\"",
-    "hit": true
-   },
-   {
-    "me": false,
-    "text": "that's a clean ghost",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "I took it out",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "it said \"good boy\"",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "I like this ghost",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "it's not funny. it also laughs",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "how does it laugh",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "like you",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "rude",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "EXACTLY like you",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "well I'm busy. I'm looking for my parrot",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "...your what",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "my parrot. Kevin. he flew off 3 days ago",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "when did he fly off",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "3 days ago. at night",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "the ghost came 3 days ago",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "what a week",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "Shirley",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "what does Kevin sound like",
-    "hit": true
-   },
-   {
-    "me": false,
-    "text": "like me. he copies everything I say",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "GHOST IS KEVIN",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "ask him something only Kevin knows",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "like what",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "ask him who's the prettiest girl in the Keys",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "he said Peggy",
-    "hit": true
-   },
-   {
-    "me": false,
-    "text": "that's not my parrot",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "that's a LIAR",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "he's on my head now",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "send him home",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "he doesn't want to go",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "he says you snore 😭",
-    "hit": true
-   }
-  ],
-  "description": "It started 3 nights ago.",
-  "pinned_comment": "What would you do? 👻"
- },
- {
-  "cast": 2,
-  "title": "Jason found a real treasure map 🗺️",
-  "secret": "The treasure is the lunch money Brian buried in Jason's yard in 1974, and he forgot where.",
-  "msgs": [
-   {
-    "me": true,
-    "text": "Brian I found a treasure map",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "where",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "inside your old couch",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "put it back",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "it has an X on it",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "Jason put it back",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "too late. I'm following it",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "what does it say",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "\"40 steps from the big tree\"",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "which tree",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "I'm at the tree",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "38. 39. 40",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "where are you",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "...in my own yard",
-    "hit": true
-   },
-   {
-    "me": false,
-    "text": "oh",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "the treasure is in MY YARD",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "don't dig",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "I'm digging",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "that's my lawn",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "I hit something. it's a BOX",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "don't open it",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "why. is it gold",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "it's mine",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "YOU'RE A PIRATE??",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "I was nine",
-    "hit": true
-   },
-   {
-    "me": true,
-    "text": "what",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "a big kid kept taking my lunch money",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "so I buried it",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "then I forgot where",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "so you looked for it?",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "for 50 years",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "why do you think I bought this place",
-    "hit": true
-   },
-   {
-    "me": true,
-    "text": "you bought a HOUSE to find your lunch money",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "how much is in there",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "two dollars and a sandwich",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "is the sandwich ok",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "Brian NO",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "too late. I'm already outside 🥪",
-    "hit": true
-   }
-  ],
-  "description": "X marks the spot.",
-  "pinned_comment": "What would you buy with it? 😂"
- },
- {
-  "cast": 25,
-  "title": "Lucia's mom is too good at video games 🎮",
-  "secret": "The player who keeps beating Jason online is Lucia's mom, and she only plays to tell him to eat his vegetables.",
-  "msgs": [
-   {
-    "me": false,
-    "text": "honey how do I turn off the game",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "what game",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "the shooting one. on your tv",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "mom you play video games??",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "only a little. since Monday",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "that's cute",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "a boy keeps yelling at me",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "just mute him",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "he cries when I win",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "how many times did you win",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "46",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "FORTY SIX?",
-    "hit": true
-   },
-   {
-    "me": false,
-    "text": "he's not very good",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "what's his name on there",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "BigJason99",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "...",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "mom",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "yes honey",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "that's my Jason",
-    "hit": true
-   },
-   {
-    "me": false,
-    "text": "the one who eats on my couch?",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "he hasn't slept in 3 days",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "he said a pro is hunting him",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "that's so nice",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "what's YOUR name on there",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "LuciasMom",
-    "hit": true
-   },
-   {
-    "me": true,
-    "text": "and he didn't notice??",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "he said \"nice try, whoever you are\"",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "I'm looking at him. he's sweating",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "tell him to look behind the door",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "which door",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "in the game",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "he screamed",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "47",
-    "hit": true
-   },
-   {
-    "me": true,
-    "text": "mom he's crying",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "tell him I'll let him win",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "really?",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "if he eats his vegetables 🥦",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "he's eating broccoli",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "good. 48 😌",
-    "hit": true
-   }
-  ],
-  "description": "Jason has lost 46 times.",
-  "pinned_comment": "Is your mom better than you? 👇"
- },
- {
   "cast": 1,
   "title": "Someone keeps stealing Jason's chips 🍟",
   "secret": "Jason eats his own chips in his sleep every night, and Lucia has it all on camera.",
@@ -2720,6 +1387,1329 @@
   ],
   "description": "He set a trap for the thief.",
   "pinned_comment": "Who's the chip thief at your house? 👀"
+ },
+ {
+  "cast": 10,
+  "title": "Shirley has a new boyfriend 😍",
+  "secret": "Shirley's new boyfriend is the voice in her car's map, and she drove all the way to Canada to keep hearing him.",
+  "msgs": [
+   {
+    "me": false,
+    "text": "honey I met a man",
+    "hit": true
+   },
+   {
+    "me": true,
+    "text": "that's great Shirley. who",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "he talks to me in my car every night",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "...a man is in your car?",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "he has the most beautiful voice",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "what does he say",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "he always knows where I'm going",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "that's scary Shirley",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "and he never yells",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "when I mess up he just says \"turn around\"",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "what",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "so patient",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "Shirley does he say \"in 200 feet, turn left\"",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "YES. do you know him??",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "that's the MAP",
+    "hit": true
+   },
+   {
+    "me": false,
+    "text": "his name is Matt?",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "no. the map. the map in your car",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "well Matt is a gentleman",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "he's not real",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "then why did he say \"you have arrived\"",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "nobody ever told me that before",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "Shirley where are you right now",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "we went for a little drive",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "how little",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "honey why is everything white here",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "SHIRLEY",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "the sign says Welcome to Canada",
+    "hit": true
+   },
+   {
+    "me": true,
+    "text": "you drove for THREE DAYS?",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "he kept saying keep going",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "turn around right now",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "that's what he said",
+    "hit": true
+   },
+   {
+    "me": false,
+    "text": "you two would get along",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "anyway he's coming for christmas 😍",
+    "hit": true
+   }
+  ],
+  "description": "He talks to her in the car every night.",
+  "pinned_comment": "Does your car talk to you too? 😂"
+ },
+ {
+  "cast": 4,
+  "title": "A ghost says Cal's name every night 👻",
+  "secret": "The ghost in Cal's house is Shirley's lost parrot, and it learned to talk by listening to her.",
+  "msgs": [
+   {
+    "me": true,
+    "text": "Shirley there's a ghost in my house",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "what kind",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "the kind that knows my NAME",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "what does it say",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "every night. \"Cal. Caaaal\"",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "spooky",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "then it says \"take out the trash\"",
+    "hit": true
+   },
+   {
+    "me": false,
+    "text": "that's a clean ghost",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "I took it out",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "it said \"good boy\"",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "I like this ghost",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "it's not funny. it also laughs",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "how does it laugh",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "like you",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "rude",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "EXACTLY like you",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "well I'm busy. I'm looking for my parrot",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "...your what",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "my parrot. Kevin. he flew off 3 days ago",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "when did he fly off",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "3 days ago. at night",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "the ghost came 3 days ago",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "what a week",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "Shirley",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "what does Kevin sound like",
+    "hit": true
+   },
+   {
+    "me": false,
+    "text": "like me. he copies everything I say",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "GHOST IS KEVIN",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "ask him something only Kevin knows",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "like what",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "ask him who's the prettiest girl in the Keys",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "he said Peggy",
+    "hit": true
+   },
+   {
+    "me": false,
+    "text": "that's not my parrot",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "that's a LIAR",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "he's on my head now",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "send him home",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "he doesn't want to go",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "he says you snore 😭",
+    "hit": true
+   }
+  ],
+  "description": "It started 3 nights ago.",
+  "pinned_comment": "What would you do? 👻"
+ },
+ {
+  "cast": 0,
+  "title": "Jason ate the birthday cake 🎂",
+  "secret": "Jason ate the cake for Lucia's mom, so he painted a couch cushion pink and put candles on it.",
+  "msgs": [
+   {
+    "me": true,
+    "text": "where's the cake",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "what cake",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "mom's birthday cake. it was in the fridge",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "the pink one?",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "yes",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "with the strawberries",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "YES",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "never saw it",
+    "hit": true
+   },
+   {
+    "me": true,
+    "text": "JASON you ATE it??",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "only the top",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "and the bottom",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "she's here in 10 MINUTES",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "relax. I already made a new one",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "you can't cook",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "I know",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "what did you make it with",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "sponge",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "oh. a sponge cake?",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "no. a sponge",
+    "hit": true
+   },
+   {
+    "me": true,
+    "text": "WHAT",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "from the couch",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "I painted it pink",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "you gave my mom a COUCH?",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "just one pillow of it",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "she's here. she's looking at it",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "does she like it",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "she's cutting it",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "the knife just BOUNCED",
+    "hit": true
+   },
+   {
+    "me": false,
+    "text": "say it's fresh",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "she started crying",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "oh no",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "she says it's too pretty to eat",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "she wants to keep it FOREVER",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "see",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "your cakes only last a day 😎",
+    "hit": true
+   }
+  ],
+  "description": "Mom gets there in 10 minutes.",
+  "pinned_comment": "Would you tell her? 😂"
+ },
+ {
+  "cast": 3,
+  "title": "Jason's taxi has no driver 🚕",
+  "secret": "The robot taxi is just Cal lying on the floor, pushing the pedals with his hands.",
+  "msgs": [
+   {
+    "me": true,
+    "text": "Cal I'm in one of those robot taxis",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "oh cool. how is it",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "there's NO driver. the wheel moves by itself",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "the future is here",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "it's a bit slow",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "maybe it's careful",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "it just hit a trash can",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "maybe it's learning",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "it said \"sorry\" to the trash can",
+    "hit": true
+   },
+   {
+    "me": false,
+    "text": "so polite",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "in a weird voice",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "robots have weird voices",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "now it's coughing",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "do robots COUGH",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "new model",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "it smells like tuna in here",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "that's the battery",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "Cal where are you",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "at work",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "you don't have a job",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "I got one today",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "doing what",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "...driving",
+    "hit": true
+   },
+   {
+    "me": true,
+    "text": "driving WHAT",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "look down",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "CAL WHY ARE YOU ON THE FLOOR",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "people pay double for a robot",
+    "hit": true
+   },
+   {
+    "me": true,
+    "text": "who's looking at the ROAD",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "you are",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "ME??",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "I push the pedals. you tell me when to turn",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "I didn't know that was my job!!",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "it's in the app",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "TURN LEFT. LEFT",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "my left or your left",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "CAL",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "ok we stopped. what did we hit",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "the ocean",
+    "hit": true
+   },
+   {
+    "me": false,
+    "text": "please rate your ride ⭐",
+    "hit": false
+   }
+  ],
+  "description": "It's going fast and nobody's at the wheel.",
+  "pinned_comment": "Would you get in? 😳"
+ },
+ {
+  "cast": 0,
+  "title": "Lucia can't find Jason anywhere 🔦",
+  "secret": "Jason hid in the closet for Lucia's surprise party, but the party was yesterday and everyone forgot him.",
+  "msgs": [
+   {
+    "me": true,
+    "text": "where ARE you",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "I've been looking all day",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "shhh",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "she'll hear you",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "WHO will hear me",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "Lucia",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "I'm Lucia",
+    "hit": true
+   },
+   {
+    "me": false,
+    "text": "oh no",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "act surprised",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "surprised about what",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "I can't say",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "Jason where are you",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "somewhere dark",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "it smells like shoes",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "are you in the CLOSET",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "...no",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "why are you in my closet",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "it's your surprise party",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "we're all hiding",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "who is \"we\"",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "everyone. they're very quiet",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "Jason",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "the party was YESTERDAY",
+    "hit": true
+   },
+   {
+    "me": false,
+    "text": "what",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "there was cake. there was a clown",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "I heard music",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "I was waiting for the signal",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "you've been in there since YESTERDAY??",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "I thought you were late",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "why didn't you just come out",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "the door is locked",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "it's not locked",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "it's a sliding door",
+    "hit": true
+   },
+   {
+    "me": false,
+    "text": "...",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "is there cake left",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "no",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "then I'm staying in here 😤",
+    "hit": true
+   }
+  ],
+  "description": "He's been gone for a whole day.",
+  "pinned_comment": "How long would you stay in there? 😂"
+ },
+ {
+  "cast": 2,
+  "title": "Jason was watching Brian's fish 🐟",
+  "secret": "Brian's fish only plays dead for snacks. Jason flushed him and bought a new one, which is a shark.",
+  "msgs": [
+   {
+    "me": false,
+    "text": "how's my little fish",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "good",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "big",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "...he's not big. he's a goldfish",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "he's big now",
+    "hit": true
+   },
+   {
+    "me": false,
+    "text": "how big",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "he's in the bathtub",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "WHY is he in the bathtub",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "he didn't fit in the bowl",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "Jason what did you do",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "ok don't be mad",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "your fish died",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "Goldie DIED??",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "day one. so I got you a new one",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "what does it look like",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "gray. lots of teeth",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "JASON THAT'S A SHARK",
+    "hit": true
+   },
+   {
+    "me": true,
+    "text": "the guy said it's a fish",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "wait. how did Goldie die",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "he was floating upside down",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "he does that for SNACKS",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "...what",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "it's a TRICK. he plays dead for snacks",
+    "hit": true
+   },
+   {
+    "me": true,
+    "text": "oh",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "where is he now",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "so",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "I kind of flushed him",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "you FLUSHED Goldie??",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "he's in the ocean now. he's free",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "I'm on my boat right now",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "something orange is following me",
+    "hit": true
+   },
+   {
+    "me": true,
+    "text": "is he upside down",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "YES",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "Brian",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "give him a snack 🐟",
+    "hit": true
+   }
+  ],
+  "description": "He only had one job.",
+  "pinned_comment": "Did Jason do anything wrong? 🦈"
+ },
+ {
+  "cast": 6,
+  "title": "Mandy gave Jason a free phone 📱",
+  "secret": "Mandy put herself in Jason's new phone under every single name, even the pizza place and 911.",
+  "msgs": [
+   {
+    "me": false,
+    "text": "do you like your new phone 🥰",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "yeah thanks. that was really nice",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "I already put your friends in it",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "how do you know my friends",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "I pay attention 🥰",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "ok weird. I'm ordering a pizza",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "yum",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "the pizza girl sounds just like you",
+    "hit": true
+   },
+   {
+    "me": false,
+    "text": "so many people sound like me",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "she asked if I'm warm enough",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "good service",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "I'm calling Lucia",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "sure",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "...Mandy why did you answer",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "wrong number 🥰",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "I called my DENTIST and you answered",
+    "hit": true
+   },
+   {
+    "me": false,
+    "text": "you have a cavity. back left",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "HOW DO YOU KNOW THAT",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "you chew on the right",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "every number in here is you",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "not every number",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "who isn't",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "try \"Mom\"",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "MANDY",
+    "hit": true
+   },
+   {
+    "me": false,
+    "text": "she says call more often",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "I'm calling 911",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "911, what's your emergency 🥰",
+    "hit": true
+   },
+   {
+    "me": true,
+    "text": "I'm throwing this phone in the ocean",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "it's waterproof",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "I'll buy a new one",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "at Phone World on 5th?",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "yes. how did you",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "ask for the girl at the desk",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "why",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "who's at the desk",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "turn around 🥰",
+    "hit": true
+   }
+  ],
+  "description": "Every number goes to the same girl.",
+  "pinned_comment": "Would you keep the phone? 😬"
  },
  {
   "cast": 5,
@@ -2941,397 +2931,397 @@
   "pinned_comment": "Would you try to win him? 😂"
  },
  {
-  "cast": 3,
-  "title": "Jason's taxi has no driver 🚕",
-  "secret": "The robot taxi is just Cal lying on the floor, pushing the pedals with his hands.",
+  "cast": 12,
+  "title": "Jason is watching a very small dog 🐶",
+  "secret": "Jason picked up Ms. Sharleen's baby alligator by mistake, and her real dog has been waiting by the door all day.",
   "msgs": [
    {
     "me": true,
-    "text": "Cal I'm in one of those robot taxis",
+    "text": "your dog is really quiet",
     "hit": false
    },
    {
     "me": false,
-    "text": "oh cool. how is it",
+    "text": "Biscuit? he never shuts up",
     "hit": false
    },
    {
     "me": true,
-    "text": "there's NO driver. the wheel moves by itself",
+    "text": "not today. he just stares",
     "hit": false
    },
    {
     "me": false,
-    "text": "the future is here",
+    "text": "maybe he misses me",
     "hit": false
    },
    {
     "me": true,
-    "text": "it's a bit slow",
+    "text": "he doesn't like his ball",
     "hit": false
    },
    {
     "me": false,
-    "text": "maybe it's careful",
+    "text": "he LOVES his ball",
     "hit": false
    },
    {
     "me": true,
-    "text": "it just hit a trash can",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "maybe it's learning",
+    "text": "he ate the ball",
     "hit": false
    },
    {
     "me": true,
-    "text": "it said \"sorry\" to the trash can",
+    "text": "then he ate the bowl",
     "hit": true
    },
    {
     "me": false,
-    "text": "so polite",
+    "text": "that's not like him",
     "hit": false
    },
    {
     "me": true,
-    "text": "in a weird voice",
+    "text": "is he supposed to be green",
     "hit": false
    },
    {
     "me": false,
-    "text": "robots have weird voices",
+    "text": "...green?",
     "hit": false
    },
    {
     "me": true,
-    "text": "now it's coughing",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "do robots COUGH",
+    "text": "yeah. and kind of flat",
     "hit": false
    },
    {
     "me": false,
-    "text": "new model",
+    "text": "Jason where did you pick him up",
     "hit": false
    },
    {
     "me": true,
-    "text": "it smells like tuna in here",
+    "text": "the bathtub. like you said",
     "hit": false
    },
    {
     "me": false,
-    "text": "that's the battery",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "Cal where are you",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "at work",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "you don't have a job",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "I got one today",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "doing what",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "...driving",
+    "text": "I said by the DOOR",
     "hit": true
    },
    {
     "me": true,
-    "text": "driving WHAT",
+    "text": "oh",
     "hit": false
    },
    {
     "me": false,
-    "text": "look down",
+    "text": "baby. the dog was by the door",
     "hit": false
    },
    {
     "me": true,
-    "text": "CAL WHY ARE YOU ON THE FLOOR",
+    "text": "then who was in the bathtub",
     "hit": false
    },
    {
     "me": false,
-    "text": "people pay double for a robot",
-    "hit": true
+    "text": "that's Pickles",
+    "hit": false
    },
    {
     "me": true,
-    "text": "who's looking at the ROAD",
+    "text": "what's Pickles",
     "hit": false
    },
    {
     "me": false,
-    "text": "you are",
+    "text": "look at his smile",
     "hit": false
    },
    {
     "me": true,
-    "text": "ME??",
+    "text": "it's a big smile",
     "hit": false
    },
    {
     "me": false,
-    "text": "I push the pedals. you tell me when to turn",
+    "text": "count the teeth",
     "hit": false
    },
    {
     "me": true,
-    "text": "I didn't know that was my job!!",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "it's in the app",
+    "text": "1. 2. 3",
     "hit": false
    },
    {
     "me": true,
-    "text": "TURN LEFT. LEFT",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "my left or your left",
+    "text": "...",
     "hit": false
    },
    {
     "me": true,
-    "text": "CAL",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "ok we stopped. what did we hit",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "the ocean",
+    "text": "MS SHARLEEN THIS IS AN ALLIGATOR",
     "hit": true
    },
    {
     "me": false,
-    "text": "please rate your ride ⭐",
+    "text": "he's only a baby",
     "hit": false
+   },
+   {
+    "me": true,
+    "text": "I took him to the DOG PARK",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "did he have fun",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "he's the ONLY one who had fun",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "where is he now",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "on my couch. on my pillow",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "I gave him a belly rub",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "and he let you?",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "he fell asleep",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "oh honey. he never does that",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "that means you're his mom now 🐊",
+    "hit": true
    }
   ],
-  "description": "It's going fast and nobody's at the wheel.",
-  "pinned_comment": "Would you get in? 😳"
+  "description": "It doesn't bark. It doesn't blink.",
+  "pinned_comment": "Would you pet him? 😳"
  },
  {
-  "cast": 6,
-  "title": "Mandy gave Jason a free phone 📱",
-  "secret": "Mandy put herself in Jason's new phone under every single name, even the pizza place and 911.",
+  "cast": 2,
+  "title": "Jason found a real treasure map 🗺️",
+  "secret": "The treasure is the lunch money Brian buried in Jason's yard in 1974, and he forgot where.",
   "msgs": [
    {
-    "me": false,
-    "text": "do you like your new phone 🥰",
-    "hit": false
-   },
-   {
     "me": true,
-    "text": "yeah thanks. that was really nice",
+    "text": "Brian I found a treasure map",
     "hit": false
    },
    {
     "me": false,
-    "text": "I already put your friends in it",
+    "text": "where",
     "hit": false
    },
    {
     "me": true,
-    "text": "how do you know my friends",
+    "text": "inside your old couch",
     "hit": false
    },
    {
     "me": false,
-    "text": "I pay attention 🥰",
+    "text": "put it back",
     "hit": false
    },
    {
     "me": true,
-    "text": "ok weird. I'm ordering a pizza",
+    "text": "it has an X on it",
     "hit": false
    },
    {
     "me": false,
-    "text": "yum",
+    "text": "Jason put it back",
     "hit": false
    },
    {
     "me": true,
-    "text": "the pizza girl sounds just like you",
+    "text": "too late. I'm following it",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "what does it say",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "\"40 steps from the big tree\"",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "which tree",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "I'm at the tree",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "38. 39. 40",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "where are you",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "...in my own yard",
     "hit": true
    },
    {
     "me": false,
-    "text": "so many people sound like me",
+    "text": "oh",
     "hit": false
    },
    {
     "me": true,
-    "text": "she asked if I'm warm enough",
+    "text": "the treasure is in MY YARD",
     "hit": false
    },
    {
     "me": false,
-    "text": "good service",
+    "text": "don't dig",
     "hit": false
    },
    {
     "me": true,
-    "text": "I'm calling Lucia",
+    "text": "I'm digging",
     "hit": false
    },
    {
     "me": false,
-    "text": "sure",
+    "text": "that's my lawn",
     "hit": false
    },
    {
     "me": true,
-    "text": "...Mandy why did you answer",
+    "text": "I hit something. it's a BOX",
     "hit": false
    },
    {
     "me": false,
-    "text": "wrong number 🥰",
+    "text": "don't open it",
     "hit": false
    },
    {
     "me": true,
-    "text": "I called my DENTIST and you answered",
-    "hit": true
+    "text": "why. is it gold",
+    "hit": false
    },
    {
     "me": false,
-    "text": "you have a cavity. back left",
+    "text": "it's mine",
     "hit": false
    },
    {
     "me": true,
-    "text": "HOW DO YOU KNOW THAT",
+    "text": "YOU'RE A PIRATE??",
     "hit": false
    },
    {
     "me": false,
-    "text": "you chew on the right",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "every number in here is you",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "not every number",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "who isn't",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "try \"Mom\"",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "MANDY",
-    "hit": true
-   },
-   {
-    "me": false,
-    "text": "she says call more often",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "I'm calling 911",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "911, what's your emergency 🥰",
+    "text": "I was nine",
     "hit": true
    },
    {
     "me": true,
-    "text": "I'm throwing this phone in the ocean",
+    "text": "what",
     "hit": false
    },
    {
     "me": false,
-    "text": "it's waterproof",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "I'll buy a new one",
+    "text": "a big kid kept taking my lunch money",
     "hit": false
    },
    {
     "me": false,
-    "text": "at Phone World on 5th?",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "yes. how did you",
+    "text": "so I buried it",
     "hit": false
    },
    {
     "me": false,
-    "text": "ask for the girl at the desk",
+    "text": "then I forgot where",
     "hit": false
    },
    {
     "me": true,
-    "text": "why",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "who's at the desk",
+    "text": "so you looked for it?",
     "hit": false
    },
    {
     "me": false,
-    "text": "turn around 🥰",
+    "text": "for 50 years",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "why do you think I bought this place",
+    "hit": true
+   },
+   {
+    "me": true,
+    "text": "you bought a HOUSE to find your lunch money",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "how much is in there",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "two dollars and a sandwich",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "is the sandwich ok",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "Brian NO",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "too late. I'm already outside 🥪",
     "hit": true
    }
   ],
-  "description": "Every number goes to the same girl.",
-  "pinned_comment": "Would you keep the phone? 😬"
+  "description": "X marks the spot.",
+  "pinned_comment": "What would you buy with it? 😂"
  },
  {
   "cast": 26,
@@ -3538,128 +3528,83 @@
   "pinned_comment": "What trick would you do? 😂"
  },
  {
-  "cast": 12,
-  "title": "Jason is watching a very small dog 🐶",
-  "secret": "Jason picked up Ms. Sharleen's baby alligator by mistake, and her real dog has been waiting by the door all day.",
+  "cast": 25,
+  "title": "Lucia's mom is too good at video games 🎮",
+  "secret": "The player who keeps beating Jason online is Lucia's mom, and she only plays to tell him to eat his vegetables.",
   "msgs": [
    {
+    "me": false,
+    "text": "honey how do I turn off the game",
+    "hit": false
+   },
+   {
     "me": true,
-    "text": "your dog is really quiet",
+    "text": "what game",
     "hit": false
    },
    {
     "me": false,
-    "text": "Biscuit? he never shuts up",
+    "text": "the shooting one. on your tv",
     "hit": false
    },
    {
     "me": true,
-    "text": "not today. he just stares",
+    "text": "mom you play video games??",
     "hit": false
    },
    {
     "me": false,
-    "text": "maybe he misses me",
+    "text": "only a little. since Monday",
     "hit": false
    },
    {
     "me": true,
-    "text": "he doesn't like his ball",
+    "text": "that's cute",
     "hit": false
    },
    {
     "me": false,
-    "text": "he LOVES his ball",
+    "text": "a boy keeps yelling at me",
     "hit": false
    },
    {
     "me": true,
-    "text": "he ate the ball",
+    "text": "just mute him",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "he cries when I win",
     "hit": false
    },
    {
     "me": true,
-    "text": "then he ate the bowl",
+    "text": "how many times did you win",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "46",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "FORTY SIX?",
     "hit": true
    },
    {
     "me": false,
-    "text": "that's not like him",
+    "text": "he's not very good",
     "hit": false
    },
    {
     "me": true,
-    "text": "is he supposed to be green",
+    "text": "what's his name on there",
     "hit": false
    },
    {
     "me": false,
-    "text": "...green?",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "yeah. and kind of flat",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "Jason where did you pick him up",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "the bathtub. like you said",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "I said by the DOOR",
-    "hit": true
-   },
-   {
-    "me": true,
-    "text": "oh",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "baby. the dog was by the door",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "then who was in the bathtub",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "that's Pickles",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "what's Pickles",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "look at his smile",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "it's a big smile",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "count the teeth",
-    "hit": false
-   },
-   {
-    "me": true,
-    "text": "1. 2. 3",
+    "text": "BigJason99",
     "hit": false
    },
    {
@@ -3669,66 +3614,121 @@
    },
    {
     "me": true,
-    "text": "MS SHARLEEN THIS IS AN ALLIGATOR",
+    "text": "mom",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "yes honey",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "that's my Jason",
     "hit": true
    },
    {
     "me": false,
-    "text": "he's only a baby",
+    "text": "the one who eats on my couch?",
     "hit": false
    },
    {
     "me": true,
-    "text": "I took him to the DOG PARK",
-    "hit": false
-   },
-   {
-    "me": false,
-    "text": "did he have fun",
+    "text": "he hasn't slept in 3 days",
     "hit": false
    },
    {
     "me": true,
-    "text": "he's the ONLY one who had fun",
+    "text": "he said a pro is hunting him",
     "hit": false
    },
    {
     "me": false,
-    "text": "where is he now",
+    "text": "that's so nice",
     "hit": false
    },
    {
     "me": true,
-    "text": "on my couch. on my pillow",
+    "text": "what's YOUR name on there",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "LuciasMom",
+    "hit": true
+   },
+   {
+    "me": true,
+    "text": "and he didn't notice??",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "he said \"nice try, whoever you are\"",
     "hit": false
    },
    {
     "me": true,
-    "text": "I gave him a belly rub",
+    "text": "I'm looking at him. he's sweating",
     "hit": false
    },
    {
     "me": false,
-    "text": "and he let you?",
+    "text": "tell him to look behind the door",
     "hit": false
    },
    {
     "me": true,
-    "text": "he fell asleep",
+    "text": "which door",
     "hit": false
    },
    {
     "me": false,
-    "text": "oh honey. he never does that",
+    "text": "in the game",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "he screamed",
     "hit": false
    },
    {
     "me": false,
-    "text": "that means you're his mom now 🐊",
+    "text": "47",
+    "hit": true
+   },
+   {
+    "me": true,
+    "text": "mom he's crying",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "tell him I'll let him win",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "really?",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "if he eats his vegetables 🥦",
+    "hit": false
+   },
+   {
+    "me": true,
+    "text": "he's eating broccoli",
+    "hit": false
+   },
+   {
+    "me": false,
+    "text": "good. 48 😌",
     "hit": true
    }
   ],
-  "description": "It doesn't bark. It doesn't blink.",
-  "pinned_comment": "Would you pet him? 😳"
+  "description": "Jason has lost 46 times.",
+  "pinned_comment": "Is your mom better than you? 👇"
  }
 ]
