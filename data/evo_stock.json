@@ -2431,6 +2431,54 @@
      "t": 159
     }
    ]
+  },
+  {
+   "v": 2,
+   "raw": true,
+   "start": 0.0,
+   "look": 3,
+   "sec": 20.0,
+   "sound": [],
+   "key": "massacre",
+   "n": 1,
+   "file": "evo_massacre_1_20261231122612.mp4",
+   "label": "Total Chaos",
+   "emoji": "☠️",
+   "music": "kk-quirky.mp3",
+   "games": [
+    "GTA 6",
+    "GTA 5",
+    "GTA 3"
+   ],
+   "credits": "Mike The Goon on YouTube, Momit the Vicious on YouTube, AdamG007 on YouTube",
+   "tod": [
+    "day",
+    "day",
+    "day"
+   ],
+   "scores": [
+    5.0,
+    7.0,
+    6.0
+   ],
+   "made": "2026-12-31",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "vQAUxORAdDg",
+     "t": 242
+    },
+    {
+     "game": "GTA 5",
+     "video": "rLewxNIXkmA",
+     "t": 357
+    },
+    {
+     "game": "GTA 3",
+     "video": "o4x3OLT1BCQ",
+     "t": 154
+    }
+   ]
   }
  ],
  "spent": {
@@ -3541,7 +3589,9 @@
   "GFtmqG_zH14": [
    109
   ],
-  "o4x3OLT1BCQ": [],
+  "o4x3OLT1BCQ": [
+   154
+  ],
   "bWaFHLqamcc": [
    730
   ],
@@ -3569,10 +3619,14 @@
    263
   ],
   "rLewxNIXkmA": [
-   119
+   119,
+   357
   ],
   "EMctHphKc54": [
    12
+  ],
+  "vQAUxORAdDg": [
+   242
   ]
  }
 }
