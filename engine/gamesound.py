@@ -4,10 +4,11 @@ talking over the game are never used. No good sound for a game: the music plays 
 import base64
 import json
 import os
+import time
 
 from engine import evolution as E
 
-MODEL = "gemini-3.8-flash"
+MODELS = ("gemini-3.8-flash", "gemini-3.8-flash", "gemini-3.5-flash")
 ASK = ("This is the sound of a short piece of GTA gameplay. Answer in JSON with three true or false values. "
        "music: any song, radio station, soundtrack or background music can be heard, even quietly. "
        "person: a YouTuber, streamer or narrator talks over the game (voices of characters and people inside the game do not count). "
@@ -40,27 +41,69 @@ def fetch(vid, at, sec, out):
 
 
 def listen(wav):
-    """(can it be used, why). Never used without having been checked."""
+    """(can it be used, why). None instead of False: Google never answered, so it can be asked again later. Never used without having been checked."""
     import requests
     key = os.environ.get("GEMINI_API_KEY", "")
     if not key:
-        return False, "no GEMINI_API_KEY"
-    small = wav.with_suffix(".mp3")
+        return None, "could not check it (no GEMINI_API_KEY)"
+    small, why = wav.with_suffix(".mp3"), ""
     try:
         E.ffmpeg("-i", wav, "-ac", "1", "-b:a", "64k", small)
-        r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent", headers={"x-goog-api-key": key}, timeout=120, json={
-            "contents": [{"role": "user", "parts": [{"text": ASK}, {"inlineData": {"mimeType": "audio/mp3", "data": base64.b64encode(small.read_bytes()).decode()}}]}],
-            "generationConfig": {"responseMimeType": "application/json", "responseSchema": {
-                "type": "OBJECT", "properties": {k: {"type": "BOOLEAN"} for k in ("music", "person", "game")}, "required": ["music", "person", "game"]}}})
-        if r.status_code != 200:
-            return False, f"could not check it ({r.status_code} {' '.join(r.text.split())[:140]})"
-        v = json.loads("".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"] if not p.get("thought")))
-    except (requests.RequestException, KeyError, IndexError, ValueError) as e:
-        return False, f"could not check it ({str(e)[:140]})"
+        body = {"contents": [{"role": "user", "parts": [{"text": ASK}, {"inlineData": {"mimeType": "audio/mp3", "data": base64.b64encode(small.read_bytes()).decode()}}]}],
+                "generationConfig": {"thinkingConfig": {"thinkingLevel": "low"}, "responseMimeType": "application/json", "responseSchema": {
+                    "type": "OBJECT", "properties": {k: {"type": "BOOLEAN"} for k in ("music", "person", "game")}, "required": ["music", "person", "game"]}}}
+        for turn in range(6):                                # Dec 31: it was asked once and two good sounds were lost to a slow answer
+            if turn:
+                time.sleep((0, 5, 15, 30, 60, 90)[turn])
+            try:
+                r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{MODELS[turn % len(MODELS)]}:generateContent", headers={"x-goog-api-key": key}, timeout=60, json=body)
+                if r.status_code != 200:
+                    why = f"{r.status_code} {' '.join(r.text.split())[:140]}"
+                    continue
+                v = json.loads("".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"] if not p.get("thought")))
+                bad = [w for k, w in (("music", "a song in it"), ("person", "someone talking over it")) if v[k]] + ([] if v["game"] else ["no game sounds"])
+                return not bad, ", ".join(bad) or "good"
+            except (requests.RequestException, KeyError, IndexError, ValueError, TypeError) as e:
+                why = str(e)[:140]
     finally:
         small.unlink(missing_ok=True)
-    bad = [w for k, w in (("music", "a song in it"), ("person", "someone talking over it")) if v[k]] + ([] if v["game"] else ["no game sounds"])
-    return not bad, ", ".join(bad) or "good"
+    return None, f"could not check it ({why})"
+
+
+def rescue(r, file):
+    """A clean reel whose sounds were never checked: finds the frame each clip starts at in its video and tries the sounds again.
+    Returns (new file with the sounds or None, panels with a good sound, everything checked)."""
+    import numpy as np
+    parts, sounds, done = [], {}, True
+    for i, s in enumerate(r["sources"]):
+        part, long, wav = E.WORK / f"sr_part{i}.mp4", E.WORK / f"sr_long{i}.mp4", E.WORK / f"sr_sound{i}.wav"
+        E.ffmpeg("-i", file, "-map", f"0:v:{i}", "-c", "copy", part)
+        parts.append(part)
+        try:
+            at = s.get("at")
+            if at is None:
+                a = max(0, min(int(s["t"] - E.RAW / 2), int(E.info(s["video"])["dur"] - E.RAW - 1)))
+                E.clip({"vid": s["video"], "t": s["t"]}, long, a, E.RAW)
+                x, y = E.tiny(part, "null"), E.tiny(long, "null")
+                pick = np.arange(3, len(x) - 3, 10)
+                sure = [float((x[pick] * y[pick + o]).sum(1).mean()) for o in range(max(0, len(y) - len(x) + 1))]
+                if not sure or max(sure) < 0.6:
+                    raise E.Skip(f"could not find the same moment again ({max(sure or [0]):.2f})")
+                at = s["at"] = round(a + int(np.argmax(sure)) / 30, 2)
+            ok, how = listen(fetch(s["video"], at, r["sec"], wav))
+        except (E.Skip, OSError, KeyError, ValueError) as e:
+            ok, how = None, str(e)[:160]
+        print(f"      {s['game']} sound: {how}", flush=True)
+        done = done and ok is not None
+        if ok:
+            sounds[i] = wav
+    new = None
+    if sounds:
+        new = E.WORK / f"{r['file'][:-4]}s.mp4"
+        E.pack(parts, new, [sounds[i] for i in sorted(sounds)])
+    for f in E.WORK.glob("sr_*"):
+        f.unlink(missing_ok=True)
+    return new, sorted(sounds), done
 
 
 def turns(have, sec):

@@ -1185,14 +1185,15 @@ def make_one(st, topic):
     final = WORK / name
     sec = LONG if topic in ACTION else CLIP
     from engine import gamesound                             # Dec 30: the sound of each game, when it has no song and nobody talking
-    sounds = {}
+    sounds, checked = {}, True
     for i, (g, m) in enumerate(zip(games, chosen)):
         wav = WORK / f"sound_{i}.wav"
         try:
             ok, how = gamesound.listen(gamesound.fetch(m["vid"], m["at"], sec, wav))
         except (Skip, OSError, KeyError, ValueError) as e:
-            ok, how = False, str(e)[:120]
+            ok, how = None, str(e)[:120]
         print(f"      {g} sound: {how}", flush=True)
+        checked = checked and ok is not None
         if ok:
             sounds[i] = wav
     pack(parts, final, list(sounds.values()))
@@ -1200,10 +1201,10 @@ def make_one(st, topic):
         p.unlink(missing_ok=True)
     upload_asset(final)
     final.unlink(missing_ok=True)
-    return {"v": 2, "raw": True, "start": start, "look": LOOK, "sec": sec, "sound": list(sounds), "key": topic, "n": n, "file": name, "label": label, "emoji": emoji, "music": track, "games": games,
+    return {"v": 2, "raw": True, "start": start, "look": LOOK, "sec": sec, "sound": list(sounds), "checked": checked, "key": topic, "n": n, "file": name, "label": label, "emoji": emoji, "music": track, "games": games,
             "credits": ", ".join(dict.fromkeys(f"{m['ch'].strip()} on YouTube" for m in chosen if m.get("ch"))),
             "tod": [m["tod"] for m in chosen], "scores": [m["s"] for m in chosen], "made": date.today().isoformat(),
-            "sources": [{"game": g, "video": m["vid"], "t": m["t"]} for g, m in zip(games, chosen)]}
+            "sources": [{"game": g, "video": m["vid"], "t": m["t"], "at": m.get("at")} for g, m in zip(games, chosen)]}
 
 
 def make_many(n, only=None):
@@ -1453,6 +1454,42 @@ def restyle():
         return False
 
 
+def sounds():
+    """Tries again the game sounds that Google never got to check, in the waiting clean reels."""
+    import requests
+    from engine import gamesound
+    WORK.mkdir(parents=True, exist_ok=True)
+    st = load_stock()
+    CROP.update(st["crop"])
+    names = {r["file"] for r in waiting()}
+    todo = [r for r in st["made"] if r["file"] in names and r.get("raw") and not r.get("checked")]
+    print(f"      {len(todo)} reels with sounds to check again", flush=True)
+    for r in todo:
+        print(f"   {r['label']} {r['n']}", flush=True)
+        old, new = WORK / f"sound_{r['file']}", None
+        try:
+            got = requests.get(URL.format(r["file"]), timeout=300)
+            got.raise_for_status()
+            old.write_bytes(got.content)
+            new, have, done = gamesound.rescue(r, old)
+            if new and len(have) >= len(r.get("sound") or []):
+                upload_asset(new)
+                subprocess.run(["git", "pull", "--rebase", "--autostash"], cwd=ROOT, capture_output=True, timeout=90)
+                if r["file"] in load_state()["used"]:        # it posted in the meantime: swapping it now would post it twice
+                    print("      just posted, left alone")
+                    continue
+                r["file"], r["sound"] = new.name, have
+            r["checked"] = done
+            save_stock(st)
+            push_stock()
+        except (Skip, OSError, ValueError, KeyError, subprocess.TimeoutExpired) as e:
+            print(f"      left as it is ({str(e)[:160]})", flush=True)
+        finally:
+            for f in (old, new):
+                if f:
+                    f.unlink(missing_ok=True)
+
+
 def watch():
     """The newest clean reel as it will post (without the start and end)."""
     import requests
@@ -1518,13 +1555,19 @@ if __name__ == "__main__":
     ap.add_argument("--only", nargs="*", choices=list(TOPICS))
     ap.add_argument("--left", action="store_true")
     ap.add_argument("--restyle", action="store_true", help="the waiting reels get the newest design, same clips (before --make)")
+    ap.add_argument("--sounds", action="store_true", help="tries again the game sounds that could not be checked, in the reels already made")
     ap.add_argument("--watch", action="store_true", help="the newest reel with the design and the sounds on it, opened here; posts nothing")
     ap.add_argument("--background", action="store_true", help="with --make: keeps going with the terminal closed")
     ap.add_argument("--status", action="store_true", help="is it running, and its last lines")
     ap.add_argument("--stop", action="store_true", help="stops the background run cleanly")
     a = ap.parse_args()
-    if a.watch:
-        watch()
+    if a.sounds or a.watch:
+        if a.sounds and running() not in (None, os.getpid()):
+            raise SystemExit("      already running in the background. Stop it first: python -m engine.evolution --stop")
+        if a.sounds:
+            sounds()
+        if a.watch:
+            watch()
     elif a.background or a.status or a.stop:
         background(a)
     elif a.make or a.restyle:
