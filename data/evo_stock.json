@@ -2483,6 +2483,60 @@
     }
    ],
    "checked": true
+  },
+  {
+   "v": 2,
+   "raw": true,
+   "start": 0.0,
+   "look": 3,
+   "sec": 20.0,
+   "sound": [
+    1
+   ],
+   "checked": true,
+   "key": "fivestar",
+   "n": 2,
+   "file": "evo_fivestar_2_20261231144001.mp4",
+   "label": "Max Wanted Level",
+   "emoji": "⭐",
+   "music": "gimme-that-groove.mp3",
+   "games": [
+    "GTA 6",
+    "GTA 5",
+    "GTA 4"
+   ],
+   "credits": "Bay Area Buggs on YouTube, Mike The Goon on YouTube, RaddGamerChickk on YouTube",
+   "tod": [
+    "day",
+    "day",
+    "day"
+   ],
+   "scores": [
+    6.0,
+    6.0,
+    5.0
+   ],
+   "made": "2026-12-31",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "OeMDO9hUuiw",
+     "t": 1272,
+     "at": 1267
+    },
+    {
+     "game": "GTA 5",
+     "video": "_QGyDCYIxtU",
+     "t": 344,
+     "at": 337
+    },
+    {
+     "game": "GTA 4",
+     "video": "PtaWk0eYQXE",
+     "t": 154,
+     "at": 149
+    }
+   ]
   }
  ],
  "spent": {
@@ -3631,6 +3685,67 @@
   ],
   "vQAUxORAdDg": [
    242
+  ],
+  "38DSzmnF0U0": [
+   782
+  ],
+  "g4Z66A3N_nY": [
+   193,
+   311
+  ],
+  "37UH--5Bbpc": [],
+  "iuHV4RKiYvQ": [
+   636
+  ],
+  "UZHKVsnpktQ": [
+   1035
+  ],
+  "BqIZPLgUwHg": [
+   44
+  ],
+  "l6mXzcMOdU4": [
+   151,
+   54,
+   258
+  ],
+  "_a-KBQj69ZI": [
+   104
+  ],
+  "1l8Rc6cKUpE": [
+   4160
+  ],
+  "Qura7jyirBY": [],
+  "2EPrBkJ-2W8": [
+   640,
+   293,
+   452,
+   55,
+   124,
+   551
+  ],
+  "0W7n4_HbWhk": [
+   480
+  ],
+  "9Rb5AcWxgi8": [
+   900
+  ],
+  "7DTELYhQTGs": [
+   392
+  ],
+  "PtaWk0eYQXE": [
+   154
+  ],
+  "IxvN1tz3bhI": [
+   537
+  ],
+  "OeMDO9hUuiw": [
+   1272
+  ],
+  "ChTT5jx_qX0": [
+   138
+  ],
+  "_QGyDCYIxtU": [
+   344
   ]
  }
 }
