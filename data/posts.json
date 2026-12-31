@@ -3962,5 +3962,25 @@
     "posted_at": "2026-12-30T23:26:42+00:00",
     "url": "https://www.youtube.com/watch?v=rWVgeryWS_w",
     "slot": "waited"
+  },
+  "evo__army_1": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=-U4r_EXeRD4",
+      "facebook": "https://www.facebook.com/reel/1699664092174822",
+      "tiktok": "https://www.tiktok.com/@vicestories.hq/video/7725269918152756498",
+      "instagram": "https://www.instagram.com/reel/DhmBVi2in2P/"
+    },
+    "title": "GTA 6 vs GTA 4 vs GTA 3: Fighting the Army 🪖",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b35ac30af69583eb265ff4e",
+    "posted_at": "2026-12-31T01:13:25+00:00",
+    "url": "https://www.youtube.com/watch?v=-U4r_EXeRD4",
+    "slot": "waited"
   }
 }
