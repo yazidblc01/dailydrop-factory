@@ -2642,11 +2642,14 @@
    "start": 0.0,
    "look": 3,
    "sec": 20.0,
-   "sound": [],
-   "checked": false,
+   "sound": [
+    1,
+    2
+   ],
+   "checked": true,
    "key": "shootout",
    "n": 2,
-   "file": "evo_shootout_2_20261231150909.mp4",
+   "file": "evo_shootout_2_20261231150909s.mp4",
    "label": "Shootouts",
    "emoji": "🔫",
    "music": "uk-grime.mp3",
