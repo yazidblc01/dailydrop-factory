@@ -4002,5 +4002,25 @@
     "posted_at": "2026-12-31T20:11:34+00:00",
     "url": "https://www.youtube.com/watch?v=ArZj5iRToh0",
     "slot": "waited"
+  },
+  "story__20261231__36": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=Edqu9ztXLRU",
+      "facebook": "https://www.facebook.com/reel/1520994030136308",
+      "tiktok": "https://www.tiktok.com/@vicestories.hq/video/7725611120953789704",
+      "instagram": "https://www.instagram.com/reel/DhoYziGqvTX/"
+    },
+    "title": "GTA 6: Someone keeps stealing Jason's chips 🍟",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b36e2657ec6c872385f4e91",
+    "posted_at": "2026-12-31T23:17:01+00:00",
+    "url": "https://www.youtube.com/watch?v=Edqu9ztXLRU",
+    "slot": "waited"
   }
 }
