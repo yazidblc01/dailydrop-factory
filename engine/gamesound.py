@@ -1,5 +1,5 @@
 """The real sound of each game in a GTA Evolution reel (Dec 30 2026). The games take turns, oldest first and GTA 6 last (the longest, it has the
-big moment), and a speaker next to the name shows which one you hear. Google listens to every sound first: songs (copyright) and people
+big moment), under our music, which stays on top (Dec 31). Google listens to every sound first: songs (copyright) and people
 talking over the game are never used. No good sound for a game: the music plays there."""
 import base64
 import json
@@ -119,32 +119,14 @@ def turns(have, sec):
     return out
 
 
-def speaker(game, top, first, out):
-    """The game you hear: a speaker after its name."""
-    from PIL import Image, ImageDraw
-    im = Image.new("RGBA", (E.W * 2, 1920 * 2), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    name = E.GAMES[game][2]
-    size = 112 if len(name) < 4 else 84
-    x = 84 + d.textlength(name, font=E.font("kaushan-script-latin-400-normal.ttf", size)) + 46
-    y = (E.PANELS[0] + 125 if first else top + 26) + size * 0.72
-    s = lambda *v: [q * 2 for q in v]
-    d.ellipse(s(x, y - 42, x + 84, y + 42), fill=(255, 255, 255, 255))
-    pink = (255, 45, 120, 255)
-    d.polygon(s(x + 18, y - 10, x + 29, y - 10, x + 43, y - 23, x + 43, y + 23, x + 29, y + 10, x + 18, y + 10), fill=pink)
-    for r in (12, 23):
-        d.arc(s(x + 45 - r, y - r, x + 45 + r, y + r), -48, 48, fill=pink, width=11)
-    im.resize((E.W, 1920), Image.LANCZOS).save(out)
-
-
 def mix(sounds, sec, track, start, out):
-    """sounds: {panel: wav}. The turns with short crossfades, the music quiet under them, normal where nothing else plays."""
+    """sounds: {panel: wav}. The turns with short crossfades, our music at its normal loudness on top of them."""
     t = turns(sounds, sec)
     music = E.ROOT / "video" / "public" / "music" / track
-    fc = f"[0:a]atrim=0:{sec},volume={0.07 if t else 0.5},afade=t=out:st={sec - 1:.1f}:d=1[m];"
+    fc = f"[0:a]atrim=0:{sec},volume=0.5,afade=t=out:st={sec - 1:.1f}:d=1[m];"
     for k, (i, a, b) in enumerate(t):
         a2, b2 = max(0, a - 0.12), min(sec, b + 0.12)
-        fc += (f"[{k + 1}:a]atrim={a2:.2f}:{b2:.2f},asetpts=PTS-STARTPTS,afade=t=in:d={0.24 if a else 0.05},afade=t=out:st={b2 - a2 - 0.24:.2f}:d=0.24,"
+        fc += (f"[{k + 1}:a]atrim={a2:.2f}:{b2:.2f},asetpts=PTS-STARTPTS,volume=0.45,afade=t=in:d={0.24 if a else 0.05},afade=t=out:st={b2 - a2 - 0.24:.2f}:d=0.24,"
                f"adelay={int(a2 * 1000)}:all=1[s{k}];")
     fc += "[m]" + "".join(f"[s{k}]" for k in range(len(t))) + f"amix=inputs={len(t) + 1}:normalize=0:duration=first,alimiter=limit=0.93:level=0[a]"
     E.ffmpeg("-ss", start, "-i", music, *sum([["-i", str(sounds[i])] for i, _, _ in t], []), "-filter_complex", fc, "-map", "[a]", "-t", sec, "-c:a", "aac", "-b:a", "192k", out)
@@ -152,24 +134,11 @@ def mix(sounds, sec, track, start, out):
 
 
 def reel(parts, games, sounds, track, start, out, sec):
-    """The stacked reel with the games' own sounds and the speaker moving from game to game."""
-    aud, quiet = E.WORK / f"{out.stem}_mix.m4a", E.WORK / f"{out.stem}_plain.mp4"
-    pics = []
+    """The stacked reel with the games' own sounds under our music. Nothing on screen shows which game you hear (Dec 31)."""
+    aud = E.WORK / f"{out.stem}_mix.m4a"
     try:
         t = mix(sounds, sec, track, start, aud)
-        E.stack(parts, games, None, 0, quiet if t else out, sec, sound=aud)
-        if not t:
-            return t
-        fc, last = "", "0:v"
-        for k, (i, a, b) in enumerate(t):
-            p = E.WORK / f"{out.stem}_sp{k}.png"
-            speaker(games[i], E.layout(len(games))[i][0], i == 0, p)
-            pics.append(p)
-            fc += f"[{last}][{k + 1}:v]overlay=0:0:enable='gte(t,{a})*lt(t,{b})'[o{k}];"
-            last = f"o{k}"
-        E.ffmpeg("-i", quiet, *sum([["-i", str(p)] for p in pics], []), "-filter_complex", fc.rstrip(";"), "-map", f"[{last}]", "-map", "0:a", "-c:v", "libx264", "-preset", "veryfast",
-                 "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", out, timeout=300)
+        E.stack(parts, games, None, 0, out, sec, sound=aud)
         return t
     finally:
-        for f in (aud, quiet, *pics):
-            f.unlink(missing_ok=True)
+        aud.unlink(missing_ok=True)
