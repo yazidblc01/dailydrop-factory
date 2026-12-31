@@ -2687,6 +2687,60 @@
      "at": 533
     }
    ]
+  },
+  {
+   "v": 2,
+   "raw": true,
+   "start": 0.0,
+   "look": 3,
+   "sec": 20.0,
+   "sound": [
+    2
+   ],
+   "checked": false,
+   "key": "shootout",
+   "n": 3,
+   "file": "evo_shootout_3_20261231152500.mp4",
+   "label": "Shootouts",
+   "emoji": "🔫",
+   "music": "lonerism.mp3",
+   "games": [
+    "GTA 6",
+    "GTA 5",
+    "GTA Vice City"
+   ],
+   "credits": "IGN on YouTube, Mike The Goon on YouTube, Kahani Ki Duniya on YouTube",
+   "tod": [
+    "day",
+    "day",
+    "day"
+   ],
+   "scores": [
+    8.0,
+    8.0,
+    7.0
+   ],
+   "made": "2026-12-31",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "GFtmqG_zH14",
+     "t": 1009,
+     "at": 1005
+    },
+    {
+     "game": "GTA 5",
+     "video": "_QGyDCYIxtU",
+     "t": 20,
+     "at": 13
+    },
+    {
+     "game": "GTA Vice City",
+     "video": "hawZr6BZuQ4",
+     "t": 282,
+     "at": 273
+    }
+   ]
   }
  ],
  "spent": {
@@ -3356,7 +3410,8 @@
   "1_LUE3Qe87o": [
    1123,
    177,
-   315
+   315,
+   571
   ],
   "nJLfYz7X8sE": [
    143,
@@ -3524,7 +3579,8 @@
   "hawZr6BZuQ4": [
    133,
    25,
-   222
+   222,
+   282
   ],
   "MvtQi3J_yho": [
    569,
@@ -3641,7 +3697,8 @@
   "r1SBvToXKYM": [
    201,
    64,
-   426
+   426,
+   328
   ],
   "W4hxBtdKo1s": [
    70
@@ -3668,7 +3725,9 @@
    54
   ],
   "MuyCQeEkqDM": [
-   751
+   751,
+   204,
+   65
   ],
   "O9lWGEUcIPg": [
    113,
@@ -3799,10 +3858,12 @@
    160
   ],
   "GFtmqG_zH14": [
-   109
+   109,
+   1009
   ],
   "o4x3OLT1BCQ": [
-   154
+   154,
+   243
   ],
   "bWaFHLqamcc": [
    730
@@ -3903,7 +3964,8 @@
    138
   ],
   "_QGyDCYIxtU": [
-   344
+   344,
+   20
   ],
   "GHTe6T2S5uM": [
    346
@@ -3919,6 +3981,12 @@
   ],
   "-rIpDoBnN30": [
    538
+  ],
+  "pAO9ZtHBTYI": [
+   237
+  ],
+  "1XtArGfYHIc": [
+   44
   ]
  }
 }
