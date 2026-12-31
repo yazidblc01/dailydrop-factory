@@ -2537,6 +2537,49 @@
      "at": 149
     }
    ]
+  },
+  {
+   "v": 2,
+   "raw": true,
+   "start": 0.0,
+   "look": 3,
+   "sec": 20.0,
+   "sound": [],
+   "checked": true,
+   "key": "fivestar",
+   "n": 3,
+   "file": "evo_fivestar_3_20261231145408.mp4",
+   "label": "Max Wanted Level",
+   "emoji": "⭐",
+   "music": "quirky-trap.mp3",
+   "games": [
+    "GTA 6",
+    "GTA 4"
+   ],
+   "credits": "Bay Area Buggs on YouTube, KenzuGaming on YouTube",
+   "tod": [
+    "day",
+    "day"
+   ],
+   "scores": [
+    5.0,
+    5.0
+   ],
+   "made": "2026-12-31",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "OeMDO9hUuiw",
+     "t": 437,
+     "at": 422
+    },
+    {
+     "game": "GTA 4",
+     "video": "Qura7jyirBY",
+     "t": 341,
+     "at": 336
+    }
+   ]
   }
  ],
  "spent": {
@@ -3385,7 +3428,8 @@
   "PMufbhK7JMw": [
    318,
    83,
-   250
+   250,
+   171
   ],
   "5odeH2DtUAA": [
    707,
@@ -3714,7 +3758,9 @@
   "1l8Rc6cKUpE": [
    4160
   ],
-  "Qura7jyirBY": [],
+  "Qura7jyirBY": [
+   341
+  ],
   "2EPrBkJ-2W8": [
    640,
    293,
@@ -3739,7 +3785,8 @@
    537
   ],
   "OeMDO9hUuiw": [
-   1272
+   1272,
+   437
   ],
   "ChTT5jx_qX0": [
    138
