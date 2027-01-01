@@ -3295,6 +3295,59 @@
      "at": 228
     }
    ]
+  },
+  {
+   "v": 2,
+   "raw": true,
+   "start": 0.0,
+   "look": 3,
+   "sec": 20.0,
+   "sound": [],
+   "checked": false,
+   "twice": true,
+   "key": "sniper",
+   "n": 4,
+   "file": "evo_sniper_4_20270101183132.mp4",
+   "label": "Snipers",
+   "emoji": "🎯",
+   "music": "quirky-trap.mp3",
+   "games": [
+    "GTA 6",
+    "GTA San Andreas",
+    "GTA 3"
+   ],
+   "credits": "Madd Jason on YouTube, Joel Johnson on YouTube, D Money 1896 on YouTube",
+   "tod": [
+    "night",
+    "day",
+    "night"
+   ],
+   "scores": [
+    8.0,
+    8.0,
+    8.0
+   ],
+   "made": "2027-01-01",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "6lOIeu55-8g",
+     "t": 1052,
+     "at": 1039
+    },
+    {
+     "game": "GTA San Andreas",
+     "video": "wvzz3CGWr5c",
+     "t": 111,
+     "at": 96
+    },
+    {
+     "game": "GTA 3",
+     "video": "38seiUh0Q1I",
+     "t": 602,
+     "at": 587
+    }
+   ]
   }
  ],
  "spent": {
@@ -4563,7 +4616,8 @@
    44
   ],
   "wvzz3CGWr5c": [
-   42
+   42,
+   111
   ],
   "Ime1s2oikOs": [
    41
@@ -4696,6 +4750,12 @@
   ],
   "O0f5JMt3v-o": [
    474
+  ],
+  "6lOIeu55-8g": [
+   1052
+  ],
+  "38seiUh0Q1I": [
+   602
   ]
  }
 }
