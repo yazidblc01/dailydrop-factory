@@ -59,6 +59,7 @@ CAST = {
     "Mo": ("male", "A picky, grumpy mechanic in his 50s with a rough, growling voice, never happy with anything."),
     "Randy": ("male", "A pushy used car salesman in his 40s with a fast, bright, slippery voice and a fake friendly laugh."),
     "Yasmani": ("male", "A charming Cuban shop owner in his 40s with a warm, playful voice and a strong Cuban accent, always selling a story."),
+    "Unknown": ("male", "A very polite, soft spoken bank manager around 60 with a gentle, precise, friendly American voice, calm and helpful no matter what."),
     "Evelyn": ("female", "A snobby antiques dealer in her 60s with an elegant, precise, old money American voice, faintly disgusted."),
 }
 # one request with three lines acted three ways: tells us if a designed voice can do a whole story in one go

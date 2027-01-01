@@ -28,9 +28,10 @@ def spoken(m):
     t = re.sub(r"\bI'(M|LL|VE|D)\b", lambda x: x.group(0)[:2] + x.group(1).lower(), t)
     t = re.sub(r"\?{2,}", "?", t)
     if t and t[-1] not in ".?!\"":
-        ask = re.search(r"(?:^|[.?!] )(?:(?:so|honey|and|oh|then|wait)[, ]+)?(who|whose|what|what's|where|when|why|how|how's|is|are|did|do|does|can|which|who's)\b[^.?!]*$", t, re.I)
+        ask = re.search(r"(?:^|[.?!] )(?:(?:so|honey|and|oh|then|wait|jason|cal|andy|brian|lori|nate|vicki|shirley|lucia|sir|babe|bro)[, ]+)?(who|whose|what|what's|where|when|why|how|how's|is|are|was|were|did|do|does|can|which|who's)\b[^.?!]*$|\b(?:what|who|when|where|why|how long)$", t, re.I)
         t += "?" if ask else "!" if re.search(r"shout|scream|yell|excited|amazed", m.get("how", "")) else "."
     t = re.sub(r"\bi\b", "I", t)
+    t = re.sub(r"\b(jason|lucia|cal|brian|nate|andy|mandy|lori|shirley|raul|mia|boobie|vicki|debbie|richard)\b", lambda x: x.group(0).capitalize(), t)
     return re.sub(r"(^|[.?!]\s+)([a-z])", lambda x: x.group(1) + x.group(2).upper(), t)
 
 
