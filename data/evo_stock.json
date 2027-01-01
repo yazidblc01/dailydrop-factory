@@ -3242,6 +3242,59 @@
      "at": 213
     }
    ]
+  },
+  {
+   "v": 2,
+   "raw": true,
+   "start": 0.0,
+   "look": 3,
+   "sec": 20.0,
+   "sound": [],
+   "checked": false,
+   "twice": true,
+   "key": "sniper",
+   "n": 3,
+   "file": "evo_sniper_3_20270101182414.mp4",
+   "label": "Snipers",
+   "emoji": "🎯",
+   "music": "quirky-trap.mp3",
+   "games": [
+    "GTA 6",
+    "GTA 4",
+    "GTA 3"
+   ],
+   "credits": "Literally GTA6 on YouTube, Glaciercano on YouTube, Thomasj88m on YouTube",
+   "tod": [
+    "day",
+    "day",
+    "night"
+   ],
+   "scores": [
+    8.0,
+    7.0,
+    8.0
+   ],
+   "made": "2027-01-01",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "FZFyFndt89Y",
+     "t": 757,
+     "at": 742
+    },
+    {
+     "game": "GTA 4",
+     "video": "O0f5JMt3v-o",
+     "t": 474,
+     "at": 469
+    },
+    {
+     "game": "GTA 3",
+     "video": "n1gGRJyuF8M",
+     "t": 237,
+     "at": 228
+    }
+   ]
   }
  ],
  "spent": {
@@ -4019,7 +4072,8 @@
    819,
    611,
    888,
-   700
+   700,
+   237
   ],
   "PYNfLs7uyGc": [
    495
@@ -4293,7 +4347,8 @@
    658,
    835,
    354,
-   924
+   924,
+   757
   ],
   "83omOU_nzbM": [
    121,
@@ -4635,6 +4690,12 @@
   "iWABgmy5vFs": [
    712,
    623
+  ],
+  "V5DbMzCDRI0": [
+   12
+  ],
+  "O0f5JMt3v-o": [
+   474
   ]
  }
 }
