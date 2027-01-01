@@ -12,24 +12,16 @@ The reel (video/src/ed/ViceStory.tsx), 1080x1920, about 55 to 60 s:
   the background          2 to 4 GTA 6 stream clips that pass a clean check (no face, chat or subtitles), full width, muted
   sound                   music under it, a sent / received sound per message, a hit on each reveal
 
-The story follows the Textify structure. Outline first: the writer pitches 5 plots, an editor picks the tightest one, then
-the writer turns it into messages and a judge checks them (one rewrite if a score is under 7):
-  bombshell, a half answer, 2 rounds of escalation ("there's more"), the WHY mystery with 3 reveals that each flip the story,
-  then the consequence and an unrepentant last line that pays off the title.
-
-Dec 25: the scripts got simpler and less alike. Over half the last 29 titles said "finally" and most Jason & Lucia plots were a
-robbery with a twist too long to follow. Now every story gets its own SUBJECT and SHAPE in turn, the truth must fit in 25 words, a
-judge also scores "would a friend retell it in one sentence", and titles read like gossip with the name in it. Stories written by
-hand (data/vicestory_ready.json, both parts of the Destiny one) post first.
+Jan 1 2027: every story is written ahead by Claude in the chat and waits in data/vicestory_ready.json. The automatic writer (Opus, about
+$25 a month) is removed. No story left: a GTA Evolution reel posts instead (engine/waited.py), with a Telegram message.
 
 Casts: 26 real GTA 6 pairs, spoiler-free. Jason & Lucia every other episode, the others take turns in between.
 
-    python -m engine.vicestory --dry      writes the story and prints it, nothing rendered
+    python -m engine.vicestory --dry      prints the next story, nothing rendered
     python -m engine.vicestory            renders media/story__<date>__<n>/final.mp4 for review (state not saved, not posted)
 """
 import argparse
 import json
-import os
 import random
 import re
 import subprocess
@@ -39,8 +31,6 @@ from config import DATA_DIR, MEDIA_DIR
 from engine.render import PUBLIC, VIDEO_DIR
 
 STATE = DATA_DIR / "vicestory.json"
-WRITER = "claude-opus-5-5"          # the writing is the whole show: the strongest model writes it
-CHECKER = "claude-sonnet-5-5"
 READY = DATA_DIR / "vicestory_ready.json"   # written by hand, posted first, in order
 HOLD = 2.6                          # seconds on the last message before the outro
 
@@ -193,184 +183,6 @@ CASTS = [
      "bits": ["Donnie's trailer is a mess", "Donnie flirted with Lucia at the bar"]},
 ]
 
-# real things from GTA 6's world, always as real life, never as a game mechanic; each story gets a few at random, uses one at most
-WORLD = [
-    "a dog in goggles that drives a jet ski (people call it Cool Dog, it goes to 'Dog Island')",
-    "cats that attack anyone who steals their owner's car", "alligators show up in pools, golf courses and driveways",
-    "Bigfoot rumors in the woods up by Mount Kalaga", "furries are banned in Leonida and secretly run a cult called the Furverts",
-    "cameras everywhere: cops track your car and your outfit, so you change both", "car repairs are absurdly expensive",
-    "everyone doomscrolls and fights in the comments", "gold teeth are a big trend", "Burger Shot",
-    "a robber so cowardly he apologizes to the cashier", "a cop's sobriety test that turned into a dance and then a date",
-    "a hungover stranger who fell asleep in someone else's car", "a living statue the cops want to arrest for taking tips",
-    "a guy balancing on a bridge railing for views", "the swamp weatherman whose love life is on air",
-    "the radio DJs who never stop talking", "the Leonida Keys, Port Gellhorn, Ambrosia, the Grassrivers swamps",
-    "a guy who sells the meat of whatever he finds on the road",
-    # Dec 23: real GTA 6 places, brands and side characters (early game, no story spoilers)
-    "Cellerica, a 'wellness' vape company that recruits like a cult", "Megamundo, the huge TV network, and its telenovelas",
-    "Andrés de León, the most famous telenovela star in Vice City", "the Thrillbillies dirt bike crew at the Thrillbilly Mud Club",
-    "Ajax Gym, where bodybuilders lift all day", "BuckMe, the app everyone uses to send and request money",
-    "the Starlet Motel near Port Gellhorn (thin walls, strange neighbors)", "the Rusty Anchor bar in Key Lento",
-    "Manatee's Rest, a bar and grill in Key Lento", "the Salty Squid bar", "Three Sheets Liquor",
-    "Kirk, a hunter searching the Mariana County swamps for the Skunk Ape", "Scarlet Sun, a spirit medium who gives aura readings",
-    "Dodos Rising, an animal-rights group led by Mother Dodo Yvonne", "Mo' Money Music, a rival record label",
-    "Tropik Haze, a vape shop in Little Cuba", "Coastal Auto Care, Joey's garage in Key Lento",
-    "McKittrick Farm in Kelly County, with a crop duster", "Giorgio Gallo, a spoiled shipping heir with a yacht",
-    "the Eris sneaker store", "Little Cuba, Capri, La Perle and Balsero, parts of Vice City", "Sinfrontera National Bank",
-    "Island Dreams dive shop and the sunken treasure off Key Lento",
-]
-
-# what the story is about and how it's built: both take turns, on different cycles, so two stories in a row never feel the same
-SUBJECTS = [
-    "someone (or something) is in the house", "a pet, or an animal that is NOT the pet they think it is", "food somebody ate and shouldn't have",
-    "a phone in the wrong hands", "a mom who finds out", "a crush, a date or a secret admirer", "something keeps moving, vanishing or coming back",
-    "a birthday, a surprise or a present that goes wrong", "a favor for a friend that got out of hand", "a car that isn't theirs",
-    "someone who doesn't understand how a gadget works", "a prank that worked too well", "someone pretending to be someone else", "running or hiding from someone right now",
-]
-SHAPES = [
-    "CONFESSION: the guilty one opens with it, and the truth gets worse every time the other one asks",
-    "CAUGHT: the other one opens with proof (a photo, a receipt, a location) and the guilty one's excuses are all true, which is worse",
-    "TABLES TURNED: halfway, the one asking the questions turns out to be the guiltier one",
-    "LIVE: it's happening right now while they text, with a clock running (someone is at the door, dinner is in 10 minutes)",
-    "BOTH LYING: each one hides half of the same secret, and the two halves only make sense together at the end",
-    "WRONG ABOUT EVERYTHING: the other one guesses the truth three times, each guess sounds right, each one is wrong",
-]
-
-EXAMPLE = """J: babe I got arrested today / L: WHAT?! / L: for what?? / J: robbing a bank / L: JASON. you PROMISED / L: you said you got a real job /
-J: I did / L: then why were you robbing a bank?? / J: it's complicated / L: uncomplicate it RIGHT NOW / J: ok so I walked in with a ski mask /
-J: yelled everybody get down / J: filled a bag with cash / J: and ran out the back / L: JASON!! / J: but babe that's not the worst part /
-L: how is that NOT the worst part / J: then I came back in through the front / J: tackled the robber / J: and gave all the money back /
-L: ...you tackled YOURSELF?? / J: I took the mask off first / L: WHY / J: remember the real job you made me get? / L: security guard at Vice City Bank /
-J: the manager pays $500 for every robbery the guard stops / L: oh my god / J: nobody was robbing it babe / J: I had to make my own opportunities /
-L: how many times / J: this month? / L: JASON HOW MANY / J: 11 / J: I'm employee of the month 🏆 / L: so how did you get caught /
-J: I stopped a robbery on my day off / J: the manager got suspicious / L: you're going to prison / J: nah I'm already out / L: HOW /
-J: the manager bailed me out / L: why would he do that / J: he wants 50% / J: we start monday 😎
-(title: "He finally got a real job 💼")"""
-
-EXAMPLE_2 = """J: babe I need to confess something / J: I've been texting another girl / L: I know / J: you KNOW?? / L: her name is Destiny /
-J: HOW do you know that / L: because I'M Destiny / J: WHAT / L: I made a fake account to test you / J: did I pass / L: you told her you have a girlfriend /
-L: and that she's scary / J: scary in a hot way / L: ok that was cute / L: so I felt bad and quit after 3 days / J: 3 days? / J: babe /
-J: Destiny texted me this morning / L: Jason that's NOT me / J: then who have I been telling everything to / L: what does she ask you about /
-J: my day. my dreams / J: if I washed the boats / L: ...what boats / J: Brian's boats / J: she says men who wash boats are hot / L: how many did you wash /
-J: all 14 / L: oh no / L: I made that account on Brian's laptop / L: BRIAN IS DESTINY / J: no. Destiny loves my poems / L: you wrote your landlord POEMS?? /
-L: ok it's over. block him / J: can't / L: WHY / J: we have dinner friday / J: he's paying 😎
-(title: "Lucia caught Jason texting a girl 💔")"""
-
-EXAMPLE_3 = """(Lucia's phone, her mom is texting) M: Lucia why aren't you answering me / M: I called 14 times / T: who is this / M: I'm your MOTHER /
-T: lady I just stole this phone / M: what's your name / T: I'm not telling you that / M: WHAT. IS. YOUR. NAME. / T: Danny / M: does your mother know you
-steal phones Danny / T: ...no / M: have you eaten today / T: I had chips / M: chips is not dinner DANNY / M: bring the phone. dinner is at 6 /
-T: ma'am I'm a criminal / M: do criminals like lasagna / T: ...yes ma'am / L: hi mom it's really me. I got my phone back / M: I know. Danny brought it /
-L: why is he washing your dishes / M: he offered. did YOU ever offer? / L: he's wearing my pajamas / M: he's staying the week. you're on the couch 😘
-(title: "Someone stole Lucia's phone 📱")"""
-
-SYS = f"""You write one text conversation between two people that tells a short, very funny STORY, for a 60-second vertical
-video (TikTok, Reels, Shorts). Audience: KIDS and young teens, 10 to 16. The model is the viral "texting story" format (Textify: millions of
-views per video). The viewer reads every message, so every message must earn the next second.
-
-WHAT MAKES THESE GO VIRAL (follow all of it):
-1. It's a MYSTERY, not a joke. The first message is a bombshell that raises a question (why? how?). The answer is held
-   back until the very end. One-joke chats are flat: we need a story the viewer needs to finish.
-2. Half answers. The one with the secret answers in pieces ("yeah... for bullying"), never everything at once.
-3. Escalation, twice. The details come one short message at a time, each worse than the last (a staircase). Then a
-   cliffhanger line ("but that's not the worst part", "there's more") and a second, bigger round.
-4. Three reveals that each FLIP the story. In the second half the other person asks WHY, and the answer comes as 3 reveals.
-   Each reveal makes sense on its own and changes what we thought was happening (bully story: "Billy's my friend!" ->
-   "his DAD paid me $50" -> "the dad is our TEACHER"). The absurdity comes from LOGIC: every step follows from the last,
-   the chain is what gets crazy. Never random (no surprise animals, no weird names, no non sequiturs for laughs).
-5. The reactor is the viewer's voice: asks exactly what the viewer is wondering, reacts in CAPS, and once sums it up
-   ("let me get this straight..."). The guilty one stays calm and a little proud. That contrast is the comedy.
-6. Payoff: a consequence, then the guilty one is unrepentant, and the LAST message is the punchline that pays off the
-   title (bully story title "amazing side hustle 😎", last line "Worth it! Best $50 I ever made! 😎").
-7. Grounded: everyday stakes (a job, rent, family, an ex, school, money, the police) in Vice City, the GTA 6 world.
-   These are the real GTA 6 characters: their real personalities are the starting point and drive the comedy (what would
-   THIS person do?). Beyond that, invent freely: new pets, relatives, jobs, places, events. You can also build on ONE of
-   the real details given with the cast (or none), as everyday life.
-   Crime and chaos are welcome (robberies, cops, schemes, getaways), but nothing gory or graphic. Never meta: no game,
-   player, mission, NPC, streamer, wanted level or anything that breaks the world.
-
-WHAT WE KEEP GETTING WRONG (Dec 25, fix all of it):
-- Plots too long to follow. The whole truth fits in 25 words, or it's the wrong story. One lie, one place, 2 or 3 people. A friend must be
-  able to retell it in one sentence.
-- Always a robbery. Crime only when the SUBJECT given to you is crime. The best ones start from something the viewer knows: a jealous
-  girlfriend, a lie, rent, a mom, a boss.
-- Flat people. Both want something and both say things only THEY would say. Give the calm one a weird but honest logic, and the other one a
-  soft spot: one short moment where they almost forgive (a real feeling), right before the next blow.
-- Jokes from nowhere. Plant a small detail early that sounds like nothing ("if I washed the boats") and make it the key to the truth later.
-- Talking like a writer. No setups, no speeches, no explaining the joke. If a message only repeats shock ("WHAT", "NO WAY"), allow it twice
-  in the whole story; otherwise the reaction is a sharp question or a comeback.
-
-FOR KIDS (Dec 25, the most important rule; a story about a foam charity check and a tax write-off was a disaster): everything in the story is
-something a 10-year-old has seen with their own eyes: a phone, a mom, food, a pet, a car, a bed, a toilet, a birthday, a game, a scary noise. BANNED:
-taxes, insurance, charity, contracts, loans, courts, lawyers, parole, business deals, accounts, records, politics, anything a kid has to have
-explained. Ignore the characters' businesses. You must be able to DRAW every reveal: a tiger in a bathrobe, a man lifting a car over his head. The
-funniest thing is always a picture in the viewer's head, never a clever idea. Short, common words only.
-
-KEEP IT SIMPLE: the premise fits in one line a 13-year-old gets instantly ("he robbed a bank to win employee of the month").
-Each reveal is one short, clear sentence anyone gets on first read. No bookkeeping: no receipts, accounts, payment plans,
-paperwork or multi-step logistics the viewer has to track. If a reveal needs explaining, it's the wrong reveal.
-
-PACING (Dec 15: viewers leave around second 8): something new every 5 or 6 messages, never a stretch of small talk.
-The bombshell is message 1, a half answer by message 4, and the FIRST reveal (a hit) lands by message 8 at the latest.
-The other reveals follow every 6 to 8 messages.
-
-FORMAT: 34 to 42 messages. Texting style: lowercase is fine, CAPS for shock, a few emojis only at big moments. Each message
-2 to 12 words, most 3 to 8. One idea per message: whoever reveals sends 2 to 4 short messages in a row. Mark as "hit" the 3
-reveal messages and the last message (exactly 4 hits). No slurs, no sexual content, no drug details, no real politics, no
-real people.
-
-AN EXAMPLE AT THE QUALITY WE WANT (J = Jason, L = Lucia):
-{EXAMPLE}
-
-A SECOND EXAMPLE, drama instead of crime (study how "if I washed the boats" is planted, then becomes the answer):
-{EXAMPLE_2}
-
-A THIRD EXAMPLE, the closest to what we want now (kid-simple, sweet, every beat is a picture; T = the thief, M = the mom):
-{EXAMPLE_3}"""
-
-TOOL = {"name": "story", "description": "The text story.", "input_schema": {"type": "object", "properties": {
-    "secret": {"type": "string", "description": "plan the ending FIRST: the hidden truth behind the whole story, in 25 words at most"},
-    "reveals": {"type": "array", "items": {"type": "string"}, "description": "the 3 reveals in order, each one flipping what we thought"},
-    "title": {"type": "string", "description": "the post title, like gossip: says WHO and what went wrong, using the name of at least one of the two, never spoils a reveal, max 45 characters, ends with one emoji, e.g. 'Lucia caught Jason texting a girl 💔'. Never the word 'finally', never GTA (added later), "
-              "and never reuse the opening words of a recent title"},
-    "msgs": {"type": "array", "items": {"type": "object", "properties": {
-        "me": {"type": "boolean", "description": "true: sent by the phone owner (blue)"},
-        "text": {"type": "string"}, "hit": {"type": "boolean"}}, "required": ["me", "text", "hit"]}},
-    "description": {"type": "string", "description": "one teasing sentence for the caption, no spoilers"},
-    "pinned_comment": {"type": "string", "description": "a question that gets replies"}},
-    "required": ["secret", "reveals", "title", "msgs", "description", "pinned_comment"]}}
-
-CHECK = {"name": "verdict", "description": "Your verdict.", "input_schema": {"type": "object", "properties": {
-    "hook": {"type": "integer", "description": "1 to 10: would the first 3 messages stop a scroll?"},
-    "logic": {"type": "integer", "description": "1 to 10: does every step follow from the last (crazy by logic, not random)?"},
-    "flips": {"type": "integer", "description": "1 to 10: does each of the 3 reveals truly change what we thought?"},
-    "funny": {"type": "integer", "description": "1 to 10: is it actually funny, with a last line that lands and pays off the title?"},
-    "simple": {"type": "integer", "description": "1 to 10: would a 10-year-old get every word, see it like a cartoon and retell it in one sentence?"},
-    "real": {"type": "integer", "description": "1 to 10: do these sound like two real people with their own voices, not a writer?"},
-    "fix": {"type": "string", "description": "the 2 or 3 most important things to fix, concrete"}},
-    "required": ["hook", "logic", "flips", "funny", "simple", "real", "fix"]}}
-
-
-PITCH = {"name": "pitches", "description": "5 story pitches.", "input_schema": {"type": "object", "properties": {
-    "pitches": {"type": "array", "minItems": 5, "maxItems": 5, "items": {"type": "object", "properties": {
-        "secret": {"type": "string", "description": "the hidden truth behind the whole story, 25 plain words at most"},
-        "bombshell": {"type": "string", "description": "the first message"},
-        "reveals": {"type": "array", "items": {"type": "string"}, "description": "the 3 reveals, one short sentence each, each flipping what we thought"},
-        "last_line": {"type": "string", "description": "the final punchline message"},
-        "title": {"type": "string", "description": "like gossip: who and what went wrong, with a name, no spoiler, max 45 characters, never 'finally', ends with one emoji"}},
-        "required": ["secret", "bombshell", "reveals", "last_line", "title"]}}},
-    "required": ["pitches"]}}
-
-PICK = {"name": "pick", "description": "Your pick.", "input_schema": {"type": "object", "properties": {
-    "scores": {"type": "array", "items": {"type": "object", "properties": {
-        "logic": {"type": "integer", "description": "1 to 10: does every step follow, with no holes or hand-waving?"},
-        "flips": {"type": "integer", "description": "1 to 10: does each reveal reverse what we believed (not just add detail)?"},
-        "hook": {"type": "integer"}, "funny": {"type": "integer"},
-        "simple": {"type": "integer", "description": "1 to 10: would a 10-year-old get every word and laugh? Anything about money rules, law or business is a 1"}},
-        "required": ["logic", "flips", "hook", "funny", "simple"]},
-        "description": "one score per pitch, in order"},
-    "best": {"type": "integer", "description": "the index (0 to 4) of the best pitch"},
-    "fix": {"type": "string", "description": "how to make the best pitch airtight: any hole to close, any reveal to sharpen. Concrete"}},
-    "required": ["scores", "best", "fix"]}}
-
 
 def load_state():
     return json.loads(STATE.read_text()) if STATE.exists() else {"count": 0, "recent": [], "used_bg": []}
@@ -384,133 +196,6 @@ def avatar(name):
         if (PUBLIC / "avatars" / f"{slug}.{ext}").exists():
             return f"avatars/{slug}.{ext}"
     return None
-
-
-def pick_cast(st):
-    """Jason & Lucia every other episode; the others take turns in between. Dec 23: every text has a face, so only casts where
-    both people have a face (cartoon or photo) are picked."""
-    n = st["count"]
-    if n % 2 == 0:
-        return CASTS[(n // 2) % 2]                                     # Jason & Lucia, both phones in turn
-    rest = [c for c in CASTS[2:] if avatar(c["me"]) and avatar(c["them"])]
-    return rest[(n // 2) % len(rest)]
-
-
-def people(cast):
-    """Who they are plus a few real details to build on (the cast's own and 3 from the world, new each story)."""
-    bits = cast.get("bits", []) + random.sample(WORLD, 3)
-    return f"{cast['who']}.\nReal details you can build on (one at most, or none): " + "; ".join(bits)
-
-
-def ask(system, tool, content, model, tokens=6000):
-    """One call with the tool offered (forcing a tool isn't supported on the writer model); falls back to JSON in the text.
-    Dec 17: an answer with no JSON, or missing a required field (e.g. the judge's 'fix'), is asked again once, instead of
-    failing the whole story slot."""
-    import anthropic
-    client = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
-    need = tool["input_schema"].get("required", [])
-    got = None
-    for _ in range(2):
-        msg = client.messages.create(model=model, max_tokens=tokens, system=system + f"\n\nAnswer by calling the {tool['name']} tool.",
-                                     tools=[tool], messages=[{"role": "user", "content": content}])
-        got = next((dict(b.input) for b in msg.content if b.type == "tool_use"), None)
-        if got is None:
-            text = "".join(b.text for b in msg.content if b.type == "text")
-            try:
-                got = json.loads(text[text.find("{"): text.rfind("}") + 1])
-            except ValueError:
-                got = {}
-        missing = [k for k in need if k not in got]
-        if not missing:
-            return got
-        print(f"        {tool['name']}: answer missing {missing}, asking again")
-    raise RuntimeError(f"{tool['name']}: no complete answer twice (missing {missing})")
-
-
-SHORT = ("\nLENGTH FOR THIS ONE (a test, overrides the FORMAT count): 22 to 26 messages. One round of escalation instead of two, "
-         "the same 3 reveals and the same last line, everything tighter.\n")
-
-
-def turn(st):
-    """This story's subject and shape (14 and 6 turns: the same pair comes back after 42 stories)."""
-    n = st["count"]
-    return f"SUBJECT for this one: {SUBJECTS[n % len(SUBJECTS)]}.\nSHAPE for this one: {SHAPES[n % len(SHAPES)]}.\n"
-
-
-def brief(cast, st, notes=None, draft=None, plan=None, short=False):
-    recent = "\n".join(f"- {r}" for r in st["recent"][-30:]) or "- (none yet)"
-    s = (f"The two people: {people(cast)}.\nThe phone is {cast['me']}'s: \"me\": true is {cast['me']}, false is {cast['them']}.\n{turn(st)}"
-         f"Recent stories (don't reuse their premise, scheme or twist):\n{recent}\n")
-    if plan:
-        s += (f"\nWRITE THIS STORY, already planned and approved (keep its plot, reveals and last line; you write the messages):\n"
-              f"{json.dumps(plan['pitch'], ensure_ascii=False, indent=1)}\nThe editor's notes to make it airtight: {plan['fix']}\n")
-    if notes:
-        s += f"\nA reviewer read your draft and scored it too low. Rewrite it (same plot), fixing this:\n{notes}\n\nThe draft:\n{draft}\n"
-    return s + (SHORT if short else "") + "\nWrite the story."
-
-
-def plan_story(cast, st):
-    """Outline first: 5 pitches, the editor picks the tightest one and says how to close its holes, before any message exists."""
-    recent = "\n".join(f"- {r}" for r in st["recent"][-30:]) or "- (none yet)"
-    ps = None
-    for _ in range(2):                                   # Dec 15: a cut-off answer once came back without its pitches: try again
-        got = ask(SYS, PITCH, f"The two people: {people(cast)}.\n{turn(st)}Recent stories (don't reuse their premise, scheme or twist):\n{recent}\n\n"
-                  "Pitch 5 DIFFERENT stories on that subject (different premises, not variations of one). Plot only, no messages yet.", WRITER, 8000)
-        ps = got.get("pitches")
-        if ps:
-            break
-        print(f"        no pitches in the answer ({list(got)[:5]}), asking again")
-    if not ps:
-        raise RuntimeError("the writer gave no pitches twice")
-    listing = "\n\n".join(f"PITCH {i}: {p['title']}\nsecret: {p['secret']}\nbombshell: {p['bombshell']}\n"
-                           + "\n".join(f"reveal {j + 1}: {r}" for j, r in enumerate(p["reveals"])) + f"\nlast line: {p['last_line']}"
-                           for i, p in enumerate(ps))
-    k = ask("You are the editor of a viral texting-story channel (Textify style). You judge plots harshly: holes, hand-waving and "
-            "reveals that only add detail instead of flipping the story are fatal. The viewers are 10 to 16: a pitch scoring under 7 on simple can never be the best.", PICK, listing, CHECKER, 1500)
-    for i, (p, sc) in enumerate(zip(ps, k["scores"])):
-        print(f"      pitch {i}: logic {sc['logic']}, flips {sc['flips']}, hook {sc['hook']}, funny {sc['funny']}, simple {sc.get('simple')}  {p['title']}")
-    best = min(max(int(k["best"]), 0), len(ps) - 1)
-    print(f"      picked {best}: {k['fix'][:300]}")
-    return {"pitch": ps[best], "fix": k["fix"]}
-
-
-def as_text(c, cast):
-    return "\n".join(f"{cast['me'] if m['me'] else cast['them']}: {m['text']}{'  [HIT]' if m.get('hit') else ''}" for m in c["msgs"])
-
-
-def judge(c, cast):
-    return ask("You judge viral texting-story videos (Textify style) harshly and fairly. Most drafts are a 6.", CHECK,
-               f"Title: {c['title']}\nThe 3 reveals: {c['reveals']}\n\n{as_text(c, cast)}", CHECKER, 1500)
-
-
-def write(cast, st, short=False):
-    """Plan the plot first (5 pitches, the best one picked), then write it; judged, and rewritten up to twice if a score is under 7.
-    Keeps the better draft, never a worse rewrite."""
-    plan = plan_story(cast, st)
-    best, best_v, notes, draft = None, None, None, None
-    for n in range(3):
-        c = ask(SYS, TOOL, brief(cast, st, notes, draft, plan, short), WRITER)
-        v = judge(c, cast)
-        print(f"      draft {n + 1}: hook {v['hook']}, logic {v['logic']}, flips {v['flips']}, funny {v['funny']}, simple {v['simple']}, real {v['real']}")
-        marks = [v[k] for k in ("hook", "logic", "flips", "funny", "simple", "real")]
-        score = (min(marks), sum(marks))
-        first = next((i + 1 for i, m in enumerate(c["msgs"]) if m.get("hit")), 99)
-        if first > 9:                                        # Dec 15: viewers leave around second 8, the first reveal must come before
-            print(f"        first reveal at message {first}: too late")
-            score = (min(score[0], 6), score[1])
-            v["fix"] = f"The first reveal (hit) comes at message {first}: it must land by message 8. Tighten the opening. " + v["fix"]
-        words = len(c["secret"].split())
-        if words > 35 or "finally" in c["title"].lower():        # Dec 25: a truth nobody can retell, or the title we used 15 times
-            score = (min(score[0], 6), score[1])
-            v["fix"] = ((f"The truth takes {words} words to explain: cut the plot down until it fits in 25. " if words > 35 else "")
-                        + ("Never use the word 'finally' in the title. " if "finally" in c["title"].lower() else "") + v["fix"])
-        if best is None or score > best_v:
-            best, best_v = c, score
-        if score[0] >= 7:
-            break
-        notes, draft = v["fix"], as_text(c, cast)
-        print(f"        fix: {notes[:300]}")
-    return best
 
 
 def timed(msgs, cap=58.0):
@@ -743,17 +428,6 @@ def mark_used(keys):
     streamclips.STATE.write_text(json.dumps(sc, indent=2, ensure_ascii=False))   # written as is: save_state would trim the bank
 
 
-LENGTH_TEST = ("2026-12-16", "2026-12-29")   # Dec 15: short (22-26 messages, about 35 s) vs normal (34-42, about 55 s) stories
-
-
-def arm(day, count=0):
-    """The length test: "s" (short) or "n" (normal) in pairs of stories (count // 2), so it never lines up with the cast,
-    which alternates every story (Jason & Lucia every other one); "" outside the test dates (normal)."""
-    if not (LENGTH_TEST[0] <= day.isoformat() <= LENGTH_TEST[1]):
-        return ""
-    return "s" if (count // 2) % 2 == 0 else "n"
-
-
 def ready_left():
     from engine import norepeat
     return sum(not norepeat.seen("vicestory", c["title"]) for c in (json.loads(READY.read_text()) if READY.exists() else []))
@@ -781,34 +455,22 @@ def next_ready():
 
 def make(dry=False, today=None, mock=False, story=None, cast=None, name=None):
     """dry: write and print the story only. mock: render for review, but save no state (the pipeline calls make()).
-    story/cast/name: render a story already written (tools/poststory.py), no writer call."""
-    from engine import streamclips
+    story/cast/name: render this story. Every story is written ahead, by Claude in the chat: nothing here calls a paid writer."""
+    from engine import norepeat, streamclips
     from engine.autoexplain import outro_len
     today = today or datetime.now().date()
     st = load_state()
-    ready = None if story or mock or cast else next_ready()
+    ready = None if story else next_ready()
     if ready:
         story, cast = ready, cast_of(ready)
-    cast = cast or pick_cast(st)
-    short = arm(today, st["count"]) == "s"
-    name = name or f"story__{today:%Y%m%d}__{st['count']}{'' if ready else arm(today, st['count'])}"
+    if not story:                                                       # Jan 1 2027: no writer any more (Opus cost about $25 a month)
+        from engine.texts import warn
+        warn("📱 No Vice City Stories left, a GTA Evolution reel takes this spot. Ask Claude in the chat for new stories.")
+        raise RuntimeError("no story left in data/vicestory_ready.json")
+    name = name or f"story__{today:%Y%m%d}__{st['count']}"
     out = MEDIA_DIR / name
     print(f"      A VICE CITY STORY: {cast['top']}")
-    from engine import norepeat
-    c = story or write(cast, st, short)
-    if not story and (norepeat.seen("vicestory", c["title"]) or norepeat.seen("vicestory", c["secret"])):   # never repeat: one more try, then give up
-        st["recent"] = st["recent"] + [f"{cast['top']}: {c['title']} ({c['secret']})"]
-        c = write(cast, st, short)
-        if norepeat.seen("vicestory", c["title"]) or norepeat.seen("vicestory", c["secret"]):
-            raise RuntimeError("vicestory: the writer repeated a story twice")
-    if not story:                                                       # Dec 23: never the same premise, even reworded (one rewrite)
-        from engine import subjects
-        same = subjects.repeat(c["secret"], "story")
-        if same:
-            st["recent"] = st["recent"] + [same, f"{cast['top']}: {c['title']} ({c['secret']})"]
-            c = write(cast, st, short)
-            if subjects.repeat(c["secret"], "story"):
-                raise RuntimeError("vicestory: the writer repeated a premise twice")
+    c = story
     msgs, end = timed(c["msgs"])
     print(f"      {c['title']}  ({len(msgs)} messages, {end:.0f} s)\n      secret: {c['secret']}")
     for m in msgs:
@@ -822,7 +484,7 @@ def make(dry=False, today=None, mock=False, story=None, cast=None, name=None):
     music = _music.pick("fun", name)
     try:                                                                # Dec 30: the new look with acted voices; the old one below if anything fails
         from engine import story2
-        dur, credits, keys = story2.render(out, name, cast, c.get("v2") or story2.adapt(c, cast), st, c["title"], music)
+        dur, credits, keys = story2.render(out, name, cast, c["v2"], st, c["title"], music)
         more, did = {"file_facebook": str(out / "final_facebook.mp4")}, True
     except Exception as e:
         print(f"      the new look failed, posting the old one: {str(e)[:500]}")
@@ -864,9 +526,9 @@ def make(dry=False, today=None, mock=False, story=None, cast=None, name=None):
         st["used_bg"] = (st["used_bg"] + keys)[-3000:]            # Dec 22: a background clip is never used twice
         mark_used([k for k in keys if not k.startswith("gp:")])
         STATE.write_text(json.dumps(st, indent=2, ensure_ascii=False))
-        if ready and ready_left() <= 2:
+        if ready and ready_left() <= 5:
             from engine.texts import warn
-            warn(f"📱 Only {ready_left()} hand-written Vice City Stories left. Ask Claude for more.")
+            warn(f"📱 Only {ready_left()} Vice City Stories left. Ask Claude in the chat for more.")
     return name, final
 
 
@@ -875,14 +537,7 @@ if __name__ == "__main__":
     load_dotenv()
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry", action="store_true", help="write and print the story only")
-    ap.add_argument("--cast", type=int, help="force a cast (0 = Jason & Lucia on her phone, 1 = on his, see CASTS)")
-    ap.add_argument("--short", action="store_true", help="the short arm of the length test (22-26 messages)")
     a = ap.parse_args()
-    if a.short:
-        arm = lambda day, count=0: "s"                                  # noqa: E731
-    if a.cast is not None:
-        _pick = CASTS[a.cast]
-        pick_cast = lambda st: _pick                                    # noqa: E731
     name, final = make(a.dry, mock=True, name=f"story__mock_{datetime.now():%Y%m%d_%H%M%S}")   # its own folder: two test runs never overwrite each other
     print(name, final or "")
     if final:

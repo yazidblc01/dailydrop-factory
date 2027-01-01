@@ -218,26 +218,3 @@ def render(out, name, cast, v2, st, title, music=None):
     finally:
         for x in mine:
             x.unlink(missing_ok=True)
-
-
-TOOL = {"name": "story", "description": "The same story, ready to be acted.", "input_schema": {"type": "object", "properties": {
-    "hook": {"type": "array", "items": {"type": "string"}, "description": "The mystery as a tiny title in 2 or 3 lines, at most 14 letters a line, lowercase, never gives away the ending: ['who stole', \"jason's\", 'chips?']"},
-    "end": {"type": "array", "items": {"type": "string"}, "description": "A fun question to the viewer in 2 or 3 lines, at most 14 letters a line, lowercase: ['who steals', 'chips at', 'your house?']"},
-    "scenes": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "object", "properties": {
-        "stamp": {"type": "string", "description": "When, like an iPhone: 'Mon 2:14 AM'"},
-        "label": {"type": "string", "description": "The jump to this scene, at most 13 letters: 'Night 2', '5 min later', 'Uh oh'. Empty for the first scene."},
-        "msgs": {"type": "array", "items": {"type": "object", "properties": {
-            "me": {"type": "boolean"}, "text": {"type": "string"}, "hit": {"type": "boolean", "description": "a big joke or reveal, 2 or 3 per scene"},
-            "how": {"type": "string", "description": "how the actor says it, 2 to 5 words: 'whispering, scared'"}}, "required": ["me", "text", "hit", "how"]}}},
-        "required": ["stamp", "label", "msgs"]}}}, "required": ["hook", "end", "scenes"]}}
-
-
-def adapt(c, cast):
-    """A story written the old way, turned into the new shape."""
-    from engine import vicestory as V
-    story = "\n".join(f"{'ME (' + cast['me'] + ')' if m['me'] else cast['them']}: {m['text']}" for m in c["msgs"])
-    v2 = V.ask("You turn a funny text conversation into a short video for kids that voice actors perform. Same story, same jokes, same ending. Very simple words, every text at most 9 words. "
-               "22 to 28 texts in total, split in 2 scenes where time jumps. The first big joke is text 3 or 4. Cut anything that isn't funny or needed. No em dashes.",
-               TOOL, f"Title: {c['title']}\nSecret: {c['secret']}\nMe = {cast['me']} (blue), the other one = {cast['them']}.\n\n{story}", V.WRITER)
-    check(v2, cast)
-    return v2

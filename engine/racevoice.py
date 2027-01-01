@@ -14,7 +14,7 @@ import os
 
 from engine import narrate
 
-WRITER = "claude-opus-5-5"        # Dec 15: the smaller model kept writing flat trivia ("Google runs search")
+from config import CLAUDE_MODEL as WRITER        # Jan 1 2027: never Opus again (these race formats are retired anyway)
 WPS = 2.7                     # the voice's speed, words a second (Kokoro Fenrir at 1.1)
 TOOL = {"name": "narration", "description": "The narration.", "input_schema": {"type": "object", "properties": {
     "intro": {"type": "string", "description": "the hook, said over the start"},
