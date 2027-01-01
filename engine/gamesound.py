@@ -46,15 +46,15 @@ def listen(wav):
     key = os.environ.get("GEMINI_API_KEY", "")
     if not key:
         return None, "could not check it (no GEMINI_API_KEY)"
-    small, why = wav.with_suffix(".mp3"), ""
+    small, why, clean = wav.with_suffix(".mp3"), "", 0
     try:
         E.ffmpeg("-i", wav, "-ac", "1", "-b:a", "64k", small)
         body = {"contents": [{"role": "user", "parts": [{"text": ASK}, {"inlineData": {"mimeType": "audio/mp3", "data": base64.b64encode(small.read_bytes()).decode()}}]}],
                 "generationConfig": {"thinkingConfig": {"thinkingLevel": "low"}, "responseMimeType": "application/json", "responseSchema": {
                     "type": "OBJECT", "properties": {k: {"type": "BOOLEAN"} for k in ("music", "person", "game")}, "required": ["music", "person", "game"]}}}
-        for turn in range(6):                                # Dec 31: it was asked once and two good sounds were lost to a slow answer
+        for turn in range(8):                                # Dec 31: it was asked once and two good sounds were lost to a slow answer
             if turn:
-                time.sleep((0, 5, 15, 30, 60, 90)[turn])
+                time.sleep(1 if clean else min(60, 5 * turn))
             try:
                 r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{MODELS[turn % len(MODELS)]}:generateContent", headers={"x-goog-api-key": key}, timeout=60, json=body)
                 if r.status_code != 200:
@@ -62,7 +62,11 @@ def listen(wav):
                     continue
                 v = json.loads("".join(p.get("text", "") for p in r.json()["candidates"][0]["content"]["parts"] if not p.get("thought")))
                 bad = [w for k, w in (("music", "a song in it"), ("person", "someone talking over it")) if v[k]] + ([] if v["game"] else ["no game sounds"])
-                return not bad, ", ".join(bad) or "good"
+                if bad:
+                    return False, ", ".join(bad)
+                clean += 1                                   # Dec 31: the same sound got "a song in it", then "good": it has to be clean twice
+                if clean == 2:
+                    return True, "good"
             except (requests.RequestException, KeyError, IndexError, ValueError, TypeError) as e:
                 why = str(e)[:140]
     finally:

@@ -1054,8 +1054,10 @@ def finish(r, raw, out):
         if r.get("sound"):                                       # the panels whose own sound is good (engine/gamesound.py)
             try:
                 from engine import gamesound
-                wavs = {i: WORK / f"track_{i}.wav" for i in r["sound"]}
+                wavs = {i: WORK / f"track_{i}.wav" for i in r["sound"] if i not in r.get("mute", [])}
                 for j, i in enumerate(r["sound"]):
+                    if i in r.get("mute", []):                    # found out later: not clean after all
+                        continue
                     ffmpeg("-i", str(raw), "-map", f"0:a:{j}", str(wavs[i]))
                 gamesound.reel(parts, r["games"], wavs, r["music"], r["start"], out, r["sec"])
                 return
@@ -1201,7 +1203,7 @@ def make_one(st, topic):
         p.unlink(missing_ok=True)
     upload_asset(final)
     final.unlink(missing_ok=True)
-    return {"v": 2, "raw": True, "start": start, "look": LOOK, "sec": sec, "sound": list(sounds), "checked": checked, "key": topic, "n": n, "file": name, "label": label, "emoji": emoji, "music": track, "games": games,
+    return {"v": 2, "raw": True, "start": start, "look": LOOK, "sec": sec, "sound": list(sounds), "checked": checked, "twice": True, "key": topic, "n": n, "file": name, "label": label, "emoji": emoji, "music": track, "games": games,
             "credits": ", ".join(dict.fromkeys(f"{m['ch'].strip()} on YouTube" for m in chosen if m.get("ch"))),
             "tod": [m["tod"] for m in chosen], "scores": [m["s"] for m in chosen], "made": date.today().isoformat(),
             "sources": [{"game": g, "video": m["vid"], "t": m["t"], "at": m.get("at")} for g, m in zip(games, chosen)]}
@@ -1478,7 +1480,8 @@ def sounds():
                 if r["file"] in load_state()["used"]:        # it posted in the meantime: swapping it now would post it twice
                     print("      just posted, left alone")
                     continue
-                r["file"], r["sound"] = new.name, have
+                r["file"], r["sound"], r["twice"] = new.name, have, True
+                r.pop("mute", None)
             r["checked"] = done
             save_stock(st)
             push_stock()
@@ -1488,6 +1491,48 @@ def sounds():
             for f in (old, new):
                 if f:
                     f.unlink(missing_ok=True)
+
+
+DOUBT = {"evo_shootout_2_20261231150909s.mp4": [2]}          # Google said "a song in it" once: stays muted
+
+
+def recheck():
+    """The sounds saved after one check only (before Dec 31, 4 PM) are listened to again, from the saved reel. Not clean: muted."""
+    import requests
+    from engine import gamesound
+    WORK.mkdir(parents=True, exist_ok=True)
+    st = load_stock()
+    names = {r["file"] for r in waiting()}
+    todo = [r for r in st["made"] if r["file"] in names and r.get("sound") and not r.get("twice")]
+    if todo:
+        print(f"      {len(todo)} reels with sounds to check twice", flush=True)
+    for r in todo:
+        print(f"   {r['label']} {r['n']}", flush=True)
+        f = WORK / f"twice_{r['file']}"
+        mute, done = set(r.get("mute", [])) | set(DOUBT.get(r["file"], [])), True
+        try:
+            got = requests.get(URL.format(r["file"]), timeout=300)
+            got.raise_for_status()
+            f.write_bytes(got.content)
+            for j, i in enumerate(r["sound"]):
+                if i in mute:
+                    print(f"      {r['games'][i]} sound: muted (Google was not sure)", flush=True)
+                    continue
+                wav = WORK / f"twice_{j}.wav"
+                ffmpeg("-i", f, "-map", f"0:a:{j}", wav)
+                ok, how = gamesound.listen(wav)
+                wav.unlink(missing_ok=True)
+                print(f"      {r['games'][i]} sound: {how}", flush=True)
+                done = done and ok is not None
+                if ok is False:
+                    mute.add(i)
+            r["mute"], r["twice"] = sorted(mute), done
+            save_stock(st)
+            push_stock()
+        except (Skip, OSError, ValueError, KeyError, subprocess.TimeoutExpired) as e:
+            print(f"      left as it is ({str(e)[:160]})", flush=True)
+        finally:
+            f.unlink(missing_ok=True)
 
 
 def watch():
@@ -1503,7 +1548,7 @@ def watch():
     raw.write_bytes(got.content)
     finish(r, raw, out)
     raw.unlink()
-    print(f"      {r['label']}: you hear {', '.join(r['games'][i] for i in reversed(r.get('sound') or [])) or 'only the music (no good game sound)'}\n      {out}")
+    print(f"      {r['label']}: you hear {', '.join(r['games'][i] for i in reversed(r.get('sound') or []) if i not in r.get('mute', [])) or 'only the music (no good game sound)'}\n      {out}")
     if sys.platform == "darwin":
         subprocess.run(["open", str(out)])
 
@@ -1566,6 +1611,7 @@ if __name__ == "__main__":
             raise SystemExit("      already running in the background. Stop it first: python -m engine.evolution --stop")
         if a.sounds:
             sounds()
+            recheck()
         if a.watch:
             watch()
     elif a.background or a.status or a.stop:
