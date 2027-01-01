@@ -3189,6 +3189,59 @@
      "at": 162
     }
    ]
+  },
+  {
+   "v": 2,
+   "raw": true,
+   "start": 0.0,
+   "look": 3,
+   "sec": 20.0,
+   "sound": [],
+   "checked": false,
+   "twice": true,
+   "key": "sniper",
+   "n": 2,
+   "file": "evo_sniper_2_20270101181324.mp4",
+   "label": "Snipers",
+   "emoji": "🎯",
+   "music": "headphonk.mp3",
+   "games": [
+    "GTA 6",
+    "GTA San Andreas",
+    "GTA Vice City"
+   ],
+   "credits": "Unknown Player on YouTube, Nedreich on YouTube, GP Gaming on YouTube",
+   "tod": [
+    "day",
+    "night",
+    "night"
+   ],
+   "scores": [
+    9.0,
+    8.0,
+    7.0
+   ],
+   "made": "2027-01-01",
+   "sources": [
+    {
+     "game": "GTA 6",
+     "video": "u5vckRkSsdQ",
+     "t": 30,
+     "at": 23
+    },
+    {
+     "game": "GTA San Andreas",
+     "video": "iWABgmy5vFs",
+     "t": 623,
+     "at": 608
+    },
+    {
+     "game": "GTA Vice City",
+     "video": "09aDQ9Jw0MM",
+     "t": 219,
+     "at": 213
+    }
+   ]
   }
  ],
  "spent": {
@@ -3839,7 +3892,8 @@
   "u5vckRkSsdQ": [
    897,
    207,
-   582
+   582,
+   30
   ],
   "r9oHnpDGgTw": [
    465
@@ -4010,7 +4064,8 @@
    2109
   ],
   "09aDQ9Jw0MM": [
-   497
+   497,
+   219
   ],
   "4eaxWAtN1M4": [
    64
@@ -4576,6 +4631,10 @@
   ],
   "CMD0bT3GOlM": [
    100
+  ],
+  "iWABgmy5vFs": [
+   712,
+   623
   ]
  }
 }
