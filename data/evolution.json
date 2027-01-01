@@ -8,7 +8,8 @@
     "evo_shootout_1_20261225122932t.mp4",
     "evo_downtown_1_202612240743t.mp4",
     "evo_army_1_20261225235019t.mp4",
-    "evo_headlights_1_202612241113t.mp4"
+    "evo_headlights_1_202612241113t.mp4",
+    "evo_molotov_1_20261225235225t.mp4"
   ],
   "last": {
     "lighting": "2026-12-24",
@@ -19,7 +20,8 @@
     "shootout": "2026-12-28",
     "downtown": "2026-12-29",
     "army": "2026-12-30",
-    "headlights": "2026-12-31"
+    "headlights": "2026-12-31",
+    "molotov": "2027-01-01"
   },
   "warned": "2026-12-24"
 }
