@@ -39,7 +39,7 @@ CAST = {
     "Mandy": ("female", "A sweet but unsettling woman in her 30s with a soft, breathy, overly cheerful voice that lingers on words, with a hint of Florida."),
     "Mia": ("female", "A dramatic Latina mother in her 50s with a rich, strong voice, a clear Spanish accent, worried, proud and always a bit offended."),
     "Nate": ("male", "A huge, friendly bodybuilder in his late 20s with a loud, dumb, enthusiastic gym bro voice, booming and always smiling."),
-    "Lori": ("female", "A sweet, nosy woman in her 50s with a honeyed Southern voice, motherly and quietly in charge."),
+    "Lori": ("female", "A friendly woman around 55 with a warm, smooth, cheerful voice and a soft Southern American accent, calm, chatty and confident."),
     "Ms. Sharleen": ("female", "A blunt, funny Black Southern woman in her 60s with a deep, unbothered voice and perfect comic timing."),
     "Peggy": ("female", "A gloomy older woman around 72 with a thin, tired, shaky voice, dry and suspicious, slow to answer."),
     "Raul": ("male", "A smooth, dangerous Latino man in his 50s with a velvety low voice and a Dominican accent, charming and thrilled by risk."),
@@ -118,8 +118,15 @@ def wav(data, dst):
 
 def design(name, key, v):
     sex, text = CAST[name]
-    j = post("voices", key, {"store": True, "voice": {"model": MODEL, "type": "prompted", "display_name": f"Vice Stories {name}", "gender": sex,
-                                                      "language_code": "en-US", "prompted": {"input": text}}})
+    plain = f"A friendly adult {'woman' if sex == 'female' else 'man'} with a warm, clear, lively American voice."
+    for turn, text in enumerate((text, text, plain)):                     # Jan 1: Google flagged a harmless description (Lori): ask again, then a plainer one
+        try:
+            j = post("voices", key, {"store": True, "voice": {"model": MODEL, "type": "prompted", "display_name": f"Vice Stories {name}", "gender": sex,
+                                                              "language_code": "en-US", "prompted": {"input": text}}})
+            break
+        except RuntimeError as e:
+            if "flagged" not in str(e) or turn == 2:
+                raise
     vid, sample = find(j, "id", "voice_id", "voiceId"), find(j, "sample_audio", "sampleAudio")
     if not vid:
         raise RuntimeError(f"no voice id in the answer: {str({k: type(x).__name__ for k, x in j.items()})}")

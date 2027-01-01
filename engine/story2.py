@@ -35,8 +35,8 @@ def spoken(m):
     return re.sub(r"(^|[.?!]\s+)([a-z])", lambda x: x.group(1) + x.group(2).upper(), t)
 
 
-def ensure(names):
-    """{character: voice id}, making the missing ones."""
+def ensure(names, borrow=False):
+    """{character: voice id}, making the missing ones. borrow: one Google refuses to make is read by another character's voice."""
     from tools import voices
     have, out = voices.load(), {}
     for n in names:
@@ -46,7 +46,16 @@ def ensure(names):
                 raise RuntimeError(f"no voice described for {n} (tools/voices.py)")
             voices.OUT.mkdir(parents=True, exist_ok=True)
             print(f"      making a voice for {n}...", flush=True)
-            voices.design(v, os.environ["GEMINI_API_KEY"], have)
+            try:
+                voices.design(v, os.environ["GEMINI_API_KEY"], have)
+            except Exception as e:                                              # one missing voice must not turn the whole story into the free voices: borrow one
+                busy = {PICKED.get(x, x) for x in names} | {x for x in have if re.sub(r" \d+$", "", x) in names}
+                spare = [x for x in have if x not in busy and voices.CAST.get(x, ("",))[0] == voices.CAST[v][0]] if borrow else []
+                if not spare:
+                    raise
+                print(f"      no voice for {n} ({str(e)[:120]}), {spare[0]}'s voice reads it", flush=True)
+                v = spare[0]
+                names = [*names, v]
         out[n] = have[v]["id"]
     return out
 
@@ -104,7 +113,7 @@ def voices(v2, cast):
     L = [m for s in v2["scenes"] for m in s["msgs"]]
     sex = sexes(cast)
     try:
-        ids = ensure(people(cast))
+        ids = ensure(people(cast), borrow=True)
     except Exception as e:
         print(f"      no Google voices ({str(e)[:300]}), the free ones read it", flush=True)
         ids = None
