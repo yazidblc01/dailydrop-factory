@@ -4041,5 +4041,25 @@
     "posted_at": "2027-01-01T20:11:21+00:00",
     "url": "https://www.youtube.com/watch?v=2Ta5rgVvidg",
     "slot": "waited"
+  },
+  "story__20270101__37": {
+    "urls": {
+      "youtube": "https://www.youtube.com/watch?v=L4AcvGnxUWE",
+      "facebook": "https://www.facebook.com/reel/1064671589257488",
+      "tiktok": "https://www.tiktok.com/@vicestories.hq/video/7725982169243421972",
+      "instagram": "https://www.instagram.com/reel/Dhq9l4JhkFh/"
+    },
+    "title": "GTA 6: Jason is selling the couch 🛋️",
+    "platforms": [
+      "youtube",
+      "facebook",
+      "tiktok",
+      "instagram"
+    ],
+    "service": "zernio",
+    "zernio_id": "6b3833e0dc7a31ae528b0e41",
+    "posted_at": "2027-01-01T23:16:56+00:00",
+    "url": "https://www.youtube.com/watch?v=L4AcvGnxUWE",
+    "slot": "waited"
   }
 }
